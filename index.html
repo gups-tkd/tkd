@@ -1383,7 +1383,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         <button type="button" class="tab-btn" data-ctype="shivira">📖 शिविरा पंचांग</button>
     </div>
     <div class="toolbar" style="justify-content:space-between;background:var(--bg);padding:10px 14px;border-radius:12px;border:1px solid var(--border-soft);">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <div id="cal-month-controls" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
             <label for="cal-month-sel" style="font-size:13.5px;font-weight:700;color:var(--text-muted);">📆 माह चुनें (डिफ़ॉल्ट: वर्तमान माह):</label>
             <select id="cal-month-sel" class="select filter-select" style="min-width:165px;">
                 <option value="0">जनवरी (January)</option>
@@ -1968,17 +1968,13 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
 </div>
 
-<!-- कैलेंडर व शिविरा Google Drive लिंक सेटिंग मॉडल (केवल शिक्षक लॉगिन) -->
+<!-- शिविरा पंचांग Google Drive लिंक सेटिंग मॉडल (केवल शिक्षक लॉगिन) -->
 <div class="modal" id="modal-cal-settings">
     <div class="modal-box">
-        <div class="modal-head"><h3>⚙️ Google Drive लिंक सेट करें (कैलेंडर व शिविरा पंचांग)</h3><button type="button" class="modal-close" data-close="modal-cal-settings">×</button></div>
+        <div class="modal-head"><h3>⚙️ शिविरा पंचांग — Google Drive लिंक सेट करें (12 माह)</h3><button type="button" class="modal-close" data-close="modal-cal-settings">×</button></div>
         <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 12px;">
-            Google Drive में अपनी PDF या फ़ोटो फ़ाइल पर <strong>Share → Anyone with the link (Viewer)</strong> सेट करके लिंक नीचे पेस्ट करें। हर महीने की 1 तारीख को वेबसाइट अपने आप उस महीने का कैलेंडर और शिविरा पंचांग लाइव दिखा देगी।
+            Google Drive में शिविरा पंचांग की PDF या फ़ोटो फ़ाइल पर <strong>Share → Anyone with the link (Viewer)</strong> सेट करके माहवार लिंक नीचे पेस्ट करें। हर महीने की 1 तारीख को वेबसाइट अपने आप उस महीने का शिविरा पंचांग लाइव दिखा देगी।
         </p>
-        <div class="tabs" id="cal-set-tabs" style="margin-bottom:12px;">
-            <button type="button" class="tab-btn active" data-cstype="raj">🏛️ राजस्थान सरकार कैलेंडर (12 माह)</button>
-            <button type="button" class="tab-btn" data-cstype="shivira">📖 शिविरा पंचांग (12 माह)</button>
-        </div>
         <div id="cal-set-fields" class="form-grid"></div>
         <div class="modal-foot">
             <button type="button" class="btn btn-outline" data-close="modal-cal-settings">रद्द करें</button>
@@ -3843,6 +3839,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
 
     function renderCalendarShivira() {
         ensureCalendarsState();
+        var isShivira = (activeCalType === 'shivira');
         var nowMonth = new Date().getMonth();
         var nowYear = new Date().getFullYear();
         if ($('cal-cur-month-lbl')) $('cal-cur-month-lbl').textContent = HINDI_MONTHS[nowMonth] + ' ' + nowYear;
@@ -3852,12 +3849,16 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 ? ('✨ ऑटो-अपडेट: वर्तमान माह (' + HINDI_MONTHS[nowMonth] + ')')
                 : ('📆 चयनित माह: ' + HINDI_MONTHS[selectedCalMonth]);
         }
+        /* राजस्थान सरकार कैलेंडर टैब में माह चुनें, रीसेट और Google Drive सेटिंग बटन छिपाएं; शिविरा पंचांग में सक्रिय रखें */
+        if ($('cal-month-controls')) $('cal-month-controls').style.display = isShivira ? 'flex' : 'none';
+        if ($('btn-cal-reset-month')) $('btn-cal-reset-month').style.display = isShivira ? 'inline-flex' : 'none';
+        if ($('btn-open-cal-settings')) $('btn-open-cal-settings').style.display = isShivira ? '' : 'none';
 
         var cfg = state.calendars[activeCalType];
-        var mUrl = (cfg.months && cfg.months[String(selectedCalMonth)]) ? String(cfg.months[String(selectedCalMonth)]).trim() : '';
-        var yUrl = cfg.yearly ? String(cfg.yearly).trim() : '';
-        var finalRaw = mUrl || yUrl || (activeCalType === 'raj' ? DEFAULT_RAJ_CAL_URL : '');
-        var label = activeCalType === 'raj' ? 'राजस्थान सरकार कैलेंडर' : 'शिविरा पंचांग';
+        var mUrl = isShivira && (cfg.months && cfg.months[String(selectedCalMonth)]) ? String(cfg.months[String(selectedCalMonth)]).trim() : '';
+        var yUrl = isShivira && cfg.yearly ? String(cfg.yearly).trim() : '';
+        var finalRaw = isShivira ? (mUrl || yUrl) : DEFAULT_RAJ_CAL_URL;
+        var label = isShivira ? 'शिविरा पंचांग' : 'राजस्थान सरकार कैलेंडर';
         var box = $('cal-viewer-box');
         var fullBtn = $('cal-open-full');
 
@@ -5038,10 +5039,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         }
         if ($('btn-open-cal-settings')) {
             $('btn-open-cal-settings').onclick = function () {
-                activeCalSetType = activeCalType;
-                document.querySelectorAll('#cal-set-tabs .tab-btn').forEach(function (b) {
-                    b.classList.toggle('active', b.getAttribute('data-cstype') === activeCalSetType);
-                });
+                activeCalSetType = 'shivira';
                 renderCalSettingsFields();
                 openModal('modal-cal-settings');
             };
