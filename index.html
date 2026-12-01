@@ -1461,6 +1461,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.8;font-size:12px;">© <span id="ft-year">2026</span> सर्वाधिकार सुरक्षित • राजस्थान सरकार शिक्षा विभाग</span>
+    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by Fakarudeen • 📞 <a href="tel:8005755299" style="color:#fde047;text-decoration:underline;">8005755299</a></div>
 </footer>
 
 <div id="print-root"></div>
@@ -1508,6 +1509,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <div class="field"><label>कार्मिक का मूल विषय</label><input id="stf-osub" class="input"></div>
             <div class="field"><label>Mobile No</label><input id="stf-mob" class="input"></div>
             <div class="field"><label>Current School Joining Date</label><input id="stf-jdate" class="input" placeholder="04-10-2018"></div>
+            <div class="field"><label>लॉगिन यूजर आईडी / ईमेल (वैकल्पिक)</label><input id="stf-login-id" class="input" placeholder="उदा. staff@gmail.com या User ID"></div>
+            <div class="field"><label>लॉगिन पासवर्ड (वैकल्पिक)</label><input id="stf-login-pass" type="text" class="input" placeholder="स्टाफ का व्यक्तिगत पासवर्ड"></div>
         </div>
         <div class="modal-foot">
             <button type="button" class="btn btn-outline" data-close="modal-staff">रद्द करें</button>
@@ -1827,21 +1830,52 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
 </div>
 
-<!-- शिक्षक एडमिन लॉगिन -->
+<!-- शिक्षक / स्टाफ लॉगिन (मोबाइल OTP व यूजर आईडी/पासवर्ड) -->
 <div class="modal" id="modal-admin-login">
     <div class="modal-box narrow">
-        <div class="modal-head"><h3>🔐 शिक्षक एडमिन लॉगिन</h3><button type="button" class="modal-close" data-close="modal-admin-login">×</button></div>
-        <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">
-            डेटा जोड़ने, संपादित करने, फ़ोटो/वीडियो अपलोड करने और परीक्षा अंक भरने के लिए अपने विद्यालय के Firebase शिक्षक ईमेल व पासवर्ड से लॉगिन करें।
-        </p>
-        <div class="form-err" id="err-admin-login"></div>
-        <div class="form-grid">
-            <div class="field full"><label>शिक्षक ईमेल (Email) *</label><input type="email" id="adm-email" class="input" placeholder="gupsthinglonkidhani@gmail.com"></div>
-            <div class="field full"><label>पासवर्ड (Password) *</label><input type="password" id="adm-pass" class="input" placeholder="••••••••"></div>
+        <div class="modal-head"><h3>🔐 स्टाफ / शिक्षक लॉगिन</h3><button type="button" class="modal-close" data-close="modal-admin-login">×</button></div>
+        <div class="tabs" id="adm-login-tabs" style="margin-bottom:12px;">
+            <button type="button" class="tab-btn active" data-lmode="otp">📱 मोबाइल OTP लॉगिन</button>
+            <button type="button" class="tab-btn" data-lmode="pass">🔑 यूजर आईडी व पासवर्ड</button>
         </div>
-        <div class="modal-foot">
-            <button type="button" class="btn btn-outline" data-close="modal-admin-login">रद्द करें</button>
-            <button type="button" id="btn-do-admin-login" class="btn btn-saffron">🔓 लॉगिन करें</button>
+        <div class="form-err" id="err-admin-login"></div>
+
+        <!-- टैब 1: स्टाफ मोबाइल OTP लॉगिन -->
+        <div id="adm-pane-otp">
+            <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 10px;">
+                विद्यालय स्टाफ सूची में पंजीकृत अपना 10 अंकों का मोबाइल नंबर दर्ज करें और SMS OTP से तुरंत लॉगिन करें।
+            </p>
+            <div class="form-grid">
+                <div class="field full">
+                    <label>पंजीकृत स्टाफ मोबाइल नंबर *</label>
+                    <input type="tel" id="adm-otp-mob" class="input" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर (उदा. 9828188214)">
+                </div>
+                <div class="field full" id="adm-otp-code-wrap" style="display:none;">
+                    <label>6 अंकों का OTP दर्ज करें *</label>
+                    <input type="tel" id="adm-otp-code" class="input" maxlength="6" placeholder="SMS में प्राप्त 6 अंकों का OTP">
+                </div>
+            </div>
+            <div id="recaptcha-container" style="margin-top:8px;"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline" data-close="modal-admin-login">रद्द करें</button>
+                <button type="button" id="btn-send-staff-otp" class="btn btn-navy">📩 OTP भेजें</button>
+                <button type="button" id="btn-verify-staff-otp" class="btn btn-saffron" style="display:none;">✅ OTP सत्यापित करें</button>
+            </div>
+        </div>
+
+        <!-- टैब 2: प्रत्येक स्टाफ की यूजर आईडी / ईमेल व पासवर्ड लॉगिन -->
+        <div id="adm-pane-pass" style="display:none;">
+            <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 10px;">
+                प्रत्येक स्टाफ अपनी यूजर आईडी (ईमेल / Employee ID / Staff ID) और पासवर्ड से लॉगिन कर सकता है।
+            </p>
+            <div class="form-grid">
+                <div class="field full"><label>यूजर आईडी / ईमेल / Employee ID *</label><input type="text" id="adm-email" class="input" placeholder="ईमेल या Employee ID (उदा. RJJO200825003532)"></div>
+                <div class="field full"><label>पासवर्ड (Password) *</label><input type="password" id="adm-pass" class="input" placeholder="••••••••"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline" data-close="modal-admin-login">रद्द करें</button>
+                <button type="button" id="btn-do-admin-login" class="btn btn-saffron">🔓 लॉगिन करें</button>
+            </div>
         </div>
     </div>
 </div>
@@ -4169,7 +4203,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         $('btn-add-staff').onclick = function () {
             $('staff-modal-title').textContent = '➕ नया स्टाफ जोड़ें';
             $('stf-id').value = ''; setErr('err-staff', '');
-            ['stf-spost','stf-ssub','stf-name','stf-empid','stf-spid','stf-dob','stf-opost','stf-osub','stf-mob','stf-jdate'].forEach(function (id) { $(id).value = ''; });
+            ['stf-spost','stf-ssub','stf-name','stf-empid','stf-spid','stf-dob','stf-opost','stf-osub','stf-mob','stf-jdate','stf-login-id','stf-login-pass'].forEach(function (id) { $(id).value = ''; });
             openModal('modal-staff');
         };
         $('btn-save-staff').onclick = function () {
@@ -4183,6 +4217,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 staffProfileId: $('stf-spid').value.trim() || '-', dob: $('stf-dob').value.trim() || '-',
                 origPost: $('stf-opost').value.trim() || spost, origSubject: $('stf-osub').value.trim() || '---',
                 mobile: $('stf-mob').value.trim() || '-', joiningDate: $('stf-jdate').value.trim() || '-',
+                loginId: ($('stf-login-id') ? $('stf-login-id').value.trim() : ''),
+                loginPass: ($('stf-login-pass') ? $('stf-login-pass').value.trim() : ''),
                 photo: ''
             };
             if (idVal) {
@@ -4223,6 +4259,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 $('stf-spost').value = s.sanctionPost; $('stf-ssub').value = s.sanctionSubject; $('stf-name').value = s.name;
                 $('stf-empid').value = s.empId; $('stf-spid').value = s.staffProfileId; $('stf-dob').value = s.dob;
                 $('stf-opost').value = s.origPost; $('stf-osub').value = s.origSubject; $('stf-mob').value = s.mobile; $('stf-jdate').value = s.joiningDate;
+                if ($('stf-login-id')) $('stf-login-id').value = s.loginId || '';
+                if ($('stf-login-pass')) $('stf-login-pass').value = s.loginPass || '';
                 openModal('modal-staff');
             } else if (dl) {
                 askConfirm('क्या आप इस कार्मिक प्रविष्टि को हटाना चाहते हैं?', function () {
@@ -5255,19 +5293,173 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             };
         }
 
-        /* शिक्षक लॉगिन / लॉगआउट — एक ही टैब */
+        /* शिक्षक / स्टाफ लॉगिन (मोबाइल OTP व व्यक्तिगत यूजर आईडी/पासवर्ड) */
+        var otpConfirmationResult = null;
+        var staffRecaptchaVerifier = null;
+        var localStaffSession = null;
+
+        function setAdminSessionUI(displayName, isLoggedIn) {
+            var navAuth = $('nav-teacher-login');
+            if (isLoggedIn) {
+                document.body.classList.add('admin-logged-in');
+                if (navAuth) {
+                    navAuth.textContent = '🔓 लॉगआउट';
+                    navAuth.title = 'स्टाफ मोड (' + (displayName || 'Admin') + ') — लॉगआउट करने के लिए क्लिक करें';
+                    navAuth.classList.add('logged-in');
+                }
+            } else {
+                document.body.classList.remove('admin-logged-in');
+                if (navAuth) {
+                    navAuth.textContent = '🔐 शिक्षक लॉगिन';
+                    navAuth.title = 'स्टाफ / शिक्षक लॉगिन करें';
+                    navAuth.classList.remove('logged-in');
+                }
+                var stuTab = document.querySelector('#res-mode-tabs [data-rmode="student"]');
+                if (stuTab) stuTab.click();
+            }
+            renderBirthdays();
+        }
+
+        function findStaffByMobile(mob10) {
+            return (state.staff || []).find(function (s) {
+                if (!s || /^(vacont|vacant|रिक्त)$/i.test(String(s.name || '').trim())) return false;
+                var d = String(s.mobile || '').replace(/\D/g, '').slice(-10);
+                return d.length === 10 && d === mob10;
+            });
+        }
+
+        function findStaffByUserId(uid) {
+            var q = String(uid || '').trim().toLowerCase();
+            if (!q) return null;
+            return (state.staff || []).find(function (s) {
+                if (!s || /^(vacont|vacant|रिक्त)$/i.test(String(s.name || '').trim())) return false;
+                var emp = String(s.empId || '').trim().toLowerCase();
+                var lid = String(s.loginId || '').trim().toLowerCase();
+                var mob = String(s.mobile || '').replace(/\D/g, '').slice(-10);
+                var spParts = String(s.staffProfileId || '').toLowerCase().split('/').map(function (x) { return x.trim(); });
+                return (lid && lid === q) || (emp && emp === q) || (mob && mob === q) || spParts.indexOf(q) !== -1;
+            });
+        }
+
+        if ($('adm-login-tabs')) {
+            $('adm-login-tabs').addEventListener('click', function (e) {
+                var m = e.target.getAttribute('data-lmode'); if (!m) return;
+                setErr('err-admin-login', '');
+                document.querySelectorAll('#adm-login-tabs .tab-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-lmode') === m);
+                });
+                if ($('adm-pane-otp')) $('adm-pane-otp').style.display = m === 'otp' ? 'block' : 'none';
+                if ($('adm-pane-pass')) $('adm-pane-pass').style.display = m === 'pass' ? 'block' : 'none';
+            });
+        }
+
+        if ($('adm-otp-mob')) {
+            $('adm-otp-mob').oninput = function () {
+                $('adm-otp-mob').value = $('adm-otp-mob').value.replace(/\D/g, '').slice(0, 10);
+                setErr('err-admin-login', '');
+            };
+        }
+        if ($('adm-otp-code')) {
+            $('adm-otp-code').oninput = function () {
+                $('adm-otp-code').value = $('adm-otp-code').value.replace(/\D/g, '').slice(0, 6);
+                setErr('err-admin-login', '');
+            };
+        }
+
+        if ($('btn-send-staff-otp')) {
+            $('btn-send-staff-otp').onclick = function () {
+                var mob = ($('adm-otp-mob').value || '').replace(/\D/g, '').slice(-10);
+                if (mob.length !== 10) {
+                    setErr('err-admin-login', '⚠️ कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।');
+                    return;
+                }
+                var stf = findStaffByMobile(mob);
+                if (!stf) {
+                    setErr('err-admin-login', '❌ यह मोबाइल नंबर विद्यालय स्टाफ सूची में पंजीकृत नहीं है।');
+                    return;
+                }
+                if (!fbAuth) {
+                    setErr('err-admin-login', '⚠️ Firebase Auth उपलब्ध नहीं है। कृपया इंटरनेट जांचें या यूजर आईडी/पासवर्ड से लॉगिन करें।');
+                    return;
+                }
+                setErr('err-admin-login', '');
+                var btn = $('btn-send-staff-otp');
+                btn.disabled = true; btn.textContent = '⏳ OTP भेजा जा रहा है...';
+                try {
+                    if (!staffRecaptchaVerifier) {
+                        staffRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' });
+                    }
+                    fbAuth.signInWithPhoneNumber('+91' + mob, staffRecaptchaVerifier).then(function (confirmationResult) {
+                        otpConfirmationResult = confirmationResult;
+                        if ($('adm-otp-code-wrap')) $('adm-otp-code-wrap').style.display = 'flex';
+                        if ($('btn-verify-staff-otp')) $('btn-verify-staff-otp').style.display = 'inline-flex';
+                        btn.textContent = '🔄 पुनः OTP भेजें';
+                        showToast('📩 ' + stf.name + ' के मोबाइल (' + mob + ') पर OTP भेज दिया गया है!');
+                        if ($('adm-otp-code')) $('adm-otp-code').focus();
+                    }).catch(function (err) {
+                        var code = (err && err.code) || '';
+                        if (code === 'auth/operation-not-allowed' || code === 'auth/billing-not-enabled') {
+                            setErr('err-admin-login', '❌ Firebase Console → Authentication → Sign-in method में Phone (SMS OTP) चालू नहीं है। कृपया इसे चालू करें या यूजर आईडी/पासवर्ड टैब से लॉगिन करें।');
+                        } else {
+                            setErr('err-admin-login', '❌ OTP भेजने में त्रुटि (' + (code || 'error') + ')। कृपया पुनः प्रयास करें।');
+                        }
+                        btn.textContent = '📩 OTP भेजें';
+                    }).finally(function () {
+                        btn.disabled = false;
+                    });
+                } catch (e) {
+                    setErr('err-admin-login', '❌ OTP सेवा प्रारंभ करने में त्रुटि हुई।');
+                    btn.disabled = false; btn.textContent = '📩 OTP भेजें';
+                }
+            };
+        }
+
+        if ($('btn-verify-staff-otp')) {
+            $('btn-verify-staff-otp').onclick = function () {
+                var code = ($('adm-otp-code').value || '').trim();
+                if (code.length !== 6) {
+                    setErr('err-admin-login', '⚠️ कृपया 6 अंकों का OTP दर्ज करें।');
+                    return;
+                }
+                if (!otpConfirmationResult) {
+                    setErr('err-admin-login', '⚠️ कृपया पहले OTP भेजें।');
+                    return;
+                }
+                var btn = $('btn-verify-staff-otp');
+                btn.disabled = true; btn.textContent = '⏳ सत्यापन हो रहा है...';
+                otpConfirmationResult.confirm(code).then(function () {
+                    var mob = ($('adm-otp-mob').value || '').replace(/\D/g, '').slice(-10);
+                    var stf = findStaffByMobile(mob);
+                    closeModal('modal-admin-login');
+                    $('adm-otp-code').value = '';
+                    showToast('✅ स्वागत है ' + (stf ? stf.name : 'शिक्षक') + '! मोबाइल OTP लॉगिन सफल।');
+                }).catch(function () {
+                    setErr('err-admin-login', '❌ गलत या समाप्त (Expired) OTP। कृपया सही OTP दर्ज करें।');
+                }).finally(function () {
+                    btn.disabled = false; btn.textContent = '✅ OTP सत्यापित करें';
+                });
+            };
+        }
+
         if ($('nav-teacher-login')) {
             $('nav-teacher-login').onclick = function (e) {
                 e.preventDefault();
                 $('nav-links').classList.remove('open');
-                if (currentTeacher) {
-                    if (fbAuth) {
+                if (currentTeacher || localStaffSession) {
+                    localStaffSession = null;
+                    if (fbAuth && currentTeacher) {
                         fbAuth.signOut().then(function () {
+                            setAdminSessionUI('', false);
                             showToast('🔒 शिक्षक लॉगआउट हो गया (केवल व्यू मोड सक्रिय)।');
                         });
+                    } else {
+                        setAdminSessionUI('', false);
+                        showToast('🔒 स्टाफ लॉगआउट हो गया (केवल व्यू मोड सक्रिय)।');
                     }
                 } else {
                     setErr('err-admin-login', '');
+                    if ($('adm-otp-code-wrap')) $('adm-otp-code-wrap').style.display = 'none';
+                    if ($('btn-verify-staff-otp')) $('btn-verify-staff-otp').style.display = 'none';
                     openModal('modal-admin-login');
                 }
             };
@@ -5353,13 +5545,49 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             };
         }
         $('btn-do-admin-login').onclick = function () {
-            var email = ($('adm-email').value || '').trim();
+            var uid = ($('adm-email').value || '').trim();
             var pass = $('adm-pass').value || '';
-            if (!email || !pass) { setErr('err-admin-login', 'कृपया शिक्षक ईमेल और पासवर्ड दोनों भरें।'); return; }
+            if (!uid || !pass) { setErr('err-admin-login', 'कृपया यूजर आईडी / ईमेल और पासवर्ड दोनों भरें।'); return; }
+
+            /* पहले स्टाफ सूची में व्यक्तिगत यूजर आईडी / Employee ID / Staff ID जांचें */
+            var matchedStaff = findStaffByUserId(uid);
+            if (matchedStaff && matchedStaff.loginPass && pass === matchedStaff.loginPass) {
+                /* यदि इस स्टाफ का ईमेल Firebase से जुड़ा हो तो पहले Firebase से साइन-इन प्रयास करें, अन्यथा लोकल स्टाफ सेशन चालू करें */
+                if (fbAuth && matchedStaff.loginId && matchedStaff.loginId.indexOf('@') !== -1) {
+                    var btn0 = $('btn-do-admin-login');
+                    btn0.disabled = true; btn0.textContent = '⏳ लॉगिन हो रहा है...';
+                    fbAuth.signInWithEmailAndPassword(matchedStaff.loginId, pass).then(function () {
+                        closeModal('modal-admin-login');
+                        $('adm-pass').value = '';
+                        showToast('✅ स्वागत है ' + matchedStaff.name + '! लॉगिन सफल।');
+                    }).catch(function () {
+                        localStaffSession = matchedStaff;
+                        setAdminSessionUI(matchedStaff.name, true);
+                        closeModal('modal-admin-login');
+                        $('adm-pass').value = '';
+                        showToast('✅ स्वागत है ' + matchedStaff.name + '! स्टाफ आईडी लॉगिन सफल।');
+                    }).finally(function () {
+                        btn0.disabled = false; btn0.textContent = '🔓 लॉगिन करें';
+                    });
+                    return;
+                }
+                localStaffSession = matchedStaff;
+                setAdminSessionUI(matchedStaff.name, true);
+                closeModal('modal-admin-login');
+                $('adm-pass').value = '';
+                showToast('✅ स्वागत है ' + matchedStaff.name + '! स्टाफ आईडी लॉगिन सफल।');
+                return;
+            }
+
+            var loginEmail = (uid.indexOf('@') !== -1) ? uid : (matchedStaff && matchedStaff.loginId && matchedStaff.loginId.indexOf('@') !== -1 ? matchedStaff.loginId : '');
+            if (!loginEmail) {
+                setErr('err-admin-login', '❌ अमान्य यूजर आईडी या पासवर्ड। (स्टाफ सूची में Edit करके प्रत्येक स्टाफ का लॉगिन पासवर्ड सेट किया जा सकता है।)');
+                return;
+            }
             if (!fbAuth) { setErr('err-admin-login', '⚠️ Firebase Auth प्रारंभ नहीं हो पाया। कृपया इंटरनेट या Firebase सेटिंग जांचें।'); return; }
             var btn = $('btn-do-admin-login');
             btn.disabled = true; btn.textContent = '⏳ लॉगिन हो रहा है...';
-            fbAuth.signInWithEmailAndPassword(email, pass).then(function () {
+            fbAuth.signInWithEmailAndPassword(loginEmail, pass).then(function () {
                 closeModal('modal-admin-login');
                 $('adm-pass').value = '';
                 showToast('✅ शिक्षक लॉगिन सफल! अब आप डेटा जोड़ व संपादित कर सकते हैं।');
@@ -5370,7 +5598,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 } else if (code === 'auth/operation-not-allowed') {
                     setErr('err-admin-login', '❌ Firebase Authentication में Email/Password साइन-इन चालू नहीं है।');
                 } else {
-                    setErr('err-admin-login', '❌ ईमेल या पासवर्ड गलत है (' + (code || 'auth-error') + ')।');
+                    setErr('err-admin-login', '❌ यूजर आईडी या पासवर्ड गलत है (' + (code || 'auth-error') + ')।');
                 }
             }).finally(function () {
                 btn.disabled = false; btn.textContent = '🔓 लॉगिन करें';
@@ -5461,7 +5689,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 if (currentTeacher) {
                     document.body.classList.add('admin-logged-in');
                     if (navAuth) {
-                        var uname = currentTeacher.email ? currentTeacher.email.split('@')[0] : 'Admin';
+                        var uname = currentTeacher.email ? currentTeacher.email.split('@')[0] : (currentTeacher.phoneNumber || 'Staff');
                         navAuth.textContent = '🔓 लॉगआउट';
                         navAuth.title = 'शिक्षक मोड (' + uname + ') — लॉगआउट करने के लिए क्लिक करें';
                         navAuth.classList.add('logged-in');
