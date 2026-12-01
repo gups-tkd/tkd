@@ -867,6 +867,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <a href="#contact">संपर्क</a>
             <a href="#portals">विभागीय पोर्टल</a>
             <a href="#schemes">योजनाएं</a>
+            <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
             <a href="#block-directory">ब्लॉक कार्मिक</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
         </nav>
@@ -971,6 +972,11 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <div class="quick-card-icon">📋</div>
             <div class="quick-card-title">सरकारी योजनाएं</div>
             <div class="quick-card-sub">विद्यालय में संचालित 14 राजकीय योजनाएं</div>
+        </a>
+        <a href="#calendar-shivira" class="quick-card">
+            <div class="quick-card-icon">📅</div>
+            <div class="quick-card-title">कैलेंडर व शिविरा पंचांग</div>
+            <div class="quick-card-sub">राजस्थान सरकार कैलेंडर व शिविरा पंचांग (प्रति माह ऑटो-अपडेट लाइव)</div>
         </a>
         <a href="#block-directory" class="quick-card">
             <div class="quick-card-icon">🏛️</div>
@@ -1358,6 +1364,48 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     <!-- सीधे वेबसाइट पर ही निर्धारित Google Drive फ़ोल्डर दिखेगा -->
     <h3 style="text-align:center;margin:10px 0 12px;font-size:16px;">📁 विद्यालय दस्तावेज़ फ़ोल्डर — नीचे से ही देखें और डाउनलोड करें</h3>
     <iframe class="drive-frame" src="https://drive.google.com/embeddedfolderview?id=1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU#list" title="Google Drive विद्यालय दस्तावेज़ फ़ोल्डर"></iframe>
+</section>
+
+<!-- ===== 11B. राजस्थान सरकार कैलेंडर एवं शिविरा पंचांग (ऑटो मासिक लाइव) ===== -->
+<section class="tab-section panel" id="calendar-shivira">
+    <div class="sec-head">
+        <div>
+            <h2 class="sec-title">📅 राजस्थान सरकार कैलेंडर एवं शिविरा पंचांग (लाइव)</h2>
+            <div class="sec-sub">Google Drive से प्रति माह स्वतः अपडेट होने वाला लाइव कैलेंडर एवं शिविरा पंचांग • वर्तमान माह: <strong id="cal-cur-month-lbl"></strong></div>
+        </div>
+        <div class="btn-group">
+            <button type="button" id="btn-open-cal-settings" class="btn btn-saffron admin-only">⚙️ Google Drive लिंक सेट करें</button>
+            <button type="button" id="btn-cal-reset-month" class="btn btn-outline">🔄 वर्तमान माह पर लौटें</button>
+        </div>
+    </div>
+    <div class="tabs" id="cal-type-tabs">
+        <button type="button" class="tab-btn active" data-ctype="raj">🏛️ राजस्थान सरकार कैलेंडर</button>
+        <button type="button" class="tab-btn" data-ctype="shivira">📖 शिविरा पंचांग</button>
+    </div>
+    <div class="toolbar" style="justify-content:space-between;background:var(--bg);padding:10px 14px;border-radius:12px;border:1px solid var(--border-soft);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <label for="cal-month-sel" style="font-size:13.5px;font-weight:700;color:var(--text-muted);">📆 माह चुनें (डिफ़ॉल्ट: वर्तमान माह):</label>
+            <select id="cal-month-sel" class="select filter-select" style="min-width:165px;">
+                <option value="0">जनवरी (January)</option>
+                <option value="1">फ़रवरी (February)</option>
+                <option value="2">मार्च (March)</option>
+                <option value="3">अप्रैल (April)</option>
+                <option value="4">मई (May)</option>
+                <option value="5">जून (June)</option>
+                <option value="6">जुलाई (July)</option>
+                <option value="7">अगस्त (August)</option>
+                <option value="8">सितंबर (September)</option>
+                <option value="9">अक्टूबर (October)</option>
+                <option value="10">नवंबर (November)</option>
+                <option value="11">दिसंबर (December)</option>
+            </select>
+            <span id="cal-auto-badge" class="badge badge-saffron">✨ ऑटो-अपडेट सक्रिय</span>
+        </div>
+        <div class="btn-group">
+            <a id="cal-open-full" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-navy" style="display:none;">↗️ फुल स्क्रीन में खोलें</a>
+        </div>
+    </div>
+    <div id="cal-viewer-box" style="margin-top:12px;"></div>
 </section>
 
 <!-- ===== 12. ब्लॉक अधिकारी एवं कार्मिक डायरेक्टरी ===== -->
@@ -1920,6 +1968,25 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
 </div>
 
+<!-- कैलेंडर व शिविरा Google Drive लिंक सेटिंग मॉडल (केवल शिक्षक लॉगिन) -->
+<div class="modal" id="modal-cal-settings">
+    <div class="modal-box">
+        <div class="modal-head"><h3>⚙️ Google Drive लिंक सेट करें (कैलेंडर व शिविरा पंचांग)</h3><button type="button" class="modal-close" data-close="modal-cal-settings">×</button></div>
+        <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 12px;">
+            Google Drive में अपनी PDF या फ़ोटो फ़ाइल पर <strong>Share → Anyone with the link (Viewer)</strong> सेट करके लिंक नीचे पेस्ट करें। हर महीने की 1 तारीख को वेबसाइट अपने आप उस महीने का कैलेंडर और शिविरा पंचांग लाइव दिखा देगी।
+        </p>
+        <div class="tabs" id="cal-set-tabs" style="margin-bottom:12px;">
+            <button type="button" class="tab-btn active" data-cstype="raj">🏛️ राजस्थान सरकार कैलेंडर (12 माह)</button>
+            <button type="button" class="tab-btn" data-cstype="shivira">📖 शिविरा पंचांग (12 माह)</button>
+        </div>
+        <div id="cal-set-fields" class="form-grid"></div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close="modal-cal-settings">रद्द करें</button>
+            <button type="button" id="btn-save-cal-settings" class="btn btn-saffron">💾 सभी लिंक सहेजें व लाइव करें</button>
+        </div>
+    </div>
+</div>
+
 <!-- कस्टम कन्फ़र्मेशन मॉडल -->
 <div class="modal" id="modal-confirm">
     <div class="modal-box narrow">
@@ -2205,7 +2272,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             contacts: [],
             schemes: JSON.parse(JSON.stringify(DEFAULT_SCHEMES)),
             notices: JSON.parse(JSON.stringify(DEFAULT_NOTICES)),
-            blockStaff: []
+            blockStaff: [],
+            calendars: { raj: { yearly: '', months: {} }, shivira: { yearly: '', months: {} } }
         };
     }
 
@@ -2226,7 +2294,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     contacts: Array.isArray(parsed.contacts) ? parsed.contacts : [],
                     schemes: Array.isArray(parsed.schemes) ? parsed.schemes : def.schemes,
                     notices: Array.isArray(parsed.notices) ? parsed.notices : def.notices,
-                    blockStaff: Array.isArray(parsed.blockStaff) ? parsed.blockStaff : []
+                    blockStaff: Array.isArray(parsed.blockStaff) ? parsed.blockStaff : [],
+                    calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars
                 };
             }
         } catch (e) {}
@@ -3741,6 +3810,114 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         }).join('');
     }
 
+    var HINDI_MONTHS = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+    var activeCalType = 'raj';
+    var activeCalSetType = 'raj';
+    var selectedCalMonth = new Date().getMonth();
+
+    function ensureCalendarsState() {
+        if (!state.calendars || typeof state.calendars !== 'object') {
+            state.calendars = { raj: { yearly: '', months: {} }, shivira: { yearly: '', months: {} } };
+        }
+        ['raj', 'shivira'].forEach(function (k) {
+            if (!state.calendars[k] || typeof state.calendars[k] !== 'object') state.calendars[k] = { yearly: '', months: {} };
+            if (!state.calendars[k].months || typeof state.calendars[k].months !== 'object') state.calendars[k].months = {};
+        });
+    }
+
+    function toDriveEmbedUrl(rawUrl) {
+        var u = String(rawUrl || '').trim();
+        if (!u) return '';
+        var mFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                    u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+        if (mFile && mFile[1]) {
+            return 'https://drive.google.com/file/d/' + mFile[1] + '/preview';
+        }
+        var mFolder = u.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([a-zA-Z0-9_-]+)/);
+        if (mFolder && mFolder[1]) {
+            return 'https://drive.google.com/embeddedfolderview?id=' + mFolder[1] + '#list';
+        }
+        return u;
+    }
+
+    function renderCalendarShivira() {
+        ensureCalendarsState();
+        var nowMonth = new Date().getMonth();
+        var nowYear = new Date().getFullYear();
+        if ($('cal-cur-month-lbl')) $('cal-cur-month-lbl').textContent = HINDI_MONTHS[nowMonth] + ' ' + nowYear;
+        if ($('cal-month-sel')) $('cal-month-sel').value = String(selectedCalMonth);
+        if ($('cal-auto-badge')) {
+            $('cal-auto-badge').textContent = (selectedCalMonth === nowMonth)
+                ? ('✨ ऑटो-अपडेट: वर्तमान माह (' + HINDI_MONTHS[nowMonth] + ')')
+                : ('📆 चयनित माह: ' + HINDI_MONTHS[selectedCalMonth]);
+        }
+
+        var cfg = state.calendars[activeCalType];
+        var mUrl = (cfg.months && cfg.months[String(selectedCalMonth)]) ? String(cfg.months[String(selectedCalMonth)]).trim() : '';
+        var yUrl = cfg.yearly ? String(cfg.yearly).trim() : '';
+        var finalRaw = mUrl || yUrl;
+        var label = activeCalType === 'raj' ? 'राजस्थान सरकार कैलेंडर' : 'शिविरा पंचांग';
+        var box = $('cal-viewer-box');
+        var fullBtn = $('cal-open-full');
+
+        if (!finalRaw) {
+            if (fullBtn) fullBtn.style.display = 'none';
+            if (box) {
+                box.innerHTML =
+                    '<div class="slide-empty" style="padding:32px 18px;">' +
+                        '<div style="font-size:36px;margin-bottom:8px;">' + (activeCalType === 'raj' ? '📅' : '📖') + '</div>' +
+                        '<strong style="font-size:15px;color:var(--navy);">' + esc(HINDI_MONTHS[selectedCalMonth]) + ' माह का ' + esc(label) + ' अभी Google Drive से लिंक नहीं किया गया है।</strong>' +
+                        '<div style="margin-top:6px;font-size:13px;">शिक्षक लॉगिन करके ऊपर <strong>"⚙️ Google Drive लिंक सेट करें"</strong> बटन पर क्लिक करें और हर माह (या पूरे वर्ष) का Google Drive लिंक पेस्ट करें। उसके बाद हर माह यह स्वतः लाइव अपडेट होता रहेगा।</div>' +
+                    '</div>';
+            }
+            return;
+        }
+
+        var embedUrl = toDriveEmbedUrl(finalRaw);
+        if (fullBtn) {
+            fullBtn.href = finalRaw;
+            fullBtn.style.display = 'inline-flex';
+        }
+        var noteText = mUrl
+            ? ('✅ ' + HINDI_MONTHS[selectedCalMonth] + ' माह का ' + label + ' (Google Drive से लाइव)')
+            : ('✅ वार्षिक ' + label + ' (Google Drive से लाइव — ' + HINDI_MONTHS[selectedCalMonth] + ' माह)');
+        if (box) {
+            box.innerHTML =
+                '<div style="font-size:12.5px;font-weight:700;color:var(--success);margin-bottom:8px;">' + esc(noteText) + '</div>' +
+                '<iframe class="drive-frame" style="height:620px;" src="' + esc(embedUrl) + '" allow="autoplay" title="' + esc(label) + '"></iframe>';
+        }
+    }
+
+    function renderCalSettingsFields() {
+        ensureCalendarsState();
+        var cfg = state.calendars[activeCalSetType];
+        var label = activeCalSetType === 'raj' ? 'राजस्थान सरकार कैलेंडर' : 'शिविरा पंचांग';
+        var htmlFields =
+            '<div class="field full" style="background:var(--bg);padding:10px 12px;border-radius:10px;border:1px solid var(--border-soft);">' +
+                '<label>📁 संपूर्ण वर्ष का ' + esc(label) + ' (वैकल्पिक — यदि अलग-अलग माह की फ़ाइल न हो तो पूरा PDF या Drive फ़ोल्डर लिंक डालें)</label>' +
+                '<input type="url" id="cs-yearly" class="input" placeholder="https://drive.google.com/file/d/.../view या Folder लिंक" value="' + esc(cfg.yearly || '') + '">' +
+            '</div>';
+        HINDI_MONTHS.forEach(function (mName, idx) {
+            var val = (cfg.months && cfg.months[String(idx)]) ? cfg.months[String(idx)] : '';
+            htmlFields +=
+                '<div class="field">' +
+                    '<label>' + (idx + 1) + '. ' + esc(mName) + ' माह (Google Drive लिंक)</label>' +
+                    '<input type="url" class="input cs-month-in" data-cmonth="' + idx + '" placeholder="https://drive.google.com/file/d/.../view" value="' + esc(val) + '">' +
+                '</div>';
+        });
+        if ($('cal-set-fields')) $('cal-set-fields').innerHTML = htmlFields;
+    }
+
+    function captureCalSettingsFromForm() {
+        ensureCalendarsState();
+        var cfg = state.calendars[activeCalSetType];
+        if ($('cs-yearly')) cfg.yearly = $('cs-yearly').value.trim();
+        document.querySelectorAll('#cal-set-fields .cs-month-in').forEach(function (inp) {
+            var m = inp.getAttribute('data-cmonth');
+            cfg.months[String(m)] = inp.value.trim();
+        });
+    }
+
     function renderAll() {
         renderBirthdays();
         renderNotices();
@@ -3755,6 +3932,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         renderContacts();
         renderPortals();
         renderSchemes();
+        renderCalendarShivira();
         renderBlockStaff();
     }
 
@@ -3880,6 +4058,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     if (Array.isArray(d.schemes)) state.schemes = d.schemes;
                     if (Array.isArray(d.notices)) state.notices = d.notices;
                     if (Array.isArray(d.blockStaff)) state.blockStaff = d.blockStaff;
+                    if (d.calendars && typeof d.calendars === 'object') state.calendars = d.calendars;
                     saveState(); renderAll();
                     showToast('✅ डेटा सफलतापूर्वक रीस्टोर हो गया!');
                 } catch (err) { showToast('❌ अमान्य JSON फ़ाइल।'); }
@@ -4830,6 +5009,60 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             saveState(); renderSchemes(); closeModal('modal-add-scheme'); showToast('✅ योजना सहेजी गई!');
         };
 
+        /* राजस्थान सरकार कैलेंडर व शिविरा पंचांग इवेंट्स */
+        if ($('cal-type-tabs')) {
+            $('cal-type-tabs').addEventListener('click', function (e) {
+                var t = e.target.getAttribute('data-ctype'); if (!t) return;
+                activeCalType = t;
+                document.querySelectorAll('#cal-type-tabs .tab-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-ctype') === t);
+                });
+                renderCalendarShivira();
+            });
+        }
+        if ($('cal-month-sel')) {
+            $('cal-month-sel').onchange = function () {
+                selectedCalMonth = Number($('cal-month-sel').value) || 0;
+                renderCalendarShivira();
+            };
+        }
+        if ($('btn-cal-reset-month')) {
+            $('btn-cal-reset-month').onclick = function () {
+                selectedCalMonth = new Date().getMonth();
+                renderCalendarShivira();
+            };
+        }
+        if ($('btn-open-cal-settings')) {
+            $('btn-open-cal-settings').onclick = function () {
+                activeCalSetType = activeCalType;
+                document.querySelectorAll('#cal-set-tabs .tab-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-cstype') === activeCalSetType);
+                });
+                renderCalSettingsFields();
+                openModal('modal-cal-settings');
+            };
+        }
+        if ($('cal-set-tabs')) {
+            $('cal-set-tabs').addEventListener('click', function (e) {
+                var t = e.target.getAttribute('data-cstype'); if (!t) return;
+                captureCalSettingsFromForm();
+                activeCalSetType = t;
+                document.querySelectorAll('#cal-set-tabs .tab-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-cstype') === t);
+                });
+                renderCalSettingsFields();
+            });
+        }
+        if ($('btn-save-cal-settings')) {
+            $('btn-save-cal-settings').onclick = function () {
+                captureCalSettingsFromForm();
+                saveState();
+                renderCalendarShivira();
+                closeModal('modal-cal-settings');
+                showToast('✅ कैलेंडर व शिविरा पंचांग के Google Drive लिंक सहेजे गए!');
+            };
+        }
+
         /* ब्लॉक अधिकारी एवं कार्मिक डायरेक्टरी (सिंगल, बल्क, फ़िल्टर, प्रिंट, एक्सपोर्ट) */
         if ($('blk-search')) $('blk-search').oninput = renderBlockStaff;
         if ($('blk-gp-filter')) $('blk-gp-filter').onchange = renderBlockStaff;
@@ -5185,6 +5418,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                             if (Array.isArray(parsed.schemes)) state.schemes = parsed.schemes;
                             if (Array.isArray(parsed.notices)) state.notices = parsed.notices;
                             if (Array.isArray(parsed.blockStaff)) state.blockStaff = parsed.blockStaff;
+                            if (parsed.calendars && typeof parsed.calendars === 'object') state.calendars = parsed.calendars;
                             try { window.localStorage.setItem(LS_KEY, data.payload); } catch (e) {}
                             renderAll();
                         } catch (e) {}
