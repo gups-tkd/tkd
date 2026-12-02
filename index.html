@@ -742,6 +742,7 @@ footer {
 
 /* ===== एडमिन मोड सुरक्षा (बिना शिक्षक लॉगिन के एडिट/डिलीट छिपे रहेंगे) ===== */
 body:not(.admin-logged-in) .admin-only { display: none !important; }
+body:not(.super-admin-logged-in) .super-admin-only { display: none !important; }
 
 /* ===== गैलरी फ़ोटो व वीडियो डाउनलोड/सेव सुरक्षा (केवल शिक्षक लॉगिन पर सेव/डाउनलोड) ===== */
 body:not(.admin-logged-in) #gallery img,
@@ -837,7 +838,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         </div>
         <div class="top-actions">
             <span id="cloud-sync-badge" class="sync-pill">☁️ लोकल / क्लाउड तैयार</span>
-            <button type="button" id="btn-change-pass" class="btn btn-sm btn-ghost admin-only">🔑 पासवर्ड बदलें</button>
+            <button type="button" id="btn-change-pass" class="btn btn-sm btn-ghost super-admin-only">🔑 पासवर्ड बदलें</button>
             <button type="button" id="btn-theme" class="btn btn-sm btn-ghost">🌙 डार्क मोड</button>
             <button type="button" id="btn-backup" class="btn btn-sm btn-ghost admin-only">💾 डेटा बैकअप</button>
             <div class="upload-btn-wrap btn btn-sm btn-ghost admin-only">
@@ -1015,6 +1016,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         </div>
         <div class="btn-group">
             <button type="button" id="btn-add-staff" class="btn btn-saffron admin-only">➕ नया स्टाफ जोड़ें</button>
+            <button type="button" id="btn-manage-staff-creds" class="btn btn-navy super-admin-only">🔑 स्टाफ लॉगिन ID/पासवर्ड (एडमिन)</button>
             <button type="button" id="btn-reset-staff" class="btn btn-outline admin-only">🔄 सूची रीसेट</button>
             <button type="button" id="btn-print-staff" class="btn btn-navy">🖨️ स्टाफ सूची प्रिंट करें</button>
         </div>
@@ -1509,12 +1511,28 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <div class="field"><label>कार्मिक का मूल विषय</label><input id="stf-osub" class="input"></div>
             <div class="field"><label>Mobile No</label><input id="stf-mob" class="input"></div>
             <div class="field"><label>Current School Joining Date</label><input id="stf-jdate" class="input" placeholder="04-10-2018"></div>
-            <div class="field"><label>लॉगिन यूजर आईडी / ईमेल (वैकल्पिक)</label><input id="stf-login-id" class="input" placeholder="उदा. staff@gmail.com या User ID"></div>
-            <div class="field"><label>लॉगिन पासवर्ड (वैकल्पिक)</label><input id="stf-login-pass" type="text" class="input" placeholder="स्टाफ का व्यक्तिगत पासवर्ड"></div>
+            <div class="field super-admin-only"><label>🔐 लॉगिन यूजर नेम / आईडी (केवल एडमिन)</label><input id="stf-login-id" class="input" placeholder="उदा. staff@gmail.com या User ID"></div>
+            <div class="field super-admin-only"><label>🔐 लॉगिन पासवर्ड (केवल एडमिन)</label><input id="stf-login-pass" type="text" class="input" placeholder="स्टाफ का व्यक्तिगत पासवर्ड"></div>
         </div>
         <div class="modal-foot">
             <button type="button" class="btn btn-outline" data-close="modal-staff">रद्द करें</button>
             <button type="button" id="btn-save-staff" class="btn btn-saffron">💾 सहेजें</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- स्टाफ यूजरनेम व पासवर्ड प्रबंधन मॉडल (केवल एडमिन लेवल) -->
+<div class="modal" id="modal-staff-creds">
+    <div class="modal-box">
+        <div class="modal-head"><h3>🔑 स्टाफ यूजरनेम व पासवर्ड प्रबंधन (केवल एडमिन लेवल)</h3><button type="button" class="modal-close" data-close="modal-staff-creds">×</button></div>
+        <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 12px;">
+            यहाँ केवल <strong>एडमिन</strong> प्रत्येक स्टाफ का यूजरनेम (User ID / Email) व पासवर्ड जोड़ या अपडेट कर सकता है। स्टाफ अपने <strong>यूजरनेम / ईमेल / Employee ID / मोबाइल नंबर</strong> और यहाँ सेट किए गए <strong>पासवर्ड</strong> से सीधे लॉगिन कर सकेंगे।
+        </p>
+        <div id="staff-creds-table-wrap" class="table-wrap"></div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close="modal-staff-creds">बंद करें</button>
+            <button type="button" id="btn-save-staff-creds" class="btn btn-saffron">💾 सभी यूजरनेम व पासवर्ड सहेजें</button>
         </div>
     </div>
 </div>
@@ -2319,7 +2337,25 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     var fbDb = null;
     var fbAuth = null;
     var currentTeacher = null;
+    var localStaffSession = null;
     var cloudInitialized = false;
+
+    function isSuperAdmin() {
+        if (!currentTeacher || localStaffSession) return false;
+        var email = String(currentTeacher.email || '').trim().toLowerCase();
+        if (!email) return false;
+        var schoolEmail = String((state.school && state.school.email) || 'gupsthinglonkidhani@gmail.com').trim().toLowerCase();
+        if (email === schoolEmail || email === 'gupsthinglonkidhani@gmail.com') return true;
+        var isStaffEmail = (state.staff || []).some(function (s) {
+            return s && String(s.loginId || '').trim().toLowerCase() === email;
+        });
+        return !isStaffEmail;
+    }
+
+    function syncSuperAdminClass() {
+        if (isSuperAdmin()) document.body.classList.add('super-admin-logged-in');
+        else document.body.classList.remove('super-admin-logged-in');
+    }
 
     var cloudGalleryDocs = [];
     var legacyMainGallery = [];
@@ -4175,6 +4211,51 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             ['stf-spost','stf-ssub','stf-name','stf-empid','stf-spid','stf-dob','stf-opost','stf-osub','stf-mob','stf-jdate','stf-login-id','stf-login-pass'].forEach(function (id) { $(id).value = ''; });
             openModal('modal-staff');
         };
+        
+        if ($('btn-manage-staff-creds')) {
+            $('btn-manage-staff-creds').onclick = function () {
+                if (!isSuperAdmin()) {
+                    showToast('⚠️ स्टाफ यूजरनेम व पासवर्ड केवल एडमिन लेवल से ही जोड़े या अपडेट किए जा सकते हैं।');
+                    return;
+                }
+                var rows = (state.staff || []).filter(function (s) {
+                    return s && !/^(vacont|vacant|रिक्त)$/i.test(String(s.name || '').trim());
+                });
+                $('staff-creds-table-wrap').innerHTML =
+                    '<table><thead><tr><th>क्र.सं.</th><th>स्टाफ नाम</th><th>Employee ID / मोबाइल</th><th>यूजरनेम / ईमेल (Username)</th><th>पासवर्ड (Password)</th></tr></thead><tbody>' +
+                    rows.map(function (s, i) {
+                        return '<tr>' +
+                            '<td>' + (i + 1) + '</td>' +
+                            '<td><strong>' + esc(s.name) + '</strong><div style="font-size:11.5px;color:var(--text-muted);">' + esc(s.sanctionPost) + '</div></td>' +
+                            '<td style="font-size:12px;">' + esc(s.empId) + '<br>📞 ' + esc(s.mobile) + '</td>' +
+                            '<td><input type="text" class="input sc-uid-in" data-sid="' + s.id + '" value="' + esc(s.loginId || '') + '" placeholder="यूजरनेम / ईमेल"></td>' +
+                            '<td><input type="text" class="input sc-pass-in" data-sid="' + s.id + '" value="' + esc(s.loginPass || '') + '" placeholder="पासवर्ड सेट करें"></td>' +
+                        '</tr>';
+                    }).join('') + '</tbody></table>';
+                openModal('modal-staff-creds');
+            };
+        }
+        if ($('btn-save-staff-creds')) {
+            $('btn-save-staff-creds').onclick = function () {
+                if (!isSuperAdmin()) {
+                    showToast('⚠️ अनुमति अस्वीकृत: केवल एडमिन ही पासवर्ड अपडेट कर सकता है।');
+                    return;
+                }
+                document.querySelectorAll('#staff-creds-table-wrap .sc-uid-in').forEach(function (inp) {
+                    var sid = inp.getAttribute('data-sid');
+                    var stf = (state.staff || []).find(function (s) { return String(s.id) === String(sid); });
+                    if (stf) stf.loginId = inp.value.trim();
+                });
+                document.querySelectorAll('#staff-creds-table-wrap .sc-pass-in').forEach(function (inp) {
+                    var sid = inp.getAttribute('data-sid');
+                    var stf = (state.staff || []).find(function (s) { return String(s.id) === String(sid); });
+                    if (stf) stf.loginPass = inp.value.trim();
+                });
+                saveState();
+                closeModal('modal-staff-creds');
+                showToast('✅ सभी स्टाफ के यूजरनेम व पासवर्ड सफलतापूर्वक अपडेट हो गए!');
+            };
+        }
         $('btn-save-staff').onclick = function () {
             var name = $('stf-name').value.trim(), spost = $('stf-spost').value.trim();
             if (!name || !spost) { setErr('err-staff', 'कृपया Sanction Post और Employee Name भरें।'); return; }
@@ -4186,13 +4267,20 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 staffProfileId: $('stf-spid').value.trim() || '-', dob: $('stf-dob').value.trim() || '-',
                 origPost: $('stf-opost').value.trim() || spost, origSubject: $('stf-osub').value.trim() || '---',
                 mobile: $('stf-mob').value.trim() || '-', joiningDate: $('stf-jdate').value.trim() || '-',
-                loginId: ($('stf-login-id') ? $('stf-login-id').value.trim() : ''),
-                loginPass: ($('stf-login-pass') ? $('stf-login-pass').value.trim() : ''),
+                loginId: (isSuperAdmin() && $('stf-login-id') ? $('stf-login-id').value.trim() : ''),
+                loginPass: (isSuperAdmin() && $('stf-login-pass') ? $('stf-login-pass').value.trim() : ''),
                 photo: ''
             };
             if (idVal) {
                 var idx = state.staff.findIndex(function (s) { return s.id === Number(idVal); });
-                if (idx !== -1) { obj.photo = state.staff[idx].photo || ''; state.staff[idx] = obj; }
+                if (idx !== -1) {
+                    obj.photo = state.staff[idx].photo || '';
+                    if (!isSuperAdmin()) {
+                        obj.loginId = state.staff[idx].loginId || '';
+                        obj.loginPass = state.staff[idx].loginPass || '';
+                    }
+                    state.staff[idx] = obj;
+                }
             } else state.staff.push(obj);
             saveState(); renderStaff(); closeModal('modal-staff'); showToast('✅ स्टाफ विवरण सहेजा गया!');
         };
@@ -4228,8 +4316,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 $('stf-spost').value = s.sanctionPost; $('stf-ssub').value = s.sanctionSubject; $('stf-name').value = s.name;
                 $('stf-empid').value = s.empId; $('stf-spid').value = s.staffProfileId; $('stf-dob').value = s.dob;
                 $('stf-opost').value = s.origPost; $('stf-osub').value = s.origSubject; $('stf-mob').value = s.mobile; $('stf-jdate').value = s.joiningDate;
-                if ($('stf-login-id')) $('stf-login-id').value = s.loginId || '';
-                if ($('stf-login-pass')) $('stf-login-pass').value = s.loginPass || '';
+                if ($('stf-login-id')) $('stf-login-id').value = isSuperAdmin() ? (s.loginId || '') : '';
+                if ($('stf-login-pass')) $('stf-login-pass').value = isSuperAdmin() ? (s.loginPass || '') : '';
                 openModal('modal-staff');
             } else if (dl) {
                 askConfirm('क्या आप इस कार्मिक प्रविष्टि को हटाना चाहते हैं?', function () {
@@ -5263,19 +5351,19 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         }
 
         /* शिक्षक / स्टाफ लॉगिन (व्यक्तिगत यूजर आईडी / ईमेल व पासवर्ड) */
-        var localStaffSession = null;
-
         function setAdminSessionUI(displayName, isLoggedIn) {
             var navAuth = $('nav-teacher-login');
             if (isLoggedIn) {
                 document.body.classList.add('admin-logged-in');
+                syncSuperAdminClass();
                 if (navAuth) {
                     navAuth.textContent = '🔓 लॉगआउट';
-                    navAuth.title = 'स्टाफ मोड (' + (displayName || 'Admin') + ') — लॉगआउट करने के लिए क्लिक करें';
+                    navAuth.title = (isSuperAdmin() ? 'एडमिन मोड' : 'स्टाफ मोड') + ' (' + (displayName || 'Admin') + ') — लॉगआउट करने के लिए क्लिक करें';
                     navAuth.classList.add('logged-in');
                 }
             } else {
                 document.body.classList.remove('admin-logged-in');
+                document.body.classList.remove('super-admin-logged-in');
                 if (navAuth) {
                     navAuth.textContent = '🔐 शिक्षक लॉगिन';
                     navAuth.title = 'स्टाफ / शिक्षक लॉगिन करें';
@@ -5545,10 +5633,11 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 var navAuth = $('nav-teacher-login');
                 if (currentTeacher) {
                     document.body.classList.add('admin-logged-in');
+                    syncSuperAdminClass();
                     if (navAuth) {
                         var uname = currentTeacher.email ? currentTeacher.email.split('@')[0] : (currentTeacher.phoneNumber || 'Staff');
                         navAuth.textContent = '🔓 लॉगआउट';
-                        navAuth.title = 'शिक्षक मोड (' + uname + ') — लॉगआउट करने के लिए क्लिक करें';
+                        navAuth.title = (isSuperAdmin() ? 'एडमिन मोड' : 'स्टाफ मोड') + ' (' + uname + ') — लॉगआउट करने के लिए क्लिक करें';
                         navAuth.classList.add('logged-in');
                     }
                     /* यदि क्लाउड खाली है तो पहली बार सारा लोकल डेटा क्लाउड पर सेव करें और पुरानी गैलरी माइग्रेट करें */
@@ -5556,8 +5645,9 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                         if (!snap.exists) saveState();
                     }).catch(function () {});
                     migrateLegacyGalleryIfNeeded();
-                } else {
+                } else if (!localStaffSession) {
                     document.body.classList.remove('admin-logged-in');
+                    document.body.classList.remove('super-admin-logged-in');
                     if (navAuth) {
                         navAuth.textContent = '🔐 शिक्षक लॉगिन';
                         navAuth.title = 'शिक्षक लॉगिन करें';
