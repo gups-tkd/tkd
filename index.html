@@ -341,6 +341,157 @@ body.dark .bday-name { color: #fde68a; }
     box-shadow: var(--shadow);
 }
 
+
+/* ===== होम पेज 2-कॉलम लेआउट (Left: Order/Circular/News Sidebar, Right: Main Content) ===== */
+.home-layout {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.orders-sidebar {
+    position: sticky;
+    top: 76px;
+}
+.orders-pill-head {
+    background: linear-gradient(180deg, #3b89cc 0%, #2b74b8 100%);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    box-shadow: 0 4px 12px rgba(43, 116, 184, 0.32);
+    margin-bottom: 10px;
+}
+.orders-card-box {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+.orders-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 11.5px;
+}
+.orders-list {
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.order-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 30px 10px 10px;
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+.order-item:hover {
+    border-color: #3b89cc;
+    box-shadow: 0 3px 12px rgba(43, 116, 184, 0.12);
+}
+.order-date-box {
+    width: 48px;
+    min-height: 56px;
+    background: #7b628c;
+    color: #fff;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1.15;
+    font-weight: 700;
+    padding: 4px 2px;
+}
+.order-date-day { font-size: 17px; font-weight: 800; }
+.order-date-mon { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.order-body { flex: 1; min-width: 0; }
+.order-title-link {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy-mid);
+    line-height: 1.42;
+    word-break: break-word;
+    text-decoration: none;
+}
+.order-title-link:hover { text-decoration: underline; color: #1d4ed8; }
+body.dark .order-title-link { color: #93c5fd; }
+.order-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.order-dl-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+.order-dl-chip:hover { background: #bae6fd; }
+body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
+.order-new-ribbon {
+    position: absolute;
+    top: 7px;
+    right: -24px;
+    width: 78px;
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    color: #fff;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 2px 0;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+    pointer-events: none;
+}
+.orders-foot {
+    padding: 8px 10px;
+    background: var(--bg);
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+@media (max-width: 960px) {
+    .home-layout { grid-template-columns: 1fr; }
+    .orders-sidebar { position: static; }
+    .orders-list { max-height: 390px; }
+}
+
 /* ===== हीरो बैनर एवं त्वरित एक्सेस कार्ड्स ===== */
 .hero {
     background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%);
@@ -893,6 +1044,29 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     <!-- आज के जन्मदिन शुभकामना संदेश (स्वतः प्रदर्शित) -->
     <div id="birthday-banner" class="bday-banner no-print"></div>
 
+    <div class="home-layout">
+        <!-- बायाँ कॉलम: Order,Circular,Notification & Latest News (Google Drive लाइव डाउनलोड) -->
+        <aside class="orders-sidebar no-print" id="orders-sidebar">
+            <div class="orders-pill-head">Order,Circular,Notification &amp; Latest News</div>
+            <div class="orders-card-box">
+                <div class="orders-toolbar">
+                    <span id="orders-sync-status" style="color:var(--text-muted);font-weight:700;">📁 Google Drive अपडेट्स</span>
+                    <div style="display:flex;gap:4px;align-items:center;">
+                        <button type="button" id="btn-refresh-orders" class="btn btn-sm btn-outline" style="padding:2px 7px;min-height:24px;font-size:11px;" title="रिफ्रेश करें">🔄</button>
+                        <button type="button" id="btn-add-order" class="btn btn-sm btn-saffron admin-only" style="padding:2px 8px;min-height:24px;font-size:11px;">➕ जोड़ें</button>
+                        <button type="button" id="btn-orders-config" class="btn btn-sm btn-navy admin-only" style="padding:2px 8px;min-height:24px;font-size:11px;" title="Google Drive ऑटो-सिंक सेटअप">⚙️</button>
+                    </div>
+                </div>
+                <div class="orders-list" id="orders-list"></div>
+                <div class="orders-foot">
+                    <a id="orders-drive-folder-link" href="https://drive.google.com/drive/folders/1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--navy-mid);">📂 सभी Drive फ़ाइलें देखें ↗</a>
+                    <a href="#downloads" style="font-size:12px;font-weight:700;color:var(--saffron-dark);">डाउनलोड केंद्र →</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- दायाँ कॉलम: मुख्य हीरो, स्लाइडशो एवं त्वरित एक्सेस कार्ड्स -->
+        <div class="home-main-col" style="min-width:0;">
     <div class="hero">
         <div class="hero-badge">🇮🇳 राजस्थान सरकार • प्रारंभिक शिक्षा विभाग • UDISE+: 08151408901 • NIC-SD: 467416</div>
         <h2 id="hero-title">राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</h2>
@@ -990,6 +1164,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <div class="quick-card-sub">अभिभावकों को एक साथ सूचना व समय सारणी भेजें</div>
         </button>
     </div>
+        </div><!-- /.home-main-col -->
+    </div><!-- /.home-layout -->
 </section>
 
 <!-- ===== 2. विद्यालय विवरण ===== -->
@@ -2004,6 +2180,79 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
 </div>
 
+
+<!-- नया आदेश / परिपत्र / सूचना जोड़ें (एडमिन) -->
+<div class="modal" id="modal-order-add">
+    <div class="modal-box narrow">
+        <div class="modal-head"><h3 id="ord-modal-title">➕ नया आदेश / परिपत्र / सूचना जोड़ें</h3><button type="button" class="modal-close" data-close="modal-order-add">×</button></div>
+        <div class="form-err" id="err-order-add"></div>
+        <input type="hidden" id="ord-edit-id">
+        <div class="form-grid">
+            <div class="field full"><label>आदेश / सूचना का शीर्षक *</label><textarea id="ord-title" class="textarea" rows="2" placeholder="उदा. आदर्श आचरण संहिता समाप्ति के संबंध में"></textarea></div>
+            <div class="field"><label>दिनांक (Date) *</label><input type="date" id="ord-date" class="input"></div>
+            <div class="field"><label>NEW बैज दिखाएं?</label>
+                <select id="ord-isnew" class="select"><option value="1">हाँ (NEW बैज)</option><option value="0">नहीं</option></select>
+            </div>
+            <div class="field full"><label>Google Drive फ़ाइल लिंक या PDF URL *</label><input type="url" id="ord-url" class="input" placeholder="https://drive.google.com/file/d/.../view"></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">नोट: Google Drive का Share लिंक डालने पर डाउनलोड बटन स्वतः सीधे डाउनलोड के लिए तैयार हो जाएगा।</div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close="modal-order-add">रद्द करें</button>
+            <button type="button" id="btn-save-order" class="btn btn-saffron">💾 सहेजें व लाइव करें</button>
+        </div>
+    </div>
+</div>
+
+<!-- Google Drive लाइव ऑटो-सिंक सेटअप मॉडल (एडमिन) -->
+<div class="modal" id="modal-orders-config">
+    <div class="modal-box">
+        <div class="modal-head"><h3>⚙️ Google Drive ऑटो-सिंक सेटअप (Order / Circular / News)</h3><button type="button" class="modal-close" data-close="modal-orders-config">×</button></div>
+        <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 10px;">
+            यदि आप चाहते हैं कि Google Drive फ़ोल्डर में कोई भी नई PDF/फ़ाइल डालते ही वह <strong>अपने आप</strong> बाएँ मेनू (Order,Circular,Notification &amp; Latest News) में सबसे ऊपर दिखे और व्यूअर सीधे डाउनलोड कर सके, तो नीचे दिया गया छोटा Google Apps Script लिंक जोड़ें:
+        </p>
+        <div class="form-grid">
+            <div class="field full">
+                <label>Google Drive Folder ID *</label>
+                <input type="text" id="oc-folder-id" class="input" placeholder="1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU">
+            </div>
+            <div class="field full">
+                <label>Google Apps Script Web App URL (ऑटो-सिंक के लिए)</label>
+                <input type="url" id="oc-script-url" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+        </div>
+        <div style="margin-top:12px;background:var(--bg);border:1px solid var(--border-soft);border-left:4px solid #3581c4;border-radius:10px;padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong style="font-size:12.5px;">📋 1-बार सेटअप (script.google.com पर पेस्ट करें → Deploy → Web App → Anyone):</strong>
+                <button type="button" id="btn-copy-gas-code" class="btn btn-sm btn-navy">📋 स्क्रिप्ट कोड कॉपी करें</button>
+            </div>
+            <pre id="gas-code-box" style="margin:0;font-size:11.5px;overflow-x:auto;background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--border-soft);white-space:pre-wrap;">function doGet(e) {
+  var folderId = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.folderId) || '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU';
+  var folder = DriveApp.getFolderById(folderId);
+  var files = folder.getFiles();
+  var list = [];
+  while (files.hasNext()) {
+    var f = files.next();
+    list.push({
+      id: f.getId(),
+      title: f.getName().replace(/\.[^/.]+$/, ''),
+      fileName: f.getName(),
+      updated: f.getLastUpdated().toISOString(),
+      downloadUrl: 'https://drive.google.com/uc?export=download&amp;id=' + f.getId(),
+      viewUrl: f.getUrl()
+    });
+  }
+  list.sort(function(a, b) { return new Date(b.updated) - new Date(a.updated); });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, files: list.slice(0, 50) }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close="modal-orders-config">बंद करें</button>
+            <button type="button" id="btn-save-orders-config" class="btn btn-saffron">💾 सेटिंग सहेजें व सिंक करें</button>
+        </div>
+    </div>
+</div>
+
 <!-- कस्टम कन्फ़र्मेशन मॉडल -->
 <div class="modal" id="modal-confirm">
     <div class="modal-box narrow">
@@ -2290,7 +2539,9 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             schemes: JSON.parse(JSON.stringify(DEFAULT_SCHEMES)),
             notices: JSON.parse(JSON.stringify(DEFAULT_NOTICES)),
             blockStaff: [],
-            calendars: { raj: { yearly: 'https://rajcalendar.online/', months: {} }, shivira: { yearly: '', months: {} } }
+            calendars: { raj: { yearly: 'https://rajcalendar.online/', months: {} }, shivira: { yearly: '', months: {} } },
+            ordersConfig: { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' },
+            ordersManual: []
         };
     }
 
@@ -2312,7 +2563,9 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     schemes: Array.isArray(parsed.schemes) ? parsed.schemes : def.schemes,
                     notices: Array.isArray(parsed.notices) ? parsed.notices : def.notices,
                     blockStaff: Array.isArray(parsed.blockStaff) ? parsed.blockStaff : [],
-                    calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars
+                    calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars,
+                    ordersConfig: Object.assign({}, def.ordersConfig, (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') ? parsed.ordersConfig : {}),
+                    ordersManual: Array.isArray(parsed.ordersManual) ? parsed.ordersManual : []
                 };
             }
         } catch (e) {}
@@ -3962,6 +4215,165 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         });
     }
 
+
+    /* ===== 8B. Order,Circular,Notification & Latest News (Google Drive लाइव + सीधा डाउनलोड) ===== */
+    var driveOrdersCache = [];
+    var driveOrdersFetchedFor = '';
+    var ENG_MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function extractDriveFileId(url) {
+        var u = String(url || '').trim();
+        var m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : '';
+    }
+
+    function toDirectDownloadUrl(url) {
+        var fid = extractDriveFileId(url);
+        if (fid) return 'https://drive.google.com/uc?export=download&id=' + fid;
+        return String(url || '').trim();
+    }
+
+    function parseOrderDateParts(dateInput) {
+        var d = null;
+        if (dateInput instanceof Date && !isNaN(dateInput.getTime())) {
+            d = dateInput;
+        } else {
+            var s = String(dateInput || '').trim();
+            var mIso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (mIso) {
+                d = new Date(Number(mIso[1]), Number(mIso[2]) - 1, Number(mIso[3]));
+            } else {
+                var parsed = new Date(s);
+                if (!isNaN(parsed.getTime())) d = parsed;
+            }
+        }
+        if (!d) d = new Date();
+        var day = String(d.getDate()).padStart(2, '0');
+        var mon = ENG_MONS[d.getMonth()] || 'Jan';
+        var yr2 = String(d.getFullYear()).slice(-2);
+        return {
+            day: day,
+            mon: mon,
+            formatted: day + '-' + mon + '-' + yr2,
+            ts: d.getTime()
+        };
+    }
+
+    function renderOrdersWidget() {
+        var listEl = $('orders-list');
+        if (!listEl) return;
+        var cfg = state.ordersConfig || { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' };
+        var folderId = (cfg.folderId || '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU').trim();
+        if ($('orders-drive-folder-link')) {
+            $('orders-drive-folder-link').href = 'https://drive.google.com/drive/folders/' + encodeURIComponent(folderId);
+        }
+
+        var nowTs = Date.now();
+        var combined = [];
+        (driveOrdersCache || []).forEach(function (f, idx) {
+            var dp = parseOrderDateParts(f.updated || f.date);
+            var isRecent = (nowTs - dp.ts) <= (15 * 24 * 60 * 60 * 1000) || idx < 3;
+            combined.push({
+                id: 'drv_' + (f.id || idx),
+                source: 'drive',
+                title: f.title || f.fileName || 'दस्तावेज़',
+                day: dp.day,
+                mon: dp.mon,
+                dateStr: dp.formatted,
+                ts: dp.ts,
+                downloadUrl: f.downloadUrl || toDirectDownloadUrl(f.viewUrl || ''),
+                viewUrl: f.viewUrl || f.downloadUrl || '#',
+                isNew: isRecent
+            });
+        });
+
+        (state.ordersManual || []).forEach(function (m) {
+            var dp = parseOrderDateParts(m.date);
+            combined.push({
+                id: String(m.id),
+                source: 'manual',
+                title: m.title || 'आदेश / सूचना',
+                day: dp.day,
+                mon: dp.mon,
+                dateStr: dp.formatted,
+                ts: dp.ts,
+                downloadUrl: toDirectDownloadUrl(m.url || ''),
+                viewUrl: m.url || '#',
+                isNew: m.isNew !== false
+            });
+        });
+
+        combined.sort(function (a, b) { return b.ts - a.ts; });
+
+        if (!combined.length) {
+            listEl.innerHTML =
+                '<div style="text-align:center;padding:18px 10px;color:var(--text-muted);font-size:12.8px;">' +
+                    '<div style="font-size:28px;margin-bottom:6px;">📂</div>' +
+                    '<strong>Google Drive से नवीनतम आदेश/सूचनाएँ यहाँ दिखेंगी।</strong>' +
+                    '<div style="margin-top:6px;">व्यक्तिगत फ़ाइलें देखने या डाउनलोड करने के लिए नीचे <strong>"सभी Drive फ़ाइलें देखें"</strong> पर क्लिक करें (या एडमिन ⚙️ से Google Drive ऑटो-सिंक / ➕ जोड़ें)।</div>' +
+                    '<div style="margin-top:10px;"><a href="https://drive.google.com/drive/folders/' + encodeURIComponent(folderId) + '" target="_blank" rel="noopener" class="btn btn-sm btn-navy">📂 Google Drive फ़ोल्डर खोलें</a></div>' +
+                '</div>';
+            return;
+        }
+
+        listEl.innerHTML = combined.map(function (it) {
+            var ribbon = it.isNew ? '<span class="order-new-ribbon">NEW</span>' : '';
+            var adminBtns = it.source === 'manual'
+                ? '<button type="button" class="btn btn-sm btn-outline admin-only" style="padding:1px 6px;min-height:22px;font-size:11px;" data-edit-ord="' + esc(it.id) + '">✏️</button>' +
+                  '<button type="button" class="btn btn-sm btn-danger admin-only" style="padding:1px 6px;min-height:22px;font-size:11px;" data-del-ord="' + esc(it.id) + '">🗑️</button>'
+                : '';
+            return '<div class="order-item">' +
+                ribbon +
+                '<div class="order-date-box">' +
+                    '<span class="order-date-day">' + esc(it.day) + '</span>' +
+                    '<span class="order-date-mon">' + esc(it.mon) + '</span>' +
+                '</div>' +
+                '<div class="order-body">' +
+                    '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-title-link" title="सीधे डाउनलोड करने के लिए क्लिक करें">' + esc(it.title) + '</a>' +
+                    '<div class="order-meta-row">' +
+                        '<span>Date: ' + esc(it.dateStr) + '</span>' +
+                        '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-dl-chip">⬇️ डाउनलोड</a>' +
+                        adminBtns +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function fetchDriveOrders(force) {
+        var cfg = state.ordersConfig || {};
+        var scriptUrl = String(cfg.scriptUrl || '').trim();
+        var folderId = String(cfg.folderId || '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU').trim();
+        var statusEl = $('orders-sync-status');
+        if (!scriptUrl) {
+            if (statusEl) statusEl.textContent = '📁 नवीनतम आदेश व सूचनाएँ';
+            renderOrdersWidget();
+            return;
+        }
+        var key = scriptUrl + '|' + folderId;
+        if (!force && driveOrdersFetchedFor === key && driveOrdersCache.length) {
+            renderOrdersWidget();
+            return;
+        }
+        if (statusEl) statusEl.textContent = '⏳ Drive सिंक हो रहा है...';
+        var sep = scriptUrl.indexOf('?') === -1 ? '?' : '&';
+        var fetchUrl = scriptUrl + sep + 'folderId=' + encodeURIComponent(folderId) + '&t=' + Date.now();
+        fetch(fetchUrl).then(function (r) { return r.json(); }).then(function (data) {
+            if (data && Array.isArray(data.files)) {
+                driveOrdersCache = data.files;
+                driveOrdersFetchedFor = key;
+                if (statusEl) statusEl.textContent = '☁️ Google Drive लाइव (' + data.files.length + ')';
+            } else {
+                if (statusEl) statusEl.textContent = '⚠️ Drive डेटा नहीं मिला';
+            }
+            renderOrdersWidget();
+        }).catch(function () {
+            if (statusEl) statusEl.textContent = '⚠️ Drive सिंक त्रुटि';
+            renderOrdersWidget();
+        });
+    }
+
     function renderAll() {
         renderBirthdays();
         renderNotices();
@@ -3978,6 +4390,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         renderSchemes();
         renderCalendarShivira();
         renderBlockStaff();
+        renderOrdersWidget();
+        fetchDriveOrders(false);
     }
 
     function bindEvents() {
@@ -4103,6 +4517,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     if (Array.isArray(d.notices)) state.notices = d.notices;
                     if (Array.isArray(d.blockStaff)) state.blockStaff = d.blockStaff;
                     if (d.calendars && typeof d.calendars === 'object') state.calendars = d.calendars;
+                    if (d.ordersConfig && typeof d.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, d.ordersConfig);
+                    if (Array.isArray(d.ordersManual)) state.ordersManual = d.ordersManual;
                     saveState(); renderAll();
                     showToast('✅ डेटा सफलतापूर्वक रीस्टोर हो गया!');
                 } catch (err) { showToast('❌ अमान्य JSON फ़ाइल।'); }
@@ -4173,6 +4589,112 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     });
                 }
             });
+        }
+
+
+        /* Order,Circular,Notification & Latest News इवेंट्स */
+        if ($('btn-refresh-orders')) {
+            $('btn-refresh-orders').onclick = function () {
+                fetchDriveOrders(true);
+                showToast('🔄 Google Drive सूची रिफ्रेश की जा रही है...');
+            };
+        }
+        if ($('btn-add-order')) {
+            $('btn-add-order').onclick = function () {
+                $('ord-modal-title').textContent = '➕ नया आदेश / परिपत्र / सूचना जोड़ें';
+                $('ord-edit-id').value = '';
+                $('ord-title').value = '';
+                $('ord-url').value = '';
+                $('ord-date').value = new Date().toISOString().slice(0, 10);
+                $('ord-isnew').value = '1';
+                setErr('err-order-add', '');
+                openModal('modal-order-add');
+            };
+        }
+        if ($('btn-save-order')) {
+            $('btn-save-order').onclick = function () {
+                var title = ($('ord-title').value || '').trim();
+                var url = ($('ord-url').value || '').trim();
+                var dateVal = $('ord-date').value || new Date().toISOString().slice(0, 10);
+                var isNew = $('ord-isnew').value === '1';
+                if (!title || !url) {
+                    setErr('err-order-add', 'कृपया शीर्षक और Google Drive / PDF लिंक दोनों भरें।');
+                    return;
+                }
+                setErr('err-order-add', '');
+                if (!Array.isArray(state.ordersManual)) state.ordersManual = [];
+                var editId = $('ord-edit-id').value;
+                var rec = { id: editId ? Number(editId) : Date.now(), title: title, date: dateVal, url: url, isNew: isNew };
+                if (editId) {
+                    var idx = state.ordersManual.findIndex(function (x) { return String(x.id) === String(editId); });
+                    if (idx !== -1) state.ordersManual[idx] = rec;
+                } else {
+                    state.ordersManual.unshift(rec);
+                }
+                saveState();
+                renderOrdersWidget();
+                closeModal('modal-order-add');
+                showToast('✅ आदेश / सूचना लाइव सूची में जुड़ गई!');
+            };
+        }
+        if ($('orders-list')) {
+            $('orders-list').addEventListener('click', function (e) {
+                var ed = e.target.getAttribute('data-edit-ord');
+                var dl = e.target.getAttribute('data-del-ord');
+                if (ed) {
+                    var item = (state.ordersManual || []).find(function (x) { return String(x.id) === String(ed); });
+                    if (!item) return;
+                    $('ord-modal-title').textContent = '✏️ आदेश / सूचना संपादित करें';
+                    $('ord-edit-id').value = item.id;
+                    $('ord-title').value = item.title || '';
+                    $('ord-date').value = item.date || new Date().toISOString().slice(0, 10);
+                    $('ord-url').value = item.url || '';
+                    $('ord-isnew').value = item.isNew === false ? '0' : '1';
+                    setErr('err-order-add', '');
+                    openModal('modal-order-add');
+                } else if (dl) {
+                    askConfirm('क्या आप इस आदेश/सूचना को हटाना चाहते हैं?', function () {
+                        state.ordersManual = (state.ordersManual || []).filter(function (x) { return String(x.id) !== String(dl); });
+                        saveState();
+                        renderOrdersWidget();
+                        showToast('🗑️ आदेश / सूचना हटाई गई।');
+                    });
+                }
+            });
+        }
+        if ($('btn-orders-config')) {
+            $('btn-orders-config').onclick = function () {
+                var cfg = state.ordersConfig || { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' };
+                $('oc-folder-id').value = cfg.folderId || '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU';
+                $('oc-script-url').value = cfg.scriptUrl || '';
+                openModal('modal-orders-config');
+            };
+        }
+        if ($('btn-copy-gas-code')) {
+            $('btn-copy-gas-code').onclick = function () {
+                var code = $('gas-code-box') ? $('gas-code-box').textContent : '';
+                var t = document.createElement('textarea');
+                t.value = code;
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                document.body.removeChild(t);
+                showToast('📋 Google Apps Script कोड कॉपी हो गया!');
+            };
+        }
+        if ($('btn-save-orders-config')) {
+            $('btn-save-orders-config').onclick = function () {
+                var fid = ($('oc-folder-id').value || '').trim() || '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU';
+                var surl = ($('oc-script-url').value || '').trim();
+                /* यदि पूरा Google Drive फ़ोल्डर URL पेस्ट किया गया हो तो उसमें से Folder ID निकालें */
+                var fm = fid.match(/folders\/([a-zA-Z0-9_-]+)/);
+                if (fm && fm[1]) fid = fm[1];
+                state.ordersConfig = { folderId: fid, scriptUrl: surl };
+                saveState();
+                closeModal('modal-orders-config');
+                fetchDriveOrders(true);
+                showToast('✅ Google Drive ऑटो-सिंक सेटिंग सहेजी गई!');
+            };
         }
 
         /* विद्यालय विवरण */
@@ -5594,6 +6116,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                             if (Array.isArray(parsed.notices)) state.notices = parsed.notices;
                             if (Array.isArray(parsed.blockStaff)) state.blockStaff = parsed.blockStaff;
                             if (parsed.calendars && typeof parsed.calendars === 'object') state.calendars = parsed.calendars;
+                            if (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, parsed.ordersConfig);
+                            if (Array.isArray(parsed.ordersManual)) state.ordersManual = parsed.ordersManual;
                             try { window.localStorage.setItem(LS_KEY, data.payload); } catch (e) {}
                             renderAll();
                         } catch (e) {}
