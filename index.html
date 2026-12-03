@@ -777,12 +777,12 @@ body.dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
     margin-bottom: 14px;
 }
 .rc-stu-box {
-    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
     background: var(--bg); padding: 12px 14px; border-radius: 12px; margin-bottom: 14px;
 }
 .rc-photo {
     width: 74px; height: 88px; border-radius: 10px; object-fit: cover;
-    border: 2px solid var(--navy); background: #e2e8f0;
+    border: 2px solid var(--navy); background: #e2e8f0; flex-shrink: 0; margin-left: auto;
 }
 .rc-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 6px 14px; flex: 1; font-size: 13.5px; }
 .rc-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
@@ -3488,7 +3488,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     '<div style="font-size:12.5px;color:#475569;font-weight:600;">UDISE+: ' + esc(state.school.udise) + ' • NIC-SD: ' + esc(state.school.nic) + '</div>' +
                     '<div style="margin-top:6px;font-size:16px;font-weight:800;color:#0f2b5b;">प्रगति पत्र</div>' +
                 '</div>' +
-                '<div class="rc-stu-box">' + photoTag +
+                '<div class="rc-stu-box">' +
                     '<div class="rc-meta">' +
                         '<div><strong>विद्यार्थी नाम:</strong> ' + esc(st.name) + '</div>' +
                         '<div><strong>कक्षा:</strong> ' + esc(st.cls) + '</div>' +
@@ -3498,7 +3498,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                         '<div><strong>पिता का नाम:</strong> ' + esc(st.father) + '</div>' +
                         '<div><strong>माता का नाम:</strong> ' + esc(st.mother) + '</div>' +
                         dobHtml +
-                    '</div>' +
+                    '</div>' + photoTag +
                 '</div>' +
                 '<div class="table-wrap"><table><thead>' + saThead + '</thead><tbody>' + saRowsHtml + '</tbody></table></div>' +
                 '<div class="rc-summary">' +
@@ -3551,7 +3551,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 '<div style="font-size:12.5px;color:#475569;font-weight:600;">UDISE+: ' + esc(state.school.udise) + ' • NIC-SD: ' + esc(state.school.nic) + '</div>' +
                 '<div style="margin-top:6px;font-size:16px;font-weight:800;color:#0f2b5b;">प्रगति पत्र</div>' +
             '</div>' +
-            '<div class="rc-stu-box">' + photoTag +
+            '<div class="rc-stu-box">' +
                 '<div class="rc-meta">' +
                     '<div><strong>विद्यार्थी नाम:</strong> ' + esc(st.name) + '</div>' +
                     '<div><strong>कक्षा:</strong> ' + esc(st.cls) + '</div>' +
@@ -3561,7 +3561,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     '<div><strong>पिता का नाम:</strong> ' + esc(st.father) + '</div>' +
                     '<div><strong>माता का नाम:</strong> ' + esc(st.mother) + '</div>' +
                     dobHtml +
-                '</div>' +
+                '</div>' + photoTag +
             '</div>' +
             '<div class="table-wrap"><table><thead>' + thead + '</thead><tbody>' + rowsHtml + '</tbody></table></div>' +
             '<div class="rc-summary">' +
@@ -3609,7 +3609,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         $('btn-dl-rc').onclick = function () {
             verifyStudentMobileThen(st, 'डाउनलोड', function () {
                 var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>Report Card - ' + esc(st.name) + '</title>' +
-                    '<style>body{font-family:sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:10px;}th,td{border:1px solid #334155;padding:7px;text-align:left;}th{background:#0f2b5b;color:#fff;}.report-card{border:2px solid #0f2b5b;padding:18px;border-radius:10px;}.rc-head{text-align:center;border-bottom:3px double #f97316;padding-bottom:10px;margin-bottom:12px;}.rc-stu-box{display:flex;gap:14px;background:#f1f5f9;padding:10px;border-radius:8px;margin:10px 0;}.rc-photo{width:70px;height:85px;object-fit:cover;border:1px solid #0f2b5b;}.rc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;}.rc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px;}.rc-sum-item{background:#f8fafc;border:1px solid #cbd5e1;padding:8px;text-align:center;}.rc-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;}</style></head><body>' +
+                    '<style>body{font-family:sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:10px;}th,td{border:1px solid #334155;padding:7px;text-align:left;}th{background:#0f2b5b;color:#fff;}.report-card{border:2px solid #0f2b5b;padding:18px;border-radius:10px;}.rc-head{text-align:center;border-bottom:3px double #f97316;padding-bottom:10px;margin-bottom:12px;}.rc-stu-box{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#f1f5f9;padding:10px;border-radius:8px;margin:10px 0;}.rc-photo{width:70px;height:85px;object-fit:cover;border:1px solid #0f2b5b;flex-shrink:0;margin-left:auto;}.rc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;}.rc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px;}.rc-sum-item{background:#f8fafc;border:1px solid #cbd5e1;padding:8px;text-align:center;}.rc-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;}</style></head><body>' +
                     buildReportCardHTML(st, examKey, true) + '</body></html>';
                 var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
                 var a = document.createElement('a');
@@ -3785,7 +3785,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 '<div style="font-size:12.5px;color:#475569;font-weight:600;">UDISE+: ' + esc(state.school.udise) + ' • NIC-SD: ' + esc(state.school.nic) + ' • ब्लॉक ' + esc(state.school.block) + ', ' + esc(state.school.district) + '</div>' +
                 '<div style="margin-top:8px;display:inline-block;padding:4px 18px;border-radius:999px;background:#0f2b5b;color:#fff;font-size:15px;font-weight:800;">🪪 प्रवेश पत्र (ADMIT CARD) — ' + esc(examType) + '</div>' +
             '</div>' +
-            '<div class="rc-stu-box">' + photoTag +
+            '<div class="rc-stu-box">' +
                 '<div class="rc-meta">' +
                     '<div><strong>विद्यार्थी नाम:</strong> ' + esc(st.name) + '</div>' +
                     '<div><strong>कक्षा:</strong> ' + esc(st.cls) + '</div>' +
@@ -3798,7 +3798,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     '<div><strong>लिंग / श्रेणी:</strong> ' + esc(st.gender) + ' / ' + esc(st.cat) + '</div>' +
                     '<div><strong>कक्ष संख्या (Room No.):</strong> <span style="color:#ea580c;font-weight:800;">' + esc(getAdmitRoomNo(st.cls)) + '</span></div>' +
                     '<div style="grid-column:1 / -1;"><strong>परीक्षा केन्द्र (Exam Center):</strong> <span style="color:#0f2b5b;font-weight:800;">' + esc(getAdmitCenterName()) + '</span></div>' +
-                '</div>' +
+                '</div>' + photoTag +
             '</div>' +
             '<div style="font-size:14px;font-weight:800;color:#0f2b5b;margin:10px 0 6px;">📅 परीक्षा समय सारणी (' + esc(examType) + ' — ' + esc(clsLabel) + ')</div>' +
             '<div class="table-wrap">' +
@@ -3903,7 +3903,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         };
         $('btn-dl-admit').onclick = function () {
             var htmlOut = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>Admit Card - ' + esc(st.name) + '</title>' +
-                '<style>body{font-family:sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:8px;}th,td{border:1px solid #334155;padding:7px;text-align:left;}th{background:#0f2b5b;color:#fff;}.report-card{border:2.5px solid #0f2b5b;padding:18px;border-radius:10px;}.rc-head{text-align:center;border-bottom:3px double #f97316;padding-bottom:10px;margin-bottom:12px;}.rc-stu-box{display:flex;gap:14px;background:#f1f5f9;padding:10px;border-radius:8px;margin:10px 0;}.rc-photo{width:70px;height:85px;object-fit:cover;border:1px solid #0f2b5b;}.rc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;font-size:13px;}.rc-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;font-size:13px;}</style></head><body>' +
+                '<style>body{font-family:sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:8px;}th,td{border:1px solid #334155;padding:7px;text-align:left;}th{background:#0f2b5b;color:#fff;}.report-card{border:2.5px solid #0f2b5b;padding:18px;border-radius:10px;}.rc-head{text-align:center;border-bottom:3px double #f97316;padding-bottom:10px;margin-bottom:12px;}.rc-stu-box{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#f1f5f9;padding:10px;border-radius:8px;margin:10px 0;}.rc-photo{width:70px;height:85px;object-fit:cover;border:1px solid #0f2b5b;flex-shrink:0;margin-left:auto;}.rc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;font-size:13px;}.rc-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;font-size:13px;}</style></head><body>' +
                 buildAdmitCardHTML(st, examType) + '</body></html>';
             var blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
             var a = document.createElement('a');
