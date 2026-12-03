@@ -325,7 +325,7 @@ body.dark .bday-name { color: #fde68a; }
 }
 
 /* ===== सिंगल-टैब सेक्शन सिस्टम (डिफ़ॉल्ट रूप से केवल #home सक्रिय) ===== */
-.container { max-width: 1320px; width: 100%; margin: 0 auto; padding: 18px 14px 48px; flex: 1; }
+.container { max-width: 1420px; width: 100%; margin: 0 auto; padding: 18px 14px 48px; flex: 1; }
 .tab-section { display: none; }
 .tab-section.active { display: block; animation: fadeInTab 0.22s ease; }
 @keyframes fadeInTab {
@@ -342,14 +342,14 @@ body.dark .bday-name { color: #fde68a; }
 }
 
 
-/* ===== होम पेज 2-कॉलम लेआउट (Left: Order/Circular/News Sidebar, Right: Main Content) ===== */
+/* ===== होम पेज 3-कॉलम लेआउट (Left: Orders, Center: Main Content, Right: Bhaskar & Patrika News) ===== */
 .home-layout {
     display: grid;
-    grid-template-columns: 350px minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: 270px minmax(0, 1fr) 270px;
+    gap: 16px;
     align-items: start;
 }
-.orders-sidebar {
+.orders-sidebar, .news-sidebar {
     position: sticky;
     top: 76px;
 }
@@ -357,13 +357,27 @@ body.dark .bday-name { color: #fde68a; }
     background: linear-gradient(180deg, #3b89cc 0%, #2b74b8 100%);
     color: #fff;
     border-radius: 999px;
-    padding: 12px 16px;
+    padding: 9px 10px;
     text-align: center;
-    font-size: 14.5px;
+    font-size: 11.8px;
     font-weight: 800;
     letter-spacing: 0.1px;
     box-shadow: 0 4px 12px rgba(43, 116, 184, 0.32);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    line-height: 1.25;
+}
+.news-pill-head {
+    background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%);
+    color: #fff;
+    border-radius: 999px;
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.32);
+    margin-bottom: 8px;
+    line-height: 1.25;
 }
 .orders-card-box {
     background: var(--card);
@@ -377,40 +391,40 @@ body.dark .bday-name { color: #fde68a; }
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    padding: 8px 10px;
+    gap: 5px;
+    padding: 6px 8px;
     background: var(--bg);
     border-bottom: 1px solid var(--border-soft);
-    font-size: 11.5px;
+    font-size: 10.5px;
 }
 .orders-list {
-    max-height: 520px;
+    max-height: 540px;
     overflow-y: auto;
-    padding: 8px;
+    padding: 6px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 7px;
 }
 .order-item {
     position: relative;
     display: flex;
     align-items: flex-start;
-    gap: 11px;
-    padding: 10px 46px 12px 10px;
+    gap: 8px;
+    padding: 7px 34px 8px 8px;
     background: var(--card);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
+    border-radius: 9px;
     overflow: hidden;
     flex-shrink: 0;
     transition: border-color 0.18s, box-shadow 0.18s;
 }
 .order-item:hover {
     border-color: #3b89cc;
-    box-shadow: 0 3px 12px rgba(43, 116, 184, 0.12);
+    box-shadow: 0 3px 10px rgba(43, 116, 184, 0.12);
 }
 .order-date-box {
-    width: 48px;
-    min-height: 56px;
+    width: 38px;
+    min-height: 44px;
     background: #7b628c;
     color: #fff;
     border-radius: 4px;
@@ -419,19 +433,19 @@ body.dark .bday-name { color: #fde68a; }
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    line-height: 1.15;
+    line-height: 1.1;
     font-weight: 700;
-    padding: 4px 2px;
+    padding: 3px 2px;
 }
-.order-date-day { font-size: 17px; font-weight: 800; }
-.order-date-mon { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.order-date-day { font-size: 13.5px; font-weight: 800; }
+.order-date-mon { font-size: 10px; font-weight: 600; margin-top: 1px; }
 .order-body { flex: 1; min-width: 0; }
 .order-title-link {
     display: block;
-    font-size: 13.5px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--navy-mid);
-    line-height: 1.42;
+    line-height: 1.35;
     word-break: break-word;
     text-decoration: none;
 }
@@ -441,21 +455,21 @@ body.dark .order-title-link { color: #93c5fd; }
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-top: 5px;
-    font-size: 12px;
+    gap: 5px;
+    margin-top: 3px;
+    font-size: 10px;
     color: var(--text-muted);
     font-weight: 600;
 }
 .order-dl-chip {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: 2px 8px;
+    gap: 2px;
+    padding: 1px 6px;
     border-radius: 999px;
     background: #e0f2fe;
     color: #0369a1;
-    font-size: 11px;
+    font-size: 9.8px;
     font-weight: 800;
     text-decoration: none;
 }
@@ -463,45 +477,127 @@ body.dark .order-title-link { color: #93c5fd; }
 body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
 .order-new-ribbon {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 34px;
-    height: 34px;
+    top: 5px;
+    right: 5px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #fbbf24 0%, #f97316 55%, #dc2626 100%);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 9px;
+    font-size: 7.5px;
     font-weight: 800;
-    letter-spacing: 0.4px;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 3px 8px rgba(220, 38, 38, 0.45);
+    letter-spacing: 0.3px;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 2px 6px rgba(220, 38, 38, 0.45);
     pointer-events: none;
     animation: newRoundLiveAnim 2.2s ease-in-out infinite;
 }
 @keyframes newRoundLiveAnim {
-    0%   { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75), 0 3px 8px rgba(220, 38, 38, 0.45); }
-    35%  { transform: scale(1.12) rotate(12deg); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0), 0 4px 12px rgba(249, 115, 22, 0.6); }
+    0%   { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75), 0 2px 6px rgba(220, 38, 38, 0.45); }
+    35%  { transform: scale(1.12) rotate(12deg); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0), 0 3px 10px rgba(249, 115, 22, 0.6); }
     50%  { transform: scale(1.05) rotate(-10deg); }
     70%  { transform: scale(1.1) rotate(8deg); }
-    100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 3px 8px rgba(220, 38, 38, 0.45); }
+    100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 2px 6px rgba(220, 38, 38, 0.45); }
 }
 .orders-foot {
-    padding: 8px 10px;
+    padding: 6px 8px;
     background: var(--bg);
     border-top: 1px solid var(--border-soft);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
 }
-@media (max-width: 960px) {
+/* ===== दायाँ न्यूज़ साइडबार (दैनिक भास्कर व पत्रिका) ===== */
+.news-tabs-bar {
+    display: flex;
+    gap: 4px;
+    padding: 6px 8px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+    align-items: center;
+}
+.news-tab-btn {
+    flex: 1;
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.16s;
+}
+.news-tab-btn.active {
+    background: var(--saffron);
+    color: #fff;
+    border-color: var(--saffron);
+}
+.news-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 8px;
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--saffron);
+    border-radius: 8px;
+    flex-shrink: 0;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+.news-item.src-patrika { border-left-color: #dc2626; }
+.news-item.src-bhaskar { border-left-color: #f97316; }
+.news-item:hover {
+    border-color: var(--saffron);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.14);
+}
+.news-item-link {
+    display: block;
+    font-size: 11.3px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.36;
+    word-break: break-word;
+    text-decoration: none;
+}
+.news-item-link:hover { color: var(--saffron-dark); text-decoration: underline; }
+body.dark .news-item-link { color: #f1f5f9; }
+body.dark .news-item-link:hover { color: #fbbf24; }
+.news-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.8px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.news-src-tag {
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+}
+.news-src-tag.bhaskar { background: #ffedd5; color: #9a3412; }
+.news-src-tag.patrika { background: #fee2e2; color: #991b1b; }
+body.dark .news-src-tag.bhaskar { background: #431407; color: #fdba74; }
+body.dark .news-src-tag.patrika { background: #450a0a; color: #fca5a5; }
+@media (max-width: 1180px) {
+    .home-layout { grid-template-columns: 260px minmax(0, 1fr); }
+    .news-sidebar { grid-column: 1 / -1; position: static; }
+    .news-sidebar .orders-list { max-height: 360px; }
+}
+@media (max-width: 860px) {
     .home-layout { grid-template-columns: 1fr; }
-    .orders-sidebar { position: static; }
-    .orders-list { max-height: 390px; }
+    .orders-sidebar, .news-sidebar { position: static; }
+    .orders-list { max-height: 360px; }
 }
 
 /* ===== हीरो बैनर एवं त्वरित एक्सेस कार्ड्स ===== */
@@ -1073,8 +1169,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 </div>
                 <div class="orders-list" id="orders-list"></div>
                 <div class="orders-foot">
-                    <a id="orders-drive-folder-link" href="https://drive.google.com/drive/folders/1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--navy-mid);">📂 सभी Drive फ़ाइलें देखें ↗</a>
-                    <a href="#downloads" style="font-size:12px;font-weight:700;color:var(--saffron-dark);">डाउनलोड केंद्र →</a>
+                    <a id="orders-drive-folder-link" href="https://drive.google.com/drive/folders/1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU" target="_blank" rel="noopener" style="font-size:10.8px;font-weight:700;color:var(--navy-mid);">📂 सभी Drive फ़ाइलें देखें ↗</a>
+                    <a href="#downloads" style="font-size:10.8px;font-weight:700;color:var(--saffron-dark);">डाउनलोड केंद्र →</a>
                 </div>
             </div>
         </aside>
@@ -1179,6 +1275,27 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         </button>
     </div>
         </div><!-- /.home-main-col -->
+
+        <!-- दायाँ कॉलम: दैनिक भास्कर एवं राजस्थान पत्रिका लाइव न्यूज़ -->
+        <aside class="news-sidebar no-print" id="news-sidebar">
+            <div class="news-pill-head">📰 दैनिक भास्कर एवं पत्रिका न्यूज़</div>
+            <div class="orders-card-box">
+                <div class="news-tabs-bar" id="paper-news-tabs">
+                    <button type="button" class="news-tab-btn active" data-nsrc="all">सभी</button>
+                    <button type="button" class="news-tab-btn" data-nsrc="bhaskar">भास्कर</button>
+                    <button type="button" class="news-tab-btn" data-nsrc="patrika">पत्रिका</button>
+                    <button type="button" id="btn-refresh-news" class="btn btn-sm btn-outline" style="padding:2px 6px;min-height:24px;font-size:10.5px;flex-shrink:0;" title="ताज़ा न्यूज़ रिफ्रेश करें">🔄</button>
+                </div>
+                <div class="orders-toolbar" style="padding:4px 8px;">
+                    <span id="paper-news-status" style="color:var(--text-muted);font-weight:700;font-size:10px;">⏳ ताज़ा समाचार लोड हो रहे हैं...</span>
+                </div>
+                <div class="orders-list" id="paper-news-list"></div>
+                <div class="orders-foot">
+                    <a href="https://www.bhaskar.com/local/rajasthan/jodhpur/" target="_blank" rel="noopener" style="font-size:10.5px;font-weight:700;color:#c2410c;">दैनिक भास्कर ↗</a>
+                    <a href="https://www.patrika.com/jodhpur-news/" target="_blank" rel="noopener" style="font-size:10.5px;font-weight:700;color:#b91c1c;">राजस्थान पत्रिका ↗</a>
+                </div>
+            </div>
+        </aside>
     </div><!-- /.home-layout -->
 </section>
 
@@ -4664,6 +4781,138 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         });
     }
 
+
+    /* ===== 8C. दैनिक भास्कर एवं राजस्थान पत्रिका लाइव न्यूज़ (Right Sidebar) ===== */
+    var paperNewsCache = [];
+    var paperNewsLoadedAt = 0;
+    var activeNewsFilter = 'all';
+
+    function formatNewsTime(dateStr) {
+        var d = new Date(dateStr);
+        if (isNaN(d.getTime())) return '';
+        var day = String(d.getDate()).padStart(2, '0');
+        var mon = ENG_MONS[d.getMonth()] || '';
+        var hrs = d.getHours();
+        var mins = String(d.getMinutes()).padStart(2, '0');
+        var ampm = hrs >= 12 ? 'PM' : 'AM';
+        var h12 = hrs % 12 || 12;
+        return day + ' ' + mon + ', ' + h12 + ':' + mins + ' ' + ampm;
+    }
+
+    function cleanNewsTitle(rawTitle) {
+        return String(rawTitle || '')
+            .replace(/\s*[-–|]\s*(Dainik Bhaskar|दैनिक भास्कर|Rajasthan Patrika|Patrika News|Patrika|पत्रिका).*$/i, '')
+            .trim();
+    }
+
+    function parseRssXmlItems(xmlText, sourceKey, sourceLabel) {
+        try {
+            var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+            var nodes = Array.from(doc.querySelectorAll('item')).slice(0, 14);
+            return nodes.map(function (el) {
+                var t = (el.querySelector('title') && el.querySelector('title').textContent) || '';
+                var l = (el.querySelector('link') && el.querySelector('link').textContent) || '';
+                var p = (el.querySelector('pubDate') && el.querySelector('pubDate').textContent) || '';
+                var dt = new Date(p);
+                return {
+                    source: sourceKey,
+                    sourceLabel: sourceLabel,
+                    title: cleanNewsTitle(t),
+                    link: l.trim(),
+                    pubDate: p,
+                    ts: isNaN(dt.getTime()) ? Date.now() : dt.getTime()
+                };
+            }).filter(function (x) { return x.title && x.link; });
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function fetchSingleFeed(feedUrl, sourceKey, sourceLabel) {
+        var r2j = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
+        return fetch(r2j).then(function (r) { return r.json(); }).then(function (data) {
+            if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+                return data.items.slice(0, 14).map(function (it) {
+                    var dt = new Date(it.pubDate || '');
+                    return {
+                        source: sourceKey,
+                        sourceLabel: sourceLabel,
+                        title: cleanNewsTitle(it.title),
+                        link: it.link || '#',
+                        pubDate: it.pubDate || '',
+                        ts: isNaN(dt.getTime()) ? Date.now() : dt.getTime()
+                    };
+                }).filter(function (x) { return x.title && x.link; });
+            }
+            throw new Error('rss2json empty');
+        }).catch(function () {
+            var proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl);
+            return fetch(proxy).then(function (r) { return r.text(); }).then(function (xml) {
+                return parseRssXmlItems(xml, sourceKey, sourceLabel);
+            }).catch(function () { return []; });
+        });
+    }
+
+    function renderPaperNews() {
+        var listEl = $('paper-news-list');
+        if (!listEl) return;
+        var filtered = paperNewsCache.filter(function (n) {
+            return activeNewsFilter === 'all' || n.source === activeNewsFilter;
+        });
+        if (!filtered.length) {
+            listEl.innerHTML =
+                '<div style="text-align:center;padding:16px 8px;color:var(--text-muted);font-size:11.5px;">' +
+                    '<div style="font-size:24px;margin-bottom:5px;">📰</div>' +
+                    '<strong>ताज़ा समाचार लोड किए जा रहे हैं...</strong>' +
+                    '<div style="margin-top:6px;">आप नीचे दिए लिंक से सीधे दैनिक भास्कर या राजस्थान पत्रिका पढ़ सकते हैं।</div>' +
+                '</div>';
+            return;
+        }
+        listEl.innerHTML = filtered.map(function (it) {
+            var clsSrc = it.source === 'bhaskar' ? 'src-bhaskar' : 'src-patrika';
+            var tagCls = it.source === 'bhaskar' ? 'bhaskar' : 'patrika';
+            return '<div class="news-item ' + clsSrc + '">' +
+                '<a href="' + esc(it.link) + '" target="_blank" rel="noopener" class="news-item-link">' + esc(it.title) + '</a>' +
+                '<div class="news-meta">' +
+                    '<span class="news-src-tag ' + tagCls + '">' + esc(it.sourceLabel) + '</span>' +
+                    '<span>' + esc(formatNewsTime(it.pubDate)) + '</span>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function fetchPaperNews(force) {
+        var now = Date.now();
+        if (!force && paperNewsCache.length && (now - paperNewsLoadedAt) < 10 * 60 * 1000) {
+            renderPaperNews();
+            return;
+        }
+        var statusEl = $('paper-news-status');
+        if (statusEl) statusEl.textContent = '⏳ भास्कर व पत्रिका न्यूज़ लोड हो रही है...';
+
+        var bhaskarFeed = 'https://news.google.com/rss/search?q=site:bhaskar.com+rajasthan&hl=hi&gl=IN&ceid=IN:hi';
+        var patrikaFeed = 'https://news.google.com/rss/search?q=site:patrika.com+rajasthan&hl=hi&gl=IN&ceid=IN:hi';
+
+        Promise.all([
+            fetchSingleFeed(bhaskarFeed, 'bhaskar', 'दैनिक भास्कर'),
+            fetchSingleFeed(patrikaFeed, 'patrika', 'पत्रिका')
+        ]).then(function (results) {
+            var merged = (results[0] || []).concat(results[1] || []);
+            merged.sort(function (a, b) { return b.ts - a.ts; });
+            paperNewsCache = merged.slice(0, 28);
+            paperNewsLoadedAt = Date.now();
+            if (statusEl) {
+                statusEl.textContent = paperNewsCache.length
+                    ? ('🔴 लाइव अपडेट (' + paperNewsCache.length + ' समाचार)')
+                    : '⚠️ न्यूज़ लोड नहीं हो सकी (🔄 दबाएं)';
+            }
+            renderPaperNews();
+        }).catch(function () {
+            if (statusEl) statusEl.textContent = '⚠️ न्यूज़ सिंक त्रुटि';
+            renderPaperNews();
+        });
+    }
+
     function renderAll() {
         renderBirthdays();
         renderNotices();
@@ -4684,6 +4933,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         renderBlockStaff();
         renderOrdersWidget();
         fetchDriveOrders(false);
+        renderPaperNews();
+        fetchPaperNews(false);
     }
 
     function bindEvents() {
@@ -4890,6 +5141,23 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             $('btn-refresh-orders').onclick = function () {
                 fetchDriveOrders(true);
                 showToast('🔄 Google Drive सूची रिफ्रेश की जा रही है...');
+            };
+        }
+        if ($('paper-news-tabs')) {
+            $('paper-news-tabs').addEventListener('click', function (e) {
+                var src = e.target.getAttribute('data-nsrc');
+                if (!src) return;
+                activeNewsFilter = src;
+                document.querySelectorAll('#paper-news-tabs .news-tab-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-nsrc') === src);
+                });
+                renderPaperNews();
+            });
+        }
+        if ($('btn-refresh-news')) {
+            $('btn-refresh-news').onclick = function () {
+                fetchPaperNews(true);
+                showToast('🔄 दैनिक भास्कर व पत्रिका की ताज़ा खबरें रिफ्रेश हो रही हैं...');
             };
         }
         if ($('btn-add-order')) {
