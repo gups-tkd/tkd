@@ -396,11 +396,12 @@ body.dark .bday-name { color: #fde68a; }
     display: flex;
     align-items: flex-start;
     gap: 11px;
-    padding: 10px 30px 10px 10px;
+    padding: 10px 46px 12px 10px;
     background: var(--card);
     border: 1px solid var(--border-soft);
     border-radius: 10px;
     overflow: hidden;
+    flex-shrink: 0;
     transition: border-color 0.18s, box-shadow 0.18s;
 }
 .order-item:hover {
@@ -462,19 +463,30 @@ body.dark .order-title-link { color: #93c5fd; }
 body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
 .order-new-ribbon {
     position: absolute;
-    top: 7px;
-    right: -24px;
-    width: 78px;
-    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fbbf24 0%, #f97316 55%, #dc2626 100%);
     color: #fff;
-    text-align: center;
-    font-size: 9.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    padding: 2px 0;
-    transform: rotate(45deg);
-    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+    letter-spacing: 0.4px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 3px 8px rgba(220, 38, 38, 0.45);
     pointer-events: none;
+    animation: newRoundLiveAnim 2.2s ease-in-out infinite;
+}
+@keyframes newRoundLiveAnim {
+    0%   { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75), 0 3px 8px rgba(220, 38, 38, 0.45); }
+    35%  { transform: scale(1.12) rotate(12deg); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0), 0 4px 12px rgba(249, 115, 22, 0.6); }
+    50%  { transform: scale(1.05) rotate(-10deg); }
+    70%  { transform: scale(1.1) rotate(8deg); }
+    100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 3px 8px rgba(220, 38, 38, 0.45); }
 }
 .orders-foot {
     padding: 8px 10px;
@@ -877,6 +889,8 @@ footer {
     #print-root th, #print-root td { border: 1px solid #334155; padding: 5px 6px; text-align: left; }
     #print-root th { background: #0f2b5b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .no-print { display: none !important; }
+    .admit-print-page { page-break-after: always; break-after: page; }
+    .admit-print-page:last-child { page-break-after: auto; break-after: auto; }
 }
 
 /* ===== मोबाइल रिस्पॉन्सिव ===== */
@@ -1013,7 +1027,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <a href="#staff">स्टाफ</a>
             <a href="#students">विद्यार्थी</a>
             <a href="#timetable">समय सारणी</a>
-            <a href="#results">परिणाम</a>
+            <a href="#results">परीक्षा और परिणाम</a>
             <a href="#gallery">गैलरी</a>
             <a href="#downloads">डाउनलोड</a>
             <a href="#contact">संपर्क</a>
@@ -1120,8 +1134,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         </a>
         <a href="#results" class="quick-card">
             <div class="quick-card-icon">🏆</div>
-            <div class="quick-card-title">परिणाम व रिपोर्ट कार्ड</div>
-            <div class="quick-card-sub">Roll No./SRNO से परिणाम देखें व डाउनलोड करें</div>
+            <div class="quick-card-title">परीक्षा और परिणाम</div>
+            <div class="quick-card-sub">प्रवेश पत्र (Admit Card), परिणाम व रिपोर्ट कार्ड</div>
         </a>
         <a href="#timetable" class="quick-card">
             <div class="quick-card-icon">🕒</div>
@@ -1346,12 +1360,13 @@ body:not(.admin-logged-in) .pv-img-shield::after {
 <section class="tab-section panel" id="results">
     <div class="sec-head">
         <div>
-            <h2 class="sec-title">🏆 परीक्षा परिणाम एवं रिपोर्ट कार्ड केंद्र</h2>
+            <h2 class="sec-title">🏆 परीक्षा और परिणाम केंद्र (प्रवेश पत्र व रिपोर्ट कार्ड)</h2>
             <div class="sec-sub">कक्षा 1–5: योगात्मक आकलन (SA-1, SA-2, SA-3 — ग्रेड A, B, C) • कक्षा 6–8: प्रथम, द्वितीय व तृतीय परख (10-10), अर्धवार्षिक (70), वार्षिक (100) एवं अंतिम परिणाम (200) • Roll No. खोज, रिपोर्ट कार्ड डाउनलोड एवं Edit Result</div>
         </div>
     </div>
     <div class="tabs" id="res-mode-tabs">
         <button type="button" class="tab-btn active" data-rmode="student">🎓 परिणाम देखें एवं रिपोर्ट कार्ड (Student / Parent View)</button>
+        <button type="button" class="tab-btn" data-rmode="admit">🪪 प्रवेश पत्र (Admit Card)</button>
         <button type="button" class="tab-btn admin-only" data-rmode="teacher">✏️ अंक प्रविष्टि / कक्षा परिणाम प्रबंधन (Teacher Panel)</button>
     </div>
 
@@ -1377,6 +1392,31 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             </select>
         </div>
         <div id="report-card-container"></div>
+    </div>
+
+    <!-- प्रवेश पत्र (Admit Card) व्यू — मोबाइल नं. सत्यापन एवं परीक्षा वार समय सारणी सहित -->
+    <div id="res-admit-view" style="display:none;">
+        <div class="toolbar">
+            <select id="adm-exam-sel" class="select filter-select" style="min-width:210px;">
+                <option value="अर्द्धवार्षिक परीक्षा">अर्द्धवार्षिक परीक्षा</option>
+            </select>
+            <select id="adm-cls-sel" class="select filter-select">
+                <option value="">सभी कक्षाएं</option>
+                <option value="1">कक्षा 1</option><option value="2">कक्षा 2</option>
+                <option value="3">कक्षा 3</option><option value="4">कक्षा 4</option>
+                <option value="5">कक्षा 5</option><option value="6">कक्षा 6</option>
+                <option value="7">कक्षा 7</option><option value="8">कक्षा 8</option>
+            </select>
+            <select id="adm-stu-sel" class="select" style="flex:1 1 240px;"><option value="">विद्यार्थी चुनें</option></select>
+            <input type="text" id="adm-quick-search" class="input" style="flex:1 1 210px;" placeholder="🔍 Roll No., SRNO, नाम या NIC ID खोजें...">
+        </div>
+        <div class="toolbar admin-only" style="background:var(--bg);padding:10px 12px;border-radius:12px;border:1px solid var(--border-soft);margin-bottom:14px;">
+            <input type="text" id="adm-center-in" class="input" style="flex:1 1 260px;" placeholder="🏫 परीक्षा केन्द्र का नाम (डिफ़ॉल्ट: विद्यालय का नाम)">
+            <input type="text" id="adm-room-in" class="input" style="width:170px;" placeholder="🚪 कक्ष संख्या (उदा. 01)">
+            <button type="button" id="btn-save-admit-meta" class="btn btn-sm btn-saffron">💾 केन्द्र / कक्ष सहेजें</button>
+            <button type="button" id="btn-print-class-admit" class="btn btn-sm btn-navy">🖨️ कक्षा वार सभी प्रवेश पत्र प्रिंट करें</button>
+        </div>
+        <div id="admit-card-container"></div>
     </div>
 
     <!-- शिक्षक अंक प्रविष्टि पैनल -->
@@ -2541,7 +2581,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             blockStaff: [],
             calendars: { raj: { yearly: 'https://rajcalendar.online/', months: {} }, shivira: { yearly: '', months: {} } },
             ordersConfig: { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' },
-            ordersManual: []
+            ordersManual: [],
+            admitMeta: { center: '', rooms: {} }
         };
     }
 
@@ -2565,7 +2606,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     blockStaff: Array.isArray(parsed.blockStaff) ? parsed.blockStaff : [],
                     calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars,
                     ordersConfig: Object.assign({}, def.ordersConfig, (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') ? parsed.ordersConfig : {}),
-                    ordersManual: Array.isArray(parsed.ordersManual) ? parsed.ordersManual : []
+                    ordersManual: Array.isArray(parsed.ordersManual) ? parsed.ordersManual : [],
+                    admitMeta: (parsed.admitMeta && typeof parsed.admitMeta === 'object') ? Object.assign({ center: '', rooms: {} }, parsed.admitMeta) : { center: '', rooms: {} }
                 };
             }
         } catch (e) {}
@@ -3631,6 +3673,254 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         $('tr-marks-wrap').innerHTML = '<table><thead>' + th + '</thead><tbody>' + tb + '</tbody></table>';
     }
 
+    /* ===== 6B. प्रवेश पत्र (Admit Card) — समय विभाग चक्र + विद्यार्थी विवरण + मोबाइल सुरक्षा ===== */
+    var verifiedAdmitStuId = null;
+
+    function ensureAdmitMeta() {
+        if (!state.admitMeta || typeof state.admitMeta !== 'object') state.admitMeta = { center: '', rooms: {} };
+        if (!state.admitMeta.rooms || typeof state.admitMeta.rooms !== 'object') state.admitMeta.rooms = {};
+    }
+    function getAdmitCenterName() {
+        ensureAdmitMeta();
+        return String(state.admitMeta.center || '').trim() || state.school.name;
+    }
+    function getAdmitRoomNo(cls) {
+        ensureAdmitMeta();
+        var r = state.admitMeta.rooms[String(cls)];
+        return (r !== undefined && String(r).trim() !== '') ? String(r).trim() : ('कक्ष सं. ' + cls);
+    }
+    function syncAdmitMetaInputs(cls) {
+        ensureAdmitMeta();
+        if ($('adm-center-in')) $('adm-center-in').value = state.admitMeta.center || state.school.name || '';
+        var targetCls = String(cls || ($('adm-cls-sel') && $('adm-cls-sel').value) || '');
+        if (!targetCls && $('adm-stu-sel') && $('adm-stu-sel').value) {
+            var stObj = (state.students || []).find(function (s) { return String(s.id) === String($('adm-stu-sel').value); });
+            if (stObj) targetCls = String(stObj.cls);
+        }
+        if ($('adm-room-in')) {
+            $('adm-room-in').value = targetCls ? getAdmitRoomNo(targetCls) : '';
+            $('adm-room-in').placeholder = targetCls ? ('कक्षा ' + targetCls + ' की कक्ष संख्या') : 'कक्ष संख्या (कक्षा चुनें)';
+        }
+    }
+
+    function populateAdmitExamTypes() {
+        var sel = $('adm-exam-sel');
+        if (!sel) return;
+        var prev = sel.value;
+        var baseTypes = [
+            'प्रथम परख',
+            'द्वितीय परख',
+            'तृतीय परख',
+            'अर्द्धवार्षिक परीक्षा',
+            'वार्षिक परीक्षा',
+            '5वीं बोर्ड परीक्षा',
+            '8वीं बोर्ड परीक्षा',
+            'योगात्मक आकलन-1 (SA-1)',
+            'योगात्मक आकलन-2 (SA-2)',
+            'योगात्मक आकलन-3 (SA-3)'
+        ];
+        (state.timetable || []).forEach(function (e) {
+            var et = String(e.examType || '').trim();
+            if (et && baseTypes.indexOf(et) === -1) baseTypes.push(et);
+        });
+        sel.innerHTML = baseTypes.map(function (t) {
+            return '<option value="' + esc(t) + '">' + esc(t) + '</option>';
+        }).join('');
+        if (prev && baseTypes.indexOf(prev) !== -1) {
+            sel.value = prev;
+        } else {
+            var firstExisting = (state.timetable && state.timetable.length && state.timetable[0].examType) ? state.timetable[0].examType : 'अर्द्धवार्षिक परीक्षा';
+            sel.value = baseTypes.indexOf(firstExisting) !== -1 ? firstExisting : baseTypes[0];
+        }
+    }
+
+    function populateAdmitStudents() {
+        var clsSel = $('adm-cls-sel');
+        var stuSel = $('adm-stu-sel');
+        if (!clsSel || !stuSel) return;
+        var cls = clsSel.value;
+        var prev = stuSel.value;
+        var list = (state.students || []).filter(function (s) { return !cls || String(s.cls) === String(cls); });
+        stuSel.innerHTML = '<option value="">विद्यार्थी चुनें (' + list.length + ')</option>' +
+            list.map(function (s) {
+                return '<option value="' + s.id + '">कक्षा ' + esc(s.cls) + ' • Roll:' + esc(getStuRollNo(s.id)) + ' • SR:' + esc(s.sr) + ' • ' + esc(s.name) + '</option>';
+            }).join('');
+        if (prev && list.some(function (s) { return String(s.id) === String(prev); })) {
+            stuSel.value = prev;
+        } else if (list.length) {
+            stuSel.value = list[0].id;
+        }
+        renderAdmitCard();
+    }
+
+    function buildAdmitCardHTML(st, examType) {
+        var rollNo = getStuRollNo(st.id);
+        var photoTag = st.photo
+            ? '<img src="' + esc(st.photo) + '" class="rc-photo" alt="' + esc(st.name) + '">'
+            : '<div class="rc-photo" style="display:flex;align-items:center;justify-content:center;font-size:28px;">🎓</div>';
+
+        var clsLabel = 'कक्षा ' + st.cls;
+        var examRows = (state.timetable || []).filter(function (e) {
+            var et = e.examType || 'अर्द्धवार्षिक परीक्षा';
+            if (examType && et !== examType) return false;
+            return matchesExamClassFilter(e.cls, clsLabel);
+        });
+
+        var ttRowsHtml = examRows.length
+            ? examRows.map(function (e, i) {
+                return '<tr>' +
+                    '<td><strong>' + (i + 1) + '</strong></td>' +
+                    '<td style="white-space:nowrap;"><strong>' + esc(e.date) + '</strong></td>' +
+                    '<td>' + esc(e.time) + '</td>' +
+                    '<td><strong>' + esc(e.sub) + '</strong></td>' +
+                    '<td style="min-width:110px;">&nbsp;</td>' +
+                '</tr>';
+            }).join('')
+            : '<tr><td colspan="5" style="text-align:center;padding:14px;color:#64748b;">चयनित परीक्षा (' + esc(examType) + ') व ' + esc(clsLabel) + ' के लिए समय विभाग चक्र में अभी कोई विषय दर्ज नहीं है।</td></tr>';
+
+        return '<div class="report-card">' +
+            '<div class="rc-head">' +
+                '<div style="font-size:14px;font-weight:800;color:#ea580c;">राजस्थान सरकार — प्रारंभिक शिक्षा विभाग</div>' +
+                '<h3 style="margin:3px 0;font-size:19px;font-weight:800;color:#0f2b5b;">' + esc(state.school.name) + '</h3>' +
+                '<div style="font-size:12.5px;color:#475569;font-weight:600;">UDISE+: ' + esc(state.school.udise) + ' • NIC-SD: ' + esc(state.school.nic) + ' • ब्लॉक ' + esc(state.school.block) + ', ' + esc(state.school.district) + '</div>' +
+                '<div style="margin-top:8px;display:inline-block;padding:4px 18px;border-radius:999px;background:#0f2b5b;color:#fff;font-size:15px;font-weight:800;">🪪 प्रवेश पत्र (ADMIT CARD) — ' + esc(examType) + '</div>' +
+            '</div>' +
+            '<div class="rc-stu-box">' + photoTag +
+                '<div class="rc-meta">' +
+                    '<div><strong>विद्यार्थी नाम:</strong> ' + esc(st.name) + '</div>' +
+                    '<div><strong>कक्षा:</strong> ' + esc(st.cls) + '</div>' +
+                    '<div><strong>रोल नं. (Roll No.):</strong> <span style="color:#0f2b5b;font-weight:800;">' + esc(rollNo) + '</span></div>' +
+                    '<div><strong>SRNO:</strong> ' + esc(st.sr) + '</div>' +
+                    '<div><strong>NIC ID:</strong> ' + esc(st.nicId) + '</div>' +
+                    '<div><strong>पिता का नाम:</strong> ' + esc(st.father) + '</div>' +
+                    '<div><strong>माता का नाम:</strong> ' + esc(st.mother) + '</div>' +
+                    '<div><strong>जन्म तिथि:</strong> ' + esc(st.dob) + '</div>' +
+                    '<div><strong>लिंग / श्रेणी:</strong> ' + esc(st.gender) + ' / ' + esc(st.cat) + '</div>' +
+                    '<div><strong>कक्ष संख्या (Room No.):</strong> <span style="color:#ea580c;font-weight:800;">' + esc(getAdmitRoomNo(st.cls)) + '</span></div>' +
+                    '<div style="grid-column:1 / -1;"><strong>परीक्षा केन्द्र (Exam Center):</strong> <span style="color:#0f2b5b;font-weight:800;">' + esc(getAdmitCenterName()) + '</span></div>' +
+                '</div>' +
+            '</div>' +
+            '<div style="font-size:14px;font-weight:800;color:#0f2b5b;margin:10px 0 6px;">📅 परीक्षा समय सारणी (' + esc(examType) + ' — ' + esc(clsLabel) + ')</div>' +
+            '<div class="table-wrap">' +
+                '<table>' +
+                    '<thead><tr><th>क्र.सं.</th><th>दिनांक</th><th>वार एवं समय</th><th>विषय</th><th>वीक्षक के हस्ताक्षर</th></tr></thead>' +
+                    '<tbody>' + ttRowsHtml + '</tbody>' +
+                '</table>' +
+            '</div>' +
+            '<div style="margin-top:12px;padding:10px 12px;background:var(--bg);border:1px dashed var(--border);border-radius:10px;font-size:12px;color:var(--text-muted);">' +
+                '<strong>परीक्षार्थी हेतु आवश्यक निर्देश:</strong><br>' +
+                '1. परीक्षा प्रारंभ होने से कम से कम 15 मिनट पूर्व विद्यालय में उपस्थित होना अनिवार्य है।<br>' +
+                '2. परीक्षा कक्ष में यह प्रवेश पत्र प्रतिदिन साथ लाना आवश्यक है।<br>' +
+                '3. किसी भी प्रकार की अनुचित सामग्री या इलेक्ट्रॉनिक उपकरण परीक्षा कक्ष में लाना वर्जित है।' +
+            '</div>' +
+            '<div class="rc-sign"><span>विद्यार्थी के हस्ताक्षर</span><span>कक्षाध्यापक के हस्ताक्षर</span><span>संस्था प्रधान के हस्ताक्षर एवं मोहर</span></div>' +
+        '</div>';
+    }
+
+    function renderAdmitCard() {
+        var box = $('admit-card-container');
+        if (!box) return;
+        syncAdmitMetaInputs();
+        var stuId = $('adm-stu-sel') ? $('adm-stu-sel').value : '';
+        var examType = $('adm-exam-sel') ? $('adm-exam-sel').value : 'अर्द्धवार्षिक परीक्षा';
+        var st = (state.students || []).find(function (s) { return String(s.id) === String(stuId); });
+        if (!st) {
+            box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);">कृपया प्रवेश पत्र देखने के लिए परीक्षा, कक्षा एवं विद्यार्थी चुनें।</div>';
+            return;
+        }
+        var isAdmin = document.body.classList.contains('admin-logged-in');
+        var isVerified = isAdmin || (verifiedAdmitStuId && String(verifiedAdmitStuId) === String(st.id));
+
+        if (!isVerified) {
+            box.innerHTML =
+                '<div style="max-width:480px;margin:18px auto;padding:20px;background:var(--bg);border:2px solid var(--navy-mid);border-radius:14px;text-align:center;">' +
+                    '<div style="font-size:34px;margin-bottom:6px;">🔐</div>' +
+                    '<h3 style="margin:0 0 6px;color:var(--navy);font-size:17px;">प्रवेश पत्र सुरक्षा सत्यापन</h3>' +
+                    '<p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">' +
+                        'विद्यार्थी <strong>' + esc(st.name) + ' (कक्षा ' + esc(st.cls) + ')</strong> का <strong>' + esc(examType) + '</strong> प्रवेश पत्र देखने व डाउनलोड करने के लिए पंजीकृत 10 अंकों का मोबाइल नंबर दर्ज करें।' +
+                    '</p>' +
+                    '<div id="err-admit-inline" class="form-err" style="text-align:center;"></div>' +
+                    '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">' +
+                        '<input type="tel" id="admit-verify-mob" class="input" maxlength="10" style="max-width:230px;text-align:center;font-weight:700;letter-spacing:1px;" placeholder="10 अंकों का मोबाइल नं.">' +
+                        '<button type="button" id="btn-admit-verify-ok" class="btn btn-saffron">🔓 सत्यापित करें व देखें</button>' +
+                    '</div>' +
+                '</div>';
+
+            var mobIn = $('admit-verify-mob');
+            var okBtn = $('btn-admit-verify-ok');
+            if (mobIn) {
+                mobIn.oninput = function () {
+                    mobIn.value = mobIn.value.replace(/\D/g, '').slice(0, 10);
+                    setErr('err-admit-inline', '');
+                };
+                mobIn.onkeydown = function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); if (okBtn) okBtn.click(); }
+                };
+            }
+            if (okBtn) {
+                okBtn.onclick = function () {
+                    var entered = (mobIn ? mobIn.value : '').replace(/\D/g, '').slice(-10);
+                    var registered = String(st.mobile || '').replace(/\D/g, '').slice(-10);
+                    if (registered.length !== 10) {
+                        setErr('err-admit-inline', '⚠️ इस विद्यार्थी का मोबाइल नंबर विद्यालय रिकॉर्ड में दर्ज नहीं है। कृपया विद्यालय से संपर्क करें।');
+                        return;
+                    }
+                    if (entered.length !== 10) {
+                        setErr('err-admit-inline', '⚠️ कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।');
+                        if (mobIn) mobIn.focus();
+                        return;
+                    }
+                    if (entered !== registered) {
+                        setErr('err-admit-inline', '❌ दर्ज किया गया मोबाइल नंबर विद्यार्थी के पंजीकृत मोबाइल नंबर से मेल नहीं खाता।');
+                        if (mobIn) mobIn.focus();
+                        return;
+                    }
+                    verifiedAdmitStuId = String(st.id);
+                    showToast('✅ मोबाइल नंबर सत्यापित हो गया! प्रवेश पत्र खुल गया है।');
+                    renderAdmitCard();
+                };
+            }
+            return;
+        }
+
+        box.innerHTML =
+            '<div class="btn-group no-print" style="margin-top:10px;">' +
+                '<button type="button" id="btn-print-admit" class="btn btn-navy">🖨️ प्रवेश पत्र प्रिंट / PDF सेव करें</button>' +
+                '<button type="button" id="btn-dl-admit" class="btn btn-saffron">⬇️ प्रवेश पत्र डाउनलोड करें</button>' +
+                (!isAdmin ? '<button type="button" id="btn-lock-admit" class="btn btn-outline">🔒 लॉक करें</button>' : '') +
+            '</div>' + buildAdmitCardHTML(st, examType);
+
+        $('btn-print-admit').onclick = function () {
+            var prevTitle = document.title;
+            document.title = ' ';
+            $('print-root').innerHTML = buildAdmitCardHTML(st, examType);
+            var restoreTitle = function () {
+                document.title = prevTitle;
+                window.removeEventListener('afterprint', restoreTitle);
+            };
+            window.addEventListener('afterprint', restoreTitle);
+            window.print();
+        };
+        $('btn-dl-admit').onclick = function () {
+            var htmlOut = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>Admit Card - ' + esc(st.name) + '</title>' +
+                '<style>body{font-family:sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:8px;}th,td{border:1px solid #334155;padding:7px;text-align:left;}th{background:#0f2b5b;color:#fff;}.report-card{border:2.5px solid #0f2b5b;padding:18px;border-radius:10px;}.rc-head{text-align:center;border-bottom:3px double #f97316;padding-bottom:10px;margin-bottom:12px;}.rc-stu-box{display:flex;gap:14px;background:#f1f5f9;padding:10px;border-radius:8px;margin:10px 0;}.rc-photo{width:70px;height:85px;object-fit:cover;border:1px solid #0f2b5b;}.rc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;font-size:13px;}.rc-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;font-size:13px;}</style></head><body>' +
+                buildAdmitCardHTML(st, examType) + '</body></html>';
+            var blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'AdmitCard_' + st.name.replace(/\s+/g, '_') + '_Roll' + getStuRollNo(st.id) + '.html';
+            a.click();
+            showToast('⬇️ प्रवेश पत्र डाउनलोड हो गया!');
+        };
+        if ($('btn-lock-admit')) {
+            $('btn-lock-admit').onclick = function () {
+                verifiedAdmitStuId = null;
+                renderAdmitCard();
+                showToast('🔒 प्रवेश पत्र पुनः लॉक हो गया।');
+            };
+        }
+    }
+
     /* ===== 7. गैलरी, वीडियो, संपर्क, पोर्टल, योजनाएं ===== */
     function renderHomeSlideshow() {
         var root = $('home-slideshow-root');
@@ -4382,6 +4672,8 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         renderStudents();
         renderTimetable();
         populateResultStudents();
+        populateAdmitExamTypes();
+        populateAdmitStudents();
         renderTeacherMarksTable();
         renderGallery();
         renderVideos();
@@ -4519,6 +4811,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     if (d.calendars && typeof d.calendars === 'object') state.calendars = d.calendars;
                     if (d.ordersConfig && typeof d.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, d.ordersConfig);
                     if (Array.isArray(d.ordersManual)) state.ordersManual = d.ordersManual;
+                    if (d.admitMeta && typeof d.admitMeta === 'object') state.admitMeta = Object.assign({ center: '', rooms: {} }, d.admitMeta);
                     saveState(); renderAll();
                     showToast('✅ डेटा सफलतापूर्वक रीस्टोर हो गया!');
                 } catch (err) { showToast('❌ अमान्य JSON फ़ाइल।'); }
@@ -5143,9 +5436,77 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             var m = e.target.getAttribute('data-rmode'); if (!m) return;
             document.querySelectorAll('#res-mode-tabs .tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rmode') === m); });
             $('res-student-view').style.display = m === 'student' ? 'block' : 'none';
+            if ($('res-admit-view')) $('res-admit-view').style.display = m === 'admit' ? 'block' : 'none';
             $('res-teacher-view').style.display = m === 'teacher' ? 'block' : 'none';
             if (m === 'teacher') renderTeacherMarksTable();
+            if (m === 'admit') { populateAdmitExamTypes(); populateAdmitStudents(); }
         });
+        if ($('adm-exam-sel')) $('adm-exam-sel').onchange = renderAdmitCard;
+        if ($('btn-save-admit-meta')) {
+            $('btn-save-admit-meta').onclick = function () {
+                ensureAdmitMeta();
+                var centerVal = ($('adm-center-in') ? $('adm-center-in').value : '').trim();
+                var roomVal = ($('adm-room-in') ? $('adm-room-in').value : '').trim();
+                state.admitMeta.center = centerVal || state.school.name;
+                var targetCls = ($('adm-cls-sel') && $('adm-cls-sel').value) || '';
+                if (!targetCls && $('adm-stu-sel') && $('adm-stu-sel').value) {
+                    var stObj = (state.students || []).find(function (s) { return String(s.id) === String($('adm-stu-sel').value); });
+                    if (stObj) targetCls = String(stObj.cls);
+                }
+                if (targetCls && roomVal) {
+                    state.admitMeta.rooms[String(targetCls)] = roomVal;
+                }
+                saveState();
+                renderAdmitCard();
+                showToast('✅ परीक्षा केन्द्र' + (targetCls && roomVal ? (' व कक्षा ' + targetCls + ' की कक्ष संख्या') : '') + ' सहेजी गई!');
+            };
+        }
+        if ($('btn-print-class-admit')) {
+            $('btn-print-class-admit').onclick = function () {
+                if (!document.body.classList.contains('admin-logged-in')) {
+                    showToast('⚠️ कक्षा वार सभी प्रवेश पत्र प्रिंट केवल स्टाफ लॉगिन पर उपलब्ध है।');
+                    return;
+                }
+                var cls = $('adm-cls-sel') ? $('adm-cls-sel').value : '';
+                var examType = $('adm-exam-sel') ? $('adm-exam-sel').value : 'अर्द्धवार्षिक परीक्षा';
+                var list = (state.students || []).filter(function (s) { return !cls || String(s.cls) === String(cls); });
+                if (!list.length) {
+                    showToast('⚠️ चयनित कक्षा में कोई विद्यार्थी नहीं मिला।');
+                    return;
+                }
+                var allHtml = list.map(function (st) {
+                    return '<div class="admit-print-page">' + buildAdmitCardHTML(st, examType) + '</div>';
+                }).join('');
+                var prevTitle = document.title;
+                document.title = ' ';
+                $('print-root').innerHTML = allHtml;
+                var restoreTitle = function () {
+                    document.title = prevTitle;
+                    window.removeEventListener('afterprint', restoreTitle);
+                };
+                window.addEventListener('afterprint', restoreTitle);
+                showToast('🖨️ ' + (cls ? ('कक्षा ' + cls + ' के ') : 'सभी ') + list.length + ' प्रवेश पत्र प्रिंट के लिए तैयार हैं!');
+                window.print();
+            };
+        }
+        if ($('adm-cls-sel')) $('adm-cls-sel').onchange = function () { verifiedAdmitStuId = null; populateAdmitStudents(); };
+        if ($('adm-stu-sel')) $('adm-stu-sel').onchange = function () { verifiedAdmitStuId = null; renderAdmitCard(); };
+        if ($('adm-quick-search')) {
+            $('adm-quick-search').oninput = function () {
+                var q = ($('adm-quick-search').value || '').trim().toLowerCase(); if (!q) return;
+                var hit = state.students.find(function (s) {
+                    var rNo = getStuRollNo(s.id).toLowerCase();
+                    return rNo === q || s.sr.toLowerCase() === q || s.nicId.toLowerCase() === q || s.name.toLowerCase().indexOf(q) !== -1;
+                });
+                if (hit) {
+                    verifiedAdmitStuId = null;
+                    $('adm-cls-sel').value = hit.cls;
+                    populateAdmitStudents();
+                    $('adm-stu-sel').value = hit.id;
+                    renderAdmitCard();
+                }
+            };
+        }
         $('res-cls-sel').onchange = populateResultStudents;
         $('res-stu-sel').onchange = renderReportCard;
         $('res-exam-sel').onchange = renderReportCard;
@@ -5894,7 +6255,9 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 var stuTab = document.querySelector('#res-mode-tabs [data-rmode="student"]');
                 if (stuTab) stuTab.click();
             }
+            verifiedAdmitStuId = null;
             renderBirthdays();
+            renderAdmitCard();
         }
 
         function findStaffByUserId(uid) {
@@ -6118,6 +6481,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                             if (parsed.calendars && typeof parsed.calendars === 'object') state.calendars = parsed.calendars;
                             if (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, parsed.ordersConfig);
                             if (Array.isArray(parsed.ordersManual)) state.ordersManual = parsed.ordersManual;
+                            if (parsed.admitMeta && typeof parsed.admitMeta === 'object') state.admitMeta = Object.assign({ center: '', rooms: {} }, parsed.admitMeta);
                             try { window.localStorage.setItem(LS_KEY, data.payload); } catch (e) {}
                             renderAll();
                         } catch (e) {}
