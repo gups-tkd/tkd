@@ -1027,6 +1027,305 @@ body.dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
 .portal-card h3, .scheme-card h3 { margin: 0; font-size: 15.5px; color: var(--navy); }
 body.dark .portal-card h3, body.dark .scheme-card h3 { color: #fde68a; }
 .portal-card p, .scheme-card p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+/* ===== उपार्जित अवकाश (PL) आवेदन एवं कार्यालय आदेश मेकर (4-in-1) स्टाइल ===== */
+#pl-maker .pl-hero {
+    background: linear-gradient(135deg, #0b1e3f 0%, #163a70 55%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border-bottom: 4px solid var(--saffron);
+    box-shadow: 0 8px 22px rgba(9, 26, 58, 0.22);
+}
+#pl-maker .pl-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+#pl-maker .pl-hero h2 {
+    margin: 0;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 800;
+    color: #fff;
+}
+#pl-maker .pl-hero-sub {
+    font-size: 12.5px;
+    color: #dbeafe;
+    margin-top: 4px;
+}
+#pl-maker .pl-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+#pl-maker .pl-mode-card {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    transition: all 0.18s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+#pl-maker .pl-mode-card:hover {
+    border-color: var(--saffron);
+    transform: translateY(-2px);
+}
+#pl-maker .pl-mode-card.active {
+    background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+    border-color: var(--saffron);
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.22);
+}
+body.dark #pl-maker .pl-mode-card.active {
+    background: linear-gradient(135deg, #2b1a0a 0%, #1e293b 100%);
+    border-color: var(--saffron);
+}
+#pl-maker .pl-mode-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+#pl-maker .pl-mode-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+}
+body.dark #pl-maker .pl-mode-title { color: #fde68a; }
+#pl-maker .pl-mode-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e3a8a;
+    white-space: nowrap;
+}
+#pl-maker .pl-mode-card.active .pl-mode-tag {
+    background: var(--saffron);
+    color: #fff;
+}
+#pl-maker .pl-mode-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.38;
+}
+#pl-maker .pl-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+#pl-maker .pl-kpi {
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.14);
+}
+#pl-maker .pl-kpi small { font-size: 11.5px; opacity: 0.9; font-weight: 600; display: block; }
+#pl-maker .pl-kpi strong { font-size: 19px; font-weight: 800; display: block; margin: 2px 0; line-height: 1.2; }
+#pl-maker .pl-kpi span { font-size: 11px; opacity: 0.88; }
+#pl-maker .pl-workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, 43%) minmax(0, 57%);
+    gap: 16px;
+    align-items: start;
+}
+#pl-maker .pl-form-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+#pl-maker .pl-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+#pl-maker .pl-card-hd {
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+#pl-maker .pl-card-hd.green { background: linear-gradient(90deg, #14532d 0%, #15803d 100%); }
+#pl-maker .pl-card-hd.slate { background: linear-gradient(90deg, #1e293b 0%, #334155 100%); }
+#pl-maker .pl-card-bd {
+    padding: 14px;
+}
+#pl-maker .pl-grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+#pl-maker .pl-field { display: flex; flex-direction: column; gap: 4px; }
+#pl-maker .pl-field.full { grid-column: 1 / -1; }
+#pl-maker .pl-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+#pl-maker .pl-emp-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--saffron);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+#pl-maker .pl-emp-box-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy);
+}
+body.dark #pl-maker .pl-emp-box-hd { color: #fbbf24; }
+#pl-maker .pl-preview-col {
+    position: sticky;
+    top: 74px;
+}
+#pl-maker .pl-pv-bar {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+#pl-maker .pl-pv-stage {
+    background: #cbd5e1;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow-x: auto;
+}
+body.dark #pl-maker .pl-pv-stage { background: #1e293b; }
+#pl-a4-sheet {
+    background: #ffffff;
+    color: #000000;
+    width: 100%;
+    max-width: 794px;
+    min-height: 980px;
+    margin: 0 auto;
+    padding: 26px 32px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
+    font-size: 13.2px;
+    line-height: 1.62;
+    border: 1px solid #94a3b8;
+}
+#pl-a4-sheet .a4-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #475569;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+#pl-a4-sheet .a4-office-head {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 4px 0 6px;
+    color: #000;
+}
+#pl-a4-sheet .a4-doc-title {
+    text-align: center;
+    font-size: 15.5px;
+    font-weight: 800;
+    text-decoration: underline;
+    margin: 10px 0 12px;
+    color: #000;
+}
+#pl-a4-sheet .a4-kramank-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 8px 0 10px;
+}
+#pl-a4-sheet table.a4-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12.5px;
+    background: #fff;
+    color: #000;
+}
+#pl-a4-sheet table.a4-tbl th, #pl-a4-sheet table.a4-tbl td {
+    border: 1px solid #1e293b;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    color: #000;
+    background: #fff;
+}
+#pl-a4-sheet table.a4-tbl th {
+    background: #f1f5f9 !important;
+    font-weight: 800;
+    text-align: center;
+}
+#pl-a4-sheet table.a4-tbl td.c { text-align: center; }
+#pl-a4-sheet table.a4-tbl td.r { text-align: right; }
+#pl-a4-sheet .a4-sign-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 24px;
+    gap: 16px;
+}
+#pl-a4-sheet .a4-sign-right {
+    text-align: center;
+    min-width: 210px;
+}
+#pl-a4-sheet .a4-sign-img {
+    max-height: 52px;
+    max-width: 150px;
+    display: block;
+    margin: 0 auto 4px;
+    object-fit: contain;
+}
+#pl-a4-sheet .a4-copy-box {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px dashed #64748b;
+    font-size: 12.5px;
+}
+@media (max-width: 1020px) {
+    #pl-maker .pl-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #pl-maker .pl-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #pl-maker .pl-workspace { grid-template-columns: 1fr; }
+    #pl-maker .pl-preview-col { position: static; }
+}
+@media (max-width: 560px) {
+    #pl-maker .pl-mode-grid { grid-template-columns: 1fr; }
+    #pl-maker .pl-grid2 { grid-template-columns: 1fr; }
+    #pl-a4-sheet { padding: 16px 14px; font-size: 12px; }
+}
+
 /* ===== Useful Links (उपयोगी लिंक) स्टाइल ===== */
 .ul-admin-box {
     background: var(--bg);
@@ -1578,6 +1877,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
             <a href="#block-directory">ब्लॉक कार्मिक</a>
             <a href="#income-tax">🧾 आयकर गणना</a>
+            <a href="#pl-maker">📝 PL आदेश मेकर</a>
             <a href="#useful-links">🔗 Useful Links</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
         </nav>
@@ -1720,6 +2020,11 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             <div class="quick-card-icon">🧾</div>
             <div class="quick-card-title">आयकर गणना (GA-55A)</div>
             <div class="quick-card-sub">AUTO FY Engine (2024–2031) • Old vs New Tax, PDF व Excel</div>
+        </a>
+        <a href="#pl-maker" class="quick-card">
+            <div class="quick-card-icon">📝</div>
+            <div class="quick-card-title">उपार्जित अवकाश (PL) आदेश मेकर</div>
+            <div class="quick-card-sub">4-in-1 PL जमा व नकद समर्पण (Surrender) आवेदन एवं आदेश • A4 PDF/Word</div>
         </a>
         <a href="#useful-links" class="quick-card">
             <div class="quick-card-icon">🔗</div>
@@ -2533,6 +2838,356 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             </div>
         </div>
         <div id="form124Content" class="f124-wrap"></div>
+    </div>
+</section>
+
+<!-- ===== 14. उपार्जित अवकाश (PL) आवेदन एवं कार्यालय आदेश मेकर (4-in-1) ===== -->
+<section class="tab-section panel" id="pl-maker">
+    <!-- शीर्ष हीरो बैनर -->
+    <div class="pl-hero no-print">
+        <div class="pl-hero-top">
+            <div>
+                <span style="display:inline-block;background:rgba(249,115,22,0.24);border:1px solid rgba(249,115,22,0.6);color:#fed7aa;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">4-in-1 (PL जमा आवेदन + आदेश + समर्पण आवेदन + नकद स्वीकृति आदेश)</span>
+                <h2>📝 उपार्जित अवकाश (PL) आवेदन एवं कार्यालय आदेश मेकर (4-in-1)</h2>
+                <div class="pl-hero-sub">UDISE Code व NIC-SD ID हेडर सहित • RSR 92(B) व वित्त विभाग आदेश दिनांक 03.09.2008 लागू • A4 PDF, Word, Excel व Print</div>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-saffron" onclick="plLoadSample()">🧪 सैंपल भरें</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="plResetForm()">🧹 रीसेट</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="plDownloadPDF()">📄 A4 PDF</button>
+                <button type="button" class="btn btn-sm btn-navy" style="background:#2563eb;" onclick="plDownloadWord()">📝 Word</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="plDownloadExcel()">📊 Excel</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="plPrint()">🖨️ प्रिंट</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4-in-1 फॉर्म प्रारूप चयन (4 कार्ड्स) -->
+    <div class="pl-mode-grid no-print" id="pl-mode-grid">
+        <button type="button" class="pl-mode-card active" data-plmode="1" onclick="plSetMode(1)">
+            <div class="pl-mode-head">
+                <span class="pl-mode-title">1. PL जमा आवेदन पत्र</span>
+                <span class="pl-mode-tag">कार्मिक → DDO</span>
+            </div>
+            <div class="pl-mode-desc">अवकाश अवधि में कार्य के बदले PL सेवा पुस्तिका में दर्ज कराने हेतु आवेदन (RSR नियम 92B)</div>
+        </button>
+        <button type="button" class="pl-mode-card" data-plmode="2" onclick="plSetMode(2)">
+            <div class="pl-mode-head">
+                <span class="pl-mode-title">2. PL जमा कार्यालय आदेश</span>
+                <span class="pl-mode-tag">DDO आदेश</span>
+            </div>
+            <div class="pl-mode-desc">संस्था प्रधान द्वारा एक या अधिक कार्मिकों की PL सेवा पुस्तिका में इंद्राज करने का आदेश</div>
+        </button>
+        <button type="button" class="pl-mode-card" data-plmode="3" onclick="plSetMode(3)">
+            <div class="pl-mode-head">
+                <span class="pl-mode-title">3. समर्पण / नकद भुगतान आवेदन</span>
+                <span class="pl-mode-tag">Surrender (15 दिन)</span>
+            </div>
+            <div class="pl-mode-desc">वित्तीय वर्ष में 15 दिन उपार्जित अवकाश (PL) समर्पण के नकद भुगतान का आवेदन पत्र</div>
+        </button>
+        <button type="button" class="pl-mode-card" data-plmode="4" onclick="plSetMode(4)">
+            <div class="pl-mode-head">
+                <span class="pl-mode-title">4. PL नकद भुगतान आदेश</span>
+                <span class="pl-mode-tag">DDO स्वीकृति</span>
+            </div>
+            <div class="pl-mode-desc">संस्था प्रधान द्वारा 15 दिन PL समर्पण (Surrender) की नकद भुगतान स्वीकृति का आदेश</div>
+        </button>
+    </div>
+
+    <!-- लाइव स्टेटस KPI कार्ड्स -->
+    <div class="pl-kpi-grid no-print">
+        <div class="pl-kpi" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a);">
+            <small>चयनित प्रारूप</small>
+            <strong id="pl-kpi-mode">1. PL जमा आवेदन</strong>
+            <span id="pl-kpi-date">दिनांक: 04.12.2026</span>
+        </div>
+        <div class="pl-kpi" style="background:linear-gradient(135deg,#15803d,#166534);">
+            <small>कार्मिक / लाइव स्थिति</small>
+            <strong id="pl-kpi-emp">FAKARUDEEN</strong>
+            <span>UDISE / NIC-SD Ready ✓</span>
+        </div>
+        <div class="pl-kpi" style="background:linear-gradient(135deg,#ea580c,#c2410c);">
+            <small id="pl-kpi-lbl3">कुल कार्यदिवस</small>
+            <strong id="pl-kpi-val3">15 दिन</strong>
+            <span id="pl-kpi-sub3">RSR 92(B) अनुसार</span>
+        </div>
+        <div class="pl-kpi" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);">
+            <small id="pl-kpi-lbl4">देय उपार्जित अवकाश (PL)</small>
+            <strong id="pl-kpi-val4">5 दिन</strong>
+            <span id="pl-kpi-sub4">A4 Print Ready</span>
+        </div>
+    </div>
+
+    <!-- मुख्य 2-कॉलम कार्यक्षेत्र (बाएँ: इनपुट फ़ॉर्म | दाएँ: लाइव A4 प्रीव्यू) -->
+    <div class="pl-workspace">
+        <!-- बायाँ कॉलम: फ़ॉर्म इनपुट -->
+        <div class="pl-form-col no-print">
+            <!-- कार्ड 1: शीर्ष पंक्ति (UDISE / NIC-SD) एवं मुख्य विवरण -->
+            <div class="pl-card">
+                <div class="pl-card-hd">
+                    <span>🏫 1. शीर्ष पंक्ति (UDISE / NIC-SD) एवं मुख्य विवरण</span>
+                    <span class="badge badge-saffron">शीर्षक</span>
+                </div>
+                <div class="pl-card-bd">
+                    <div class="pl-grid2">
+                        <div class="pl-field">
+                            <label>UDISE Code (बाएँ कोने में)</label>
+                            <input type="text" id="pl-udise" class="input" value="08151408901" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>NIC-SD ID (दाएँ कोने में)</label>
+                            <input type="text" id="pl-nic" class="input" value="467416" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full">
+                            <label>शीर्ष शीर्षक (Government Header)</label>
+                            <input type="text" id="pl-gov-title" class="input" value="राजस्थान सरकार" oninput="plRender()">
+                        </div>
+
+                        <!-- आवेदन मोड (1 व 3) के मुख्य फ़ील्ड -->
+                        <div class="pl-field full pl-only-app">
+                            <label>सेवा में (अधिकारी पद व पता)</label>
+                            <input type="text" id="pl-to-officer" class="input" value="श्रीमान प्रधानाचार्य / कार्यालय अध्यक्ष / DDO, रावनियाना" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full pl-only-app">
+                            <label>विद्यालय / कार्यालय का नाम</label>
+                            <input type="text" id="pl-app-office" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="plRender()">
+                        </div>
+
+                        <!-- कार्यालय आदेश मोड (2 व 4) के मुख्य फ़ील्ड -->
+                        <div class="pl-field full pl-only-order" style="display:none;">
+                            <label>कार्यालय / विद्यालय का नाम (आदेश हेडर में)</label>
+                            <input type="text" id="pl-order-office" class="input" value="कार्यालय प्रधानाचार्य, राजकीय उच्च माध्यमिक विद्यालय, रावनियाना" oninput="plRender()">
+                        </div>
+                        <div class="pl-field pl-only-order" style="display:none;">
+                            <label>क्रमांक (Order No.)</label>
+                            <input type="text" id="pl-order-no" class="input" value="राउमावि/2026-27/......" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>दिनांक (Date)</label>
+                            <input type="text" id="pl-date" class="input" placeholder="DD.MM.YYYY" oninput="plRender()">
+                        </div>
+                        <div class="pl-field pl-only-app">
+                            <label>स्थान (Place)</label>
+                            <input type="text" id="pl-place" class="input" value="रावनियाना" oninput="plRender()">
+                        </div>
+
+                        <!-- मोड 2 विशेष (PL जमा आदेश संदर्भ) -->
+                        <div class="pl-field full pl-only-m2" style="display:none;">
+                            <label>आदेश देने वाले अधिकारी (संदर्भ)</label>
+                            <input type="text" id="pl-ref-officer" class="input" value="श्रीमती/श्रीमान ब्लॉक शिक्षा अधिकारी (CBEO) / उपखण्ड अधिकारी, पीपाड़ शहर" oninput="plRender()">
+                        </div>
+                        <div class="pl-field pl-only-m2" style="display:none;">
+                            <label>संदर्भ आदेश क्रमांक</label>
+                            <input type="text" id="pl-ref-no" class="input" value="2026/32" oninput="plRender()">
+                        </div>
+                        <div class="pl-field pl-only-m2" style="display:none;">
+                            <label>संदर्भ आदेश दिनांक</label>
+                            <input type="text" id="pl-ref-date" class="input" value="02/05/2026" oninput="plRender()">
+                        </div>
+                        <div class="pl-field pl-only-m2" style="display:none;">
+                            <label>कार्य का नाम / विवरण</label>
+                            <input type="text" id="pl-ref-work" class="input" value="ग्रीष्मावकाश / चुनाव / BLO कार्य" oninput="plRender()">
+                        </div>
+                        <div class="pl-field pl-only-m2" style="display:none;">
+                            <label>शैक्षिक सत्र (Session)</label>
+                            <input type="text" id="pl-session" class="input" value="2026-27" oninput="plRender()">
+                        </div>
+
+                        <!-- मोड 3 व 4 विशेष (PL समर्पण / नकद भुगतान) -->
+                        <div class="pl-field pl-only-surr" style="display:none;">
+                            <label>वित्तीय वर्ष (Financial Year)</label>
+                            <select id="pl-fy" class="select" onchange="plRender()">
+                                <option value="2024-25">2024-25</option>
+                                <option value="2025-26">2025-26</option>
+                                <option value="2026-27" selected>2026-27</option>
+                                <option value="2027-28">2027-28</option>
+                            </select>
+                        </div>
+                        <div class="pl-field pl-only-surr" style="display:none;">
+                            <label>महंगाई भत्ता (DA %)</label>
+                            <input type="number" id="pl-da" class="input" value="60" min="0" max="150" oninput="plRecalcAllSurr(); plRender()">
+                        </div>
+                        <div class="pl-field full pl-only-surr" style="display:none;">
+                            <label>वित्त विभाग आदेश क्रमांक व दिनांक</label>
+                            <input type="text" id="pl-fd-order" class="input" value="प.1(12) एफडी/नियम/2005 जयपुर दिनांक 03.09.2008" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full pl-only-m4" style="display:none;">
+                            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+                                <input type="checkbox" id="pl-sb-note" checked onchange="plRender()"> “इस स्वीकृति का इंद्राज मूल सेवा पुस्तिका में कर दिया गया है” अंकित करें
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- कार्ड 2: कार्मिक एवं अवकाश विवरण -->
+            <div class="pl-card">
+                <div class="pl-card-hd green">
+                    <span id="pl-sec2-title">👤 2. आवेदक कार्मिक एवं अवकाश विवरण</span>
+                    <button type="button" id="pl-btn-add-emp" class="btn btn-sm btn-saffron" style="display:none;min-height:26px;padding:2px 9px;font-size:11.5px;" onclick="plAddEmpRow()">➕ कार्मिक जोड़ें</button>
+                </div>
+                <div class="pl-card-bd">
+                    <!-- मोड 1: सिंगल कार्मिक PL जमा आवेदन -->
+                    <div id="pl-m1-fields" class="pl-grid2">
+                        <div class="pl-field">
+                            <label>कार्मिक का नाम</label>
+                            <input type="text" id="pl-m1-name" class="input" value="FAKARUDEEN" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>Employee ID</label>
+                            <input type="text" id="pl-m1-empid" class="input" value="RJJO200825003532" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>पद (Designation)</label>
+                            <input type="text" id="pl-m1-desig" class="input" value="अध्यापक लेवल-2 (संस्कृत)" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>पदस्थापन विद्यालय / कार्यालय</label>
+                            <input type="text" id="pl-m1-school" class="input" value="रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full">
+                            <label>अवकाश का प्रकार</label>
+                            <select id="pl-m1-vactype" class="select" onchange="plRender()">
+                                <option value="ग्रीष्मावकाश">ग्रीष्मावकाश</option>
+                                <option value="शीतकालीन अवकाश">शीतकालीन अवकाश</option>
+                                <option value="मध्यावधि अवकाश">मध्यावधि अवकाश</option>
+                                <option value="राजकीय अवकाश / अन्य">राजकीय अवकाश / अन्य</option>
+                            </select>
+                        </div>
+                        <div class="pl-field">
+                            <label>अवकाश दिनांक से</label>
+                            <input type="text" id="pl-m1-from" class="input" value="17.05.2026" placeholder="DD.MM.YYYY" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>अवकाश दिनांक तक</label>
+                            <input type="text" id="pl-m1-to" class="input" value="31.05.2026" placeholder="DD.MM.YYYY" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full">
+                            <label>किस अधिकारी के आदेश के तहत कार्य किया गया (आदेश क्रमांक व दिनांक)</label>
+                            <input type="text" id="pl-m1-orderref" class="input" value="उपखण्ड अधिकारी, पीपाड़ शहर के आदेश क्र. 2026/32 दिनांक 02.05.2026" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>कुल कार्यदिवस (दिन)</label>
+                            <input type="number" id="pl-m1-workdays" class="input" value="15" min="1" max="60" oninput="plCalcM1Days()">
+                        </div>
+                        <div class="pl-field">
+                            <label>देय उपार्जित अवकाश (PL दिन — Auto 1/3)</label>
+                            <input type="number" id="pl-m1-pldays" class="input" value="5" min="0" max="15" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full">
+                            <label>क्या उक्त अवधि में दैनिक भत्ता (TA/DA) लिया गया है?</label>
+                            <input type="text" id="pl-m1-tada" class="input" value="नहीं, राजकोष से आहरित नहीं किया गया है।" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full">
+                            <label>अन्य कोई विवरण</label>
+                            <input type="text" id="pl-m1-remark" class="input" value="निरंक" oninput="plRender()">
+                        </div>
+                    </div>
+
+                    <!-- मोड 2: बहु-कार्मिक PL जमा आदेश सूची -->
+                    <div id="pl-m2-list" style="display:none;"></div>
+
+                    <!-- मोड 3: सिंगल कार्मिक PL समर्पण आवेदन -->
+                    <div id="pl-m3-fields" class="pl-grid2" style="display:none;">
+                        <div class="pl-field">
+                            <label>कार्मिक का नाम</label>
+                            <input type="text" id="pl-m3-name" class="input" value="FAKARUDEEN" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>Employee ID</label>
+                            <input type="text" id="pl-m3-empid" class="input" value="RJJO200825003532" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>पद (Designation)</label>
+                            <input type="text" id="pl-m3-desig" class="input" value="अध्यापक लेवल-2 (संस्कृत)" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>पदस्थापन विद्यालय / कार्यालय</label>
+                            <input type="text" id="pl-m3-school" class="input" value="रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना" oninput="plRender()">
+                        </div>
+                        <div class="pl-field">
+                            <label>वर्तमान मूल वेतन (Basic Pay) ₹</label>
+                            <input type="number" id="pl-m3-basic" class="input" value="56100" min="0" oninput="plCalcM3()">
+                        </div>
+                        <div class="pl-field">
+                            <label>समर्पित PL दिन (अधिकतम 15)</label>
+                            <input type="number" id="pl-m3-days" class="input" value="15" min="1" max="15" oninput="plCalcM3()">
+                        </div>
+                        <div class="pl-field">
+                            <label>वर्तमान में शेष PL (पूर्व में)</label>
+                            <input type="number" id="pl-m3-prevpl" class="input" value="165" min="0" oninput="plCalcM3()">
+                        </div>
+                        <div class="pl-field">
+                            <label>समर्पण के बाद शेष PL (Auto)</label>
+                            <input type="number" id="pl-m3-rempl" class="input" value="150" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                        </div>
+                        <div class="pl-field">
+                            <label>अनुमानित नकद भुगतान राशि ₹ (Auto)</label>
+                            <input type="text" id="pl-m3-amt" class="input" value="44880" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                        </div>
+                        <div class="pl-field">
+                            <label>पूर्व में PL समर्पण लिया गया?</label>
+                            <input type="text" id="pl-m3-prevfy" class="input" value="वित्तीय वर्ष 2025-26 (या लागू नहीं)" oninput="plRender()">
+                        </div>
+                    </div>
+
+                    <!-- मोड 4: बहु-कार्मिक PL नकद भुगतान स्वीकृति आदेश सूची -->
+                    <div id="pl-m4-list" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- कार्ड 3: हस्ताक्षर, प्रतिलिपि / संलग्नक एवं डाउनलोड -->
+            <div class="pl-card">
+                <div class="pl-card-hd slate">
+                    <span>✍️ 3. हस्ताक्षर, प्रतिलिपि एवं डाउनलोड</span>
+                </div>
+                <div class="pl-card-bd">
+                    <div class="pl-grid2">
+                        <div class="pl-field full pl-only-order" style="display:none;">
+                            <label>अधिकारी पदनाम (हस्ताक्षर के नीचे)</label>
+                            <input type="text" id="pl-sign-desig" class="input" value="कार्यालय अध्यक्ष / संस्था प्रधान" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full pl-only-order" style="display:none;">
+                            <label>हस्ताक्षर के नीचे कार्यालय का नाम</label>
+                            <input type="text" id="pl-sign-office" class="input" value="रा.उ.मा.वि. रावनियाना (जोधपुर)" oninput="plRender()">
+                        </div>
+                        <div class="pl-field full">
+                            <label id="pl-extra-lbl">संलग्नक (Enclosures — प्रति पंक्ति एक)</label>
+                            <textarea id="pl-extra-text" class="textarea" rows="3" oninput="plRender()"></textarea>
+                        </div>
+                        <div class="pl-field full">
+                            <label>हस्ताक्षर / मुहर इमेज अपलोड करें (वैकल्पिक)</label>
+                            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                <input type="file" id="pl-sign-file" class="input" accept="image/*" style="flex:1;" onchange="plUploadSign(event)">
+                                <button type="button" id="pl-sign-clear" class="btn btn-sm btn-danger" style="display:none;" onclick="plClearSign()">🗑️ हटाएं</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group" style="margin-top:14px;">
+                        <button type="button" class="btn btn-saffron" style="flex:1;" onclick="plDownloadPDF()">📄 A4 PDF डाउनलोड करें</button>
+                        <button type="button" class="btn btn-navy" style="background:#2563eb;" onclick="plDownloadWord()">📝 Word (.doc)</button>
+                        <button type="button" class="btn btn-success" onclick="plDownloadExcel()">📊 Excel (.xls)</button>
+                        <button type="button" class="btn btn-outline" onclick="plPrint()">🖨️ प्रिंट</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- दायाँ कॉलम: लाइव A4 प्रीव्यू -->
+        <div class="pl-preview-col">
+            <div class="pl-pv-bar no-print">
+                <span id="pl-pv-heading" style="font-size:13px;font-weight:800;">📄 प्रारूप 1: कार्मिक द्वारा PL सेवा पुस्तिका में दर्ज कराने का आवेदन पत्र</span>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-saffron" onclick="plDownloadPDF()">📄 PDF</button>
+                    <button type="button" class="btn btn-sm btn-navy" style="background:#2563eb;" onclick="plDownloadWord()">📝 Word</button>
+                    <button type="button" class="btn btn-sm btn-success" onclick="plDownloadExcel()">📊 Excel</button>
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="plPrint()">🖨️ प्रिंट</button>
+                </div>
+            </div>
+            <div class="pl-pv-stage">
+                <div id="pl-a4-sheet"></div>
+            </div>
+        </div>
     </div>
 </section>
 </main>
@@ -4542,7 +5197,593 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             verifyStudentMobileThen(st, 'डाउनलोड', function () {
                 var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>Report Card - ' + esc(st.name) + '</title>' +
                     '<style>body{font-family:sans-serif;padding:20px;color:#0f172a;}table{width:100%;border-collapse:collapse;margin-top:10px;}th,td{border:1px solid #334155;padding:7px;text-align:left;}th{background:#0f2b5b;color:#fff;}.report-card{border:2px solid #0f2b5b;padding:18px;border-radius:10px;}.rc-head{text-align:center;border-bottom:3px double #f97316;padding-bottom:10px;margin-bottom:12px;}.rc-stu-box{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#f1f5f9;padding:10px;border-radius:8px;margin:10px 0;}.rc-photo{width:70px;height:85px;object-fit:cover;border:1px solid #0f2b5b;flex-shrink:0;margin-left:auto;}.rc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;}.rc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px;}.rc-sum-item{background:#f8fafc;border:1px solid #cbd5e1;padding:8px;text-align:center;}.rc-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;}</style></head><body>' +
-                    buildReportCardHTML(st, examKey, true) + '</body></html>';
+                    buildReportCardHTML(st, examKey, true) + '
+<!-- ===== उपार्जित अवकाश (PL) 4-in-1 मेकर जावास्क्रिप्ट इंजन ===== -->
+<script>
+(function(){
+    var plMode = 1;
+    var plSignDataUrl = '';
+    var plM2Rows = [
+        { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 }
+    ];
+    var plM4Rows = [
+        { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', empId: 'RJJO200825003532', basic: 56100, days: 15, prevPl: 165 },
+        { name: 'श्री BHARMAL KHADAV', desig: 'वरिष्ठ अध्यापक', empId: 'RJJO199925001255', basic: 62200, days: 15, prevPl: 210 }
+    ];
+
+    var PL_DEFAULTS_EXTRA = {
+        1: '1. कार्य आदेश की प्रति।\n2. कार्यमुक्ति / उपस्थिति प्रमाण पत्र की प्रति।\n3. उपार्जित अवकाश देय आदेश की प्रति।',
+        2: '1. संबंधित कार्मिक।\n2. संस्थापन शाखा / सेवा पुस्तिका प्रभारी।\n3. कार्यालय प्रति।',
+        3: '1. सेवा पुस्तिका के अवकाश लेखा पृष्ठ की छायाप्रति (यदि वांछित हो)।\n2. नवीनतम वेतन पर्ची (Pay Slip) की प्रति।',
+        4: '1. संबंधित बिल लिपिक / लेखा शाखा (IFMS 3.0) आवश्यक कार्यवाही हेतु।\n2. संबंधित कार्मिक एवं सेवा पुस्तिका प्रभारी।\n3. कार्यालय प्रति।'
+    };
+
+    function g(id){ return document.getElementById(id); }
+    function v(id){ var el = g(id); return el ? el.value.trim() : ''; }
+    function escH(s){
+        return String(s == null ? '' : s)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+            .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fmtInr(n){ return '₹ ' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+    function todayDDMMYYYY(){
+        var d = new Date();
+        return String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear();
+    }
+    function calcSurrCash(basic, daPct, days){
+        var b = Number(basic) || 0;
+        var da = Number(daPct) || 0;
+        var d = Math.min(15, Math.max(0, Number(days) || 0));
+        var daAmt = Math.round(b * da / 100);
+        return Math.round(((b + daAmt) / 30) * d);
+    }
+
+    function renderM2Inputs(){
+        var box = g('pl-m2-list');
+        if(!box) return;
+        box.innerHTML = plM2Rows.map(function(r, i){
+            return '<div class="pl-emp-box">' +
+                '<div class="pl-emp-box-hd"><span>👤 कार्मिक #' + (i+1) + '</span>' +
+                (plM2Rows.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" style="min-height:24px;padding:1px 8px;font-size:11px;" onclick="plDelEmpRow(2,' + i + ')">× हटाएं</button>' : '') +
+                '</div>' +
+                '<div class="pl-grid2">' +
+                    '<div class="pl-field"><label>कार्मिक का नाम</label><input class="input" value="' + escH(r.name) + '" oninput="plUpdM2(' + i + ',\'name\',this.value)"></div>' +
+                    '<div class="pl-field"><label>पद</label><input class="input" value="' + escH(r.desig) + '" oninput="plUpdM2(' + i + ',\'desig\',this.value)"></div>' +
+                    '<div class="pl-field full"><label>कार्य अवधि (दिनांक से - तक)</label><input class="input" value="' + escH(r.period) + '" oninput="plUpdM2(' + i + ',\'period\',this.value)"></div>' +
+                    '<div class="pl-field"><label>कुल कार्यदिवस</label><input type="number" class="input" min="1" max="60" value="' + escH(r.workDays) + '" oninput="plUpdM2(' + i + ',\'workDays\',this.value)"></div>' +
+                    '<div class="pl-field"><label>देय PL (दिन — Auto 1/3)</label><input type="number" class="input" min="0" max="15" value="' + escH(r.plDays) + '" oninput="plUpdM2(' + i + ',\'plDays\',this.value)"></div>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function renderM4Inputs(){
+        var box = g('pl-m4-list');
+        if(!box) return;
+        var da = Number(v('pl-da')) || 0;
+        box.innerHTML = plM4Rows.map(function(r, i){
+            var cash = calcSurrCash(r.basic, da, r.days);
+            var rem = Math.max(0, (Number(r.prevPl) || 0) - (Number(r.days) || 0));
+            return '<div class="pl-emp-box">' +
+                '<div class="pl-emp-box-hd"><span>👤 कार्मिक #' + (i+1) + ' • ' + fmtInr(cash) + '</span>' +
+                (plM4Rows.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" style="min-height:24px;padding:1px 8px;font-size:11px;" onclick="plDelEmpRow(4,' + i + ')">× हटाएं</button>' : '') +
+                '</div>' +
+                '<div class="pl-grid2">' +
+                    '<div class="pl-field"><label>कार्मिक का नाम</label><input class="input" value="' + escH(r.name) + '" oninput="plUpdM4(' + i + ',\'name\',this.value)"></div>' +
+                    '<div class="pl-field"><label>पद</label><input class="input" value="' + escH(r.desig) + '" oninput="plUpdM4(' + i + ',\'desig\',this.value)"></div>' +
+                    '<div class="pl-field"><label>Employee ID</label><input class="input" value="' + escH(r.empId) + '" oninput="plUpdM4(' + i + ',\'empId\',this.value)"></div>' +
+                    '<div class="pl-field"><label>मूल वेतन (Basic Pay) ₹</label><input type="number" class="input" value="' + escH(r.basic) + '" oninput="plUpdM4(' + i + ',\'basic\',this.value)"></div>' +
+                    '<div class="pl-field"><label>समर्पित PL दिन (Max 15)</label><input type="number" class="input" min="1" max="15" value="' + escH(r.days) + '" oninput="plUpdM4(' + i + ',\'days\',this.value)"></div>' +
+                    '<div class="pl-field"><label>पूर्व शेष PL (शेष: ' + rem + ')</label><input type="number" class="input" min="0" value="' + escH(r.prevPl) + '" oninput="plUpdM4(' + i + ',\'prevPl\',this.value)"></div>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    window.plUpdM2 = function(idx, key, val){
+        if(!plM2Rows[idx]) return;
+        if(key === 'workDays'){
+            plM2Rows[idx].workDays = Number(val) || 0;
+            plM2Rows[idx].plDays = Math.min(15, Math.floor(plM2Rows[idx].workDays / 3));
+            renderM2Inputs();
+        } else if(key === 'plDays'){
+            plM2Rows[idx].plDays = Number(val) || 0;
+        } else {
+            plM2Rows[idx][key] = val;
+        }
+        plRender();
+    };
+
+    window.plUpdM4 = function(idx, key, val){
+        if(!plM4Rows[idx]) return;
+        if(key === 'basic' || key === 'days' || key === 'prevPl'){
+            plM4Rows[idx][key] = Number(val) || 0;
+            if(key === 'days' && plM4Rows[idx].days > 15) plM4Rows[idx].days = 15;
+            var hd = g('pl-m4-list') && g('pl-m4-list').querySelectorAll('.pl-emp-box-hd span')[idx];
+            if(hd){
+                var cash = calcSurrCash(plM4Rows[idx].basic, Number(v('pl-da')) || 0, plM4Rows[idx].days);
+                hd.textContent = '👤 कार्मिक #' + (idx+1) + ' • ' + fmtInr(cash);
+            }
+        } else {
+            plM4Rows[idx][key] = val;
+        }
+        plRender();
+    };
+
+    window.plAddEmpRow = function(){
+        if(plMode === 2){
+            plM2Rows.push({ name: 'श्री ', desig: 'अध्यापक', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 });
+            renderM2Inputs();
+        } else if(plMode === 4){
+            plM4Rows.push({ name: 'श्री ', desig: 'अध्यापक', empId: 'RJJO', basic: 44300, days: 15, prevPl: 120 });
+            renderM4Inputs();
+        }
+        plRender();
+    };
+
+    window.plDelEmpRow = function(mode, idx){
+        if(mode === 2 && plM2Rows.length > 1){
+            plM2Rows.splice(idx, 1);
+            renderM2Inputs();
+        } else if(mode === 4 && plM4Rows.length > 1){
+            plM4Rows.splice(idx, 1);
+            renderM4Inputs();
+        }
+        plRender();
+    };
+
+    window.plCalcM1Days = function(){
+        var wd = Number(v('pl-m1-workdays')) || 0;
+        if(g('pl-m1-pldays')) g('pl-m1-pldays').value = Math.min(15, Math.floor(wd / 3));
+        plRender();
+    };
+
+    window.plCalcM3 = function(){
+        var basic = Number(v('pl-m3-basic')) || 0;
+        var da = Number(v('pl-da')) || 0;
+        var days = Math.min(15, Math.max(0, Number(v('pl-m3-days')) || 0));
+        var prev = Number(v('pl-m3-prevpl')) || 0;
+        var rem = Math.max(0, prev - days);
+        var cash = calcSurrCash(basic, da, days);
+        if(g('pl-m3-rempl')) g('pl-m3-rempl').value = rem;
+        if(g('pl-m3-amt')) g('pl-m3-amt').value = cash;
+        plRender();
+    };
+
+    window.plRecalcAllSurr = function(){
+        plCalcM3();
+        if(plMode === 4) renderM4Inputs();
+    };
+
+    window.plUploadSign = function(ev){
+        var f = ev.target && ev.target.files && ev.target.files[0];
+        if(!f) return;
+        var r = new FileReader();
+        r.onload = function(e){
+            plSignDataUrl = e.target.result;
+            if(g('pl-sign-clear')) g('pl-sign-clear').style.display = 'inline-flex';
+            plRender();
+        };
+        r.readAsDataURL(f);
+    };
+
+    window.plClearSign = function(){
+        plSignDataUrl = '';
+        if(g('pl-sign-file')) g('pl-sign-file').value = '';
+        if(g('pl-sign-clear')) g('pl-sign-clear').style.display = 'none';
+        plRender();
+    };
+
+    window.plSetMode = function(m){
+        plMode = Number(m) || 1;
+        document.querySelectorAll('#pl-mode-grid .pl-mode-card').forEach(function(btn){
+            btn.classList.toggle('active', Number(btn.getAttribute('data-plmode')) === plMode);
+        });
+        var isApp = (plMode === 1 || plMode === 3);
+        var isOrd = (plMode === 2 || plMode === 4);
+        var isSurr = (plMode === 3 || plMode === 4);
+
+        document.querySelectorAll('#pl-maker .pl-only-app').forEach(function(el){ el.style.display = isApp ? '' : 'none'; });
+        document.querySelectorAll('#pl-maker .pl-only-order').forEach(function(el){ el.style.display = isOrd ? '' : 'none'; });
+        document.querySelectorAll('#pl-maker .pl-only-m2').forEach(function(el){ el.style.display = (plMode === 2) ? '' : 'none'; });
+        document.querySelectorAll('#pl-maker .pl-only-surr').forEach(function(el){ el.style.display = isSurr ? '' : 'none'; });
+        document.querySelectorAll('#pl-maker .pl-only-m4').forEach(function(el){ el.style.display = (plMode === 4) ? '' : 'none'; });
+
+        if(g('pl-m1-fields')) g('pl-m1-fields').style.display = (plMode === 1) ? 'grid' : 'none';
+        if(g('pl-m2-list')) g('pl-m2-list').style.display = (plMode === 2) ? 'block' : 'none';
+        if(g('pl-m3-fields')) g('pl-m3-fields').style.display = (plMode === 3) ? 'grid' : 'none';
+        if(g('pl-m4-list')) g('pl-m4-list').style.display = (plMode === 4) ? 'block' : 'none';
+        if(g('pl-btn-add-emp')) g('pl-btn-add-emp').style.display = isOrd ? 'inline-flex' : 'none';
+
+        var sec2Titles = {
+            1: '👤 2. आवेदक कार्मिक एवं अवकाश विवरण',
+            2: '👥 2. कार्मिक सूची (एक या अधिक कार्मिक जोड़ें)',
+            3: '👤 2. आवेदक कार्मिक एवं समर्पण गणना (Auto Calc)',
+            4: '👥 2. कार्मिक सूची — PL नकद भुगतान (Auto Calc)'
+        };
+        if(g('pl-sec2-title')) g('pl-sec2-title').textContent = sec2Titles[plMode];
+
+        var pvHeadings = {
+            1: '📄 प्रारूप 1: कार्मिक द्वारा PL सेवा पुस्तिका में दर्ज (Add) करने का आवेदन पत्र',
+            2: '📄 प्रारूप 2: संस्था प्रधान द्वारा कार्मिक की PL सेवा पुस्तिका में इंद्राज करने का आदेश',
+            3: '📄 प्रारूप 3: कार्मिक द्वारा संस्था प्रधान को PL नकद भुगतान (Surrender) हेतु आवेदन पत्र',
+            4: '📄 प्रारूप 4: संस्था प्रधान द्वारा कार्मिक के PL नकद भुगतान (Surrender) स्वीकृति आदेश'
+        };
+        if(g('pl-pv-heading')) g('pl-pv-heading').textContent = pvHeadings[plMode];
+
+        if(g('pl-extra-lbl')) g('pl-extra-lbl').textContent = isApp ? 'संलग्नक (Enclosures — प्रति पंक्ति एक)' : 'प्रतिलिपि सूचनार्थ एवं आवश्यक कार्यवाही हेतु';
+        if(g('pl-extra-text')) g('pl-extra-text').value = PL_DEFAULTS_EXTRA[plMode];
+
+        if(plMode === 2) renderM2Inputs();
+        if(plMode === 3) plCalcM3();
+        if(plMode === 4) renderM4Inputs();
+        plRender();
+    };
+
+    function linesToHtml(txt){
+        return String(txt || '').split(/\r?\n/).filter(function(x){ return x.trim(); }).map(function(x){ return '<div>' + escH(x) + '</div>'; }).join('');
+    }
+
+    window.plRender = function(){
+        var sheet = g('pl-a4-sheet');
+        if(!sheet) return;
+        var udise = v('pl-udise') || '08151408901';
+        var nic = v('pl-nic') || '467416';
+        var gov = v('pl-gov-title') || 'राजस्थान सरकार';
+        var dt = v('pl-date') || todayDDMMYYYY();
+        var place = v('pl-place') || 'रावनियाना';
+        var extraHtml = linesToHtml(v('pl-extra-text'));
+        var signImgHtml = plSignDataUrl ? '<img src="' + plSignDataUrl + '" class="a4-sign-img" alt="Signature">' : '<div style="height:40px;"></div>';
+
+        var topHeader = '<div class="a4-top-meta">' +
+            '<span>UDISE Code: ' + escH(udise) + '</span>' +
+            '<span style="font-size:13.5px;font-weight:800;">' + escH(gov) + '</span>' +
+            '<span>NIC-SD ID: ' + escH(nic) + '</span>' +
+        '</div>';
+
+        var docHtml = '';
+
+        if(plMode === 1){
+            var name = v('pl-m1-name'), empId = v('pl-m1-empid'), desig = v('pl-m1-desig'), sch = v('pl-m1-school');
+            var vacType = v('pl-m1-vactype'), dFrom = v('pl-m1-from'), dTo = v('pl-m1-to');
+            var ordRef = v('pl-m1-orderref'), wd = Number(v('pl-m1-workdays')) || 0, plD = Number(v('pl-m1-pldays')) || 0;
+            var tada = v('pl-m1-tada'), rem = v('pl-m1-remark');
+
+            if(g('pl-kpi-mode')) g('pl-kpi-mode').textContent = '1. PL जमा आवेदन';
+            if(g('pl-kpi-date')) g('pl-kpi-date').textContent = 'दिनांक: ' + dt;
+            if(g('pl-kpi-emp')) g('pl-kpi-emp').textContent = name || '—';
+            if(g('pl-kpi-lbl3')) g('pl-kpi-lbl3').textContent = 'कुल कार्यदिवस';
+            if(g('pl-kpi-val3')) g('pl-kpi-val3').textContent = wd + ' दिन';
+            if(g('pl-kpi-sub3')) g('pl-kpi-sub3').textContent = vacType;
+            if(g('pl-kpi-lbl4')) g('pl-kpi-lbl4').textContent = 'देय उपार्जित अवकाश (PL)';
+            if(g('pl-kpi-val4')) g('pl-kpi-val4').textContent = plD + ' दिन';
+            if(g('pl-kpi-sub4')) g('pl-kpi-sub4').textContent = 'RSR नियम 92(B) अनुसार';
+
+            docHtml = topHeader +
+                '<div class="a4-doc-title">अवकाश अवधि में कार्य करने के बदले देय उपार्जित अवकाश सेवा पुस्तिका में दर्ज करने का आवेदन</div>' +
+                '<div style="margin-bottom:8px;"><strong>सेवा में,</strong><br>' +
+                    '<div style="padding-left:28px;">' + escH(v('pl-to-officer')) + '<br>' + escH(v('pl-app-office')) + '</div>' +
+                '</div>' +
+                '<div style="margin:8px 0;"><strong>विषय:</strong> अवकाश अवधि में किए गए कार्य के बदले देय उपार्जित अवकाश (PL) सेवा पुस्तिका में दर्ज कराने बाबत।</div>' +
+                '<div style="margin:8px 0;"><strong>महोदय,</strong><br>' +
+                    '<span style="display:inline-block;text-indent:28px;">उपरोक्त विषयान्तर्गत सविनय निवेदन है कि राजस्थान सेवा नियम (R.S.R.) के नियम 92(B) के अनुसार अवकाश अवधि में किए गए कार्य के बदले देय उपार्जित अवकाश (PL) मेरी सेवा पुस्तिका में दर्ज (Add) करने की कृपा करें। जिसका विवरण निम्नानुसार है —</span>' +
+                '</div>' +
+                '<table class="a4-tbl">' +
+                    '<thead><tr><th style="width:46px;">क्र.सं.</th><th style="width:44%;">विवरण</th><th>प्रविष्टि / जानकारी</th></tr></thead>' +
+                    '<tbody>' +
+                        '<tr><td class="c">(1)</td><td>कार्मिक का नाम एवं एम्पलाई आईडी (Employee ID)</td><td><strong>' + escH(name) + '</strong><br>Employee ID: ' + escH(empId) + '</td></tr>' +
+                        '<tr><td class="c">(2)</td><td>पद (Designation)</td><td>' + escH(desig) + '</td></tr>' +
+                        '<tr><td class="c">(3)</td><td>पद स्थापन स्थान</td><td>' + escH(sch) + '</td></tr>' +
+                        '<tr><td class="c">(4)</td><td>अवकाश का प्रकार</td><td>' + escH(vacType) + '</td></tr>' +
+                        '<tr><td class="c">(5)</td><td>अवकाश अवधि</td><td>दिनांक <strong>' + escH(dFrom) + '</strong> से दिनांक <strong>' + escH(dTo) + '</strong> तक</td></tr>' +
+                        '<tr><td class="c">(6)</td><td>किस अधिकारी के आदेश के तहत कार्य किया गया (आदेश क्रमांक व दिनांक)</td><td>' + escH(ordRef) + '</td></tr>' +
+                        '<tr><td class="c">(7)</td><td>अवकाश अवधि में कार्य करने के बदले उपार्जित अवकाश देय होने का आदेश (प्रति संलग्न)</td><td>हाँ, प्रति संलग्न है।</td></tr>' +
+                        '<tr><td class="c">(8)</td><td>आपने कितने दिन कार्य किया</td><td>दिनांक ' + escH(dFrom) + ' से दिनांक ' + escH(dTo) + ' तक<br>कुल कार्य दिवस: <strong>' + wd + ' दिन</strong></td></tr>' +
+                        '<tr><td class="c">(9)</td><td>नियम 92(B) के अनुसार कितने दिन का उपार्जित अवकाश देय है</td><td>कुल <strong>' + plD + ' दिन</strong></td></tr>' +
+                        '<tr><td class="c">(10)</td><td>क्या उक्त अवधि में दैनिक भत्ता (TA/DA) प्राप्त किया गया है अथवा राजकोष से आहरित किया गया है</td><td>' + escH(tada) + '</td></tr>' +
+                        '<tr><td class="c">(11)</td><td>अन्य कोई विवरण</td><td>' + escH(rem) + '</td></tr>' +
+                    '</tbody>' +
+                '</table>' +
+                '<div class="a4-sign-block">' +
+                    '<div>' +
+                        '<div><strong>दिनांक:</strong> ' + escH(dt) + '</div>' +
+                        '<div><strong>स्थान:</strong> ' + escH(place) + '</div>' +
+                        (extraHtml ? '<div style="margin-top:8px;"><strong>संलग्नक:</strong>' + extraHtml + '</div>' : '') +
+                    '</div>' +
+                    '<div class="a4-sign-right">' +
+                        signImgHtml +
+                        '<div><strong>भवदीय / हस्ताक्षर</strong></div>' +
+                        '<div>कार्मिक का नाम: ' + escH(name) + '</div>' +
+                        '<div>पद: ' + escH(desig) + '</div>' +
+                        '<div>कार्यालय: ' + escH(sch) + '</div>' +
+                    '</div>' +
+                '</div>';
+
+        } else if(plMode === 2){
+            var ordOff = v('pl-order-office'), ordNo = v('pl-order-no');
+            var refOff = v('pl-ref-officer'), refNo = v('pl-ref-no'), refDt = v('pl-ref-date'), refWork = v('pl-ref-work'), sess = v('pl-session');
+            var totWd = 0, totPl = 0;
+            var rowsHtml = plM2Rows.map(function(r, i){
+                totWd += (Number(r.workDays) || 0);
+                totPl += (Number(r.plDays) || 0);
+                return '<tr>' +
+                    '<td class="c">' + (i+1) + '.</td>' +
+                    '<td><strong>' + escH(r.name) + '</strong></td>' +
+                    '<td>' + escH(r.desig) + '</td>' +
+                    '<td class="c">' + escH(r.period) + '</td>' +
+                    '<td class="c"><strong>' + (Number(r.workDays)||0) + '</strong></td>' +
+                    '<td class="c"><strong>' + (Number(r.plDays)||0) + '</strong></td>' +
+                '</tr>';
+            }).join('');
+
+            if(g('pl-kpi-mode')) g('pl-kpi-mode').textContent = '2. PL जमा आदेश';
+            if(g('pl-kpi-date')) g('pl-kpi-date').textContent = 'दिनांक: ' + dt;
+            if(g('pl-kpi-emp')) g('pl-kpi-emp').textContent = plM2Rows.length + ' कार्मिक';
+            if(g('pl-kpi-lbl3')) g('pl-kpi-lbl3').textContent = 'कुल कार्यदिवस';
+            if(g('pl-kpi-val3')) g('pl-kpi-val3').textContent = totWd + ' दिन';
+            if(g('pl-kpi-sub3')) g('pl-kpi-sub3').textContent = 'सत्र ' + sess;
+            if(g('pl-kpi-lbl4')) g('pl-kpi-lbl4').textContent = 'कुल देय PL';
+            if(g('pl-kpi-val4')) g('pl-kpi-val4').textContent = totPl + ' दिन';
+            if(g('pl-kpi-sub4')) g('pl-kpi-sub4').textContent = 'A4 Print Ready';
+
+            docHtml = topHeader +
+                '<div class="a4-office-head">' + escH(ordOff) + '</div>' +
+                '<div class="a4-kramank-row"><span>क्रमांक: ' + escH(ordNo) + '</span><span>दिनांक: ' + escH(dt) + '</span></div>' +
+                '<div class="a4-doc-title">कार्यालय आदेश</div>' +
+                '<p style="text-align:justify;text-indent:32px;margin:10px 0;">राजस्थान सेवा नियम (R.S.R.) के नियम 92(B) के प्रावधानों के अंतर्गत, <strong>' + escH(refOff) + '</strong> के आदेश क्रमांक <strong>' + escH(refNo) + '</strong> दिनांक <strong>' + escH(refDt) + '</strong> की अनुपालना में अवकाश प्राप्त पद हेतु <strong>' + escH(refWork) + '</strong> के क्रम में सत्र <strong>' + escH(sess) + '</strong> के दौरान निम्नलिखित कार्मिक/कार्मिकों द्वारा ग्रीष्मावकाश / अवकाश अवधि में किए गए कार्य के बदले निम्नानुसार देय उपार्जित अवकाश (Earned Leave / PL) उनके सेवा अभिलेख (Service Book) में जमा करने की प्रशासनिक स्वीकृति एतद् द्वारा प्रदान की जाती है —</p>' +
+                '<table class="a4-tbl">' +
+                    '<thead><tr><th style="width:46px;">क्र.सं.</th><th>नाम कार्मिक</th><th>पद</th><th>कार्य अवधि</th><th style="width:85px;">कुल कार्यदिवस</th><th style="width:95px;">देय उपार्जित अवकाश (PL)</th></tr></thead>' +
+                    '<tbody>' + rowsHtml + '</tbody>' +
+                '</table>' +
+                '<div class="a4-sign-block">' +
+                    '<div></div>' +
+                    '<div class="a4-sign-right">' +
+                        signImgHtml +
+                        '<div><strong>' + escH(v('pl-sign-desig')) + '</strong></div>' +
+                        '<div>' + escH(v('pl-sign-office')) + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="a4-copy-box">' +
+                    '<div class="a4-kramank-row" style="margin:0 0 6px;"><span>क्रमांक: ' + escH(ordNo) + '</span><span>दिनांक: ' + escH(dt) + '</span></div>' +
+                    '<div><strong>प्रतिलिपि सूचनार्थ एवं आवश्यक कार्यवाही हेतु:</strong></div>' +
+                    '<div style="padding-left:14px;margin-top:4px;">' + extraHtml + '</div>' +
+                    '<div style="text-align:right;margin-top:18px;font-weight:700;">' + escH(v('pl-sign-desig')) + '<br>' + escH(v('pl-sign-office')) + '</div>' +
+                '</div>';
+
+        } else if(plMode === 3){
+            var name3 = v('pl-m3-name'), empId3 = v('pl-m3-empid'), desig3 = v('pl-m3-desig'), sch3 = v('pl-m3-school');
+            var fy3 = v('pl-fy'), da3 = Number(v('pl-da')) || 0, fdOrd3 = v('pl-fd-order');
+            var basic3 = Number(v('pl-m3-basic')) || 0, days3 = Math.min(15, Number(v('pl-m3-days')) || 0);
+            var prevPl3 = Number(v('pl-m3-prevpl')) || 0, remPl3 = Math.max(0, prevPl3 - days3);
+            var cash3 = calcSurrCash(basic3, da3, days3);
+            var prevFy3 = v('pl-m3-prevfy');
+
+            if(g('pl-kpi-mode')) g('pl-kpi-mode').textContent = '3. PL नकद आवेदन';
+            if(g('pl-kpi-date')) g('pl-kpi-date').textContent = 'दिनांक: ' + dt;
+            if(g('pl-kpi-emp')) g('pl-kpi-emp').textContent = name3 || '—';
+            if(g('pl-kpi-lbl3')) g('pl-kpi-lbl3').textContent = 'समर्पित PL दिन';
+            if(g('pl-kpi-val3')) g('pl-kpi-val3').textContent = days3 + ' दिन';
+            if(g('pl-kpi-sub3')) g('pl-kpi-sub3').textContent = 'शेष PL: ' + remPl3 + ' दिन';
+            if(g('pl-kpi-lbl4')) g('pl-kpi-lbl4').textContent = 'अनुमानित नकद राशि';
+            if(g('pl-kpi-val4')) g('pl-kpi-val4').textContent = fmtInr(cash3);
+            if(g('pl-kpi-sub4')) g('pl-kpi-sub4').textContent = 'Basic + ' + da3 + '% DA पर';
+
+            docHtml = topHeader +
+                '<div class="a4-doc-title">उपार्जित अवकाश (PL) समर्पण के बदले नकद भुगतान (वित्तीय वर्ष ' + escH(fy3) + ') हेतु आवेदन पत्र</div>' +
+                '<div style="margin-bottom:8px;"><strong>सेवा में,</strong><br>' +
+                    '<div style="padding-left:28px;">' + escH(v('pl-to-officer')) + '<br>' + escH(v('pl-app-office')) + '</div>' +
+                '</div>' +
+                '<div style="margin:8px 0;"><strong>विषय:</strong> वित्तीय वर्ष <strong>' + escH(fy3) + '</strong> में <strong>' + days3 + ' दिन</strong> उपार्जित अवकाश (PL) समर्पण के बदले नकद भुगतान की स्वीकृति प्रदान करने बाबत।</div>' +
+                '<div style="margin:8px 0;"><strong>महोदय,</strong><br>' +
+                    '<span style="display:inline-block;text-indent:28px;">उपर्युक्त विषयान्तर्गत वित्त विभाग, राजस्थान सरकार के आदेश क्रमांक <strong>' + escH(fdOrd3) + '</strong> के अनुसरण में निवेदन है कि मुझे वित्तीय वर्ष <strong>' + escH(fy3) + '</strong> हेतु <strong>' + days3 + ' दिवस</strong> के उपार्जित अवकाश (PL) के समर्पण के बदले नकद भुगतान की स्वीकृति प्रदान करने की कृपा करें। मैं प्रमाणित करता/करती हूँ कि मैंने इस वित्तीय वर्ष में पूर्व में उपार्जित अवकाश का नकद भुगतान नहीं लिया है।</span>' +
+                '</div>' +
+                '<table class="a4-tbl">' +
+                    '<thead><tr><th style="width:46px;">क्र.सं.</th><th style="width:48%;">विवरण</th><th>प्रविष्टि / जानकारी</th></tr></thead>' +
+                    '<tbody>' +
+                        '<tr><td class="c">(1)</td><td>कार्मिक का नाम एवं एम्पलाई आईडी (Employee ID)</td><td><strong>' + escH(name3) + '</strong><br>Employee ID: ' + escH(empId3) + '</td></tr>' +
+                        '<tr><td class="c">(2)</td><td>पद (Designation)</td><td>' + escH(desig3) + '</td></tr>' +
+                        '<tr><td class="c">(3)</td><td>पद स्थापन विद्यालय / कार्यालय का नाम</td><td>' + escH(sch3) + '</td></tr>' +
+                        '<tr><td class="c">(4)</td><td>वित्तीय वर्ष (Financial Year)</td><td><strong>' + escH(fy3) + '</strong></td></tr>' +
+                        '<tr><td class="c">(5)</td><td>समर्पित किए जाने वाले उपार्जित अवकाश के दिन (अधिकतम 15 दिन)</td><td><strong>' + days3 + ' दिन</strong></td></tr>' +
+                        '<tr><td class="c">(6)</td><td>वर्तमान मूल वेतन (Basic Pay) व पे-मैट्रिक्स</td><td><strong>' + fmtInr(basic3) + '</strong></td></tr>' +
+                        '<tr><td class="c">(7)</td><td>वर्तमान महंगाई भत्ता (DA %) एवं अनुमानित नकद भुगतान राशि</td><td>DA: <strong>' + da3 + '%</strong> | अनुमानित राशि: <strong>' + fmtInr(cash3) + '</strong></td></tr>' +
+                        '<tr><td class="c">(8)</td><td>अवकाश लेखे में वर्तमान PL एवं समर्पण पश्चात शेष PL</td><td>वर्तमान PL: <strong>' + prevPl3 + '</strong> | समर्पण पश्चात शेष: <strong>' + remPl3 + '</strong></td></tr>' +
+                        '<tr><td class="c">(9)</td><td>पूर्व में PL समर्पण नकद भुगतान लिया गया है?</td><td>' + escH(prevFy3) + '</td></tr>' +
+                    '</tbody>' +
+                '</table>' +
+                '<div class="a4-sign-block">' +
+                    '<div>' +
+                        '<div><strong>दिनांक:</strong> ' + escH(dt) + '</div>' +
+                        '<div><strong>स्थान:</strong> ' + escH(place) + '</div>' +
+                        (extraHtml ? '<div style="margin-top:8px;"><strong>संलग्नक:</strong>' + extraHtml + '</div>' : '') +
+                    '</div>' +
+                    '<div class="a4-sign-right">' +
+                        signImgHtml +
+                        '<div><strong>भवदीय / हस्ताक्षर</strong></div>' +
+                        '<div>कार्मिक का नाम: ' + escH(name3) + '</div>' +
+                        '<div>पद: ' + escH(desig3) + '</div>' +
+                        '<div>कार्यालय: ' + escH(sch3) + '</div>' +
+                    '</div>' +
+                '</div>';
+
+        } else {
+            var ordOff4 = v('pl-order-office'), ordNo4 = v('pl-order-no');
+            var fy4 = v('pl-fy'), da4 = Number(v('pl-da')) || 0, fdOrd4 = v('pl-fd-order');
+            var sbCheck = g('pl-sb-note') && g('pl-sb-note').checked;
+            var totDays4 = 0, totCash4 = 0;
+
+            var rowsHtml4 = plM4Rows.map(function(r, i){
+                var d = Math.min(15, Number(r.days) || 0);
+                var b = Number(r.basic) || 0;
+                var prev = Number(r.prevPl) || 0;
+                var rem = Math.max(0, prev - d);
+                var cash = calcSurrCash(b, da4, d);
+                totDays4 += d;
+                totCash4 += cash;
+                return '<tr>' +
+                    '<td class="c">' + (i+1) + '.</td>' +
+                    '<td><strong>' + escH(r.name) + '</strong><br><span style="font-size:11px;">' + escH(r.desig) + '</span></td>' +
+                    '<td class="c" style="font-size:11.5px;">' + escH(r.empId) + '</td>' +
+                    '<td class="r">' + Math.round(b).toLocaleString('en-IN') + '</td>' +
+                    '<td class="c">' + da4 + '%</td>' +
+                    '<td class="c"><strong>' + d + '</strong></td>' +
+                    '<td class="r"><strong>' + Math.round(cash).toLocaleString('en-IN') + '</strong></td>' +
+                    '<td class="c">' + prev + ' → <strong>' + rem + '</strong></td>' +
+                '</tr>';
+            }).join('');
+
+            if(g('pl-kpi-mode')) g('pl-kpi-mode').textContent = '4. PL नकद भुगतान';
+            if(g('pl-kpi-date')) g('pl-kpi-date').textContent = 'दिनांक: ' + dt;
+            if(g('pl-kpi-emp')) g('pl-kpi-emp').textContent = plM4Rows.length + ' कार्मिक';
+            if(g('pl-kpi-lbl3')) g('pl-kpi-lbl3').textContent = 'कुल समर्पित दिन';
+            if(g('pl-kpi-val3')) g('pl-kpi-val3').textContent = totDays4 + ' दिन';
+            if(g('pl-kpi-sub3')) g('pl-kpi-sub3').textContent = 'FY ' + fy4 + ' • DA ' + da4 + '%';
+            if(g('pl-kpi-lbl4')) g('pl-kpi-lbl4').textContent = 'कुल अनुमानित राशि';
+            if(g('pl-kpi-val4')) g('pl-kpi-val4').textContent = fmtInr(totCash4);
+            if(g('pl-kpi-sub4')) g('pl-kpi-sub4').textContent = 'A4 Print Ready';
+
+            docHtml = topHeader +
+                '<div class="a4-office-head">' + escH(ordOff4) + '</div>' +
+                '<div class="a4-kramank-row"><span>क्रमांक: ' + escH(ordNo4) + '</span><span>दिनांक: ' + escH(dt) + '</span></div>' +
+                '<div class="a4-doc-title">कार्यालय आदेश</div>' +
+                '<p style="text-align:justify;text-indent:32px;margin:10px 0;">वित्त विभाग, राजस्थान सरकार के आदेश क्रमांक <strong>' + escH(fdOrd4) + '</strong> के अनुसार राजकीय कार्यालयों में अधीन कार्यरत निम्नलिखित अधिकारी/कार्मिकों को उनके नाम के सम्मुख अंकित किए गए विवरण अनुसार वित्तीय वर्ष <strong>' + escH(fy4) + '</strong> हेतु उपार्जित अवकाश (PL) समर्पण (Surrender) के नकद भुगतान की स्वीकृति एतद् द्वारा प्रदान की जाती है।</p>' +
+                '<table class="a4-tbl">' +
+                    '<thead><tr><th style="width:36px;">क्र.सं.</th><th>नाम कार्मिक व पद</th><th>Employee ID</th><th>मूल वेतन (₹)</th><th>DA%</th><th>PL दिन</th><th>अनुमानित राशि (₹)</th><th>शेष PL</th></tr></thead>' +
+                    '<tbody>' + rowsHtml4 +
+                        '<tr style="background:#f1f5f9;font-weight:800;"><td colspan="5" class="r">कुल योग (Total)</td><td class="c">' + totDays4 + '</td><td class="r">' + fmtInr(totCash4) + '</td><td class="c">—</td></tr>' +
+                    '</tbody>' +
+                '</table>' +
+                (sbCheck ? '<p style="margin:8px 0;font-weight:700;">नोट: इस स्वीकृति का इंद्राज संबंधित अधिकारी/कार्मिकों की मूल सेवा पुस्तिका (Service Book) में कर दिया गया है।</p>' : '') +
+                '<div class="a4-sign-block">' +
+                    '<div></div>' +
+                    '<div class="a4-sign-right">' +
+                        signImgHtml +
+                        '<div><strong>' + escH(v('pl-sign-desig')) + '</strong></div>' +
+                        '<div>' + escH(v('pl-sign-office')) + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="a4-copy-box">' +
+                    '<div class="a4-kramank-row" style="margin:0 0 6px;"><span>क्रमांक: ' + escH(ordNo4) + '</span><span>दिनांक: ' + escH(dt) + '</span></div>' +
+                    '<div><strong>प्रतिलिपि सूचनार्थ एवं आवश्यक कार्यवाही हेतु:</strong></div>' +
+                    '<div style="padding-left:14px;margin-top:4px;">' + extraHtml + '</div>' +
+                    '<div style="text-align:right;margin-top:18px;font-weight:700;">' + escH(v('pl-sign-desig')) + '<br>' + escH(v('pl-sign-office')) + '</div>' +
+                '</div>';
+        }
+
+        sheet.innerHTML = docHtml;
+    };
+
+    window.plLoadSample = function(){
+        if(g('pl-udise')) g('pl-udise').value = '08151408901';
+        if(g('pl-nic')) g('pl-nic').value = '467416';
+        if(g('pl-date')) g('pl-date').value = todayDDMMYYYY();
+        if(g('pl-m1-name')) g('pl-m1-name').value = 'FAKARUDEEN';
+        if(g('pl-m1-empid')) g('pl-m1-empid').value = 'RJJO200825003532';
+        if(g('pl-m1-workdays')) g('pl-m1-workdays').value = '15';
+        if(g('pl-m1-pldays')) g('pl-m1-pldays').value = '5';
+        if(g('pl-m3-name')) g('pl-m3-name').value = 'FAKARUDEEN';
+        if(g('pl-m3-basic')) g('pl-m3-basic').value = '56100';
+        if(g('pl-m3-days')) g('pl-m3-days').value = '15';
+        if(g('pl-m3-prevpl')) g('pl-m3-prevpl').value = '165';
+        if(g('pl-da')) g('pl-da').value = '60';
+        plM2Rows = [
+            { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 },
+            { name: 'श्री RAMESH CHANDRA KHADAV', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 }
+        ];
+        plM4Rows = [
+            { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', empId: 'RJJO200825003532', basic: 56100, days: 15, prevPl: 165 },
+            { name: 'श्री BHARMAL KHADAV', desig: 'वरिष्ठ अध्यापक', empId: 'RJJO199925001255', basic: 62200, days: 15, prevPl: 210 }
+        ];
+        plSetMode(plMode);
+    };
+
+    window.plResetForm = function(){
+        ['pl-m1-name','pl-m1-empid','pl-m1-desig','pl-m1-from','pl-m1-to','pl-m1-orderref','pl-m1-remark',
+         'pl-m3-name','pl-m3-empid','pl-m3-desig','pl-m3-basic','pl-m3-prevpl','pl-order-no'].forEach(function(id){
+            if(g(id)) g(id).value = '';
+        });
+        if(g('pl-m1-workdays')) g('pl-m1-workdays').value = '0';
+        if(g('pl-m1-pldays')) g('pl-m1-pldays').value = '0';
+        if(g('pl-m3-days')) g('pl-m3-days').value = '15';
+        if(g('pl-m3-rempl')) g('pl-m3-rempl').value = '0';
+        if(g('pl-m3-amt')) g('pl-m3-amt').value = '0';
+        plM2Rows = [{ name: '', desig: '', period: '', workDays: 0, plDays: 0 }];
+        plM4Rows = [{ name: '', desig: '', empId: '', basic: 0, days: 15, prevPl: 0 }];
+        plClearSign();
+        if(plMode === 2) renderM2Inputs();
+        if(plMode === 4) renderM4Inputs();
+        plRender();
+    };
+
+    window.plDownloadPDF = function(){
+        var el = g('pl-a4-sheet');
+        if(!el) return;
+        var names = {1:'PL_Credit_Application', 2:'PL_Credit_Order', 3:'PL_Surrender_Application', 4:'PL_Surrender_Order'};
+        var fname = (names[plMode] || 'PL_Order') + '_' + (v('pl-date') || 'A4') + '.pdf';
+        if(typeof html2pdf !== 'undefined'){
+            html2pdf().set({
+                margin: [8, 8, 8, 8],
+                filename: fname,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(el).save();
+        } else {
+            plPrint();
+        }
+    };
+
+    window.plDownloadWord = function(){
+        var el = g('pl-a4-sheet');
+        if(!el) return;
+        var names = {1:'PL_Credit_Application', 2:'PL_Credit_Order', 3:'PL_Surrender_Application', 4:'PL_Surrender_Order'};
+        var docStr = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+            '<head><meta charset="utf-8"><title>' + names[plMode] + '</title>' +
+            '<style>@page{size:A4 portrait;margin:14mm;}body{font-family:"Mangal","Noto Sans Devanagari",Arial,sans-serif;font-size:12pt;line-height:1.5;color:#000;}' +
+            'table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{border:1px solid #000;padding:5px 7px;text-align:left;}th{background:#f1f5f9;text-align:center;}' +
+            '.a4-top-meta,.a4-kramank-row,.a4-sign-block{width:100%;display:flex;justify-content:space-between;}.a4-office-head,.a4-doc-title{text-align:center;font-weight:bold;}.a4-doc-title{text-decoration:underline;margin:8px 0;}</style>' +
+            '</head><body>' + el.innerHTML + '</body></html>';
+        var blob = new Blob(['\ufeff' + docStr], { type: 'application/msword;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = names[plMode] + '.doc';
+        a.click();
+    };
+
+    window.plDownloadExcel = function(){
+        var el = g('pl-a4-sheet');
+        if(!el) return;
+        var names = {1:'PL_Credit_Application', 2:'PL_Credit_Order', 3:'PL_Surrender_Application', 4:'PL_Surrender_Order'};
+        var htmlStr = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>' + el.innerHTML + '</body></html>';
+        var blob = new Blob(['\ufeff' + htmlStr], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = names[plMode] + '.xls';
+        a.click();
+    };
+
+    window.plPrint = function(){
+        var el = g('pl-a4-sheet');
+        var pr = g('print-root');
+        if(!el || !pr) return;
+        var prevTitle = document.title;
+        document.title = '\u00A0';
+        pr.innerHTML = '<div style="font-family:\'Noto Sans Devanagari\',Arial,sans-serif;color:#000;background:#fff;padding:10px 16px;font-size:13px;line-height:1.6;">' + el.innerHTML + '</div>';
+        var restore = function(){
+            document.title = prevTitle;
+            window.removeEventListener('afterprint', restore);
+        };
+        window.addEventListener('afterprint', restore);
+        window.print();
+    };
+
+    /* प्रारंभिक सेटअप */
+    if(g('pl-date') && !g('pl-date').value) g('pl-date').value = todayDDMMYYYY();
+    plSetMode(1);
+})();
+</script>
+
+</body></html>';
                 var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
                 var a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
