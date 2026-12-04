@@ -512,7 +512,32 @@ body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
     align-items: center;
     gap: 5px;
 }
-/* ===== दायाँ न्यूज़ साइडबार (दैनिक भास्कर व पत्रिका) ===== */
+/* ===== दायाँ न्यूज़ साइडबार (TOP 20 LIVE NEWS - देश • विदेश • राजस्थान) ===== */
+.news-pill-head {
+    background: linear-gradient(135deg, #0f172a 0%, #dc2626 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+.news-live-dot {
+    display: inline-block;
+    background: #22c55e;
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    margin-right: 4px;
+    animation: newsLiveBlink 1.1s infinite;
+}
+@keyframes newsLiveBlink { 50% { opacity: 0.45; } }
 .news-tabs-bar {
     display: flex;
     gap: 4px;
@@ -520,11 +545,13 @@ body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
     background: var(--bg);
     border-bottom: 1px solid var(--border-soft);
     align-items: center;
+    overflow-x: auto;
+    scrollbar-width: thin;
 }
 .news-tab-btn {
-    flex: 1;
-    padding: 4px 6px;
-    border-radius: 7px;
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
@@ -536,27 +563,81 @@ body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
     transition: 0.16s;
 }
 .news-tab-btn.active {
-    background: var(--saffron);
+    background: #0f172a;
     color: #fff;
+    border-color: #0f172a;
+}
+body.dark .news-tab-btn.active {
+    background: var(--saffron);
     border-color: var(--saffron);
 }
-.news-item {
+.news-search-row {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 7px 8px;
+    gap: 4px;
+    padding: 6px 8px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+    align-items: center;
+}
+.news-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+}
+.news-search-input:focus { border-color: #dc2626; }
+.news-item {
+    position: relative;
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    padding: 7px 8px 7px 10px;
     background: var(--card);
     border: 1px solid var(--border-soft);
-    border-left: 3px solid var(--saffron);
-    border-radius: 8px;
+    border-left: 3px solid #dc2626;
+    border-radius: 9px;
     flex-shrink: 0;
     transition: border-color 0.18s, box-shadow 0.18s;
 }
-.news-item.src-patrika { border-left-color: #dc2626; }
-.news-item.src-bhaskar { border-left-color: #f97316; }
 .news-item:hover {
-    border-color: var(--saffron);
-    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.14);
+    border-color: #dc2626;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.14);
+}
+.news-num-badge {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.news-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: var(--bg);
+    flex-shrink: 0;
+    border: 1px solid var(--border-soft);
+}
+.news-item-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 .news-item-link {
     display: block;
@@ -567,28 +648,52 @@ body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
     word-break: break-word;
     text-decoration: none;
 }
-.news-item-link:hover { color: var(--saffron-dark); text-decoration: underline; }
+.news-item-link:hover { color: #dc2626; text-decoration: underline; }
 body.dark .news-item-link { color: #f1f5f9; }
 body.dark .news-item-link:hover { color: #fbbf24; }
 .news-meta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    font-size: 9.8px;
+    gap: 4px;
+    font-size: 9.5px;
     color: var(--text-muted);
     font-weight: 600;
 }
 .news-src-tag {
     padding: 1px 6px;
     border-radius: 999px;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 800;
+    color: #fff;
 }
-.news-src-tag.bhaskar { background: #ffedd5; color: #9a3412; }
-.news-src-tag.patrika { background: #fee2e2; color: #991b1b; }
-body.dark .news-src-tag.bhaskar { background: #431407; color: #fdba74; }
-body.dark .news-src-tag.patrika { background: #450a0a; color: #fca5a5; }
+.news-cat-pill {
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-size: 8.8px;
+    font-weight: 800;
+    color: #fff;
+}
+.news-wa-link {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #16a34a;
+    text-decoration: none;
+}
+.news-wa-link:hover { text-decoration: underline; }
+body.dark .news-wa-link { color: #4ade80; }
+.news-skel {
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    animation: newsLiveBlink 1.1s infinite;
+}
 @media (max-width: 1180px) {
     .home-layout { grid-template-columns: 260px minmax(0, 1fr); }
     .news-sidebar { grid-column: 1 / -1; position: static; }
@@ -1084,6 +1189,264 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     border-radius: 12px;
     background: #fff;
 }
+
+/* ===== आयकर गणना (GA-55A + Tax AUTO FY Engine) सेक्शन स्टाइल ===== */
+#income-tax .itx-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+}
+#income-tax .itx-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    text-align: center;
+    border-bottom: 3px solid var(--saffron);
+}
+#income-tax .itx-hero h2 { margin: 0 0 6px; font-size: 20px; }
+#income-tax .itx-hero p { margin: 4px 0 10px; font-size: 13px; color: #e2e8f0; }
+#income-tax .itx-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
+body.dark #income-tax .itx-card h3 { color: #fbbf24; }
+#income-tax label {
+    font-weight: 700;
+    font-size: 12.5px;
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+}
+#income-tax .itx-hero label { color: #fde68a; }
+#income-tax input, #income-tax select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 2px solid #fbbf24;
+    background: #fffbe6;
+    color: #0f172a;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+}
+#income-tax input:focus, #income-tax select:focus { border-color: var(--saffron); }
+#income-tax input[readonly] { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+#income-tax .itx-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+#income-tax .itx-kpi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+#income-tax .itx-kpi > div {
+    padding: 14px;
+    border-radius: 14px;
+    color: #fff;
+}
+#income-tax .itx-kpi h2 { margin: 4px 0; font-size: 22px; }
+#income-tax .itx-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+#income-tax .itx-btn {
+    border: 0;
+    padding: 11px 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13.5px;
+    transition: 0.18s;
+}
+#income-tax .itx-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+#income-tax .itx-b1 { background: #ff9800; }
+#income-tax .itx-b2 { background: #22c55e; }
+#income-tax .itx-b3 { background: #7c3aed; }
+#income-tax .itx-b4 { background: #2563eb; }
+#income-tax .itx-autoBadge {
+    background: #22c55e;
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+#income-tax table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+#income-tax th, #income-tax td { border: 1px solid var(--border); padding: 6px; text-align: center; }
+#income-tax th { background: #1e1b4b; color: #fff; }
+#income-tax td[contenteditable] { background: #fffbe6; color: #0f172a; font-weight: 600; }
+@media (max-width: 720px) {
+    #income-tax .itx-row, #income-tax .itx-kpi { grid-template-columns: 1fr; }
+    #income-tax .itx-actions { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== A4 Landscape GA-55A (RG Digital Format) स्टाइल ===== */
+#income-tax .ga55-land-head {
+    border: 1.5px solid #0f2b5b;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+}
+#income-tax .ga55-land-title {
+    text-align: center;
+    border-bottom: 2px solid #0f2b5b;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+#income-tax .ga55-land-title h3 {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--navy);
+}
+#income-tax .ga55-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px 10px;
+    font-size: 12px;
+    text-align: left;
+}
+#income-tax #ga55Table {
+    font-size: 11px;
+    min-width: 1180px;
+}
+#income-tax #ga55Table th, #income-tax #ga55Table td {
+    padding: 4px 5px;
+    text-align: right;
+    white-space: nowrap;
+}
+#income-tax #ga55Table th:first-child, #income-tax #ga55Table td:first-child {
+    text-align: left;
+    font-weight: 700;
+    position: sticky;
+    left: 0;
+    background: var(--card);
+    z-index: 1;
+}
+#income-tax #ga55Table thead th:first-child, #income-tax #ga55Table tfoot th:first-child {
+    background: #1e1b4b;
+    color: #fff;
+}
+#income-tax #ga55Table td:last-child {
+    text-align: left;
+    font-size: 10px;
+    white-space: normal;
+    min-width: 135px;
+}
+#income-tax .ga55-sign-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    font-weight: 700;
+}
+#income-tax .ga55-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+@media (max-width: 780px) {
+    #income-tax .ga55-meta-grid { grid-template-columns: 1fr 1fr; }
+    #income-tax .ga55-summary-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ===== FORM NO. 124 (A4 Portrait) स्टाइल ===== */
+#income-tax .f124-wrap {
+    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
+    color: #0f172a;
+    background: #fff;
+    padding: 14px;
+    border: 1.5px solid #334155;
+    border-radius: 10px;
+}
+#income-tax .f124-wrap h4 {
+    margin: 0 0 4px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+}
+#income-tax .f124-sub {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+#income-tax .f124-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+}
+#income-tax .f124-table th, #income-tax .f124-table td {
+    border: 1px solid #334155;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+    color: #0f172a;
+    background: #fff;
+}
+#income-tax .f124-table th {
+    background: #e2e8f0;
+    font-weight: 800;
+    text-align: center;
+}
+#income-tax .f124-table td.num {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+}
+#income-tax .f124-sec-bar {
+    background: #f1f5f9 !important;
+    font-weight: 800;
+    text-align: center !important;
+}
+#income-tax .f124-verif {
+    border: 1px solid #334155;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    margin-top: 8px;
+    background: #fff;
+}
+#income-tax .f124-wrap.f124-pdf-capture {
+    width: 740px !important;
+    max-width: 740px !important;
+    padding: 8px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+#income-tax .f124-wrap.f124-pdf-capture .f124-page {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 6px 8px !important;
+}
+#income-tax .f124-wrap.f124-pdf-capture .f124-page-break {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 6px !important;
+}
+#income-tax .f124-page-break {
+    border-top: 2px dashed #94a3b8;
+    margin: 16px 0;
+    padding-top: 12px;
+}
+
 </style>
 </head>
 <body>
@@ -1131,6 +1494,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <a href="#schemes">योजनाएं</a>
             <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
             <a href="#block-directory">ब्लॉक कार्मिक</a>
+            <a href="#income-tax">🧾 आयकर गणना</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
         </nav>
     </div>
@@ -1268,6 +1632,11 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             <div class="quick-card-title">ब्लॉक अधिकारी व कार्मिक</div>
             <div class="quick-card-sub">ग्राम पंचायत/नगर पालिका, नाम, पद, पदस्थापन व मोबाइल नं.</div>
         </a>
+        <a href="#income-tax" class="quick-card">
+            <div class="quick-card-icon">🧾</div>
+            <div class="quick-card-title">आयकर गणना (GA-55A)</div>
+            <div class="quick-card-sub">AUTO FY Engine (2024–2031) • Old vs New Tax, PDF व Excel</div>
+        </a>
         <button type="button" id="btn-hero-broadcast" class="quick-card admin-only">
             <div class="quick-card-icon">📢</div>
             <div class="quick-card-title">WhatsApp / SMS सूचना भेजें</div>
@@ -1276,20 +1645,31 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
         </div><!-- /.home-main-col -->
 
-        <!-- दायाँ कॉलम: दैनिक भास्कर एवं राजस्थान पत्रिका लाइव न्यूज़ -->
+        <!-- दायाँ कॉलम: TOP 20 HINDI LIVE NEWS (केवल हिन्दी • देश • विदेश • राजस्थान • जोधपुर) -->
         <aside class="news-sidebar no-print" id="news-sidebar">
-            <div class="news-pill-head">📰 दैनिक भास्कर एवं पत्रिका न्यूज़</div>
+            <div class="news-pill-head">
+                <div>🔴 TOP 20 HINDI LIVE NEWS</div>
+                <div style="font-size:10px;font-weight:600;color:#fde68a;margin-top:2px;">सिर्फ हिन्दी • देश 🇮🇳 • विदेश 🌍 • राजस्थान 📍 • जोधपुर 🏜️</div>
+            </div>
             <div class="orders-card-box">
                 <div class="news-tabs-bar" id="paper-news-tabs">
-                    <button type="button" class="news-tab-btn active" data-nsrc="all">सभी</button>
-                    <button type="button" class="news-tab-btn" data-nsrc="bhaskar">भास्कर</button>
-                    <button type="button" class="news-tab-btn" data-nsrc="patrika">पत्रिका</button>
-                    <button type="button" id="btn-refresh-news" class="btn btn-sm btn-outline" style="padding:2px 6px;min-height:24px;font-size:10.5px;flex-shrink:0;" title="ताज़ा न्यूज़ रिफ्रेश करें">🔄</button>
+                    <button type="button" class="news-tab-btn active" data-nsrc="all">🔥 Top 20</button>
+                    <button type="button" class="news-tab-btn" data-nsrc="desh">🇮🇳 देश</button>
+                    <button type="button" class="news-tab-btn" data-nsrc="videsh">🌍 विदेश</button>
+                    <button type="button" class="news-tab-btn" data-nsrc="rajasthan">📍 राजस्थान</button>
+                    <button type="button" class="news-tab-btn" data-nsrc="jodhpur">🏜️ जोधपुर</button>
+                </div>
+                <div class="news-search-row">
+                    <input type="text" id="paper-news-search" class="news-search-input" placeholder="🔍 हिन्दी खबर खोजें (जोधपुर, मौसम...)">
+                    <button type="button" id="btn-refresh-news" class="btn btn-sm btn-danger" style="padding:3px 7px;min-height:26px;font-size:10.5px;flex-shrink:0;" title="ताज़ा हिन्दी न्यूज़ रिफ्रेश करें">↻</button>
+                    <button type="button" id="btn-news-config" class="btn btn-sm btn-navy admin-only" style="padding:3px 6px;min-height:26px;font-size:10.5px;flex-shrink:0;" title="लाइव न्यूज़ ऑटो-सिंक सेटअप">⚙️</button>
                 </div>
                 <div class="orders-toolbar" style="padding:4px 8px;">
-                    <span id="paper-news-status" style="color:var(--text-muted);font-weight:700;font-size:10px;">⏳ ताज़ा समाचार लोड हो रहे हैं...</span>
+                    <span id="paper-news-status" style="color:var(--text-muted);font-weight:700;font-size:10px;"><span class="news-live-dot">● LIVE</span> हिन्दी खबरें लोड हो रही हैं...</span>
                 </div>
-                <div class="orders-list" id="paper-news-list"></div>
+                <div class="orders-list" id="paper-news-list">
+                    <div class="news-skel">⚡ Top 20 हिन्दी खबरें लोड हो रही हैं...</div>
+                </div>
                 <div class="orders-foot">
                     <a href="https://www.bhaskar.com/local/rajasthan/jodhpur/" target="_blank" rel="noopener" style="font-size:10.5px;font-weight:700;color:#c2410c;">दैनिक भास्कर ↗</a>
                     <a href="https://www.patrika.com/jodhpur-news/" target="_blank" rel="noopener" style="font-size:10.5px;font-weight:700;color:#b91c1c;">राजस्थान पत्रिका ↗</a>
@@ -1790,6 +2170,217 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
 </section>
 
+
+<!-- ===== 13. स्मार्ट आयकर गणना (GA-55A A4 Landscape + IFMS 3.0 PDF Auto-Sync + Tax Engine) ===== -->
+<section class="tab-section panel" id="income-tax">
+    <div class="itx-card itx-hero">
+        <h2>✨ स्मार्ट आयकर गणना — GA-55A (A4 Landscape) + AUTO FY ENGINE</h2>
+        <p>IFMS 3.0 GA55 A PDF अपलोड करें = सभी महीने, DA Arrear, Bonus, Bill/TV नं. और Tax गणना स्वतः सिंक!</p>
+        <div class="itx-row no-print" style="text-align:left">
+            <div>
+                <label>🔥 वित्तीय वर्ष चुनें (Financial Year)</label>
+                <select id="fy" onchange="onFYChange()">
+                    <option value="2024-25">FY 2024-25 (AY 2025-26)</option>
+                    <option value="2025-26">FY 2025-26 (AY 2026-27)</option>
+                    <option value="2026-27" selected>FY 2026-27 (AY 2027-28) ⭐ Current</option>
+                    <option value="2027-28">FY 2027-28 (AY 2028-29) - अनुमानित</option>
+                    <option value="2028-29">FY 2028-29</option>
+                    <option value="2029-30">FY 2029-30</option>
+                    <option value="2030-31">FY 2030-31</option>
+                </select>
+            </div>
+            <div>
+                <label>⚙️ Calculation Mode</label>
+                <select id="calcMode" onchange="calc()">
+                    <option value="auto">🤖 FULL AUTO - सब Auto (DA + Increment + Feb TDS)</option>
+                    <option value="manual">✍️ MANUAL - मैं खुद भरूँगा</option>
+                </select>
+            </div>
+        </div>
+        <p id="fyInfo" style="color:#fde68a;font-weight:bold;margin-top:10px;"></p>
+    </div>
+
+    <!-- IFMS 3.0 GA55 A PDF AUTO-SYNC BOX -->
+    <div class="itx-card no-print" style="border:2px solid #22c55e;background:var(--bg);">
+        <h3 style="margin-bottom:6px;">📄 IFMS 3.0 GA55 A PDF ऑटो-सिंक (Upload &amp; Auto-Fill)</h3>
+        <div class="itx-row" style="align-items:end;">
+            <div>
+                <label>IFMS 3.0 से डाउनलोड की गई GA55 A PDF चुनें</label>
+                <input type="file" id="ifmsPdfFile" accept=".pdf" onchange="readIFMS(event)">
+            </div>
+            <div>
+                <button type="button" class="itx-btn itx-b4" style="margin:0;" onclick="resetToAutoCalc()">🔄 PDF डेटा हटाएं / Auto Calc पर लौटें</button>
+            </div>
+        </div>
+        <p id="pdfStatus" style="font-weight:bold;color:var(--success);margin:8px 0 0;"></p>
+    </div>
+
+    <!-- AUTO FY CONFIG -->
+    <div class="itx-card no-print">
+        <h3>⚙️ AUTO FY CONFIG <span class="itx-autoBadge">AUTO UPDATE</span> <small style="color:var(--text-muted);font-weight:500;">- FY बदलते ही नीचे वाली Rates Auto भर जाती हैं</small></h3>
+        <div class="itx-row">
+            <div><label>DA दरें (Auto) - Mar-Apr | May-Oct | Nov-Feb</label><input id="daCfg" readonly></div>
+            <div><label>New Regime - Standard Deduction (Auto)</label><input id="stdNewCfg" readonly></div>
+            <div><label>Old Regime - Standard Deduction (Auto)</label><input id="stdOldCfg" readonly></div>
+            <div><label>87A Rebate Limit - New / Old (Auto)</label><input id="rebateCfg" readonly></div>
+            <div><label>July Increment % (Auto - 7th Pay)</label><input id="incCfg" value="3" onchange="calc()"></div>
+            <div><label>Cess % (Auto)</label><input id="cessCfg" value="4" onchange="calc()"></div>
+        </div>
+    </div>
+
+    <div class="itx-card no-print">
+        <h3>👤 MASTER DATA (कार्मिक एवं वेतन विवरण)</h3>
+        <div class="itx-row">
+            <div><label>Name (कार्मिक का नाम)</label><input id="empName" value="FAKARUDEEN" oninput="calc()"></div>
+            <div><label>Post (पद व लेवल)</label><input id="empDesig" value="Teacher (अध्यापक) (L-12)" oninput="calc()"></div>
+            <div><label>SI No / Employee ID</label><input id="empId" value="RJJO200825003532" oninput="calc()"></div>
+            <div><label>GPF No</label><input id="gpfNo" value="GPF0565178" oninput="calc()"></div>
+            <div><label>Bank A/c No</label><input id="accNo" value="61041250459" oninput="calc()"></div>
+            <div><label>PAN</label><input id="pan" value="AAUPF7547D" oninput="calc()"></div>
+            <div><label>TAN</label><input id="tanNo" value="JDHG09151C" oninput="calc()"></div>
+            <div><label>Office Name &amp; DDO Code</label><input id="officeName" value="GSSS, RAAVNIYANA (DDO: 12340)" oninput="calc()"></div>
+            <div><label>Mobile No.</label><input id="empMob" value="9875281166" oninput="calc()"></div>
+            <div><label>मार्च का मूल वेतन ₹ (Basic Pay)</label><input type="number" id="basicMar" value="54500" oninput="onManualInput()"></div>
+            <div><label>वेतन वृद्धि माह (Increment Month)</label><select id="incMonth" onchange="onManualInput()"><option value="7">July</option><option value="1">January</option></select></div>
+            <div><label>HRA दर</label><select id="hraRate" onchange="onManualInput()"><option value="0.10">10%</option><option value="0.20">20%</option><option value="0">0%</option></select></div>
+            <div><label>GPF / GPF 2004 ₹/माह</label><input type="number" id="gpf2004" value="3575" oninput="onManualInput()"></div>
+            <div><label>SI / SIP ₹/माह</label><input type="number" id="si" value="7000" oninput="onManualInput()"></div>
+            <div><label>RGHS ₹/माह</label><input type="number" id="rghs" value="875" oninput="onManualInput()"></div>
+            <div><label>LIC ₹/माह</label><input type="number" id="lic" value="2007" oninput="onManualInput()"></div>
+            <div><label>Group Ins. / GPA / GIS ₹ (अप्रैल)</label><input type="number" id="gis" value="1400" oninput="onManualInput()"></div>
+            <div><label>Bonus ₹</label><input type="number" id="bonusAmt" value="6774" oninput="onManualInput()"></div>
+            <div><label>मासिक Income Tax / TDS ₹</label><input type="number" id="tdsM" value="0" oninput="onManualInput()"></div>
+            <div><label>समर्पित PL (Surrender 15 दिन)?</label><select id="plYes" onchange="onManualInput()"><option value="no">NO</option><option value="yes">YES</option></select></div>
+        </div>
+    </div>
+
+    <div class="itx-card no-print">
+        <h3>💰 OTHER INCOME &amp; OLD REGIME DEDUCTIONS</h3>
+        <div class="itx-row">
+            <div><label>अन्य आय (FD/ब्याज)</label><input type="number" id="otherInc" value="0" oninput="calc()"></div>
+            <div><label>गृह संपत्ति आय</label><input type="number" id="houseInc" value="0" oninput="calc()"></div>
+            <div><label>धारा 89 राहत</label><input type="number" id="relief89" value="0" oninput="calc()"></div>
+            <div><label>अतिरिक्त TDS</label><input type="number" id="extraTDS" value="0" oninput="calc()"></div>
+            <div><label>OLD - 80C Max 1.5L (GPF+SI+LIC+GIS)</label><input type="number" id="d80c" value="150000" oninput="calc()"></div>
+            <div><label>OLD - 80D Mediclaim / RGHS</label><input type="number" id="d80d" value="10500" oninput="calc()"></div>
+            <div><label>OLD - HRA छूट</label><input type="number" id="hraExempt" value="0" oninput="calc()"></div>
+            <div><label>OLD - Home Loan 24(b) Max 2L</label><input type="number" id="d24b" value="0" oninput="calc()"></div>
+        </div>
+    </div>
+
+    <div class="itx-card">
+        <h3>🔀 REGIME</h3>
+        <select id="regimeMode" onchange="calc()">
+            <option value="auto">AUTO-COMPARE</option>
+            <option value="new">सिर्फ NEW</option>
+            <option value="old">सिर्फ OLD</option>
+        </select>
+        <div id="compareBox" style="margin-top:10px;padding:12px;background:#fef3c7;color:#0f172a;border-radius:10px;font-weight:bold;text-align:center"></div>
+    </div>
+
+    <div class="itx-card itx-kpi">
+        <div style="background:#1d4ed8"><small>कुल Gross Salary</small><h2 id="gross">₹ 0</h2><small id="grossSub"></small></div>
+        <div style="background:#059669"><small>कर योग्य आय (Taxable)</small><h2 id="taxable">₹ 0</h2><small id="taxableSub"></small></div>
+        <div style="background:#ea580c"><small>कुल Tax (Cess सहित)</small><h2 id="taxTotal">₹ 0</h2><small id="taxBreak"></small></div>
+        <div style="background:#7c3aed"><small>शेष देय (Tax Due)</small><h2 id="taxDue">₹ 0</h2><small id="tdsInfo"></small></div>
+    </div>
+
+    <div class="itx-card no-print">
+        <div class="itx-actions" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <button type="button" class="itx-btn itx-b1" onclick="downloadPDF('ga55Div')">📄 GA-55A Landscape PDF</button>
+            <button type="button" class="itx-btn itx-b3" onclick="downloadPDF('form124Div')">📄 Form 124 PDF (A4 Portrait)</button>
+            <button type="button" class="itx-btn itx-b4" onclick="printForm124()">🖨️ Form 124 प्रिंट (A4 Portrait)</button>
+            <button type="button" class="itx-btn itx-b3" onclick="downloadPDF('taxDiv')">📄 Tax PDF</button>
+            <button type="button" class="itx-btn itx-b2" onclick="exportExcel()">📊 Excel</button>
+            <button type="button" class="itx-btn itx-b4" onclick="printIncomeTax()">🖨️ GA-55A प्रिंट (Landscape)</button>
+        </div>
+    </div>
+
+    <!-- GA-55A Salary & Deduction Statement (A4 Landscape) -->
+    <div class="itx-card" id="ga55Div">
+        <div class="ga55-land-head">
+            <div class="ga55-land-title">
+                <h3>GA-55A Salary &amp; Deduction Statement (A4 Landscape) FY: <span class="fyLabel"></span></h3>
+                <div style="font-size:12px;font-weight:700;color:var(--text-muted);">
+                    Office of the <span id="dOffice"></span> • Salary and Deduction Detail for FY: <span class="fyLabel"></span> • <span id="srcLabel">Source: AUTO CALC</span>
+                </div>
+            </div>
+            <div class="ga55-meta-grid">
+                <div><b>Name:</b> <span id="dName"></span></div>
+                <div><b>Post:</b> <span id="dDesig"></span></div>
+                <div><b>PAN:</b> <span id="dPan"></span></div>
+                <div><b>TAN:</b> <span id="dTan"></span></div>
+                <div><b>GPF No:</b> <span id="dGpfNo"></span></div>
+                <div><b>Bank A/c:</b> <span id="dAccNo"></span></div>
+                <div><b>SI No / ID:</b> <span id="dEmpId"></span></div>
+                <div><b>Mobile No.:</b> <span id="dMob"></span></div>
+            </div>
+        </div>
+        <div style="overflow-x:auto">
+            <table id="ga55Table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Basic Pay</th>
+                        <th>D.A.</th>
+                        <th>H.R.A.</th>
+                        <th>Spl. Pay</th>
+                        <th>CCA</th>
+                        <th>Washing Allow.</th>
+                        <th>ROP</th>
+                        <th>BONUS</th>
+                        <th>Other Allow.</th>
+                        <th>Gross Salary</th>
+                        <th>GPF / GPF 2004</th>
+                        <th>SI</th>
+                        <th>SI LOAN + INT</th>
+                        <th>RGHS</th>
+                        <th>LIC</th>
+                        <th>Group Ins. Accid.</th>
+                        <th>Income Tax / TDS</th>
+                        <th>Hitkari Nidhi</th>
+                        <th>Co-op.</th>
+                        <th>Other Ded.</th>
+                        <th>Total Deduction</th>
+                        <th>Net Payment</th>
+                        <th>Bill No.-Date / TV No.-Date</th>
+                    </tr>
+                </thead>
+                <tbody id="gaBody"></tbody>
+                <tfoot id="gaFoot"></tfoot>
+            </table>
+        </div>
+        <div class="ga55-summary-grid" id="gaSummaryBox"></div>
+        <div class="ga55-sign-bar">
+            <div>Signature of Employee<br>(<span id="dSignName"></span>)</div>
+            <div style="color:var(--text-muted);font-size:11px;" id="daInfo"></div>
+            <div style="text-align:right;">Signature of DDO<br>(प्रधानाचार्य / आहरण वितरण अधिकारी)</div>
+        </div>
+    </div>
+
+    <div class="itx-card" id="taxDiv">
+        <h3>🧾 आयकर गणना - OLD vs NEW - FY <span class="fyLabel"></span></h3>
+        <div style="overflow:auto">
+            <table>
+                <thead><tr><th>विवरण</th><th>OLD</th><th>NEW</th></tr></thead>
+                <tbody id="taxBody"></tbody>
+            </table>
+        </div>
+        <p id="winnerText" style="text-align:center;font-weight:bold;margin:10px 0 0;"></p>
+    </div>
+
+    <!-- FORM NO. 124 [See rule 205] — ऑटो-जनरेटेड A4 Portrait फॉर्मेट -->
+    <div class="itx-card" id="form124Div">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="no-print">
+            <h3 style="margin:0;">📋 FORM NO. 124 [See rule 205] — Projected Salary &amp; Tax Statement (A4 Portrait)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="itx-btn itx-b3" style="padding:7px 12px;font-size:12.5px;" onclick="downloadPDF('form124Div')">⬇️ Form 124 PDF (A4 Portrait)</button>
+                <button type="button" class="itx-btn itx-b4" style="padding:7px 12px;font-size:12.5px;" onclick="printForm124()">🖨️ Form 124 प्रिंट (A4 Portrait)</button>
+            </div>
+        </div>
+        <div id="form124Content" class="f124-wrap"></div>
+    </div>
+</section>
 </main>
 
 <footer>
@@ -2410,6 +3001,61 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     </div>
 </div>
 
+<!-- लाइव न्यूज़ ऑटो-सिंक सेटअप मॉडल (एडमिन) -->
+<div class="modal" id="modal-news-config">
+    <div class="modal-box">
+        <div class="modal-head"><h3>⚙️ दैनिक भास्कर एवं राजस्थान पत्रिका — लाइव न्यूज़ ऑटो-सिंक सेटअप</h3><button type="button" class="modal-close" data-close="modal-news-config">×</button></div>
+        <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 10px;">
+            वेबसाइट स्वतः पब्लिक RSS से खबरें लाती है। यदि किसी नेटवर्क पर पब्लिक प्रॉक्सी ब्लॉक हो, तो <strong>100% नॉन-स्टॉप रीयल-टाइम ऑटो-सिंक</strong> के लिए नीचे दिया गया Google Apps Script Web App URL जोड़ दें:
+        </p>
+        <div class="form-grid">
+            <div class="field full">
+                <label>News Google Apps Script Web App URL (वैकल्पिक — 100% लाइव सिंक)</label>
+                <input type="url" id="nc-script-url" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+        </div>
+        <div style="margin-top:12px;background:var(--bg);border:1px solid var(--border-soft);border-left:4px solid #ea580c;border-radius:10px;padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong style="font-size:12.5px;">📋 1-बार सेटअप (script.google.com → Deploy → Web App → Anyone):</strong>
+                <button type="button" id="btn-copy-news-gas" class="btn btn-sm btn-navy">📋 न्यूज़ स्क्रिप्ट कॉपी करें</button>
+            </div>
+            <pre id="news-gas-code-box" style="margin:0;font-size:11.5px;overflow-x:auto;background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--border-soft);white-space:pre-wrap;">function doGet() {
+  var feeds = [
+    { key: 'bhaskar', label: 'दैनिक भास्कर', url: 'https://www.bhaskar.com/rss-v1--category-1740.xml' },
+    { key: 'bhaskar', label: 'दैनिक भास्कर', url: 'https://news.google.com/rss/search?q=site:bhaskar.com+when:1d&amp;hl=hi&amp;gl=IN&amp;ceid=IN:hi' },
+    { key: 'patrika', label: 'पत्रिका', url: 'https://www.patrika.com/rss/rajasthan-news/' },
+    { key: 'patrika', label: 'पत्रिका', url: 'https://news.google.com/rss/search?q=site:patrika.com+when:1d&amp;hl=hi&amp;gl=IN&amp;ceid=IN:hi' }
+  ];
+  var items = [];
+  feeds.forEach(function(fd) {
+    try {
+      var xml = UrlFetchApp.fetch(fd.url, { muteHttpExceptions: true }).getContentText();
+      var doc = XmlService.parse(xml);
+      var ch = doc.getRootElement().getChild('channel');
+      if (!ch) return;
+      var list = ch.getChildren('item').slice(0, 12);
+      list.forEach(function(it) {
+        items.push({
+          source: fd.key,
+          sourceLabel: fd.label,
+          title: it.getChildText('title') || '',
+          link: it.getChildText('link') || '',
+          pubDate: it.getChildText('pubDate') || ''
+        });
+      });
+    } catch (e) {}
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, items: items }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close="modal-news-config">बंद करें</button>
+            <button type="button" id="btn-save-news-config" class="btn btn-saffron">💾 सहेजें व तुरंत सिंक करें</button>
+        </div>
+    </div>
+</div>
+
 <!-- कस्टम कन्फ़र्मेशन मॉडल -->
 <div class="modal" id="modal-confirm">
     <div class="modal-box narrow">
@@ -2698,6 +3344,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
             blockStaff: [],
             calendars: { raj: { yearly: 'https://rajcalendar.online/', months: {} }, shivira: { yearly: '', months: {} } },
             ordersConfig: { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' },
+            newsScriptUrl: '',
             ordersManual: [],
             admitMeta: { center: '', rooms: {} }
         };
@@ -2724,6 +3371,7 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                     calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars,
                     ordersConfig: Object.assign({}, def.ordersConfig, (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') ? parsed.ordersConfig : {}),
                     ordersManual: Array.isArray(parsed.ordersManual) ? parsed.ordersManual : [],
+                    newsScriptUrl: typeof parsed.newsScriptUrl === 'string' ? parsed.newsScriptUrl : '',
                     admitMeta: (parsed.admitMeta && typeof parsed.admitMeta === 'object') ? Object.assign({ center: '', rooms: {} }, parsed.admitMeta) : { center: '', rooms: {} }
                 };
             }
@@ -4782,14 +5430,51 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     }
 
 
-    /* ===== 8C. दैनिक भास्कर एवं राजस्थान पत्रिका लाइव न्यूज़ (Right Sidebar) ===== */
+    /* ===== 8C. TOP 20 HINDI LIVE NEWS ENGINE (केवल हिन्दी • देश + विदेश + राजस्थान + जोधपुर • Parallel 3-Proxy) ===== */
+    var NEWS_LS_KEY = 'gups_tkd_top20_hindi_news_v7';
+    var NEWS_SOURCES = [
+        /* --- देश - सिर्फ हिन्दी --- */
+        { id: 'g-india', name: 'Google हिन्दी - भारत', cat: 'desh', color: '#ea580c', rss: 'https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4&hl=hi&gl=IN&ceid=IN:hi' },
+        { id: 'g-top', name: 'Google हिन्दी - Top', cat: 'desh', color: '#ea580c', rss: 'https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi' },
+        { id: 'bbc-hindi', name: 'BBC हिन्दी', cat: 'desh', color: '#b91c1c', rss: 'https://feeds.bbci.co.uk/hindi/rss.xml' },
+        { id: 'jagran', name: 'दैनिक जागरण', cat: 'desh', color: '#dc2626', rss: 'https://www.jagran.com/rss/news.xml' },
+        { id: 'amarujala', name: 'अमर उजाला', cat: 'desh', color: '#2563eb', rss: 'https://www.amarujala.com/rss/news.xml' },
+        { id: 'livehind', name: 'लाइव हिन्दुस्तान', cat: 'desh', color: '#059669', rss: 'https://www.livehindustan.com/rss/news.xml' },
+        /* --- विदेश - हिन्दी में --- */
+        { id: 'g-world', name: 'Google हिन्दी - विदेश', cat: 'videsh', color: '#7c3aed', rss: 'https://news.google.com/rss/search?q=%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%A6%E0%A5%81%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi' },
+        { id: 'g-world-top', name: 'अंतरराष्ट्रीय हिन्दी', cat: 'videsh', color: '#6d28d9', rss: 'https://news.google.com/rss/topics/CAAqKAgKIiJDQkFTRXdvTkwyY3ZNVEZ0YVc0a05EQWdNQUFQAQ?hl=hi&gl=IN&ceid=IN:hi' },
+        /* --- राजस्थान - हिन्दी --- */
+        { id: 'g-raj', name: 'Google हिन्दी - राजस्थान', cat: 'rajasthan', color: '#059669', rss: 'https://news.google.com/rss/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8&hl=hi&gl=IN&ceid=IN:hi' },
+        { id: 'patrika-raj', name: 'पत्रिका - राजस्थान', cat: 'rajasthan', color: '#2563eb', rss: 'https://www.patrika.com/rss/rajasthan-news/' },
+        { id: 'bhaskar-raj', name: 'भास्कर - राजस्थान', cat: 'rajasthan', color: '#dc2626', rss: 'https://www.bhaskar.com/rss-v1--category-1740.xml' },
+        /* --- जोधपुर - हिन्दी --- */
+        { id: 'g-jodh', name: 'Google हिन्दी - जोधपुर', cat: 'jodhpur', color: '#ea580c', rss: 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A5%8B%E0%A4%A7%E0%A4%AA%E0%A5%81%E0%A4%B0&hl=hi&gl=IN&ceid=IN:hi' }
+    ];
+
     var paperNewsCache = [];
     var paperNewsLoadedAt = 0;
     var activeNewsFilter = 'all';
+    var paperNewsTimer = null;
+    var paperNewsInFlight = false;
+
+    try {
+        var savedNewsRaw = window.localStorage.getItem(NEWS_LS_KEY);
+        if (savedNewsRaw) {
+            var parsedNews = JSON.parse(savedNewsRaw);
+            if (Array.isArray(parsedNews) && parsedNews.length) paperNewsCache = parsedNews;
+        }
+    } catch (e) {}
+
+    function isHindiText(str) {
+        /* केवल देवनागरी (हिन्दी) शीर्षक वाली खबरें ही दिखेंगी */
+        return /[\u0900-\u097F]/.test(String(str || ''));
+    }
 
     function formatNewsTime(dateStr) {
         var d = new Date(dateStr);
         if (isNaN(d.getTime())) return '';
+        var diffMin = Math.floor((Date.now() - d.getTime()) / 60000);
+        if (diffMin >= 0 && diffMin < 60) return diffMin <= 1 ? 'अभी-अभी' : (diffMin + ' मि. पहले');
         var day = String(d.getDate()).padStart(2, '0');
         var mon = ENG_MONS[d.getMonth()] || '';
         var hrs = d.getHours();
@@ -4799,119 +5484,352 @@ body:not(.admin-logged-in) .pv-img-shield::after {
         return day + ' ' + mon + ', ' + h12 + ':' + mins + ' ' + ampm;
     }
 
+    function formatClockNow() {
+        var d = new Date();
+        var hrs = d.getHours();
+        var mins = String(d.getMinutes()).padStart(2, '0');
+        var ampm = hrs >= 12 ? 'PM' : 'AM';
+        var h12 = hrs % 12 || 12;
+        return h12 + ':' + mins + ' ' + ampm;
+    }
+
     function cleanNewsTitle(rawTitle) {
         return String(rawTitle || '')
-            .replace(/\s*[-–|]\s*(Dainik Bhaskar|दैनिक भास्कर|Rajasthan Patrika|Patrika News|Patrika|पत्रिका).*$/i, '')
+            .replace(/<!\[CDATA\[|\]\]>/g, '')
+            .replace(/<[^>]+>/g, '')
+            .replace(/\s*[-–|]\s*(Dainik Bhaskar|दैनिक भास्कर|Rajasthan Patrika|Patrika News|Patrika|पत्रिका|BBC News हिंदी|BBC Hindi|Dainik Jagran|Amar Ujala|Live Hindustan).*$/i, '')
             .trim();
     }
 
-    function parseRssXmlItems(xmlText, sourceKey, sourceLabel) {
+    function extractImgFromXmlNode(el) {
         try {
+            var enc = el.querySelector('enclosure');
+            if (enc && enc.getAttribute('url')) return enc.getAttribute('url');
+            var media = el.getElementsByTagName('media:thumbnail')[0] || el.getElementsByTagName('media:content')[0];
+            if (media && media.getAttribute('url')) return media.getAttribute('url');
+            var desc = (el.querySelector('description') && el.querySelector('description').textContent) || '';
+            var m = desc.match(/<img[^>]+src=["']([^"']+)["']/i);
+            return m ? m[1] : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function parseRssXmlItems(xmlText, srcObj) {
+        try {
+            if (!xmlText || xmlText.indexOf('<item') === -1) return [];
             var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
             var nodes = Array.from(doc.querySelectorAll('item')).slice(0, 14);
             return nodes.map(function (el) {
-                var t = (el.querySelector('title') && el.querySelector('title').textContent) || '';
-                var l = (el.querySelector('link') && el.querySelector('link').textContent) || '';
+                var t = cleanNewsTitle((el.querySelector('title') && el.querySelector('title').textContent) || '');
+                var l = ((el.querySelector('link') && el.querySelector('link').textContent) || '').trim();
                 var p = (el.querySelector('pubDate') && el.querySelector('pubDate').textContent) || '';
+                var dTxt = ((el.querySelector('description') && el.querySelector('description').textContent) || '').replace(/<[^>]*>/g, '').trim().slice(0, 110);
                 var dt = new Date(p);
                 return {
-                    source: sourceKey,
-                    sourceLabel: sourceLabel,
-                    title: cleanNewsTitle(t),
-                    link: l.trim(),
+                    source: srcObj.id,
+                    sourceLabel: srcObj.name,
+                    cat: srcObj.cat,
+                    color: srcObj.color,
+                    title: t,
+                    desc: dTxt,
+                    link: l,
+                    img: extractImgFromXmlNode(el),
                     pubDate: p,
-                    ts: isNaN(dt.getTime()) ? Date.now() : dt.getTime()
+                    ts: isNaN(dt.getTime()) ? 0 : dt.getTime()
                 };
-            }).filter(function (x) { return x.title && x.link; });
+            }).filter(function (x) { return x.title.length > 10 && x.link && isHindiText(x.title); });
         } catch (e) {
             return [];
         }
     }
 
-    function fetchSingleFeed(feedUrl, sourceKey, sourceLabel) {
-        var r2j = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
-        return fetch(r2j).then(function (r) { return r.json(); }).then(function (data) {
-            if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
-                return data.items.slice(0, 14).map(function (it) {
-                    var dt = new Date(it.pubDate || '');
-                    return {
-                        source: sourceKey,
-                        sourceLabel: sourceLabel,
-                        title: cleanNewsTitle(it.title),
-                        link: it.link || '#',
-                        pubDate: it.pubDate || '',
-                        ts: isNaN(dt.getTime()) ? Date.now() : dt.getTime()
-                    };
-                }).filter(function (x) { return x.title && x.link; });
-            }
-            throw new Error('rss2json empty');
-        }).catch(function () {
-            var proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(feedUrl);
-            return fetch(proxy).then(function (r) { return r.text(); }).then(function (xml) {
-                return parseRssXmlItems(xml, sourceKey, sourceLabel);
-            }).catch(function () { return []; });
+    function fetchWithTimeout(url, ms) {
+        return new Promise(function (resolve, reject) {
+            var done = false;
+            var t = setTimeout(function () {
+                if (!done) { done = true; reject(new Error('timeout')); }
+            }, ms || 5500);
+            fetch(url, { cache: 'no-store' }).then(function (resp) {
+                if (!done) {
+                    done = true; clearTimeout(t);
+                    if (!resp.ok) reject(new Error('HTTP ' + resp.status));
+                    else resolve(resp);
+                }
+            }).catch(function (err) {
+                if (!done) { done = true; clearTimeout(t); reject(err); }
+            });
         });
+    }
+
+    function raceFirstValid(promises) {
+        return new Promise(function (resolve) {
+            var pending = promises.length;
+            var settled = false;
+            if (!pending) return resolve([]);
+            promises.forEach(function (p) {
+                Promise.resolve(p).then(function (val) {
+                    if (!settled && Array.isArray(val) && val.length) {
+                        settled = true;
+                        resolve(val);
+                    } else {
+                        pending--;
+                        if (!settled && pending === 0) resolve([]);
+                    }
+                }).catch(function () {
+                    pending--;
+                    if (!settled && pending === 0) resolve([]);
+                });
+            });
+        });
+    }
+
+    /* 3-Proxy Parallel Engine: rss2json + allorigins + codetabs एक साथ */
+    function fetchViaProxies(srcObj) {
+        var clean = String(srcObj.rss || '').trim();
+        var bust = (clean.indexOf('?') === -1 ? '?' : '&') + '_t=' + Date.now();
+        var freshUrl = clean + bust;
+
+        var p1 = fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(clean), 5500)
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+                if (!j || j.status !== 'ok' || !Array.isArray(j.items) || !j.items.length) return [];
+                return j.items.slice(0, 14).map(function (it) {
+                    var dt = new Date(it.pubDate || '');
+                    var imgUrl = it.thumbnail || (it.enclosure && it.enclosure.link) || '';
+                    var t = cleanNewsTitle(it.title);
+                    var dTxt = String(it.description || '').replace(/<[^>]*>/g, '').trim().slice(0, 110);
+                    return {
+                        source: srcObj.id,
+                        sourceLabel: srcObj.name,
+                        cat: srcObj.cat,
+                        color: srcObj.color,
+                        title: t,
+                        desc: dTxt,
+                        link: it.link || '#',
+                        img: imgUrl,
+                        pubDate: it.pubDate || '',
+                        ts: isNaN(dt.getTime()) ? 0 : dt.getTime()
+                    };
+                }).filter(function (x) { return x.title.length > 10 && x.link && isHindiText(x.title); });
+            }).catch(function () { return []; });
+
+        var p2 = fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(freshUrl), 5500)
+            .then(function (r) { return r.text(); })
+            .then(function (xml) { return parseRssXmlItems(xml, srcObj); })
+            .catch(function () { return []; });
+
+        var p3 = fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(freshUrl), 5500)
+            .then(function (r) { return r.text(); })
+            .then(function (xml) { return parseRssXmlItems(xml, srcObj); })
+            .catch(function () { return []; });
+
+        return raceFirstValid([p1, p2, p3]);
+    }
+
+    function buildBalancedTop20(list) {
+        var top20 = [];
+        var used = {};
+        function take(cat, count) {
+            var added = 0;
+            for (var i = 0; i < list.length && added < count; i++) {
+                var item = list[i];
+                var k = item.title.slice(0, 60).toLowerCase();
+                if (item.cat === cat && !used[k]) {
+                    used[k] = true;
+                    top20.push(item);
+                    added++;
+                }
+            }
+        }
+        /* राजस्थान 7 + देश 8 + विदेश 3 + जोधपुर 2 = संतुलित Top 20 हिन्दी */
+        take('rajasthan', 7);
+        take('desh', 8);
+        take('videsh', 3);
+        take('jodhpur', 2);
+        for (var j = 0; j < list.length && top20.length < 20; j++) {
+            var it = list[j];
+            var kk = it.title.slice(0, 60).toLowerCase();
+            if (!used[kk]) {
+                used[kk] = true;
+                top20.push(it);
+            }
+        }
+        top20.sort(function (a, b) { return b.ts - a.ts; });
+        return top20.slice(0, 20);
     }
 
     function renderPaperNews() {
         var listEl = $('paper-news-list');
         if (!listEl) return;
-        var filtered = paperNewsCache.filter(function (n) {
-            return activeNewsFilter === 'all' || n.source === activeNewsFilter;
-        });
+        var q = ($('paper-news-search') ? $('paper-news-search').value : '').trim().toLowerCase();
+
+        var base = paperNewsCache;
+        var filtered;
+        if (activeNewsFilter === 'all' && !q) {
+            filtered = buildBalancedTop20(base);
+        } else {
+            filtered = base.filter(function (n) {
+                var hay = (n.title + ' ' + (n.desc || '') + ' ' + n.sourceLabel).toLowerCase();
+                if (activeNewsFilter === 'desh' && n.cat !== 'desh') return false;
+                if (activeNewsFilter === 'videsh' && n.cat !== 'videsh') return false;
+                if (activeNewsFilter === 'rajasthan' && n.cat !== 'rajasthan' && hay.indexOf('राजस्थान') === -1) return false;
+                if (activeNewsFilter === 'jodhpur' && n.cat !== 'jodhpur' && hay.indexOf('जोधपुर') === -1 && hay.indexOf('jodhpur') === -1) return false;
+                if (q && hay.indexOf(q) === -1) return false;
+                return true;
+            }).slice(0, 20);
+        }
+
         if (!filtered.length) {
             listEl.innerHTML =
                 '<div style="text-align:center;padding:16px 8px;color:var(--text-muted);font-size:11.5px;">' +
-                    '<div style="font-size:24px;margin-bottom:5px;">📰</div>' +
-                    '<strong>ताज़ा समाचार लोड किए जा रहे हैं...</strong>' +
-                    '<div style="margin-top:6px;">आप नीचे दिए लिंक से सीधे दैनिक भास्कर या राजस्थान पत्रिका पढ़ सकते हैं।</div>' +
+                    '<div style="font-size:22px;margin-bottom:4px;">📰</div>' +
+                    '<strong>' + (q ? 'खोज के अनुसार कोई हिन्दी खबर नहीं मिली।' : 'Top 20 ताज़ा हिन्दी खबरें लोड हो रही हैं...') + '</strong>' +
+                    '<div style="margin-top:5px;">ऊपर ↻ बटन दबाकर रिफ्रेश करें।</div>' +
                 '</div>';
             return;
         }
-        listEl.innerHTML = filtered.map(function (it) {
-            var clsSrc = it.source === 'bhaskar' ? 'src-bhaskar' : 'src-patrika';
-            var tagCls = it.source === 'bhaskar' ? 'bhaskar' : 'patrika';
-            return '<div class="news-item ' + clsSrc + '">' +
-                '<a href="' + esc(it.link) + '" target="_blank" rel="noopener" class="news-item-link">' + esc(it.title) + '</a>' +
-                '<div class="news-meta">' +
-                    '<span class="news-src-tag ' + tagCls + '">' + esc(it.sourceLabel) + '</span>' +
-                    '<span>' + esc(formatNewsTime(it.pubDate)) + '</span>' +
+
+        listEl.innerHTML = filtered.map(function (it, idx) {
+            var color = it.color || '#dc2626';
+            var tagText = it.cat === 'rajasthan' ? '📍 राजस्थान' : (it.cat === 'videsh' ? '🌍 विदेश' : (it.cat === 'jodhpur' ? '🏜️ जोधपुर' : '🇮🇳 देश'));
+            var tagColor = it.cat === 'rajasthan' ? '#059669' : (it.cat === 'videsh' ? '#7c3aed' : (it.cat === 'jodhpur' ? '#ea580c' : '#dc2626'));
+            var thumbHtml = it.img
+                ? '<img class="news-thumb" src="' + esc(it.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                : '';
+            var waHref = 'https://wa.me/?text=' + encodeURIComponent(it.title + ' ' + it.link);
+            return '<div class="news-item" style="border-left-color:' + esc(color) + ';">' +
+                '<div class="news-num-badge">' + (idx + 1) + '</div>' +
+                thumbHtml +
+                '<div class="news-item-body">' +
+                    '<a href="' + esc(it.link) + '" target="_blank" rel="noopener" class="news-item-link">' + esc(it.title) + '</a>' +
+                    '<div class="news-meta">' +
+                        '<span class="news-src-tag" style="background:' + esc(color) + ';">' + esc(it.sourceLabel) + '</span>' +
+                        '<span class="news-cat-pill" style="background:' + tagColor + ';">' + tagText + '</span>' +
+                        '<span>' + esc(formatNewsTime(it.pubDate)) + '</span>' +
+                    '</div>' +
+                    '<a href="' + esc(waHref) + '" target="_blank" rel="noopener" class="news-wa-link">📲 WhatsApp शेयर →</a>' +
                 '</div>' +
             '</div>';
         }).join('');
     }
 
+    function mergeAndStoreNews(rawItems, modeTag, doneCount, totalCount) {
+        var seenT = {};
+        var uniq = [];
+        (rawItems || []).forEach(function (item) {
+            var title = cleanNewsTitle(item.title);
+            if (!title || title.length <= 10 || !isHindiText(title)) return;
+            var k = title.slice(0, 60).toLowerCase();
+            if (item.link && !seenT[k]) {
+                seenT[k] = true;
+                var dt = new Date(item.pubDate || '');
+                uniq.push({
+                    source: item.source || 'news',
+                    sourceLabel: item.sourceLabel || 'हिन्दी समाचार',
+                    cat: item.cat || 'desh',
+                    color: item.color || '#dc2626',
+                    title: title,
+                    desc: item.desc || '',
+                    link: item.link,
+                    img: item.img || '',
+                    pubDate: item.pubDate || '',
+                    ts: item.ts || (isNaN(dt.getTime()) ? 0 : dt.getTime())
+                });
+            }
+        });
+        uniq.sort(function (a, b) { return b.ts - a.ts; });
+        var statusEl = $('paper-news-status');
+        if (uniq.length) {
+            paperNewsCache = uniq.slice(0, 140);
+            paperNewsLoadedAt = Date.now();
+            try { window.localStorage.setItem(NEWS_LS_KEY, JSON.stringify(paperNewsCache)); } catch (e) {}
+            if (statusEl) {
+                var prog = (doneCount && totalCount && doneCount < totalCount) ? (' • ' + doneCount + '/' + totalCount) : '';
+                statusEl.innerHTML = '<span class="news-live-dot">● LIVE</span> Top 20 हिन्दी' + (modeTag ? ' ' + modeTag : '') + ' • ' + formatClockNow() + prog;
+            }
+        } else if (statusEl && (!doneCount || doneCount >= totalCount)) {
+            statusEl.innerHTML = paperNewsCache.length
+                ? ('<span class="news-live-dot">● LIVE</span> सेव्ड हिन्दी न्यूज़ • ↻ रिफ्रेश करें')
+                : '⚠️ हिन्दी न्यूज़ लोड नहीं हो सकी (↻ दबाएं)';
+        }
+        renderPaperNews();
+    }
+
     function fetchPaperNews(force) {
         var now = Date.now();
-        if (!force && paperNewsCache.length && (now - paperNewsLoadedAt) < 10 * 60 * 1000) {
+        if (paperNewsInFlight) return;
+        if (!force && paperNewsCache.length && (now - paperNewsLoadedAt) < 60 * 1000) {
             renderPaperNews();
             return;
         }
+        paperNewsInFlight = true;
         var statusEl = $('paper-news-status');
-        if (statusEl) statusEl.textContent = '⏳ भास्कर व पत्रिका न्यूज़ लोड हो रही है...';
+        if (statusEl) statusEl.innerHTML = '<span class="news-live-dot">● LIVE</span> ताज़ा हिन्दी Top 20 सिंक हो रही है...';
 
-        var bhaskarFeed = 'https://news.google.com/rss/search?q=site:bhaskar.com+rajasthan&hl=hi&gl=IN&ceid=IN:hi';
-        var patrikaFeed = 'https://news.google.com/rss/search?q=site:patrika.com+rajasthan&hl=hi&gl=IN&ceid=IN:hi';
+        var gasUrl = String(state.newsScriptUrl || '').trim();
+        if (gasUrl) {
+            var sep = gasUrl.indexOf('?') === -1 ? '?' : '&';
+            fetchWithTimeout(gasUrl + sep + 't=' + Date.now(), 7500)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data && Array.isArray(data.items) && data.items.length) {
+                        paperNewsInFlight = false;
+                        mergeAndStoreNews(data.items, '✓', 1, 1);
+                        return;
+                    }
+                    fetchPaperNewsPublic();
+                }).catch(function () {
+                    fetchPaperNewsPublic();
+                });
+            return;
+        }
+        fetchPaperNewsPublic();
+    }
 
-        Promise.all([
-            fetchSingleFeed(bhaskarFeed, 'bhaskar', 'दैनिक भास्कर'),
-            fetchSingleFeed(patrikaFeed, 'patrika', 'पत्रिका')
-        ]).then(function (results) {
-            var merged = (results[0] || []).concat(results[1] || []);
-            merged.sort(function (a, b) { return b.ts - a.ts; });
-            paperNewsCache = merged.slice(0, 28);
-            paperNewsLoadedAt = Date.now();
-            if (statusEl) {
-                statusEl.textContent = paperNewsCache.length
-                    ? ('🔴 लाइव अपडेट (' + paperNewsCache.length + ' समाचार)')
-                    : '⚠️ न्यूज़ लोड नहीं हो सकी (🔄 दबाएं)';
-            }
-            renderPaperNews();
-        }).catch(function () {
-            if (statusEl) statusEl.textContent = '⚠️ न्यूज़ सिंक त्रुटि';
-            renderPaperNews();
+    function fetchPaperNewsPublic() {
+        paperNewsInFlight = true;
+        var collected = [];
+        var done = 0;
+        var total = NEWS_SOURCES.length;
+
+        NEWS_SOURCES.forEach(function (srcObj) {
+            fetchViaProxies(srcObj).then(function (items) {
+                done++;
+                if (items && items.length) {
+                    collected = collected.concat(items);
+                    mergeAndStoreNews(collected, '', done, total);
+                } else if (done === total) {
+                    mergeAndStoreNews(collected, '', done, total);
+                }
+                if (done === total) paperNewsInFlight = false;
+            }).catch(function () {
+                done++;
+                if (done === total) {
+                    paperNewsInFlight = false;
+                    mergeAndStoreNews(collected, '', done, total);
+                }
+            });
         });
     }
+
+    function startLiveNewsAutoSync() {
+        if (paperNewsTimer) clearInterval(paperNewsTimer);
+        paperNewsTimer = setInterval(function () {
+            if (!document.hidden) fetchPaperNews(true);
+        }, 60000);
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && (Date.now() - paperNewsLoadedAt) > 45000) {
+                fetchPaperNews(true);
+            }
+        });
+        window.addEventListener('focus', function () {
+            if ((Date.now() - paperNewsLoadedAt) > 45000) {
+                fetchPaperNews(true);
+            }
+        });
+    }
+    startLiveNewsAutoSync();
 
     function renderAll() {
         renderBirthdays();
@@ -5143,6 +6061,9 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 showToast('🔄 Google Drive सूची रिफ्रेश की जा रही है...');
             };
         }
+        if ($('paper-news-search')) {
+            $('paper-news-search').oninput = function () { renderPaperNews(); };
+        }
         if ($('paper-news-tabs')) {
             $('paper-news-tabs').addEventListener('click', function (e) {
                 var src = e.target.getAttribute('data-nsrc');
@@ -5153,6 +6074,33 @@ body:not(.admin-logged-in) .pv-img-shield::after {
                 });
                 renderPaperNews();
             });
+        }
+        if ($('btn-news-config')) {
+            $('btn-news-config').onclick = function () {
+                if ($('nc-script-url')) $('nc-script-url').value = state.newsScriptUrl || '';
+                openModal('modal-news-config');
+            };
+        }
+        if ($('btn-copy-news-gas')) {
+            $('btn-copy-news-gas').onclick = function () {
+                var code = $('news-gas-code-box') ? $('news-gas-code-box').textContent : '';
+                var t = document.createElement('textarea');
+                t.value = code;
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                document.body.removeChild(t);
+                showToast('📋 न्यूज़ Google Apps Script कोड कॉपी हो गया!');
+            };
+        }
+        if ($('btn-save-news-config')) {
+            $('btn-save-news-config').onclick = function () {
+                state.newsScriptUrl = ($('nc-script-url') ? $('nc-script-url').value : '').trim();
+                saveState();
+                closeModal('modal-news-config');
+                fetchPaperNews(true);
+                showToast('✅ लाइव न्यूज़ ऑटो-सिंक सेटिंग सहेजी गई!');
+            };
         }
         if ($('btn-refresh-news')) {
             $('btn-refresh-news').onclick = function () {
@@ -6827,5 +7775,855 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     initFirebaseSafely();
 })();
 </script>
+
+<!-- ===== आयकर गणना (GA-55A A4 Landscape + IFMS 3.0 PDF Auto-Sync + Tax Engine) ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+const FY_CONFIG = {
+ "2024-25": { da:[0.50,0.50,0.53,0.53,0.53,0.53,0.53,0.53,0.55,0.55,0.55,0.55], stdNew:50000, stdOld:50000, rebateNewLimit:700000, rebateNewMax:25000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[300000,0],[600000,.05],[900000,.10],[1200000,.15],[1500000,.20],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
+ "2025-26": { da:[0.55,0.55,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
+ "2026-27": { da:[0.58,0.58,0.60,0.60,0.60,0.60,0.60,0.60,0.63,0.63,0.63,0.63], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
+ "2027-28": { da:[0.63,0.63,0.66,0.66,0.66,0.66,0.66,0.66,0.68,0.68,0.68,0.68], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
+ "2028-29": { da:[0.68,0.68,0.70,0.70,0.70,0.70,0.70,0.70,0.72,0.72,0.72,0.72], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
+ "2029-30": { da:[0.72,0.72,0.74,0.74,0.74,0.74,0.74,0.74,0.76,0.76,0.76,0.76], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
+ "2030-31": { da:[0.76,0.76,0.78,0.78,0.78,0.78,0.78,0.78,0.80,0.80,0.80,0.80], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] }
+};
+
+let ifmsData = null;
+const shortMonths = ["Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb"];
+const fullMonths = ["March","April","May","June","July","August","September","October","November","December","January","February"];
+
+function makeBlankRow(label, isFeb){
+  return {
+    m: label, b:0, da:0, hra:0, spl:0, cca:0, wash:0, rop:0, bonus:0, othAllow:0,
+    gross:0, gpf:0, si:0, sil:0, rghs:0, lic:0, gis:0, tds:0, hit:0, coop:0, othDed:0,
+    totDed:0, net:0, billInfo:'', isFeb: !!isFeb
+  };
+}
+
+function inr(n){ return "₹ " + Math.round(n || 0).toLocaleString('en-IN'); }
+function fmtNum(n){ return Math.round(n || 0).toLocaleString('en-IN'); }
+function getFY(){ return document.getElementById('fy').value; }
+function getCfg(){ return FY_CONFIG[getFY()] || FY_CONFIG["2026-27"]; }
+
+function onManualInput(){
+  ifmsData = null;
+  let sl = document.getElementById('srcLabel');
+  if(sl) sl.innerText = 'Source: AUTO CALC';
+  calc();
+}
+
+function resetToAutoCalc(){
+  ifmsData = null;
+  let fi = document.getElementById('ifmsPdfFile');
+  if(fi) fi.value = '';
+  let ps = document.getElementById('pdfStatus');
+  if(ps) ps.innerText = '🧹 PDF डेटा और मास्टर डेटा के सभी बॉक्स साफ (Blank) कर दिए गए हैं।';
+  let sl = document.getElementById('srcLabel');
+  if(sl) sl.innerText = 'Source: AUTO CALC';
+  ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','empMob',
+   'basicMar','gpf2004','si','rghs','lic','gis','bonusAmt','tdsM'].forEach(function(id){
+    let el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  let plEl = document.getElementById('plYes');
+  if(plEl) plEl.value = 'no';
+  calc();
+}
+
+function onFYChange(){
+  if(!document.getElementById('fy')) return;
+  let c = getCfg(), fy = getFY();
+  document.getElementById('daCfg').value = `Mar-Apr ${Math.round(c.da[0]*100)}% | May-Oct ${Math.round(c.da[2]*100)}% | Nov-Feb ${Math.round(c.da[8]*100)}%`;
+  document.getElementById('stdNewCfg').value = `₹ ${c.stdNew.toLocaleString('en-IN')}`;
+  document.getElementById('stdOldCfg').value = `₹ ${c.stdOld.toLocaleString('en-IN')}`;
+  document.getElementById('rebateCfg').value = `New: ${inr(c.rebateNewLimit)} तक | Old: ${inr(c.rebateOldLimit)} तक`;
+  document.getElementById('fyInfo').innerText = `✅ FY ${fy} Auto-Load हो गया • New Slab: 0-4L Nil, 4-8L 5%, 8-12L 10%, 12-16L 15%, 16-20L 20%, 20-24L 25%, 24L+ 30% | DA: ${Math.round(c.da[0]*100)}% → ${Math.round(c.da[8]*100)}%`;
+  document.querySelectorAll('.fyLabel').forEach(e => e.innerText = fy);
+  document.getElementById('daInfo').innerText = `DA: Mar-Apr ${Math.round(c.da[0]*100)}% | May-Oct ${Math.round(c.da[2]*100)}% | Nov-Feb ${Math.round(c.da[8]*100)}%`;
+  calc();
+}
+
+function calcSlab(x, slabs){
+  let t = 0, p = 0;
+  for(let [l, r] of slabs){
+    if(x > p) t += (Math.min(x, l) - p) * r;
+    p = l;
+    if(x <= l) break;
+  }
+  return Math.round(t);
+}
+
+function getRows(){
+  if(ifmsData) return ifmsData;
+  let c = getCfg(), fy = getFY();
+  let y1 = fy.slice(2, 4), y2 = fy.slice(5, 7);
+  let auto = document.getElementById('calcMode').value == 'auto';
+  let basic = +document.getElementById('basicMar').value || 0;
+  let incM = +document.getElementById('incMonth').value;
+  let hraR = +document.getElementById('hraRate').value;
+  let incP = (+document.getElementById('incCfg').value || 3) / 100;
+  let gpf = +document.getElementById('gpf2004').value || 0;
+  let si = +document.getElementById('si').value || 0;
+  let rghs = +document.getElementById('rghs').value || 0;
+  let lic = +document.getElementById('lic').value || 0;
+  let gisVal = +document.getElementById('gis').value || 0;
+  let bonusVal = +document.getElementById('bonusAmt').value || 0;
+  let tdsM = +document.getElementById('tdsM').value || 0;
+
+  let rows = [];
+  shortMonths.forEach((m, i) => {
+    let yr = i <= 9 ? y1 : y2;
+    let r = makeBlankRow(m + '-' + yr, i === 11);
+    let b = basic;
+    if(auto){
+      if(incM == 7 && i >= 4) b = Math.round(basic * (1 + incP) / 100) * 100;
+      if(incM == 1 && i >= 10) b = Math.round(basic * (1 + incP) / 100) * 100;
+    }
+    r.b = b;
+    r.da = Math.round(b * c.da[i]);
+    r.hra = Math.round(b * hraR);
+    r.gpf = gpf;
+    r.si = si;
+    r.rghs = rghs;
+    r.lic = lic;
+    r.gis = (i === 1) ? gisVal : 0;
+    r.tds = tdsM;
+    rows.push(r);
+  });
+
+  // Extra rows matching RG Digital Landscape GA-55A format
+  rows.push(makeBlankRow('DA Arrear 1', false));
+  rows.push(makeBlankRow('DA Arrear 2', false));
+  let surrRow = makeBlankRow('Surrender ' + fy, false);
+  if(document.getElementById('plYes').value == 'yes'){
+    let refR = rows[7] || rows[0];
+    surrRow.othAllow = Math.round((refR.b + refR.da) / 30 * 15);
+  }
+  rows.push(surrRow);
+
+  let bonRow = makeBlankRow('Bonus', false);
+  if(bonusVal > 0){
+    bonRow.bonus = bonusVal;
+    bonRow.gpf = Math.round(bonusVal * 0.25);
+  }
+  rows.push(bonRow);
+  rows.push(makeBlankRow('Surrender Arrear', false));
+  rows.push(makeBlankRow('Salary Arrear', false));
+  rows.push(makeBlankRow('Other 1', false));
+  rows.push(makeBlankRow('Other 2', false));
+
+  rows.forEach(recalcRow);
+
+  if(auto){
+    let tmpGross = rows.reduce((s, r) => s + r.gross, 0) + (+document.getElementById('otherInc').value || 0) + (+document.getElementById('houseInc').value || 0);
+    let newBase = Math.max(0, Math.round((tmpGross - c.stdNew) / 10) * 10);
+    let newRaw = calcSlab(newBase, c.newSlabs), reb = newBase <= c.rebateNewLimit ? Math.min(newRaw, c.rebateNewMax) : 0;
+    let totalNew = Math.max(0, newRaw - reb - (+document.getElementById('relief89').value || 0));
+    totalNew += Math.round(totalNew * (+document.getElementById('cessCfg').value || 4) / 100);
+
+    let oldBase = Math.max(0, Math.round((tmpGross - c.stdOld - Math.min(150000, +document.getElementById('d80c').value || 0) - (+document.getElementById('d80d').value || 0) - (+document.getElementById('hraExempt').value || 0) - Math.min(200000, +document.getElementById('d24b').value || 0)) / 10) * 10);
+    let oldRaw = calcSlab(oldBase, c.oldSlabs), rebO = oldBase <= c.rebateOldLimit ? Math.min(oldRaw, c.rebateOldMax) : 0;
+    let totalOld = Math.max(0, oldRaw - rebO - (+document.getElementById('relief89').value || 0));
+    totalOld += Math.round(totalOld * (+document.getElementById('cessCfg').value || 4) / 100);
+
+    let modeR = document.getElementById('regimeMode').value;
+    let chosen = modeR == 'old' ? totalOld : modeR == 'new' ? totalNew : Math.min(totalOld, totalNew);
+    let febRow = rows.find(r => r.isFeb);
+    if(febRow){
+      let paidOther = rows.filter(r => !r.isFeb).reduce((s, r) => s + r.tds, 0) + (+document.getElementById('extraTDS').value || 0);
+      febRow.tds = Math.max(0, chosen - paidOther);
+      recalcRow(febRow);
+    }
+  }
+  return rows;
+}
+
+function recalcRow(r){
+  r.gross = (r.b||0) + (r.da||0) + (r.hra||0) + (r.spl||0) + (r.cca||0) + (r.wash||0) + (r.rop||0) + (r.bonus||0) + (r.othAllow||0);
+  r.totDed = (r.gpf||0) + (r.si||0) + (r.sil||0) + (r.rghs||0) + (r.lic||0) + (r.gis||0) + (r.tds||0) + (r.hit||0) + (r.coop||0) + (r.othDed||0);
+  r.net = r.gross - r.totDed;
+}
+
+function calc(){
+  if(!document.getElementById('fy')) return;
+  let c = getCfg(), rows = getRows();
+  let tot = makeBlankRow('TOTAL', false);
+  rows.forEach(r => {
+    recalcRow(r);
+    ['b','da','hra','spl','cca','wash','rop','bonus','othAllow','gross','gpf','si','sil','rghs','lic','gis','tds','hit','coop','othDed','totDed','net'].forEach(k => {
+      tot[k] += (r[k] || 0);
+    });
+  });
+
+  document.getElementById('gaBody').innerHTML = rows.map((r, i) => `<tr>
+    <td>${r.m}${r.isFeb && !ifmsData && document.getElementById('calcMode').value == 'auto' ? ' ⭐' : ''}</td>
+    <td contenteditable oninput="editCell(${i},'b',this)">${r.b||0}</td>
+    <td contenteditable oninput="editCell(${i},'da',this)">${r.da||0}</td>
+    <td contenteditable oninput="editCell(${i},'hra',this)">${r.hra||0}</td>
+    <td contenteditable oninput="editCell(${i},'spl',this)">${r.spl||0}</td>
+    <td contenteditable oninput="editCell(${i},'cca',this)">${r.cca||0}</td>
+    <td contenteditable oninput="editCell(${i},'wash',this)">${r.wash||0}</td>
+    <td contenteditable oninput="editCell(${i},'rop',this)">${r.rop||0}</td>
+    <td contenteditable oninput="editCell(${i},'bonus',this)">${r.bonus||0}</td>
+    <td contenteditable oninput="editCell(${i},'othAllow',this)">${r.othAllow||0}</td>
+    <td><b>${fmtNum(r.gross)}</b></td>
+    <td contenteditable oninput="editCell(${i},'gpf',this)">${r.gpf||0}</td>
+    <td contenteditable oninput="editCell(${i},'si',this)">${r.si||0}</td>
+    <td contenteditable oninput="editCell(${i},'sil',this)">${r.sil||0}</td>
+    <td contenteditable oninput="editCell(${i},'rghs',this)">${r.rghs||0}</td>
+    <td contenteditable oninput="editCell(${i},'lic',this)">${r.lic||0}</td>
+    <td contenteditable oninput="editCell(${i},'gis',this)">${r.gis||0}</td>
+    <td contenteditable oninput="editCell(${i},'tds',this)">${r.tds||0}</td>
+    <td contenteditable oninput="editCell(${i},'hit',this)">${r.hit||0}</td>
+    <td contenteditable oninput="editCell(${i},'coop',this)">${r.coop||0}</td>
+    <td contenteditable oninput="editCell(${i},'othDed',this)">${r.othDed||0}</td>
+    <td><b>${fmtNum(r.totDed)}</b></td>
+    <td><b>${fmtNum(r.net)}</b></td>
+    <td>${r.billInfo || ''}</td>
+  </tr>`).join('');
+
+  document.getElementById('gaFoot').innerHTML = `<tr>
+    <th>TOTAL</th>
+    <th>${fmtNum(tot.b)}</th><th>${fmtNum(tot.da)}</th><th>${fmtNum(tot.hra)}</th>
+    <th>${fmtNum(tot.spl)}</th><th>${fmtNum(tot.cca)}</th><th>${fmtNum(tot.wash)}</th>
+    <th>${fmtNum(tot.rop)}</th><th>${fmtNum(tot.bonus)}</th><th>${fmtNum(tot.othAllow)}</th>
+    <th>${fmtNum(tot.gross)}</th>
+    <th>${fmtNum(tot.gpf)}</th><th>${fmtNum(tot.si)}</th><th>${fmtNum(tot.sil)}</th>
+    <th>${fmtNum(tot.rghs)}</th><th>${fmtNum(tot.lic)}</th><th>${fmtNum(tot.gis)}</th>
+    <th>${fmtNum(tot.tds)}</th><th>${fmtNum(tot.hit)}</th><th>${fmtNum(tot.coop)}</th>
+    <th>${fmtNum(tot.othDed)}</th><th>${fmtNum(tot.totDed)}</th><th>${fmtNum(tot.net)}</th>
+    <th>FY ${getFY()}</th>
+  </tr>`;
+
+  document.getElementById('gaSummaryBox').innerHTML = `
+    <table>
+      <thead><tr><th colspan="3">Total Allowances (IFMS Codes)</th></tr><tr><th>Head</th><th>Code</th><th>Amount (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>Basic Pay</td><td>100</td><td><b>${fmtNum(tot.b)}</b></td></tr>
+        <tr><td>D.A. (Regular + Arrear)</td><td>104</td><td><b>${fmtNum(tot.da)}</b></td></tr>
+        <tr><td>H.R.A.</td><td>107</td><td><b>${fmtNum(tot.hra)}</b></td></tr>
+        <tr><td>Bonus</td><td>147</td><td><b>${fmtNum(tot.bonus)}</b></td></tr>
+        <tr><td>Other / Surrender Allow.</td><td>OTH</td><td><b>${fmtNum(tot.spl + tot.cca + tot.wash + tot.rop + tot.othAllow)}</b></td></tr>
+        <tr><th colspan="2">Total Gross Salary</th><th>${fmtNum(tot.gross)}</th></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th colspan="3">Total Deductions (IFMS Codes)</th></tr><tr><th>Head</th><th>Code</th><th>Amount (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>LIC</td><td>210</td><td><b>${fmtNum(tot.lic)}</b></td></tr>
+        <tr><td>GIS (Group Ins.)</td><td>211</td><td><b>${fmtNum(tot.gis)}</b></td></tr>
+        <tr><td>SI / SIP</td><td>217</td><td><b>${fmtNum(tot.si)}</b></td></tr>
+        <tr><td>GPF / GPF 2004</td><td>294</td><td><b>${fmtNum(tot.gpf)}</b></td></tr>
+        <tr><td>RGHS</td><td>297</td><td><b>${fmtNum(tot.rghs)}</b></td></tr>
+        <tr><td>Income Tax / Other Ded.</td><td>IT</td><td><b>${fmtNum(tot.tds + tot.sil + tot.hit + tot.coop + tot.othDed)}</b></td></tr>
+        <tr><th colspan="2">Total Deductions</th><th>${fmtNum(tot.totDed)}</th></tr>
+        <tr><th colspan="2" style="background:#059669;">Total Net Payment</th><th style="background:#059669;">${fmtNum(tot.net)}</th></tr>
+      </tbody>
+    </table>`;
+
+  // Sync header display
+  document.getElementById('dName').innerText = document.getElementById('empName').value;
+  document.getElementById('dSignName').innerText = document.getElementById('empName').value;
+  document.getElementById('dEmpId').innerText = document.getElementById('empId').value;
+  document.getElementById('dDesig').innerText = document.getElementById('empDesig').value;
+  document.getElementById('dGpfNo').innerText = document.getElementById('gpfNo').value;
+  document.getElementById('dAccNo').innerText = document.getElementById('accNo').value;
+  document.getElementById('dPan').innerText = document.getElementById('pan').value;
+  document.getElementById('dTan').innerText = document.getElementById('tanNo').value;
+  document.getElementById('dOffice').innerText = document.getElementById('officeName').value;
+  document.getElementById('dMob').innerText = document.getElementById('empMob').value;
+
+  // Tax Computation
+  let other = +document.getElementById('otherInc').value || 0;
+  let house = +document.getElementById('houseInc').value || 0;
+  let relief = +document.getElementById('relief89').value || 0;
+  let extra = +document.getElementById('extraTDS').value || 0;
+  let cessP = (+document.getElementById('cessCfg').value || 4) / 100;
+  let grossSal = tot.gross + other + house;
+
+  let newBase = Math.max(0, Math.round((grossSal - c.stdNew) / 10) * 10);
+  let newRaw = calcSlab(newBase, c.newSlabs);
+  let rebN = newBase <= c.rebateNewLimit ? Math.min(newRaw, c.rebateNewMax) : 0;
+  let netN = Math.max(0, newRaw - rebN - relief);
+  let totalNew = netN + Math.round(netN * cessP);
+
+  let d80c = Math.min(150000, +document.getElementById('d80c').value || 0);
+  let d80d = +document.getElementById('d80d').value || 0;
+  let hraEx = +document.getElementById('hraExempt').value || 0;
+  let d24b = Math.min(200000, +document.getElementById('d24b').value || 0);
+  let oldBase = Math.max(0, Math.round((grossSal - c.stdOld - hraEx - d80c - d80d - d24b) / 10) * 10);
+  let oldRaw = calcSlab(oldBase, c.oldSlabs);
+  let rebO = oldBase <= c.rebateOldLimit ? Math.min(oldRaw, c.rebateOldMax) : 0;
+  let netO = Math.max(0, oldRaw - rebO - relief);
+  let totalOld = netO + Math.round(netO * cessP);
+
+  let modeR = document.getElementById('regimeMode').value;
+  let chosen = modeR == 'old' ? {name:'OLD', base:oldBase, total:totalOld}
+    : modeR == 'new' ? {name:'NEW', base:newBase, total:totalNew}
+    : (totalNew <= totalOld ? {name:'NEW (Auto)', base:newBase, total:totalNew} : {name:'OLD (Auto)', base:oldBase, total:totalOld});
+
+  let totalTDS = tot.tds + extra, due = chosen.total - totalTDS;
+  document.getElementById('gross').innerText = inr(grossSal);
+  document.getElementById('grossSub').innerText = `कुल कटौती: ${inr(tot.totDed)} • Net: ${inr(tot.net)}`;
+  document.getElementById('taxable').innerText = inr(chosen.base);
+  document.getElementById('taxableSub').innerText = chosen.name + ' | FY ' + getFY();
+  document.getElementById('taxTotal').innerText = inr(chosen.total);
+  document.getElementById('taxBreak').innerText = `OLD: ${inr(totalOld)} | NEW: ${inr(totalNew)}`;
+  document.getElementById('taxDue').innerText = inr(Math.max(0, due));
+  document.getElementById('tdsInfo').innerText = `जमा TDS: ${inr(totalTDS)}${due < 0 ? ' • Refund: ' + inr(-due) : ''}`;
+
+  let diff = Math.abs(totalOld - totalNew);
+  document.getElementById('compareBox').innerHTML = totalNew < totalOld
+    ? `✅ NEW सस्ता - ₹ ${diff.toLocaleString('en-IN')} बचत`
+    : totalOld < totalNew ? `✅ OLD सस्ता - ₹ ${diff.toLocaleString('en-IN')} बचत` : `⚖️ दोनों बराबर`;
+  document.getElementById('winnerText').innerText = totalNew < totalOld
+    ? `🏆 सिफारिश: NEW Regime - FY ${getFY()}`
+    : totalOld < totalNew ? `🏆 सिफारिश: OLD Regime - FY ${getFY()}` : '🏆 दोनों बराबर';
+
+  document.getElementById('taxBody').innerHTML = `
+    <tr><td>Gross Salary + अन्य आय</td><td>${inr(grossSal)}</td><td>${inr(grossSal)}</td></tr>
+    <tr><td>Standard + HRA + 80C/80D/24(b)</td><td>${inr(c.stdOld + hraEx + d80c + d80d + d24b)}</td><td>${inr(c.stdNew)}</td></tr>
+    <tr><td><b>कर योग्य आय (288A)</b></td><td><b>${inr(oldBase)}</b></td><td><b>${inr(newBase)}</b></td></tr>
+    <tr><td>Slab अनुसार कर</td><td>${inr(oldRaw)}</td><td>${inr(newRaw)}</td></tr>
+    <tr><td>87A / 89 राहत</td><td>${inr(rebO + relief)}</td><td>${inr(rebN + relief)}</td></tr>
+    <tr><td>कुल कर (${document.getElementById('cessCfg').value}% Cess)</td><td><b>${inr(totalOld)}</b></td><td><b>${inr(totalNew)}</b></td></tr>
+    <tr><td>जमा TDS</td><td>${inr(totalTDS)}</td><td>${inr(totalTDS)}</td></tr>
+    <tr><td>शेष देय</td><td><b>${inr(totalOld - totalTDS)}</b></td><td><b>${inr(totalNew - totalTDS)}</b></td></tr>`;
+
+  renderForm124({
+    c, rows, tot, grossSal, other, house, relief, extra, cessP,
+    newBase, newRaw, rebN, totalNew,
+    oldBase, oldRaw, rebO, totalOld,
+    d80c, d80d, hraEx, d24b, chosen, totalTDS, due
+  });
+}
+
+function fmtDec(n){
+  return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderForm124(ctx){
+  let el = document.getElementById('form124Content');
+  if(!el) return;
+  let fy = getFY();
+  let taxYearShort = fy.slice(2); // e.g. 26-27
+  let empNameRaw = (document.getElementById('empName').value || '').trim();
+  let empNameUpper = empNameRaw.toUpperCase();
+  let empNameTitle = empNameRaw ? (empNameRaw.charAt(0).toUpperCase() + empNameRaw.slice(1).toLowerCase()) : '';
+  let empDesig = (document.getElementById('empDesig').value || 'Teacher').trim();
+  let pan = (document.getElementById('pan').value || '').trim().toUpperCase();
+  let office = (document.getElementById('officeName').value || '').trim();
+  let isNew = ctx.chosen.name.indexOf('NEW') !== -1;
+  let regimeLabel = isNew ? 'New' : 'Old';
+  let opt115 = isNew ? 'YES' : 'NO';
+
+  let sal17_1 = ctx.tot.gross;
+  let exempt10_e = isNew ? 0 : ctx.hraEx;
+  let exempt10_h = exempt10_e;
+  let sal3 = Math.max(0, sal17_1 - exempt10_h);
+  let stdDed = isNew ? ctx.c.stdNew : ctx.c.stdOld;
+  let ded16_5 = stdDed;
+  let sal6 = Math.max(0, sal3 - ded16_5);
+  let otherTotal = ctx.house + ctx.other;
+  let grossTotal9 = sal6 + otherTotal;
+
+  let gross80C = ctx.tot.gpf + ctx.tot.si + ctx.tot.lic + ctx.tot.gis;
+  let ded80C = isNew ? 0 : ctx.d80c;
+  let gross80D = ctx.tot.rghs;
+  let ded80D = isNew ? 0 : ctx.d80d;
+  let chapVIA_11 = ded80C + ded80D;
+  let taxableInc_12 = isNew ? ctx.newBase : ctx.oldBase;
+  let rawTax_13 = isNew ? ctx.newRaw : ctx.oldRaw;
+  let reb87A_14 = isNew ? ctx.rebN : ctx.rebO;
+  let taxAfterReb = Math.max(0, rawTax_13 - reb87A_14);
+  let cessAmt_16 = Math.round(taxAfterReb * ctx.cessP);
+  let projTaxPayable_17 = taxAfterReb + cessAmt_16;
+  let netTaxPayable_19 = Math.max(0, projTaxPayable_17 - ctx.relief);
+  let actualTds_20 = ctx.totalTDS;
+  let pendingTds_21 = Math.max(0, netTaxPayable_19 - actualTds_20);
+
+  let projMonths = ctx.rows.filter(r => /^-\d{6}$/.test((r.billInfo || '').trim())).length;
+  if(projMonths === 0) projMonths = 4;
+  let monthlyReqTds = projMonths > 0 ? Math.round(pendingTds_21 / projMonths) : 0;
+
+  let now = new Date();
+  let monNames = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  let todayStr = String(now.getDate()).padStart(2,'0') + '-' + monNames[now.getMonth()] + '-' + now.getFullYear();
+
+  function rs(n){ return '₹ ' + fmtDec(n); }
+
+  function formatTvDate(dStr){
+    let m = String(dStr || '').match(/^(\d{2})\/(\d{2})\/(\d{2,4})$/);
+    if(m){
+      let yr = m[3].length === 2 ? ('20' + m[3]) : m[3];
+      let mn = monNames[parseInt(m[2], 10) - 1] || m[2];
+      return m[1] + '-' + mn + '-' + yr;
+    }
+    return dStr || '-';
+  }
+
+  let annRows = [];
+  ctx.rows.forEach(r => {
+    let bi = (r.billInfo || '').trim();
+    if(!bi || /^-\d{6}$/.test(bi)) return;
+    let mBt = bi.match(/(\d{6,10})\s*\(([^)]+)\)\s*\/\s*TV:\s*(\d{4,10})\s*\(([^)]+)\)/i);
+    if(mBt){
+      annRows.push({ billNo: mBt[1], tvNo: mBt[3], tvDate: formatTvDate(mBt[4]), tds: r.tds || 0 });
+    } else if(bi !== '-'){
+      annRows.push({ billNo: bi, tvNo: '-', tvDate: r.m, tds: r.tds || 0 });
+    }
+  });
+  let annHtml = annRows.length
+    ? annRows.map(a => `<tr><td>${a.billNo}</td><td>${a.tvNo}</td><td>${a.tvDate}</td><td class="num">${rs(a.tds)}</td></tr>`).join('')
+    : `<tr><td colspan="4" style="text-align:center;">IFMS 3.0 GA55 A PDF अपलोड करने पर Bill No. / TV No. विवरण स्वतः यहाँ दिखेगा।</td></tr>`;
+
+  el.innerHTML = `
+    <!-- ================= PAGE 1: FORM NO. 124 (Part A, Part B & Verification) ================= -->
+    <div class="f124-page">
+      <h4>FORM NO. 124</h4>
+      <div class="f124-sub">[See rule 205]<br>Statement showing particulars of claims by an employee for deduction of tax under<br>section 392(5)(b)</div>
+
+      <table class="f124-table">
+        <tr><th colspan="3" class="f124-sec-bar">Part A: Details of the employee</th></tr>
+        <tr><td style="width:42px;text-align:center;">1.</td><td style="width:48%;">Name of the employee</td><td><b>${empNameUpper}</b></td></tr>
+        <tr><td style="text-align:center;">2.</td><td>Address</td><td>${office}</td></tr>
+        <tr><td style="text-align:center;">3.</td><td>Permanent Account Number</td><td><b>${pan}</b></td></tr>
+        <tr><td style="text-align:center;">4.</td><td>Tax Year</td><td><b>${taxYearShort}</b></td></tr>
+        <tr><td style="text-align:center;">5.</td><td>Regime</td><td><b>${regimeLabel}</b></td></tr>
+      </table>
+
+      <table class="f124-table">
+        <tr><th colspan="3" class="f124-sec-bar">Part B: DETAILS OF CLAIMS AND EVIDENCE THERE OF</th></tr>
+        <tr><th style="width:42px;">Sl.<br>No.</th><th>Nature of claim</th><th style="width:135px;">Particulars</th></tr>
+
+        <tr><td style="text-align:center;"><b>1.</b></td><td><b>Any Other Income</b></td><td class="num">${rs(otherTotal)}</td></tr>
+        <tr><td></td><td>a. Income from House Property (in case of loss, enclose computation thereof)</td><td class="num">${rs(ctx.house)}</td></tr>
+        <tr><td></td><td>b. Interest on Saving Account</td><td class="num">${rs(0)}</td></tr>
+        <tr><td></td><td>c. Any Other Income</td><td class="num">${rs(ctx.other)}</td></tr>
+
+        <tr><td style="text-align:center;"><b>2.</b></td><td><b>Deduction of interest on housing loan</b></td><td class="num">${rs(isNew ? 0 : ctx.d24b)}</td></tr>
+        <tr><td></td><td>a. Interest payable/paid to the lender</td><td class="num">${rs(isNew ? 0 : ctx.d24b)}</td></tr>
+        <tr><td></td><td>b. PAN Number of the Lender</td><td class="num">-</td></tr>
+        <tr><td></td><td>c. Name of the Lender</td><td class="num">-</td></tr>
+
+        <tr><td style="text-align:center;"><b>3.</b></td><td><b>Monthly TDS to be Deducted</b></td><td class="num">${rs(monthlyReqTds)}</td></tr>
+        <tr><td></td><td>a. Requested Monthly TDS Amount</td><td class="num">-</td></tr>
+        <tr><td></td><td style="padding-left:18px;">i. As per Calculation</td><td class="num">${rs(monthlyReqTds)}</td></tr>
+        <tr><td></td><td style="padding-left:18px;">ii. Requested TDS Amount</td><td class="num">${rs(monthlyReqTds)}</td></tr>
+        <tr><td></td><td style="padding-left:18px;">iii. Projected Month(These projected month are based on last salary updated on RITMS, to check last salary paid month check income details)</td><td class="num">${projMonths}</td></tr>
+      </table>
+
+      <div class="f124-verif">
+        <div style="text-align:center;font-weight:800;margin-bottom:8px;">Verification</div>
+        <div>I, <b>${empNameTitle}</b> do hereby certify that the information given above is complete and correct.</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;flex-wrap:wrap;gap:12px;">
+          <div style="line-height:1.7;">
+            Place : Jodhpur<br>
+            Date : ${todayStr}<br>
+            Designation : ${empDesig}
+          </div>
+          <div style="text-align:center;line-height:1.7;">
+            .......................................................................<br>
+            (Signature of the employee)<br>
+            Full Name : <b>${empNameTitle}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 2: Details of Projected Salary (Items 1 to 10e) ================= -->
+    <div class="f124-page f124-page-break">
+      <h4>Details of Projected Salary and any other income and tax to be deducted</h4>
+      <table class="f124-table">
+        <tr><td colspan="3"><b>Whether opting for taxation u/s 115BAC</b></td><td class="num" style="width:115px;"><b>${opt115}</b></td></tr>
+        <tr><td style="width:32px;text-align:center;"><b>1.</b></td><td><b>Projected Gross Salary</b></td><th style="width:115px;">Rs.</th><th style="width:115px;">Rs.</th></tr>
+        <tr><td style="text-align:center;">a)</td><td>Salary as per provisions contained in section 17(1)</td><td class="num">${rs(sal17_1)}</td><td></td></tr>
+        <tr><td style="text-align:center;">b)</td><td>Value of perquisites under section 17(2) as per Form No. 12BA, wherever applicable</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">c)</td><td>Profits in lieu of salary under section 17(3) as per Form No. 12BA, wherever applicable</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">d)</td><td><b>Total</b></td><td></td><td class="num"><b>${rs(sal17_1)}</b></td></tr>
+        <tr><td style="text-align:center;">e)</td><td>Reported total amount of salary received from other employer(s)</td><td class="num">${rs(0)}</td><td></td></tr>
+
+        <tr><td style="text-align:center;"><b>2.</b></td><td colspan="3"><b>Less: Allowances to the extent exempt under section 10</b></td></tr>
+        <tr><td style="text-align:center;">a)</td><td>Travel concession or assistance under section 10(5)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">b)</td><td>Death-cum-retirement gratuity under section 10(10)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">c)</td><td>Commuted value of pension under section 10(10A)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">d)</td><td>Cash equivalent of leave salary encashment under section 10(10AA)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">e)</td><td>House rent allowance under section 10(13A)</td><td class="num">${rs(exempt10_e)}</td><td></td></tr>
+        <tr><td style="text-align:center;">f)</td><td>Amount of any other exemption under section 10 (Note: Break-up to be filled and signed by employer in the table provided at the bottom of this form)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">g)</td><td>Total amount of any other exemption under section 10</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">h)</td><td><b>Total amount of exemption claimed under section 10 [2(a)+2(b)+2(c)+2(d)+2(e)+2(g)]</b></td><td></td><td class="num"><b>${rs(exempt10_h)}</b></td></tr>
+
+        <tr><td style="text-align:center;"><b>3.</b></td><td><b>Total amount of projected salary from current employer [1(d)-2(h)]</b></td><td></td><td class="num"><b>${rs(sal3)}</b></td></tr>
+
+        <tr><td style="text-align:center;"><b>4.</b></td><td colspan="3"><b>Less: Projected Deductions under section 16</b></td></tr>
+        <tr><td style="text-align:center;">a)</td><td>Standard deduction under section 16(ia)</td><td class="num">${rs(stdDed)}</td><td></td></tr>
+        <tr><td style="text-align:center;">b)</td><td>Entertainment allowance under section 16(ii)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;">c)</td><td>Tax on employment under section 16(iii)</td><td class="num">${rs(0)}</td><td></td></tr>
+        <tr><td style="text-align:center;"><b>5.</b></td><td><b>Total amount of projected deductions under section 16 [4(a)+4(b)+4(c)]</b></td><td></td><td class="num"><b>${rs(ded16_5)}</b></td></tr>
+
+        <tr><td style="text-align:center;"><b>6.</b></td><td><b>Projected income chargeable under the head 'Salaries' [3+1(e)-5]</b></td><td></td><td class="num"><b>${rs(sal6)}</b></td></tr>
+
+        <tr><td style="text-align:center;"><b>7.</b></td><td colspan="3"><b>Add: Any other projected income reported by the employee under as per section 192(2B)</b></td></tr>
+        <tr><td style="text-align:center;">a)</td><td>Income (or admissible loss) from house property reported by employee offered for TDS (Net)</td><td class="num">${rs(ctx.house)}</td><td></td></tr>
+        <tr><td style="text-align:center;">b)</td><td>Income under the head Other Sources offered for TDS</td><td class="num">${rs(ctx.other)}</td><td></td></tr>
+        <tr><td style="text-align:center;"><b>8.</b></td><td><b>Total amount of other income reported by the employee [7(a)+7(b)]</b></td><td></td><td class="num"><b>${rs(otherTotal)}</b></td></tr>
+        <tr><td style="text-align:center;"><b>9.</b></td><td><b>Gross total projected income (6+8)</b></td><td></td><td class="num"><b>${rs(grossTotal9)}</b></td></tr>
+
+        <tr><td style="text-align:center;"><b>10.</b></td><td><b>Projected deductions under Chapter VI-A</b></td><th>Gross Amount</th><th>Deductible Amount</th></tr>
+        <tr><td style="text-align:center;">a)</td><td>Projected deduction in respect of life insurance premia, contributions to provident fund etc. under section 80C</td><td class="num">${rs(gross80C)}</td><td class="num">${rs(ded80C)}</td></tr>
+        <tr><td style="text-align:center;">b)</td><td>Projected deduction in respect of contribution to certain pension funds under section 80CCC</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td></tr>
+        <tr><td style="text-align:center;">c)</td><td>Projected deduction in respect of contribution by taxpayer to pension scheme under section 80CCD (1)</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td></tr>
+        <tr><td style="text-align:center;">d)</td><td>Total projected deduction under section 80C, 80CCC and 80CCD(1)</td><td></td><td class="num">${rs(ded80C)}</td></tr>
+        <tr><td style="text-align:center;">e)</td><td>Projected deductions in respect of amount paid/deposited to notified pension scheme under section 80CCD(1B)</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td></tr>
+      </table>
+    </div>
+
+    <!-- ================= PAGE 3: Chapter VI-A (10f-10l), Tax (11-21) & ANNEXURE 1 ================= -->
+    <div class="f124-page f124-page-break">
+      <table class="f124-table">
+        <tr><td style="width:32px;text-align:center;">f)</td><td>Projected deduction in respect of contribution by Employer to pension scheme under section 80CCD (2)</td><td class="num" style="width:95px;">${rs(0)}</td><td class="num" style="width:95px;">${rs(0)}</td><td style="width:95px;"></td></tr>
+        <tr><td style="text-align:center;">g)</td><td>Projected deduction in respect of health insurance premia under section 80D</td><td class="num">${rs(gross80D)}</td><td class="num">${rs(ded80D)}</td><td></td></tr>
+        <tr><td style="text-align:center;">h)</td><td>Projected deduction in respect of interest on loan taken for higher education under section 80E</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td><td></td></tr>
+
+        <tr><th colspan="2"></th><th>Gross Amount</th><th>Qualifying Amount</th><th>Deductible Amount</th></tr>
+        <tr><td style="text-align:center;">i)</td><td>Total Projected Deduction in respect of donations to certain funds, charitable institutions, etc. under section 80G</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td></tr>
+        <tr><td style="text-align:center;">j)</td><td>Projected deduction in respect of interest on deposits in savings account under section 80TTA</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td></tr>
+        <tr><td style="text-align:center;">k)</td><td colspan="4">Amount Deductible under any other provision (s) of Chapter VI-A [Note: Break-up to be filled and signed by employer in the table provide at the bottom of this form]</td></tr>
+        <tr><td style="text-align:center;">l)</td><td>Total of projected amount deductible under any other provision(s) of Chapter VI-A</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td><td class="num">${rs(0)}</td></tr>
+
+        <tr><td style="text-align:center;"><b>11.</b></td><td colspan="3"><b>Aggregate of projected deductible amount under Chapter VI-A [10(d)+10(e)+10(f)+10(g)+10(h)+10(i)+10(j)+10(l)]</b></td><td class="num"><b>${rs(chapVIA_11)}</b></td></tr>
+        <tr><td style="text-align:center;"><b>12.</b></td><td colspan="3"><b>Total projected taxable income (9-11)</b></td><td class="num"><b>${rs(taxableInc_12)}</b></td></tr>
+        <tr><td style="text-align:center;"><b>13.</b></td><td colspan="3">Tax on total income</td><td class="num">${rs(rawTax_13)}</td></tr>
+        <tr><td style="text-align:center;"><b>14.</b></td><td colspan="3">Rebate under section 87A, if applicable</td><td class="num">${rs(reb87A_14)}</td></tr>
+        <tr><td style="text-align:center;"><b>15.</b></td><td colspan="3">Surcharge, wherever applicable</td><td class="num">${rs(0)}</td></tr>
+        <tr><td style="text-align:center;"><b>16.</b></td><td colspan="3">Health and education cess</td><td class="num">${rs(cessAmt_16)}</td></tr>
+        <tr><td style="text-align:center;"><b>17.</b></td><td colspan="3"><b>Projected tax payable (13+15+16-14)</b></td><td class="num"><b>${rs(projTaxPayable_17)}</b></td></tr>
+        <tr><td style="text-align:center;"><b>18.</b></td><td colspan="3">Less: Relief under section 89 (attach details)</td><td class="num">${rs(ctx.relief)}</td></tr>
+        <tr><td style="text-align:center;"><b>19.</b></td><td colspan="3"><b>Projected net tax payable (17-18)</b></td><td class="num"><b>${rs(netTaxPayable_19)}</b></td></tr>
+        <tr><td style="text-align:center;"><b>20.</b></td><td colspan="3">Actual Total TDS Deducted (ANNEXURE 1)</td><td class="num">${rs(actualTds_20)}</td></tr>
+        <tr><td style="text-align:center;"><b>21.</b></td><td colspan="3"><b>Pending TDS to be Deducted in remaining month</b></td><td class="num"><b>${rs(pendingTds_21)}</b></td></tr>
+      </table>
+
+      <h4 style="margin-top:8px;">(ANNEXURE 1) Actual TDS Deducted Description</h4>
+      <table class="f124-table">
+        <thead>
+          <tr><th>Bill No.</th><th>TV No.</th><th>TV Date / Bill Date</th><th style="width:120px;">TDS Amount</th></tr>
+        </thead>
+        <tbody>
+          ${annHtml}
+          <tr><td colspan="3" style="text-align:right;"><b>Total TDS Amount</b></td><td class="num"><b>${rs(actualTds_20)}</b></td></tr>
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function printForm124(){
+  let pr = document.getElementById('print-root');
+  if(pr){
+    pr.innerHTML = `<style>
+      @page { size: A4 portrait; margin: 8mm; }
+      #print-root .f124-wrap { border: none; padding: 0; background: #fff; color: #000; }
+      #print-root .f124-page-break { page-break-before: always; break-before: page; border-top: none; margin-top: 0; padding-top: 0; }
+      #print-root .f124-table { width: 100%; border-collapse: collapse; font-size: 9.8px; margin-bottom: 6px; }
+      #print-root .f124-table th, #print-root .f124-table td { border: 1px solid #1e293b; padding: 3px 5px; color: #000; background: #fff !important; line-height: 1.28; }
+      #print-root .f124-table th, #print-root .f124-sec-bar { background: #e2e8f0 !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #print-root .f124-table td.num { text-align: right; white-space: nowrap; }
+      #print-root .f124-verif { border: 1px solid #1e293b; padding: 8px 10px; font-size: 10px; margin-top: 8px; }
+      #print-root h4 { text-align: center; margin: 0 0 3px; font-size: 12.5px; color: #000; }
+      #print-root .f124-sub { text-align: center; font-size: 10.5px; margin-bottom: 6px; color: #000; }
+    </style>` + document.getElementById('form124Content').outerHTML;
+  }
+  window.print();
+}
+
+function editCell(i, key, el){
+  let v = parseInt(el.innerText.replace(/[^0-9]/g, ''), 10) || 0;
+  if(!ifmsData) ifmsData = getRows();
+  if(ifmsData[i]){
+    ifmsData[i][key] = v;
+    recalcRow(ifmsData[i]);
+  }
+  calc();
+}
+
+function parseMoneyVal(str){
+  return Math.round(parseFloat(String(str || '0').replace(/,/g, '')) || 0);
+}
+
+async function readIFMS(e){
+  let f = e.target.files[0];
+  if(!f) return;
+  let ps = document.getElementById('pdfStatus');
+  if(typeof pdfjsLib === 'undefined'){
+    ps.innerText = '❌ PDF रीडर लाइब्रेरी लोड नहीं हो सकी। कृपया इंटरनेट कनेक्शन जांचकर पेज रिफ्रेश करें।';
+    return;
+  }
+  ps.innerText = '⏳ IFMS 3.0 GA55 A PDF पढ़ी जा रही है...';
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    let buf = await f.arrayBuffer();
+    let pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    let full = '';
+    for(let p = 1; p <= pdf.numPages; p++){
+      let pg = await pdf.getPage(p);
+      let cc = await pg.getTextContent();
+      full += ' ' + cc.items.map(x => x.str).join(' ') + ' ';
+    }
+    full = full.replace(/\s+/g, ' ');
+
+    // Auto-detect FY (e.g. 2026-2027 -> 2026-27)
+    let mFy = full.match(/Financial\s+Year\s*:?\s*(20\d\d)-(?:20)?(\d\d)/i) || full.match(/FY\s*:?\s*(20\d\d)-(\d\d)/i);
+    if(mFy){
+      let fyKey = mFy[1] + '-' + mFy[2];
+      let fySel = document.getElementById('fy');
+      if(FY_CONFIG[fyKey] && fySel) fySel.value = fyKey;
+    }
+
+    // Header metadata extraction
+    let mName = full.match(/Employee\s+Name\s*:?\s*([A-Z][A-Z\s\.]+?)\s+Employee\s+ID/i);
+    if(mName) document.getElementById('empName').value = mName[1].trim();
+    let mEmpId = full.match(/Employee\s+ID\s*:?\s*([A-Z0-9]+)/i);
+    if(mEmpId) document.getElementById('empId').value = mEmpId[1].trim();
+    let mPan = full.match(/PAN\s*:?\s*([A-Z]{5}[0-9]{4}[A-Z])/i) || full.match(/([A-Z]{5}[0-9]{4}[A-Z])/);
+    if(mPan) document.getElementById('pan').value = mPan[1].trim();
+    let mGpf = full.match(/GPF\s+Number\s*:?\s*([A-Z0-9]+)/i);
+    if(mGpf) document.getElementById('gpfNo').value = mGpf[1].trim();
+    let mAcc = full.match(/Account\s+No\s*:?\s*([0-9]+)/i);
+    if(mAcc) document.getElementById('accNo').value = mAcc[1].trim();
+    let mTan = full.match(/TAN\s*:?\s*([A-Z0-9]+)/i);
+    if(mTan) document.getElementById('tanNo').value = mTan[1].trim();
+    let mDdo = full.match(/DDO\s+Code\s*:?\s*(\d+)/i);
+    let mOff = full.match(/Office\s+Name\s*:?\s*(.+?)\s+(?:TAN|Page\s+No|Financial\s+Year|Employee\s+Name)/i);
+    if(mOff){
+      document.getElementById('officeName').value = mOff[1].trim() + (mDdo ? ` (DDO: ${mDdo[1]})` : '');
+    }
+    let mScale = full.match(/Pay\s+Scale\s*:?\s*(L-?\d+)/i);
+    let mDesig = full.match(/Designation\s*:?\s*([A-Za-z\s\(\)\-]+)/i);
+    if(mDesig || mScale){
+      let des = mDesig ? mDesig[1].replace(/\s+/g, ' ').trim() : 'Teacher';
+      document.getElementById('empDesig').value = des + (mScale ? ` (${mScale[1]})` : '');
+    }
+
+    // Parse IFMS 3.0 GA55 A bill entries
+    let rowRe = /(March|April|May|June|July|August|September|October|November|December|January|February)\s+(20\d\d)\s+(Regular\s+Salary|Bonus|DA|Surrender|Arrear)\b([\s\S]*?)(?=(?:March|April|May|June|July|August|September|October|November|December|January|February)\s+20\d\d\s+(?:Regular\s+Salary|Bonus|DA|Surrender|Arrear)\b|Total\s+Allowances|Note:|$)/gi;
+    let fy = getFY(), y1 = fy.slice(2, 4), y2 = fy.slice(5, 7);
+    let monthMap = {};
+    shortMonths.forEach((sm, idx) => {
+      let yr = idx <= 9 ? y1 : y2;
+      monthMap[idx] = makeBlankRow(sm + '-' + yr, idx === 11);
+    });
+    let daArrears = [], bonusRow = makeBlankRow('Bonus', false), surrRow = makeBlankRow('Surrender ' + fy, false), salArrRow = makeBlankRow('Salary Arrear', false);
+    let matchedCount = 0, m;
+
+    while((m = rowRe.exec(full)) !== null){
+      matchedCount++;
+      let monFull = m[1], yrFull = m[2], bType = m[3].replace(/\s+/g, ' ').trim(), seg = m[4];
+      let mIdx = fullMonths.findIndex(x => x.toLowerCase() === monFull.toLowerCase());
+      let billInfo = '';
+      let mBt = seg.match(/\b(\d{7,10})\s+(\d{4,10})\s+(\d{2}\/\d{2}\/\d{2})\s+(\d{2}\/\d{2}\/\d{2})/);
+      if(mBt){
+        billInfo = `${mBt[1]} (${mBt[3]}) / TV: ${mBt[2]} (${mBt[4]})`;
+      } else {
+        let mNeg = seg.match(/(-\d{6})/);
+        if(mNeg) billInfo = mNeg[1];
+      }
+      function grab(re){
+        let mm = seg.match(re);
+        return mm ? parseMoneyVal(mm[1]) : 0;
+      }
+      let b = grab(/\bBasic(?:\s*Pay)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let hra = grab(/\bH\.?\s*R\.?\s*A\.?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let da = grab(/\bD\.?\s*A\.?\s*(?:Arrear)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let spl = grab(/\b(?:Spl\.?\s*Pay|Special\s*Pay)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let cca = grab(/\bCCA\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let wash = grab(/\bWashing(?:\s*Allow\.?)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let rop = grab(/\bROP\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let bonus = grab(/\bBonus\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let gpf = grab(/\bGPF(?:\s*2004|\s*SAB)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let si = grab(/\b(?:SIP|SI(?:\s*Premium)?)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let sil = grab(/\bSI\s*Loan(?:\s*\+\s*Int)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let rghs = grab(/\bRGHS\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let lic = grab(/\bLIC\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let gis = grab(/\b(?:GIS|GPA(?:\s*Proposal)?|Group\s*Ins\.?|Group\s*Personal\s*Accid\.?)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let tds = grab(/\b(?:Income\s*Tax|TDS|IT)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let hit = grab(/\bHitkari(?:\s*Nidhi)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      let coop = grab(/\bCo-?op\.?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+
+      if(/Regular\s+Salary/i.test(bType) && mIdx >= 0){
+        let r = monthMap[mIdx];
+        r.b += b; r.da += da; r.hra += hra; r.spl += spl; r.cca += cca; r.wash += wash; r.rop += rop; r.bonus += bonus;
+        r.gpf += gpf; r.si += si; r.sil += sil; r.rghs += rghs; r.lic += lic; r.gis += gis; r.tds += tds; r.hit += hit; r.coop += coop;
+        r.billInfo = billInfo;
+        recalcRow(r);
+      } else if(/^DA$/i.test(bType)){
+        let ar = makeBlankRow(`DA Arrear (${monFull.slice(0,3)}-${yrFull.slice(2)})`, false);
+        ar.da = da; ar.gpf = gpf; ar.tds = tds; ar.billInfo = billInfo;
+        recalcRow(ar);
+        daArrears.push(ar);
+      } else if(/^Bonus$/i.test(bType)){
+        bonusRow.m = `Bonus (${monFull.slice(0,3)}-${yrFull.slice(2)})`;
+        bonusRow.bonus += bonus; bonusRow.gpf += gpf; bonusRow.tds += tds;
+        bonusRow.billInfo = billInfo;
+        recalcRow(bonusRow);
+      } else if(/Surrender/i.test(bType)){
+        surrRow.othAllow += (b + da + hra + bonus);
+        surrRow.gpf += gpf; surrRow.tds += tds; surrRow.billInfo = billInfo;
+        recalcRow(surrRow);
+      } else {
+        salArrRow.othAllow += (b + da + hra + bonus);
+        salArrRow.gpf += gpf; salArrRow.tds += tds; salArrRow.billInfo = billInfo;
+        recalcRow(salArrRow);
+      }
+    }
+
+    if(matchedCount > 0){
+      let finalRows = [];
+      for(let i = 0; i < 12; i++) finalRows.push(monthMap[i]);
+      if(daArrears.length){
+        daArrears.forEach(a => finalRows.push(a));
+      } else {
+        finalRows.push(makeBlankRow('DA Arrear 1', false));
+        finalRows.push(makeBlankRow('DA Arrear 2', false));
+      }
+      finalRows.push(surrRow);
+      finalRows.push(bonusRow);
+      finalRows.push(makeBlankRow('Surrender Arrear', false));
+      finalRows.push(salArrRow);
+      finalRows.push(makeBlankRow('Other 1', false));
+      finalRows.push(makeBlankRow('Other 2', false));
+
+      ifmsData = finalRows;
+
+      // Sync Master Data inputs from parsed PDF totals
+      if(monthMap[0].b > 0) document.getElementById('basicMar').value = monthMap[0].b;
+      if(monthMap[0].gpf > 0) document.getElementById('gpf2004').value = monthMap[0].gpf;
+      if(monthMap[0].si > 0) document.getElementById('si').value = monthMap[0].si;
+      if(monthMap[0].rghs > 0) document.getElementById('rghs').value = monthMap[0].rghs;
+      if(monthMap[0].lic > 0) document.getElementById('lic').value = monthMap[0].lic;
+      if(bonusRow.bonus > 0) document.getElementById('bonusAmt').value = bonusRow.bonus;
+      let totGis = finalRows.reduce((s, r) => s + (r.gis || 0), 0);
+      if(totGis > 0) document.getElementById('gis').value = totGis;
+
+      let tot80c = finalRows.reduce((s, r) => s + r.gpf + r.si + r.lic + r.gis, 0);
+      let totRghs = finalRows.reduce((s, r) => s + r.rghs, 0);
+      document.getElementById('d80c').value = Math.min(150000, tot80c);
+      document.getElementById('d80d').value = totRghs;
+
+      document.getElementById('srcLabel').innerText = 'Source: IFMS 3.0 GA55 A PDF ✅';
+      ps.innerText = `✅ IFMS 3.0 GA55 A PDF से ${matchedCount} बिल प्रविष्टियाँ ऑटो-सिंक हो गईं! (Gross, Deductions व 80C/80D अपडेट)`;
+      onFYChange();
+    } else {
+      ps.innerText = '⚠️ इस PDF में मानक IFMS 3.0 GA55 A पंक्तियाँ नहीं मिलीं। कृपया मूल IFMS 3.0 GA55 A PDF अपलोड करें।';
+    }
+  } catch (err) {
+    ps.innerText = '❌ PDF पढ़ने में त्रुटि: ' + (err && err.message ? err.message : err);
+  }
+}
+
+async function downloadPDF(id){
+  let isLand = (id === 'ga55Div');
+  let fname = (id === 'form124Div')
+    ? (document.getElementById('empId').value || 'Employee').replace(/\s+/g,'_') + '_Form124_FY_' + getFY() + '.pdf'
+    : (document.getElementById('empName').value || 'Employee').replace(/\s+/g,'_') + '_' + id + '_FY_' + getFY() + '.pdf';
+
+  if(id === 'form124Div'){
+    let fWrap = document.getElementById('form124Content');
+    if(!fWrap || !fWrap.innerHTML.trim()){
+      alert('Form 124 डेटा अभी तैयार नहीं है। कृपया पहले गणना करें।');
+      return;
+    }
+    let pages = Array.from(fWrap.querySelectorAll('.f124-page'));
+    if(!pages.length){
+      alert('Form 124 पेज नहीं मिले।');
+      return;
+    }
+    if(typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF){
+      alert('PDF लाइब्रेरी लोड हो रही है, कृपया कुछ सेकंड बाद पुनः प्रयास करें या "Form 124 प्रिंट" का उपयोग करें।');
+      return;
+    }
+    let toastEl = document.getElementById('toast');
+    if(toastEl){ toastEl.textContent = '⏳ Form 124 A4 Portrait PDF तैयार हो रही है...'; toastEl.classList.add('show'); }
+    fWrap.classList.add('f124-pdf-capture');
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageW = 210, pageH = 297, margin = 8;
+      const maxW = pageW - margin * 2;
+      const maxH = pageH - margin * 2;
+
+      for(let i = 0; i < pages.length; i++){
+        if(i > 0) pdf.addPage('a4', 'portrait');
+        const canvas = await html2canvas(pages[i], {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff',
+          windowWidth: 800
+        });
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        let imgW = maxW;
+        let imgH = (canvas.height * imgW) / canvas.width;
+        if(imgH > maxH){
+          imgH = maxH;
+          imgW = (canvas.width * imgH) / canvas.height;
+        }
+        const xOff = (pageW - imgW) / 2;
+        pdf.addImage(imgData, 'JPEG', xOff, margin, imgW, imgH);
+      }
+      pdf.save(fname);
+      if(toastEl){
+        toastEl.textContent = '✅ Form 124 A4 Portrait PDF डाउनलोड हो गई!';
+        setTimeout(() => toastEl.classList.remove('show'), 3000);
+      }
+    } catch(err){
+      console.error('Form 124 PDF Error:', err);
+      alert('PDF डाउनलोड में तकनीकी त्रुटि आई: ' + (err && err.message ? err.message : err) + '\nआप "Form 124 प्रिंट (A4 Portrait)" से Save as PDF कर सकते हैं।');
+    } finally {
+      fWrap.classList.remove('f124-pdf-capture');
+    }
+    return;
+  }
+
+  if(typeof html2pdf === 'undefined'){
+    alert('PDF लाइब्रेरी लोड हो रही है, कृपया कुछ सेकंड बाद पुनः प्रयास करें।');
+    return;
+  }
+  let el = document.getElementById(id);
+  html2pdf().from(el).set({
+    filename: fname,
+    margin: isLand ? [5, 5, 5, 5] : [8, 8, 8, 8],
+    html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: isLand ? 'landscape' : 'portrait' }
+  }).save();
+}
+
+function exportExcel(){
+  if(typeof XLSX === 'undefined'){
+    alert('Excel लाइब्रेरी लोड हो रही है, कृपया कुछ सेकंड बाद पुनः प्रयास करें।');
+    return;
+  }
+  let wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(document.querySelector('#ga55Table')), 'GA55A_Landscape');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(document.querySelector('#taxDiv table')), 'Income_Tax');
+  XLSX.writeFile(wb, (document.getElementById('empName').value || 'GA55A').replace(/\s+/g,'_') + '_FY_' + getFY() + '.xlsx');
+}
+
+function printIncomeTax(){
+  let pr = document.getElementById('print-root');
+  if(pr){
+    pr.innerHTML = '<style>@page{size:A4 landscape;margin:8mm;} #print-root table{font-size:9px;} #print-root th,#print-root td{padding:3px 4px;}</style>' +
+      document.getElementById('ga55Div').innerHTML + '<div style="page-break-before:always;"></div>' + document.getElementById('taxDiv').innerHTML;
+  }
+  window.print();
+}
+
+onFYChange();
+</script>
+
 </body>
 </html>
