@@ -3589,7 +3589,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
         <div class="qp-hero-top">
             <div>
                 <span style="display:inline-block;background:rgba(249,115,22,0.24);border:1px solid rgba(249,115,22,0.65);color:#fed7aa;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">राजस्थान बोर्ड (RBSE / NCERT) • कक्षा 6, 7 व 8 • हिन्दी माध्यम • 10 रैंडम पेपर सेट</span>
-                <h2>📄 स्कूल एग्जाम प्रश्न पत्र जनरेटर (Random Exam Paper Maker - 2026-27)</h2>
+                <h2>📄 स्कूल एग्जाम प्रश्न पत्र जनरेटर (Random Exam Paper Maker - <span id="qp-hero-session">2026-27</span>)</h2>
                 <div class="qp-hero-sub">अर्द्धवार्षिक (50 अंक) एवं वार्षिक परीक्षा (कक्षा 6-7: 70 अंक, कक्षा 8: 80 अंक) • RBSE 4-खंड ब्लूप्रिंट • A4 PDF, PNG, Print व उत्तर कुंजी</div>
             </div>
             <div class="btn-group">
@@ -3631,7 +3631,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
         <div class="qp-card no-print">
             <div class="qp-card-hd">
                 <span>⚙️ विद्यालय एवं पेपर सेटिंग</span>
-                <span class="badge badge-saffron">2026-27</span>
+                <span class="badge badge-saffron" id="qp-badge-session">2026-27</span>
             </div>
             <div class="qp-card-bd">
                 <div class="qp-field">
@@ -3639,15 +3639,24 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                     <input type="text" id="qp-school" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="qpRender()">
                 </div>
                 <div class="qp-field">
-                    <label>2. परीक्षा का प्रकार एवं पूर्णांक (RBSE नियमानुसार)</label>
-                    <select id="qp-exam-type" class="select" onchange="qpRender()">
-                        <option value="hy50" selected>अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक)</option>
-                        <option value="yr70">वार्षिक परीक्षा - 2026-27 (पूर्णांक: 70 अंक — कक्षा 6 व 7)</option>
-                        <option value="yr80">वार्षिक परीक्षा - 2026-27 (पूर्णांक: 80 अंक — कक्षा 8)</option>
+                    <label>2. शैक्षिक सत्र चुनें (Academic Session)</label>
+                    <select id="qp-session" class="select" onchange="qpRender()">
+                        <option value="2026-27" selected>सत्र 2026-27</option>
+                        <option value="2027-28">सत्र 2027-28</option>
+                        <option value="2028-29">सत्र 2028-29</option>
+                        <option value="2029-30">सत्र 2029-30</option>
                     </select>
                 </div>
                 <div class="qp-field">
-                    <label>3. कक्षा चुनें (Select Class — हिन्दी माध्यम)</label>
+                    <label>3. परीक्षा का प्रकार एवं पूर्णांक (RBSE नियमानुसार)</label>
+                    <select id="qp-exam-type" class="select" onchange="qpRender()">
+                        <option id="qp-opt-hy50" value="hy50" selected>अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक)</option>
+                        <option id="qp-opt-yr70" value="yr70">वार्षिक परीक्षा - 2026-27 (पूर्णांक: 70 अंक — कक्षा 6 व 7)</option>
+                        <option id="qp-opt-yr80" value="yr80">वार्षिक परीक्षा - 2026-27 (पूर्णांक: 80 अंक — कक्षा 8)</option>
+                    </select>
+                </div>
+                <div class="qp-field">
+                    <label>4. कक्षा चुनें (Select Class — हिन्दी माध्यम)</label>
                     <div class="qp-cls-btns" id="qp-cls-btns">
                         <button type="button" class="qp-cls-btn active" data-qpcls="6" onclick="qpSetClass('6')">कक्षा 6</button>
                         <button type="button" class="qp-cls-btn" data-qpcls="7" onclick="qpSetClass('7')">कक्षा 7</button>
@@ -3655,7 +3664,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                     </div>
                 </div>
                 <div class="qp-field">
-                    <label>4. विषय चुनें (Select Subject)</label>
+                    <label>5. विषय चुनें (Select Subject)</label>
                     <select id="qp-subject" class="select" onchange="qpRender()">
                         <option value="hindi" selected>हिन्दी (Hindi)</option>
                         <option value="english">अंग्रेजी (English)</option>
@@ -3666,7 +3675,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                     </select>
                 </div>
                 <div class="qp-field">
-                    <label>5. रैंडम पेपर सेट चुनें (10 अलग-अलग सेट)</label>
+                    <label>6. रैंडम पेपर सेट चुनें (10 अलग-अलग सेट)</label>
                     <div class="qp-set-grid" id="qp-set-grid">
                         <button type="button" class="qp-set-btn active" data-qpset="1" onclick="qpSetNum(1)">सेट 1</button>
                         <button type="button" class="qp-set-btn" data-qpset="2" onclick="qpSetNum(2)">सेट 2</button>
@@ -3681,14 +3690,14 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                     </div>
                 </div>
                 <div class="qp-field">
-                    <label>6. समय (Time)</label>
+                    <label>7. समय (Time)</label>
                     <input type="text" id="qp-time" class="input" value="2 घंटे 30 मिनट" oninput="qpRender()">
                 </div>
 
                 <button type="button" class="btn btn-danger" style="width:100%;font-size:14px;" onclick="qpShuffleAll()">🎲 नया रैंडम पेपर जनरेट करें (Shuffle All)</button>
 
                 <div class="qp-field">
-                    <label>7. प्रीव्यू मोड (प्रश्न पत्र / उत्तर कुंजी)</label>
+                    <label>8. प्रीव्यू मोड (प्रश्न पत्र / उत्तर कुंजी)</label>
                     <div class="qp-view-grid">
                         <button type="button" id="qp-view-paper" class="qp-view-btn active" onclick="qpSetViewMode('paper')">📄 प्रश्न पत्र</button>
                         <button type="button" id="qp-view-key" class="qp-view-btn" onclick="qpSetViewMode('key')">🔑 उत्तर कुंजी</button>
@@ -10762,8 +10771,18 @@ onFYChange();
         }
     };
 
+    function qpGetSession(){
+        return (g('qp-session') && g('qp-session').value) || '2026-27';
+    }
+
     function qpGetBlueprint(examKey){
-        return QP_BLUEPRINTS[examKey] || QP_BLUEPRINTS.hy50;
+        var base = QP_BLUEPRINTS[examKey] || QP_BLUEPRINTS.hy50;
+        var sess = qpGetSession();
+        var prefix = base.isHalfYearly ? 'अर्द्धवार्षिक परीक्षा' : 'वार्षिक परीक्षा';
+        return Object.assign({}, base, {
+            session: sess,
+            examTitle: prefix + ' - ' + sess
+        });
     }
 
     var qpCls = '6';
@@ -10990,11 +11009,16 @@ onFYChange();
 
         var subLabel = QP_SUB_NAMES[subKey] || subKey;
         var modeLabel = qpViewMode === 'key' ? 'उत्तर कुंजी (Answer Key)' : (qpViewMode === 'both' ? 'पेपर + उत्तर कुंजी' : 'प्रश्न पत्र');
+        if(g('qp-hero-session'))  g('qp-hero-session').textContent  = bp.session;
+        if(g('qp-badge-session')) g('qp-badge-session').textContent = bp.session;
+        if(g('qp-opt-hy50')) g('qp-opt-hy50').textContent = 'अर्द्धवार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 50 अंक)';
+        if(g('qp-opt-yr70')) g('qp-opt-yr70').textContent = 'वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 70 अंक — कक्षा 6 व 7)';
+        if(g('qp-opt-yr80')) g('qp-opt-yr80').textContent = 'वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 80 अंक — कक्षा 8)';
         if(g('qp-kpi-clssub')) g('qp-kpi-clssub').textContent = 'कक्षा ' + qpCls + ' • ' + subLabel;
         if(g('qp-kpi-exam'))   g('qp-kpi-exam').textContent   = bp.examTitle;
         if(g('qp-kpi-marks'))  g('qp-kpi-marks').textContent  = bp.totalMarks + ' अंक | ' + timeStr;
         if(g('qp-kpi-set'))    g('qp-kpi-set').textContent    = 'सेट #' + qpSet + ' / 10';
-        if(g('qp-pv-title'))   g('qp-pv-title').textContent   = '📄 कक्षा ' + qpCls + ' - ' + subLabel + ' (' + modeLabel + ') • सेट #' + qpSet;
+        if(g('qp-pv-title'))   g('qp-pv-title').textContent   = '📄 कक्षा ' + qpCls + ' - ' + subLabel + ' (' + bp.examTitle + ' • ' + modeLabel + ') • सेट #' + qpSet;
 
         var res = buildPaperAndKey(subKey, bp, schoolName, timeStr, udise, nic);
         if(qpViewMode === 'key'){
@@ -11215,7 +11239,7 @@ onFYChange();
         var activeMode = modeOverride || qpViewMode;
         var is2Up = (activeMode === 'paper' && (layoutOverride || qpLayout) === '2up');
         var suffix = activeMode === 'key' ? '_AnswerKey' : (activeMode === 'both' ? '_Paper_and_Key' : (is2Up ? '_2Up_Landscape' : '_A4_Portrait'));
-        var fname = 'RBSE_Class' + qpCls + '_' + subKey + '_' + examKey + '_Set' + qpSet + suffix + '.pdf';
+        var fname = 'RBSE_' + bp.session + '_Class' + qpCls + '_' + subKey + '_' + examKey + '_Set' + qpSet + suffix + '.pdf';
 
         if(typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF){
             qpPrint(is2Up ? '2up' : 'portrait');
@@ -11335,7 +11359,7 @@ onFYChange();
                 windowWidth: (is2Up ? 1160 : 800)
             });
             var a = document.createElement('a');
-            a.download = 'RBSE_Class' + qpCls + '_' + subKey + '_Set' + qpSet + '_' + qpViewMode + '.png';
+            a.download = 'RBSE_' + qpGetSession() + '_Class' + qpCls + '_' + subKey + '_Set' + qpSet + '_' + qpViewMode + '.png';
             a.href = canvas.toDataURL('image/png');
             a.click();
             qpNotify('✅ PNG इमेज डाउनलोड हो गई!', 3000);
