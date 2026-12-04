@@ -1027,6 +1027,89 @@ body.dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
 .portal-card h3, .scheme-card h3 { margin: 0; font-size: 15.5px; color: var(--navy); }
 body.dark .portal-card h3, body.dark .scheme-card h3 { color: #fde68a; }
 .portal-card p, .scheme-card p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+/* ===== Useful Links (उपयोगी लिंक) स्टाइल ===== */
+.ul-admin-box {
+    background: var(--bg);
+    border: 1.5px solid var(--saffron);
+    border-left: 5px solid var(--saffron);
+    border-radius: 14px;
+    padding: 15px 16px;
+    margin-bottom: 16px;
+}
+.ul-admin-box h3 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--navy);
+}
+body.dark .ul-admin-box h3 { color: #fbbf24; }
+.useful-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+}
+.ul-card {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-top: 4px solid var(--navy-mid);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+.ul-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 43, 91, 0.14);
+}
+.ul-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+.ul-new-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #f97316, #dc2626);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    animation: newsLiveBlink 1.3s infinite;
+}
+.ul-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.45;
+    word-break: break-word;
+}
+body.dark .ul-title { color: #fde68a; }
+.ul-url-text {
+    font-size: 12px;
+    color: #2563eb;
+    word-break: break-all;
+    text-decoration: underline;
+    display: inline-block;
+}
+body.dark .ul-url-text { color: #93c5fd; }
+.ul-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+}
+
 
 /* ===== संपर्क एवं प्रोग्रेस बार ===== */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
@@ -1495,6 +1578,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
             <a href="#block-directory">ब्लॉक कार्मिक</a>
             <a href="#income-tax">🧾 आयकर गणना</a>
+            <a href="#useful-links">🔗 Useful Links</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
         </nav>
     </div>
@@ -1636,6 +1720,11 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             <div class="quick-card-icon">🧾</div>
             <div class="quick-card-title">आयकर गणना (GA-55A)</div>
             <div class="quick-card-sub">AUTO FY Engine (2024–2031) • Old vs New Tax, PDF व Excel</div>
+        </a>
+        <a href="#useful-links" class="quick-card">
+            <div class="quick-card-icon">🔗</div>
+            <div class="quick-card-title">Useful Links (उपयोगी लिंक)</div>
+            <div class="quick-card-sub">भर्ती, एडमिट कार्ड, परीक्षा एवं महत्वपूर्ण लाइव वेबलिंक</div>
         </a>
         <button type="button" id="btn-hero-broadcast" class="quick-card admin-only">
             <div class="quick-card-icon">📢</div>
@@ -2048,6 +2137,71 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
         </div>
     </div>
     <div class="cards-grid" id="portals-grid"></div>
+</section>
+
+<!-- ===== 9B. उपयोगी लिंक (Useful Links — लाइव वेबलिंक एवं एडमिन बॉक्स) ===== -->
+<section class="tab-section panel" id="useful-links">
+    <div class="sec-head">
+        <div>
+            <h2 class="sec-title">🔗 Useful Links (महत्वपूर्ण एवं उपयोगी वेबलिंक)</h2>
+            <div class="sec-sub">भर्ती, प्रवेश पत्र (Admit Card), परिणाम, छात्रवृत्ति व आवश्यक ऑनलाइन पोर्टल — किसी भी लिंक पर क्लिक करके सीधे वेबपेज खोलें</div>
+        </div>
+        <span id="ul-count-badge" class="badge badge-navy" style="padding:6px 12px;font-size:12.5px;">कुल लिंक: 0</span>
+    </div>
+
+    <!-- एडमिन लेवल लिंक जोड़ने / संपादित करने का बॉक्स -->
+    <div class="ul-admin-box admin-only" id="ul-admin-box">
+        <h3 id="ul-form-heading">➕ नया Useful Link लाइव जोड़ें (केवल एडमिन / स्टाफ)</h3>
+        <div class="form-err" id="err-useful-link"></div>
+        <input type="hidden" id="ul-edit-id">
+        <div class="form-grid">
+            <div class="field full">
+                <label>लिंक का विवरण / शीर्षक (Description / Title) *</label>
+                <textarea id="ul-title" class="textarea" rows="2" placeholder="उदा. Admit Card live (Paper-2) : DIRECT RECRUITMENT OF VARIOUS CONTRACTUAL TEACHING ASSOCIATE POSTS OF RAJCES -2026"></textarea>
+            </div>
+            <div class="field full">
+                <label>वेबपेज लिंक (URL) *</label>
+                <input type="url" id="ul-url" class="input" placeholder="https://recruitment.rajasthan.gov.in/rectlogingetadmitcard">
+            </div>
+            <div class="field">
+                <label>श्रेणी (Category)</label>
+                <select id="ul-cat" class="select">
+                    <option value="भर्ती व एडमिट कार्ड">भर्ती व एडमिट कार्ड</option>
+                    <option value="शिक्षा व परीक्षा">शिक्षा व परीक्षा</option>
+                    <option value="छात्रवृत्ति व योजना">छात्रवृत्ति व योजना</option>
+                    <option value="सरकारी सेवा व पोर्टल">सरकारी सेवा व पोर्टल</option>
+                    <option value="अन्य उपयोगी लिंक">अन्य उपयोगी लिंक</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>NEW बैज दिखाएं?</label>
+                <select id="ul-isnew" class="select">
+                    <option value="1">हाँ (NEW बैज)</option>
+                    <option value="0">नहीं</option>
+                </select>
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:12px;">
+            <button type="button" id="btn-save-ul" class="btn btn-saffron">🚀 लिंक लाइव करें</button>
+            <button type="button" id="btn-cancel-ul-edit" class="btn btn-outline" style="display:none;">रद्द करें</button>
+        </div>
+    </div>
+
+    <!-- खोज व श्रेणी फ़िल्टर -->
+    <div class="toolbar">
+        <input type="text" id="ul-search" class="input search-input" placeholder="🔍 लिंक का विवरण या URL खोजें (उदा. Admit Card, RAJCES, Scholarship)...">
+        <select id="ul-cat-filter" class="select filter-select" style="min-width:190px;">
+            <option value="">सभी श्रेणियाँ</option>
+            <option value="भर्ती व एडमिट कार्ड">भर्ती व एडमिट कार्ड</option>
+            <option value="शिक्षा व परीक्षा">शिक्षा व परीक्षा</option>
+            <option value="छात्रवृत्ति व योजना">छात्रवृत्ति व योजना</option>
+            <option value="सरकारी सेवा व पोर्टल">सरकारी सेवा व पोर्टल</option>
+            <option value="अन्य उपयोगी लिंक">अन्य उपयोगी लिंक</option>
+        </select>
+    </div>
+
+    <!-- लाइव लिंक कार्ड्स -->
+    <div class="useful-links-grid" id="useful-links-grid"></div>
 </section>
 
 <!-- ===== 10. सरकारी योजनाएं (14 योजनाएं) ===== -->
@@ -3328,6 +3482,17 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
         { id: 2, text: 'सभी विद्यार्थियों से अनुरोध है कि विद्यालय में नियमित एवं समय पर उपस्थित रहें। परीक्षा समय सारणी व परिणाम वेबसाइट पर उपलब्ध हैं।', date: getFormattedDate() }
     ];
 
+    var DEFAULT_USEFUL_LINKS = [
+        {
+            id: 1764828000001,
+            title: 'Admit Card live (Paper-2) : DIRECT RECRUITMENT OF VARIOUS CONTRACTUAL TEACHING ASSOCIATE POSTS OF RAJCES -2026',
+            url: 'https://recruitment.rajasthan.gov.in/rectlogingetadmitcard',
+            cat: 'भर्ती व एडमिट कार्ड',
+            date: '04/12/2026',
+            isNew: true
+        }
+    ];
+
     /* ===== 3. एकीकृत डेटा स्टेट (localStorage + Firestore main_data) ===== */
     function getDefaultState() {
         return {
@@ -3346,6 +3511,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             ordersConfig: { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' },
             newsScriptUrl: '',
             ordersManual: [],
+            usefulLinks: JSON.parse(JSON.stringify(DEFAULT_USEFUL_LINKS)),
             admitMeta: { center: '', rooms: {} }
         };
     }
@@ -3371,6 +3537,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                     calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars,
                     ordersConfig: Object.assign({}, def.ordersConfig, (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') ? parsed.ordersConfig : {}),
                     ordersManual: Array.isArray(parsed.ordersManual) ? parsed.ordersManual : [],
+                    usefulLinks: Array.isArray(parsed.usefulLinks) ? parsed.usefulLinks : def.usefulLinks,
                     newsScriptUrl: typeof parsed.newsScriptUrl === 'string' ? parsed.newsScriptUrl : '',
                     admitMeta: (parsed.admitMeta && typeof parsed.admitMeta === 'object') ? Object.assign({ center: '', rooms: {} }, parsed.admitMeta) : { center: '', rooms: {} }
                 };
@@ -4820,6 +4987,65 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
         }).join('');
     }
 
+    function normalizeWebUrl(rawUrl) {
+        var u = String(rawUrl || '').trim();
+        if (!u) return '';
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        return u;
+    }
+
+    function renderUsefulLinks() {
+        var grid = $('useful-links-grid');
+        if (!grid) return;
+        var all = Array.isArray(state.usefulLinks) ? state.usefulLinks : [];
+        var q = ($('ul-search') ? $('ul-search').value : '').trim().toLowerCase();
+        var cat = $('ul-cat-filter') ? $('ul-cat-filter').value : '';
+        var list = all.filter(function (item) {
+            if (cat && String(item.cat || '') !== cat) return false;
+            if (q && (String(item.title || '') + ' ' + String(item.url || '') + ' ' + String(item.cat || '')).toLowerCase().indexOf(q) === -1) return false;
+            return true;
+        });
+
+        if ($('ul-count-badge')) {
+            $('ul-count-badge').textContent = (list.length === all.length)
+                ? ('कुल लिंक: ' + all.length)
+                : ('दिखाए गए: ' + list.length + ' / ' + all.length);
+        }
+
+        if (!list.length) {
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted);background:var(--bg);border:1.5px dashed var(--border);border-radius:12px;">' +
+                (all.length ? 'खोज या श्रेणी फ़िल्टर के अनुसार कोई लिंक नहीं मिला।' : 'अभी कोई Useful Link दर्ज नहीं है। एडमिन लॉगिन करके ऊपर बॉक्स से नया लिंक जोड़ें।') +
+                '</div>';
+            return;
+        }
+
+        grid.innerHTML = list.map(function (it, idx) {
+            var safeUrl = normalizeWebUrl(it.url);
+            var waText = it.title + '\n👇👇\n' + safeUrl;
+            var waHref = 'https://wa.me/?text=' + encodeURIComponent(waText);
+            var newBadge = it.isNew ? '<span class="ul-new-tag">● NEW</span>' : '';
+            return '<div class="ul-card">' +
+                '<div>' +
+                    '<div class="ul-card-top">' +
+                        '<span class="badge badge-navy">' + esc(it.cat || 'उपयोगी लिंक') + '</span>' +
+                        '<div style="display:flex;align-items:center;gap:6px;">' +
+                            newBadge +
+                            '<span style="font-size:11px;color:var(--text-muted);font-weight:700;">📅 ' + esc(it.date || '') + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<h3 class="ul-title" style="margin-top:8px;">' + (idx + 1) + '. ' + esc(it.title) + '</h3>' +
+                    '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="ul-url-text" style="margin-top:6px;">' + esc(safeUrl) + '</a>' +
+                '</div>' +
+                '<div class="ul-actions">' +
+                    '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 लिंक खोलें ↗</a>' +
+                    '<a href="' + esc(waHref) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success">📲 WhatsApp शेयर</a>' +
+                    '<button type="button" class="btn btn-sm btn-outline admin-only" data-edit-ul="' + it.id + '">✏️ Edit</button>' +
+                    '<button type="button" class="btn btn-sm btn-danger admin-only" data-del-ul="' + it.id + '">🗑️</button>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
     function renderSchemes() {
         $('schemes-grid').innerHTML = state.schemes.map(function (sc, idx) {
             return '<div class="scheme-card"><div><h3>' + (idx + 1) + '. ' + esc(sc.name) + '</h3><p>' + esc(sc.obj) + '</p></div>' +
@@ -5846,6 +6072,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
         renderVideos();
         renderContacts();
         renderPortals();
+        renderUsefulLinks();
         renderSchemes();
         renderCalendarShivira();
         renderBlockStaff();
@@ -5980,6 +6207,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                     if (d.calendars && typeof d.calendars === 'object') state.calendars = d.calendars;
                     if (d.ordersConfig && typeof d.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, d.ordersConfig);
                     if (Array.isArray(d.ordersManual)) state.ordersManual = d.ordersManual;
+                    if (Array.isArray(d.usefulLinks)) state.usefulLinks = d.usefulLinks;
                     if (d.admitMeta && typeof d.admitMeta === 'object') state.admitMeta = Object.assign({ center: '', rooms: {} }, d.admitMeta);
                     saveState(); renderAll();
                     showToast('✅ डेटा सफलतापूर्वक रीस्टोर हो गया!');
@@ -6053,6 +6281,94 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
             });
         }
 
+
+        /* Useful Links (उपयोगी लिंक) एडमिन CRUD एवं खोज/फ़िल्टर */
+        function resetUsefulLinkForm() {
+            if ($('ul-edit-id')) $('ul-edit-id').value = '';
+            if ($('ul-title')) $('ul-title').value = '';
+            if ($('ul-url')) $('ul-url').value = '';
+            if ($('ul-cat')) $('ul-cat').value = 'भर्ती व एडमिट कार्ड';
+            if ($('ul-isnew')) $('ul-isnew').value = '1';
+            setErr('err-useful-link', '');
+            if ($('ul-form-heading')) $('ul-form-heading').textContent = '➕ नया Useful Link लाइव जोड़ें (केवल एडमिन / स्टाफ)';
+            if ($('btn-save-ul')) $('btn-save-ul').textContent = '🚀 लिंक लाइव करें';
+            if ($('btn-cancel-ul-edit')) $('btn-cancel-ul-edit').style.display = 'none';
+        }
+        if ($('ul-search')) $('ul-search').oninput = renderUsefulLinks;
+        if ($('ul-cat-filter')) $('ul-cat-filter').onchange = renderUsefulLinks;
+        if ($('btn-cancel-ul-edit')) $('btn-cancel-ul-edit').onclick = resetUsefulLinkForm;
+        if ($('btn-save-ul')) {
+            $('btn-save-ul').onclick = function () {
+                if (!document.body.classList.contains('admin-logged-in')) {
+                    showToast('⚠️ नया लिंक जोड़ने के लिए एडमिन / शिक्षक लॉगिन आवश्यक है।');
+                    return;
+                }
+                var title = ($('ul-title').value || '').trim();
+                var rawUrl = ($('ul-url').value || '').trim();
+                var cat = ($('ul-cat').value || 'भर्ती व एडमिट कार्ड').trim();
+                var isNew = $('ul-isnew').value === '1';
+                if (!title || !rawUrl) {
+                    setErr('err-useful-link', 'कृपया लिंक का विवरण (शीर्षक) और वेबपेज URL दोनों भरें।');
+                    return;
+                }
+                var url = normalizeWebUrl(rawUrl);
+                setErr('err-useful-link', '');
+                if (!Array.isArray(state.usefulLinks)) state.usefulLinks = [];
+                var editId = $('ul-edit-id').value;
+                if (editId) {
+                    var idx = state.usefulLinks.findIndex(function (x) { return String(x.id) === String(editId); });
+                    if (idx !== -1) {
+                        state.usefulLinks[idx].title = title;
+                        state.usefulLinks[idx].url = url;
+                        state.usefulLinks[idx].cat = cat;
+                        state.usefulLinks[idx].isNew = isNew;
+                        state.usefulLinks[idx].date = getFormattedDate();
+                    }
+                    showToast('✅ Useful Link सफलतापूर्वक अपडेट हो गया!');
+                } else {
+                    state.usefulLinks.unshift({
+                        id: Date.now(),
+                        title: title,
+                        url: url,
+                        cat: cat,
+                        date: getFormattedDate(),
+                        isNew: isNew
+                    });
+                    showToast('🚀 नया Useful Link वेबसाइट पर लाइव हो गया!');
+                }
+                resetUsefulLinkForm();
+                saveState();
+                renderUsefulLinks();
+            };
+        }
+        if ($('useful-links-grid')) {
+            $('useful-links-grid').addEventListener('click', function (e) {
+                var ed = e.target.getAttribute('data-edit-ul');
+                var dl = e.target.getAttribute('data-del-ul');
+                if (ed) {
+                    var item = (state.usefulLinks || []).find(function (x) { return String(x.id) === String(ed); });
+                    if (!item) return;
+                    $('ul-edit-id').value = item.id;
+                    $('ul-title').value = item.title || '';
+                    $('ul-url').value = item.url || '';
+                    if ($('ul-cat')) $('ul-cat').value = item.cat || 'भर्ती व एडमिट कार्ड';
+                    if ($('ul-isnew')) $('ul-isnew').value = item.isNew === false ? '0' : '1';
+                    if ($('ul-form-heading')) $('ul-form-heading').textContent = '✏️ Useful Link संपादित करें';
+                    if ($('btn-save-ul')) $('btn-save-ul').textContent = '💾 लिंक अपडेट करें';
+                    if ($('btn-cancel-ul-edit')) $('btn-cancel-ul-edit').style.display = 'inline-flex';
+                    setErr('err-useful-link', '');
+                    if ($('ul-admin-box')) $('ul-admin-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if ($('ul-title')) $('ul-title').focus();
+                } else if (dl) {
+                    askConfirm('क्या आप इस Useful Link को वेबसाइट से हटाना चाहते हैं?', function () {
+                        state.usefulLinks = (state.usefulLinks || []).filter(function (x) { return String(x.id) !== String(dl); });
+                        saveState();
+                        renderUsefulLinks();
+                        showToast('🗑️ Useful Link हटाया गया।');
+                    });
+                }
+            });
+        }
 
         /* Order,Circular,Notification & Latest News इवेंट्स */
         if ($('btn-refresh-orders')) {
@@ -7697,6 +8013,7 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
                             if (parsed.calendars && typeof parsed.calendars === 'object') state.calendars = parsed.calendars;
                             if (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, parsed.ordersConfig);
                             if (Array.isArray(parsed.ordersManual)) state.ordersManual = parsed.ordersManual;
+                            if (Array.isArray(parsed.usefulLinks)) state.usefulLinks = parsed.usefulLinks;
                             if (parsed.admitMeta && typeof parsed.admitMeta === 'object') state.admitMeta = Object.assign({ center: '', rooms: {} }, parsed.admitMeta);
                             try { window.localStorage.setItem(LS_KEY, data.payload); } catch (e) {}
                             renderAll();
