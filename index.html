@@ -3916,9 +3916,11 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
                 <div class="qp-field">
                     <label>3. परीक्षा का प्रकार एवं पूर्णांक (RBSE नियमानुसार)</label>
                     <select id="qp-exam-type" class="select" onchange="qpRender()">
-                        <option id="qp-opt-hy50" value="hy50" selected>अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक)</option>
-                        <option id="qp-opt-yr70" value="yr70">वार्षिक परीक्षा - 2026-27 (पूर्णांक: 70 अंक — कक्षा 6 व 7)</option>
-                        <option id="qp-opt-yr80" value="yr80">वार्षिक परीक्षा - 2026-27 (पूर्णांक: 80 अंक — कक्षा 8)</option>
+                        <option id="qp-opt-hy50" value="hy50" selected>1. अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक — संस्कृत, सामाजिक विज्ञान, विज्ञान)</option>
+                        <option id="qp-opt-hy35" value="hy35">2. अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 35 अंक — हिन्दी, अंग्रेजी, गणित)</option>
+                        <option id="qp-opt-yr50" value="yr50">3. वार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक — कक्षा 6 व 7 हिन्दी, अंग्रेजी, गणित)</option>
+                        <option id="qp-opt-yr70" value="yr70">4. वार्षिक परीक्षा - 2026-27 (पूर्णांक: 70 अंक — कक्षा 6 व 7 संस्कृत, सामाजिक विज्ञान, विज्ञान)</option>
+                        <option id="qp-opt-yr80" value="yr80">5. वार्षिक परीक्षा - 2026-27 (पूर्णांक: 80 अंक — कक्षा 8)</option>
                     </select>
                 </div>
                 <div class="qp-field">
@@ -11319,6 +11321,24 @@ onFYChange();
             saCount: 6,   saEach: 3,
             laCount: 2,   laEach: 7
         },
+        hy35: {
+            examTitle: 'अर्द्धवार्षिक परीक्षा - 2026-27',
+            totalMarks: 35,
+            isHalfYearly: true,
+            mcqCount: 7,  mcqEach: 1,
+            vsaCount: 6,  vsaEach: 1,
+            saCount: 4,   saEach: 3,
+            laCount: 2,   laEach: 5
+        },
+        yr50: {
+            examTitle: 'वार्षिक परीक्षा - 2026-27',
+            totalMarks: 50,
+            isHalfYearly: false,
+            mcqCount: 10, mcqEach: 1,
+            vsaCount: 8,  vsaEach: 1,
+            saCount: 6,   saEach: 3,
+            laCount: 2,   laEach: 7
+        },
         yr70: {
             examTitle: 'वार्षिक परीक्षा - 2026-27',
             totalMarks: 70,
@@ -11579,9 +11599,11 @@ onFYChange();
         var modeLabel = qpViewMode === 'key' ? 'उत्तर कुंजी (Answer Key)' : (qpViewMode === 'both' ? 'पेपर + उत्तर कुंजी' : 'प्रश्न पत्र');
         if(g('qp-hero-session'))  g('qp-hero-session').textContent  = bp.session;
         if(g('qp-badge-session')) g('qp-badge-session').textContent = bp.session;
-        if(g('qp-opt-hy50')) g('qp-opt-hy50').textContent = 'अर्द्धवार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 50 अंक)';
-        if(g('qp-opt-yr70')) g('qp-opt-yr70').textContent = 'वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 70 अंक — कक्षा 6 व 7)';
-        if(g('qp-opt-yr80')) g('qp-opt-yr80').textContent = 'वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 80 अंक — कक्षा 8)';
+        if(g('qp-opt-hy50')) g('qp-opt-hy50').textContent = '1. अर्द्धवार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 50 अंक — संस्कृत, सामाजिक विज्ञान, विज्ञान)';
+        if(g('qp-opt-hy35')) g('qp-opt-hy35').textContent = '2. अर्द्धवार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 35 अंक — हिन्दी, अंग्रेजी, गणित)';
+        if(g('qp-opt-yr50')) g('qp-opt-yr50').textContent = '3. वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 50 अंक — कक्षा 6 व 7 हिन्दी, अंग्रेजी, गणित)';
+        if(g('qp-opt-yr70')) g('qp-opt-yr70').textContent = '4. वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 70 अंक — कक्षा 6 व 7 संस्कृत, सामाजिक विज्ञान, विज्ञान)';
+        if(g('qp-opt-yr80')) g('qp-opt-yr80').textContent = '5. वार्षिक परीक्षा - ' + bp.session + ' (पूर्णांक: 80 अंक — कक्षा 8)';
         if(g('qp-kpi-clssub')) g('qp-kpi-clssub').textContent = 'कक्षा ' + qpCls + ' • ' + subLabel;
         if(g('qp-kpi-exam'))   g('qp-kpi-exam').textContent   = bp.examTitle;
         if(g('qp-kpi-marks'))  g('qp-kpi-marks').textContent  = bp.totalMarks + ' अंक | ' + timeStr;
@@ -11620,8 +11642,10 @@ onFYChange();
         });
         var exSel = g('qp-exam-type');
         if(exSel){
-            if(qpCls === '8' && exSel.value === 'yr70') exSel.value = 'yr80';
-            else if((qpCls === '6' || qpCls === '7') && exSel.value === 'yr80') exSel.value = 'yr70';
+            var subVal = (g('qp-subject') && g('qp-subject').value) || 'hindi';
+            var isCbaSub = (subVal === 'hindi' || subVal === 'english' || subVal === 'math');
+            if(qpCls === '8' && (exSel.value === 'yr70' || exSel.value === 'yr50')) exSel.value = 'yr80';
+            else if((qpCls === '6' || qpCls === '7') && exSel.value === 'yr80') exSel.value = isCbaSub ? 'yr50' : 'yr70';
         }
         qpRender();
     };
