@@ -2557,6 +2557,10 @@ body.dark #mdm-calc .mdm-summary-box {
 #mdm-calc .mdm-att-tbl th, #mdm-calc .mdm-att-tbl td { border: 1px solid var(--border); padding: 4px 6px; text-align: center; }
 #mdm-calc .mdm-att-tbl th { background: var(--navy); color: #fff; font-weight: 700; }
 #mdm-calc .mdm-att-tbl tr.sun-row td { background: #fef2f2; color: #b91c1c; }
+#mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #fffbeb; color: #b45309; }
+body.dark #mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #2d210a; color: #fcd34d; }
+.mdm-uc-page .uc-colnum td { font-size: 8.6px; font-weight: 800; background: #f8fafc !important; padding: 1px 2px; }
+.mdm-uc-page tr.uc-hol-row td.hol-cell { background: #f8fafc !important; font-weight: 700; color: #334155; }
 body.dark #mdm-calc .mdm-att-tbl tr.sun-row td { background: #2c1518; color: #fca5a5; }
 #mdm-calc .mdm-att-in {
     width: 66px;
@@ -2661,16 +2665,22 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     background: #ffffff;
     color: #000000;
     width: 794px;
-    min-height: 1120px;
+    min-height: 1090px;
     margin: 0 auto 16px;
-    padding: 16px 20px;
-    border: 1.5px solid #334155;
+    padding: 14px 18px 12px;
+    border: 1.5px solid #000000;
     box-shadow: 0 4px 18px rgba(0,0,0,0.18);
     font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 10.5px;
-    line-height: 1.32;
+    font-size: 10.2px;
+    line-height: 1.28;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
+.mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 10px; margin-bottom: 0; }
+.mdm-uc-page.uc-p1 .uc-daily-tbl th { padding: 3.5px 3px; font-size: 9.6px; }
+.mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 3.9px 3px; line-height: 1.22; }
 .mdm-uc-page:last-child { margin-bottom: 0; }
 .mdm-uc-page table {
     width: 100%;
@@ -2731,21 +2741,24 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-top: 18px;
-    font-size: 10.5px;
+    margin-top: 10px;
+    padding-top: 26px;
+    font-size: 10.2px;
     font-weight: 800;
 }
 .mdm-uc-break { page-break-after: always; break-after: page; }
 @media print {
     #print-root .mdm-uc-page {
         width: 100% !important;
-        min-height: auto !important;
+        min-height: 282mm !important;
         margin: 0 !important;
-        padding: 4mm 5mm !important;
+        padding: 3mm 4mm !important;
         border: none !important;
         box-shadow: none !important;
     }
-    #print-root .mdm-uc-page table { font-size: 8.8px !important; }
+    #print-root .mdm-uc-page table { font-size: 8.6px !important; }
+    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 9.4px !important; }
+    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 3.4px 2.5px !important; }
     #print-root .mdm-uc-page th, #print-root .mdm-uc-page td {
         border: 1px solid #000 !important;
         padding: 1.8px 3px !important;
@@ -4800,7 +4813,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <table class="mdm-att-tbl">
                     <thead>
                         <tr>
-                            <th>दिनांक</th><th>वार</th><th>मेन्यू (गेहूँ / चावल)</th>
+                            <th>दिनांक</th><th>वार</th><th>स्थिति / अवकाश चयन</th><th>मेन्यू (गेहूँ / चावल)</th>
                             <th>कक्षा 1–5 लाभान्वित</th><th>कक्षा 6–8 लाभान्वित</th><th>कुल (1–8)</th>
                         </tr>
                     </thead>
@@ -13634,21 +13647,55 @@ onFYChange();
             var dt = new Date(yr, mIdx, d);
             var dow = dt.getDay();
             var isSun = (dow === 0);
-            var rec = dailyData[d] || { c15: '', c68: '' };
-            var v15 = rec.c15 !== '' ? rec.c15 : '';
-            var v68 = rec.c68 !== '' ? rec.c68 : '';
+            var rec = dailyData[d] || { status: isSun ? 'sun' : 'work', holName: '', c15: '', c68: '' };
+            if(!rec.status) rec.status = isSun ? 'sun' : 'work';
+            var isHol = (rec.status !== 'work');
+            var v15 = (!isHol && rec.c15 !== '' && rec.c15 !== undefined) ? rec.c15 : '';
+            var v68 = (!isHol && rec.c68 !== '' && rec.c68 !== undefined) ? rec.c68 : '';
             var tot = (Number(v15) || 0) + (Number(v68) || 0);
-            rows += '<tr class="' + (isSun ? 'sun-row' : '') + '">' +
+            var rowCls = rec.status === 'sun' ? 'sun-row' : (isHol ? 'hol-gaz-row' : '');
+            var holInput = (isHol && rec.status !== 'sun')
+                ? '<br><input type="text" class="input mdm-hol-name" data-mdm-d="' + d + '" placeholder="अवकाश नाम (वैकल्पिक)" value="' + String(rec.holName || '').replace(/"/g, '&quot;') + '" style="width:125px;padding:2px 5px;font-size:11px;margin-top:3px;">'
+                : '';
+            rows += '<tr class="' + rowCls + '">' +
                 '<td><strong>' + String(d).padStart(2,'0') + '/' + String(mIdx+1).padStart(2,'0') + '/' + yr + '</strong></td>' +
                 '<td>' + DAYS_HI[dow] + '</td>' +
-                '<td>' + MENU_HI[dow] + '</td>' +
-                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="15" value="' + v15 + '" ' + (isSun ? 'placeholder="अवकाश"' : '') + '></td>' +
-                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="68" value="' + v68 + '" ' + (isSun ? 'placeholder="अवकाश"' : '') + '></td>' +
-                '<td id="mdm-dtot-' + d + '"><strong>' + (tot || '-') + '</strong></td>' +
+                '<td><select class="select mdm-hol-sel" data-mdm-d="' + d + '" style="width:136px;padding:3px;font-size:11.5px;font-weight:700;">' +
+                    '<option value="work"' + (rec.status==='work'?' selected':'') + '>✅ कार्यदिवस</option>' +
+                    '<option value="sun"' + (rec.status==='sun'?' selected':'') + '>🔴 रविवार अवकाश</option>' +
+                    '<option value="gaz"' + (rec.status==='gaz'?' selected':'') + '>🟠 राजपत्रित अवकाश</option>' +
+                    '<option value="vac"' + (rec.status==='vac'?' selected':'') + '>🟡 शीत/ग्रीष्म अवकाश</option>' +
+                    '<option value="loc"' + (rec.status==='loc'?' selected':'') + '>🟣 स्थानीय/अन्य अवकाश</option>' +
+                '</select>' + holInput + '</td>' +
+                '<td>' + (isHol ? 'अवकाश' : MENU_HI[dow]) + '</td>' +
+                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="15" value="' + v15 + '" ' + (isHol ? 'disabled placeholder="अवकाश"' : '') + '></td>' +
+                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="68" value="' + v68 + '" ' + (isHol ? 'disabled placeholder="अवकाश"' : '') + '></td>' +
+                '<td id="mdm-dtot-' + d + '"><strong>' + (isHol ? 'अवकाश' : (tot || '-')) + '</strong></td>' +
             '</tr>';
         }
         tb.innerHTML = rows;
     }
+
+    document.addEventListener('change', function(ev){
+        var el = ev.target;
+        if(!el || !el.classList || !el.classList.contains('mdm-hol-sel')) return;
+        var d = el.getAttribute('data-mdm-d');
+        if(!dailyData[d]) dailyData[d] = { status: 'work', holName: '', c15: '', c68: '' };
+        dailyData[d].status = el.value;
+        if(el.value !== 'work'){ dailyData[d].c15 = ''; dailyData[d].c68 = ''; }
+        buildDailyTable();
+        syncFromDailyInputs();
+    });
+
+    document.addEventListener('input', function(ev){
+        var el = ev.target;
+        if(!el || !el.classList || !el.classList.contains('mdm-hol-name')) return;
+        var d = el.getAttribute('data-mdm-d');
+        if(!dailyData[d]) dailyData[d] = { status: 'gaz', holName: '', c15: '', c68: '' };
+        dailyData[d].holName = el.value;
+        mdmSaveMonthData();
+        if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
+    });
 
     window.mdmToggleDailySheet = function(){
         dailyOpen = !dailyOpen;
@@ -13664,15 +13711,18 @@ onFYChange();
         var mIdx = parseInt(g('month').value, 10) || 0;
         var yr = getSessionYearForMonth(sess, mIdx);
         var daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
-        dailyData = {};
         var wd = 0, sum15 = 0, sum68 = 0;
         for(var d = 1; d <= daysInMonth; d++){
             var dow = new Date(yr, mIdx, d).getDay();
-            if(dow !== 0){
-                dailyData[d] = { c15: avg15, c68: avg68 };
+            var prev = dailyData[d];
+            var st = (prev && prev.status) ? prev.status : (dow === 0 ? 'sun' : 'work');
+            if(st === 'work'){
+                dailyData[d] = { status: 'work', holName: '', c15: avg15, c68: avg68 };
                 wd++;
                 sum15 += avg15;
                 sum68 += avg68;
+            } else {
+                dailyData[d] = { status: st, holName: (prev && prev.holName) || '', c15: '', c68: '' };
             }
         }
         g('mdmWorkDays').value = wd;
@@ -14397,11 +14447,19 @@ onFYChange();
         }
     };
 
+    var UC_HOL_LABELS = {
+        sun: 'रविवार अवकाश',
+        gaz: 'राजपत्रित अवकाश',
+        vac: 'मध्यावधि / शीतकालीन / ग्रीष्मावकाश',
+        loc: 'स्थानीय / अन्य अवकाश'
+    };
+
     window.mdmRenderUC = function(){
         var root = ge('mdm-uc-root');
         if(!root) return;
 
         var sess = val('session', '2026-27');
+        var sessY1 = String(sess).split('-')[0] || '2026';
         var mSel = ge('month');
         var mIdx = mSel ? (parseInt(mSel.value, 10) || 0) : 11;
         var mName = mSel ? mSel.options[mSel.selectedIndex].text : 'दिसंबर';
@@ -14434,28 +14492,29 @@ onFYChange();
             var ds = String(d).padStart(2, '0');
             if(d <= daysInMonth){
                 var dow = new Date(yr, mIdx, d).getDay();
-                var isRiceDay = (dow === 2 || dow === 4); /* मंगलवार दाल-चावल, गुरुवार खिचड़ी */
                 var rec = dData[d] || {};
-                var c15 = Number(rec.c15) || 0;
-                var c68 = Number(rec.c68) || 0;
-                var w15 = (!isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
-                var r15 = (isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
-                var w68 = (!isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
-                var r68 = (isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
-                if(c15 > 0 || c68 > 0) activeDays++;
-                sum15 += c15; sumW15 += w15; sumR15 += r15; sumM15 += c15;
-                sum68 += c68; sumW68 += w68; sumR68 += r68; sumM68 += c68;
-                dailyRowsHtml += '<tr>' +
-                    '<td>' + ds + '</td><td>' + ds + '</td>' +
-                    '<td>' + (c15 || '') + '</td>' +
-                    '<td>' + (w15 ? w15.toFixed(3) : '') + '</td>' +
-                    '<td>' + (r15 ? r15.toFixed(3) : '') + '</td>' +
-                    '<td>' + (c15 || '') + '</td>' +
-                    '<td>' + (c68 || '') + '</td>' +
-                    '<td>' + (w68 ? w68.toFixed(3) : '') + '</td>' +
-                    '<td>' + (r68 ? r68.toFixed(3) : '') + '</td>' +
-                    '<td>' + (c68 || '') + '</td>' +
-                '</tr>';
+                var st = rec.status || (dow === 0 ? 'sun' : 'work');
+                if(st !== 'work'){
+                    var hLbl = UC_HOL_LABELS[st] || 'अवकाश';
+                    if(rec.holName) hLbl += ' — ' + rec.holName;
+                    dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(hLbl) + '</td></tr>';
+                } else {
+                    var isRiceDay = (dow === 2 || dow === 4);
+                    var c15 = Number(rec.c15) || 0;
+                    var c68 = Number(rec.c68) || 0;
+                    var w15 = (!isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
+                    var r15 = (isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
+                    var w68 = (!isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
+                    var r68 = (isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
+                    if(c15 > 0 || c68 > 0) activeDays++;
+                    sum15 += c15; sumW15 += w15; sumR15 += r15; sumM15 += c15;
+                    sum68 += c68; sumW68 += w68; sumR68 += r68; sumM68 += c68;
+                    dailyRowsHtml += '<tr>' +
+                        '<td>' + ds + '</td><td>' + ds + '</td>' +
+                        '<td>' + (c15 || '') + '</td><td>' + (w15 ? w15.toFixed(3) : '') + '</td><td>' + (r15 ? r15.toFixed(3) : '') + '</td><td>' + (c15 || '') + '</td>' +
+                        '<td>' + (c68 || '') + '</td><td>' + (w68 ? w68.toFixed(3) : '') + '</td><td>' + (r68 ? r68.toFixed(3) : '') + '</td><td>' + (c68 || '') + '</td>' +
+                    '</tr>';
+                }
             } else {
                 dailyRowsHtml += '<tr><td>' + ds + '</td><td>' + ds + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
             }
@@ -14472,29 +14531,17 @@ onFYChange();
             activeDays = wdManual;
         }
 
-        /* Section 1: Payment Details */
-        var ccR15 = num('ccRate15');
-        var ccR68 = num('ccRate68');
-        var ccAmt15 = sum15 * ccR15;
-        var ccAmt68 = sum68 * ccR68;
-        var cookN = num('cookN');
-        var cookRate = num('cookRate');
-        var cookAmt = cookN * cookRate;
+        var ccR15 = num('ccRate15'), ccR68 = num('ccRate68');
+        var ccAmt15 = sum15 * ccR15, ccAmt68 = sum68 * ccR68;
+        var cookN = num('cookN'), cookRate = num('cookRate'), cookAmt = cookN * cookRate;
         var col10 = ccAmt15 + ccAmt68 + cookAmt;
+        var mR15 = num('ucMilkRate15'), mR68 = num('ucMilkRate68');
+        var mAmt15 = sumM15 * mR15, mAmt68 = sumM68 * mR68;
+        var col17 = mAmt15 + mAmt68, col18 = col10 + col17;
 
-        var mR15 = num('ucMilkRate15');
-        var mR68 = num('ucMilkRate68');
-        var mAmt15 = sumM15 * mR15;
-        var mAmt68 = sumM68 * mR68;
-        var col17 = mAmt15 + mAmt68;
-        var col18 = col10 + col17;
-
-        /* Section 2: Grain Balance (split 1-5 and 6-8 proportionally from Open/Recv) */
         var totG15 = sumW15 + sumR15, totG68 = sumW68 + sumR68;
         var gShare15 = (totG15 + totG68) > 0 ? (totG15 / (totG15 + totG68)) : 0.45;
-        var openG = num('openGehu'), recvG = num('recvGehu');
-        var openC = num('openChawal'), recvC = num('recvChawal');
-
+        var openG = num('openGehu'), recvG = num('recvGehu'), openC = num('openChawal'), recvC = num('recvChawal');
         var og15 = +(openG * gShare15).toFixed(3), og68 = +(openG - og15).toFixed(3);
         var rg15 = +(recvG * gShare15).toFixed(3), rg68 = +(recvG - rg15).toFixed(3);
         var oc15 = +(openC * gShare15).toFixed(3), oc68 = +(openC - oc15).toFixed(3);
@@ -14504,27 +14551,19 @@ onFYChange();
         var tR15 = oc15 + rc15, clR15 = tR15 - sumR15;
         var tW68 = og68 + rg68, clW68 = tW68 - sumW68;
         var tR68 = oc68 + rc68, clR68 = tR68 - sumR68;
+        var totOpen = og15 + oc15 + og68 + oc68, totRecv = rg15 + rc15 + rg68 + rc68;
+        var totAvail = tW15 + tR15 + tW68 + tR68, totExp = sumW15 + sumR15 + sumW68 + sumR68, totClose = totAvail - totExp;
 
-        var totOpen = og15 + oc15 + og68 + oc68;
-        var totRecv = rg15 + rc15 + rg68 + rc68;
-        var totAvail = tW15 + tR15 + tW68 + tR68;
-        var totExp = sumW15 + sumR15 + sumW68 + sumR68;
-        var totClose = totAvail - totExp;
-
-        /* Section 3 & 4: Cooks & Category */
         var cooks = [
             { name: val('ucCook1Name',''), cat: val('ucCook1Cat',''), uid: val('ucCook1Uid','') },
             { name: val('ucCook2Name',''), cat: val('ucCook2Cat',''), uid: val('ucCook2Uid','') },
             { name: val('ucCook3Name',''), cat: val('ucCook3Cat',''), uid: val('ucCook3Uid','') },
-            { name: '', cat: '', uid: '' },
-            { name: '', cat: '', uid: '' }
+            { name: '', cat: '', uid: '' }, { name: '', cat: '', uid: '' }
         ];
         var cookSC = 0, cookST = 0, cookOth = 0;
         cooks.forEach(function(ck){
             if(!ck.name && !ck.cat) return;
-            if(ck.cat === 'SC') cookSC++;
-            else if(ck.cat === 'ST') cookST++;
-            else cookOth++;
+            if(ck.cat === 'SC') cookSC++; else if(ck.cat === 'ST') cookST++; else cookOth++;
         });
         var cookRowsHtml = cooks.map(function(ck, idx){
             return '<tr><td>' + (idx + 1) + '</td><td class="l">' + escH(ck.name) + '</td><td>' + escH(ck.cat) + '</td><td>' + escH(ck.uid) + '</td></tr>';
@@ -14537,121 +14576,81 @@ onFYChange();
         var utsav15 = num('ucUtsav15'), utsav68 = num('ucUtsav68');
 
         var page1 =
-            '<div class="mdm-uc-page mdm-uc-break" id="mdm-uc-page1">' +
-                '<div class="uc-hd-top"><span>सत्र: ' + escH(sess) + '</span><span>1 जुलाई 2018 से प्रभावी (नवीनतम दर सहित)</span></div>' +
-                '<div class="uc-title">मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र</div>' +
-                '<div class="uc-sub">सभी कॉलम की पूर्ति आवश्यक रूप से करें &nbsp;|&nbsp; कक्षा 1 से 5 तथा 6 से 8 का पोषाहार मानदेय एवं दूध का बिल माह : <u>' + escH(mName) + '</u> 20<u>' + escH(yrShort) + '</u></div>' +
+            '<div class="mdm-uc-page uc-p1 mdm-uc-break" id="mdm-uc-page1">' +
+                '<div>' +
+                '<div style="text-align:right;font-size:9.5px;font-weight:700;">1 जुलाई 2018 से प्रभावी</div>' +
+                '<div class="uc-title" style="text-decoration:underline;">मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र</div>' +
+                '<div class="uc-sub" style="margin-bottom:2px;">सभी कॉलम की पूर्ति आवश्यक रूप से करें</div>' +
+                '<div class="uc-sub">कक्षा 1 से 5 तथा 6 से 8 का पोषाहार मानदेय एवं दूध का बिल माह : <u>&nbsp;' + escH(mName) + '&nbsp;</u> 20<u>' + escH(yrShort) + '</u></div>' +
                 '<table>' +
-                    '<tr><td class="l" style="width:18%;"><b>विद्यालय का नाम</b></td><td class="l" colspan="3">' + escH(school) + '</td><td class="l" style="width:17%;"><b>बैंक का नाम / पता</b></td><td class="l" style="width:23%;">' + escH(bank) + '</td></tr>' +
-                    '<tr><td class="l"><b>ग्राम पंचायत</b></td><td class="l">' + escH(gp) + '</td><td class="l"><b>ब्लॉक</b></td><td class="l">' + escH(block) + '</td><td class="l"><b>खाता संख्या</b></td><td class="l">' + escH(acc) + '</td></tr>' +
-                    '<tr><td class="l"><b>MDM कोड</b></td><td class="l">' + escH(mdmCode) + '</td><td class="l"><b>नामांकन (1 से 5)</b></td><td><b>' + enr15 + '</b></td><td class="l"><b>IFSC कोड</b></td><td class="l">' + escH(ifsc) + '</td></tr>' +
-                    '<tr><td class="l"><b>UDISE+ कोड</b></td><td class="l">' + escH(val('mdmUdise','')) + '</td><td class="l"><b>नामांकन (6 से 8)</b></td><td><b>' + enr68 + '</b></td><td class="l"><b>कुल नामांकन (1–8)</b></td><td><b>' + (enr15 + enr68) + '</b></td></tr>' +
+                    '<tr><td class="l" style="width:15%;"><b>विद्यालय का नाम</b></td><td class="l" colspan="3">' + escH(school) + '</td><td class="l" style="width:14%;"><b>ग्राम पंचायत</b></td><td class="l">' + escH(gp) + '</td><td class="l"><b>ब्लॉक</b></td><td class="l">' + escH(block) + '</td></tr>' +
+                    '<tr><td class="l"><b>बैंक का नाम / पता</b></td><td class="l" colspan="2">' + escH(bank) + '</td><td class="l"><b>खाता संख्या</b></td><td class="l">' + escH(acc) + '</td><td class="l"><b>IFSC कोड</b></td><td class="l" colspan="2">' + escH(ifsc) + '</td></tr>' +
+                    '<tr><td class="l"><b>MDM कोड</b></td><td class="l">' + escH(mdmCode) + '</td><td class="l" colspan="2"><b>इस माह का विद्यालय नामांकन :-</b></td><td class="l"><b>कक्षा 1 से 5</b></td><td><b>' + enr15 + '</b></td><td class="l"><b>कक्षा 6 से 8</b></td><td><b>' + enr68 + '</b></td></tr>' +
                 '</table>' +
-                '<table>' +
+                '<table class="uc-daily-tbl">' +
                     '<thead>' +
-                        '<tr>' +
-                            '<th rowspan="2" style="width:4%;">क्र.सं.</th>' +
-                            '<th rowspan="2" style="width:5%;">दिनांक</th>' +
-                            '<th colspan="4">कक्षा 1 से 5 (100 ग्राम / प्रति छात्र) (दूध 150 ml)</th>' +
-                            '<th colspan="4">कक्षा 6 से 8 (150 ग्राम / प्रति छात्र) (दूध 200 ml)</th>' +
-                        '</tr>' +
-                        '<tr>' +
-                            '<th>पोषाहार लाभान्वित छात्र</th><th>गेहूं की खपत (Kg)</th><th>चावल की खपत (Kg)</th><th>दूध लाभान्वित छात्र</th>' +
-                            '<th>पोषाहार लाभान्वित छात्र</th><th>गेहूं की खपत (Kg)</th><th>चावल की खपत (Kg)</th><th>दूध लाभान्वित छात्र</th>' +
-                        '</tr>' +
+                        '<tr><th rowspan="2" style="width:4%;">क्र<br>सं</th><th rowspan="2" style="width:5%;">दिनांक</th><th colspan="4">कक्षा 1 से 5 (100 ग्राम / प्रति छात्र) (दूध 150 ml)</th><th colspan="4">कक्षा 6 से 8 (150 ग्राम / प्रति छात्र) (दूध 200 ml)</th></tr>' +
+                        '<tr><th>पोषाहार से लाभान्वित छात्र संख्या</th><th>गेहूं की खपत</th><th>चावल की खपत</th><th>दूध से लाभान्वित छात्र संख्या</th><th>पोषाहार से लाभान्वित छात्र संख्या</th><th>गेहूं की खपत</th><th>चावल की खपत</th><th>दूध से लाभान्वित छात्र संख्या</th></tr>' +
                     '</thead>' +
                     '<tbody>' + dailyRowsHtml +
-                        '<tr style="font-weight:800;background:#f8fafc;">' +
-                            '<td colspan="2"><b>सर्वयोग</b></td>' +
-                            '<td><b>' + sum15 + '</b></td><td><b>' + sumW15.toFixed(3) + '</b></td><td><b>' + sumR15.toFixed(3) + '</b></td><td><b>' + sumM15 + '</b></td>' +
-                            '<td><b>' + sum68 + '</b></td><td><b>' + sumW68.toFixed(3) + '</b></td><td><b>' + sumR68.toFixed(3) + '</b></td><td><b>' + sumM68 + '</b></td>' +
-                        '</tr>' +
-                        '<tr style="font-weight:800;">' +
-                            '<td colspan="2"><b>दिनों की संख्या</b></td>' +
-                            '<td colspan="4"><b>' + activeDays + ' दिवस</b></td>' +
-                            '<td colspan="4"><b>' + activeDays + ' दिवस</b></td>' +
-                        '</tr>' +
+                        '<tr style="font-weight:800;background:#f8fafc;"><td colspan="2"><b>सर्वयोग</b></td><td><b>' + sum15 + '</b></td><td><b>' + sumW15.toFixed(3) + '</b></td><td><b>' + sumR15.toFixed(3) + '</b></td><td><b>' + sumM15 + '</b></td><td><b>' + sum68 + '</b></td><td><b>' + sumW68.toFixed(3) + '</b></td><td><b>' + sumR68.toFixed(3) + '</b></td><td><b>' + sumM68 + '</b></td></tr>' +
+                        '<tr style="font-weight:800;"><td colspan="2"><b>दिनों की संख्या</b></td><td colspan="4"><b>' + activeDays + '</b></td><td colspan="4"><b>' + activeDays + '</b></td></tr>' +
                     '</tbody>' +
                 '</table>' +
-                '<div class="uc-sign-foot">' +
-                    '<div>संस्था प्रधान / पोषाहार प्रभारी मोबाइल : ' + escH(mob) + '</div>' +
-                    '<div>वाट्सएप्प नंबर : ' + escH(waMob) + '</div>' +
                 '</div>' +
+                '<div class="uc-sign-foot"><div style="text-align:left;line-height:1.45;"><div>संस्था प्रधान / पोषाहार प्रभारी मोबाइल : ' + escH(mob) + '</div><div>वाट्सएप्प नंबर : ' + escH(waMob) + '</div></div><div style="text-align:center;min-width:190px;"><div style="border-top:1px solid #000;padding-top:3px;">हस्ताक्षर संस्था प्रधान एवं विद्यालय सील</div></div></div>' +
             '</div>';
 
         var page2 =
             '<div class="mdm-uc-page" id="mdm-uc-page2">' +
-                '<div class="uc-sec-hd">1. माह <u>' + escH(mName) + '</u> 20<u>' + escH(yrShort) + '</u> भुगतान योग्य राशि हेतू विवरण</div>' +
+                '<div>' +
+                '<div class="uc-sec-hd">1. माह <u>&nbsp;' + escH(mName) + '&nbsp;</u> 20<u>' + escH(yrShort) + '</u> भुगतान योग्य राशि हेतू विवरण</div>' +
                 '<table>' +
-                    '<tr>' +
-                        '<th>लाभान्वित छात्र 1 से 5<br>(1)</th><th>कुक कन्वर्जन दर<br>(2)</th><th>राशि (1×2)<br>(3)</th>' +
-                        '<th>लाभान्वित छात्र 6 से 8<br>(4)</th><th>कुक कन्वर्जन दर<br>(5)</th><th>राशि (4×5)<br>(6)</th>' +
-                        '<th>कुक कम हेल्पर संख्या<br>(7)</th><th>दर ₹/माह<br>(8)</th><th>कुक कम हेल्पर राशि<br>(9)</th><th>योग (3+6+9)<br>(10)</th>' +
-                    '</tr>' +
-                    '<tr>' +
-                        '<td>' + sum15 + '</td><td>₹' + ccR15.toFixed(2) + '</td><td><b>₹' + ccAmt15.toFixed(2) + '</b></td>' +
-                        '<td>' + sum68 + '</td><td>₹' + ccR68.toFixed(2) + '</td><td><b>₹' + ccAmt68.toFixed(2) + '</b></td>' +
-                        '<td>' + cookN + '</td><td>₹' + cookRate + '</td><td><b>₹' + cookAmt.toFixed(2) + '</b></td><td><b>₹' + col10.toFixed(2) + '</b></td>' +
-                    '</tr>' +
-                    '<tr>' +
-                        '<th>दूध लाभान्वित 1 से 5<br>(11)</th><th>दूध की दर<br>(12)</th><th>राशि (11×12)<br>(13)</th>' +
-                        '<th>दूध लाभान्वित 6 से 8<br>(14)</th><th>दूध की दर<br>(15)</th><th>राशि (14×15)<br>(16)</th>' +
-                        '<th colspan="2">कॉलम (13+16) योग<br>(17)</th><th>भुगतान योग्य राशि (10+17)<br>(18)</th><th>कार्यालय पारित राशि<br>(19)</th>' +
-                    '</tr>' +
-                    '<tr>' +
-                        '<td>' + sumM15 + '</td><td>₹' + mR15.toFixed(2) + '</td><td>₹' + mAmt15.toFixed(2) + '</td>' +
-                        '<td>' + sumM68 + '</td><td>₹' + mR68.toFixed(2) + '</td><td>₹' + mAmt68.toFixed(2) + '</td>' +
-                        '<td colspan="2"><b>₹' + col17.toFixed(2) + '</b></td><td style="background:#f0fdf4 !important;"><b>₹' + col18.toFixed(2) + '</b></td><td></td>' +
-                    '</tr>' +
+                    '<tr><th>लाभान्वित छात्रों की संख्या 1 से 5</th><th>कुक कन्वर्जन की दर</th><th>राशि (1X2)</th><th>लाभान्वित छात्रों की संख्या 6 से 8</th><th>कुक कन्वर्जन की दर</th><th>राशि (4X5)</th><th>कुक कम हेल्पर की संख्या</th><th>भुगतान योग्य दर</th><th>कुक कम हेल्पर की राशि</th><th>कॉलम संख्या 3+6+9 का योग</th></tr>' +
+                    '<tr class="uc-colnum"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>' +
+                    '<tr><td>' + sum15 + '</td><td>₹' + ccR15.toFixed(2) + '</td><td><b>₹' + ccAmt15.toFixed(2) + '</b></td><td>' + sum68 + '</td><td>₹' + ccR68.toFixed(2) + '</td><td><b>₹' + ccAmt68.toFixed(2) + '</b></td><td>' + cookN + '</td><td>₹' + cookRate + '</td><td><b>₹' + cookAmt.toFixed(2) + '</b></td><td><b>₹' + col10.toFixed(2) + '</b></td></tr>' +
+                '</table>' +
+                '<table>' +
+                    '<tr><th>दूध से लाभान्वित छात्रों की संख्या 1 से 5</th><th>दूध की दर</th><th>राशि</th><th>दूध से लाभान्वित छात्रों की संख्या 6 से 8</th><th>दूध की दर</th><th>राशि</th><th>कॉलम संख्या 13+16 का योग</th><th>कॉलम संख्या 10+17 का योग</th><th>कार्यालय द्वारा भुगतान योग्य पारित राशि</th></tr>' +
+                    '<tr class="uc-colnum"><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>' +
+                    '<tr><td>' + sumM15 + '</td><td>₹' + mR15.toFixed(2) + '</td><td>₹' + mAmt15.toFixed(2) + '</td><td>' + sumM68 + '</td><td>₹' + mR68.toFixed(2) + '</td><td>₹' + mAmt68.toFixed(2) + '</td><td><b>₹' + col17.toFixed(2) + '</b></td><td style="background:#f0fdf4 !important;"><b>₹' + col18.toFixed(2) + '</b></td><td></td></tr>' +
                 '</table>' +
 
                 '<div class="uc-sec-hd">2. खाद्यान्न (मात्रा किलोग्राम में अंकित करें)</div>' +
                 '<table>' +
-                    '<tr>' +
-                        '<th>कक्षा / मद<br>(1)</th><th>पिछला शेष<br>(2)</th><th>गत माह तक प्राप्त<br>(3)</th><th>माह के दौरान प्राप्त<br>(4)</th>' +
-                        '<th>अन्य स्त्रोत से प्राप्त<br>(5)</th><th>राशन डीलर उधार (+/-)<br>(6)</th><th>कुल योग (2 से 6)<br>(7)</th>' +
-                        '<th>गत माह तक व्यय<br>(8)</th><th>माह के दौरान व्यय<br>(9)</th><th>कुल व्यय (8+9)<br>(10)</th><th>माह अंत में शेष (7-10)<br>(11)</th>' +
-                    '</tr>' +
-                    '<tr><td class="l"><b>1 से 5 — गेहूं</b></td><td>' + og15.toFixed(3) + '</td><td>0.000</td><td>' + rg15.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tW15.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumW15.toFixed(3) + '</b></td><td>' + sumW15.toFixed(3) + '</td><td><b>' + clW15.toFixed(3) + '</b></td></tr>' +
-                    '<tr><td class="l"><b>1 से 5 — चावल</b></td><td>' + oc15.toFixed(3) + '</td><td>0.000</td><td>' + rc15.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tR15.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumR15.toFixed(3) + '</b></td><td>' + sumR15.toFixed(3) + '</td><td><b>' + clR15.toFixed(3) + '</b></td></tr>' +
-                    '<tr><td class="l"><b>6 से 8 — गेहूं</b></td><td>' + og68.toFixed(3) + '</td><td>0.000</td><td>' + rg68.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tW68.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumW68.toFixed(3) + '</b></td><td>' + sumW68.toFixed(3) + '</td><td><b>' + clW68.toFixed(3) + '</b></td></tr>' +
-                    '<tr><td class="l"><b>6 से 8 — चावल</b></td><td>' + oc68.toFixed(3) + '</td><td>0.000</td><td>' + rc68.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tR68.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumR68.toFixed(3) + '</b></td><td>' + sumR68.toFixed(3) + '</td><td><b>' + clR68.toFixed(3) + '</b></td></tr>' +
-                    '<tr style="font-weight:800;"><td class="l"><b>योग</b></td><td><b>' + totOpen.toFixed(3) + '</b></td><td>0.000</td><td><b>' + totRecv.toFixed(3) + '</b></td><td>0</td><td>0</td><td><b>' + totAvail.toFixed(3) + '</b></td><td>0.000</td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totClose.toFixed(3) + '</b></td></tr>' +
+                    '<tr><th colspan="2">कक्षा</th><th>01.04.' + escH(sessY1) + ' को शेष</th><th>सरकार से 01.04.' + escH(sessY1) + ' से गत माह तक प्राप्त</th><th>सरकार से माह के दौरान प्राप्त</th><th>अन्य स्त्रोत से प्राप्त</th><th>राशन डीलर से उधार लिया व दिया (+ व - में दर्शायें)</th><th>कुल कॉलम संख्या (2+3+4+5+6) का योग</th><th>01.04 से गत माह तक व्यय</th><th>माह के दौरान व्यय</th><th>कुल कॉलम संख्या (8+9) का योग</th><th>माह के अंत में शेष (7-10)</th></tr>' +
+                    '<tr class="uc-colnum"><td colspan="2">1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>' +
+                    '<tr><td><b>1 से 5</b></td><td>गेहूं</td><td>' + og15.toFixed(3) + '</td><td>0.000</td><td>' + rg15.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tW15.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumW15.toFixed(3) + '</b></td><td>' + sumW15.toFixed(3) + '</td><td><b>' + clW15.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>1 से 5</b></td><td>चावल</td><td>' + oc15.toFixed(3) + '</td><td>0.000</td><td>' + rc15.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tR15.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumR15.toFixed(3) + '</b></td><td>' + sumR15.toFixed(3) + '</td><td><b>' + clR15.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>6 से 8</b></td><td>गेहूं</td><td>' + og68.toFixed(3) + '</td><td>0.000</td><td>' + rg68.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tW68.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumW68.toFixed(3) + '</b></td><td>' + sumW68.toFixed(3) + '</td><td><b>' + clW68.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>6 से 8</b></td><td>चावल</td><td>' + oc68.toFixed(3) + '</td><td>0.000</td><td>' + rc68.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tR68.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumR68.toFixed(3) + '</b></td><td>' + sumR68.toFixed(3) + '</td><td><b>' + clR68.toFixed(3) + '</b></td></tr>' +
+                    '<tr style="font-weight:800;"><td colspan="2"><b>योग</b></td><td><b>' + totOpen.toFixed(3) + '</b></td><td>0.000</td><td><b>' + totRecv.toFixed(3) + '</b></td><td>0</td><td>0</td><td><b>' + totAvail.toFixed(3) + '</b></td><td>0.000</td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totClose.toFixed(3) + '</b></td></tr>' +
                 '</table>' +
 
                 '<div class="uc-sec-hd">3. माह के दौरान श्रेणीवार लाभान्वित छात्र / छात्राओं / कुक कम हेल्परों की संख्या</div>' +
                 '<table>' +
-                    '<tr><th colspan="4">माह के दौरान लाभान्वित छात्र/छात्रा 1 से 5</th><th colspan="4">माह के दौरान लाभान्वित छात्र/छात्रा 6 से 8</th><th colspan="3">नियुक्त कुक कम हेल्पर श्रेणी</th></tr>' +
-                    '<tr><th>OTHER</th><th>SC</th><th>ST</th><th>TOTAL</th><th>OTHER</th><th>SC</th><th>ST</th><th>TOTAL</th><th>SC</th><th>ST</th><th>OTHER</th></tr>' +
-                    '<tr><td>' + sum15 + '</td><td>0</td><td>0</td><td><b>' + sum15 + '</b></td><td>' + sum68 + '</td><td>0</td><td>0</td><td><b>' + sum68 + '</b></td><td>' + cookSC + '</td><td>' + cookST + '</td><td>' + cookOth + '</td></tr>' +
+                    '<tr><th colspan="4">माह के दौरान लाभान्वित छात्र / छात्राओं की संख्या 1 से 5</th><th colspan="4">माह के दौरान लाभान्वित छात्र / छात्राओं की संख्या 6 से 8</th><th>नियुक्त कुक कम हेल्पर की श्रेणी</th><th>कुक कम हेल्पर की संख्या</th></tr>' +
+                    '<tr><th>OTHER</th><th>SC</th><th>ST</th><th>TOTAL</th><th>OTHER</th><th>SC</th><th>ST</th><th>TOTAL</th><td><b>SC</b></td><td>' + cookSC + '</td></tr>' +
+                    '<tr><td rowspan="2">' + sum15 + '</td><td rowspan="2">0</td><td rowspan="2">0</td><td rowspan="2"><b>' + sum15 + '</b></td><td rowspan="2">' + sum68 + '</td><td rowspan="2">0</td><td rowspan="2">0</td><td rowspan="2"><b>' + sum68 + '</b></td><td><b>ST</b></td><td>' + cookST + '</td></tr>' +
+                    '<tr><td><b>OTHER</b></td><td>' + cookOth + '</td></tr>' +
                 '</table>' +
 
                 '<div class="uc-sec-hd">4. कुक कम हेल्पर की सूचना</div>' +
-                '<table>' +
-                    '<tr><th style="width:10%;">क्रम संख्या</th><th style="width:40%;">कुक कम हेल्पर का नाम</th><th style="width:20%;">श्रेणी SC/ST/OBC/OTHER</th><th style="width:30%;">आधार कार्ड संख्या</th></tr>' +
-                    cookRowsHtml +
-                '</table>' +
+                '<table><tr><th style="width:10%;">क्रम संख्या</th><th style="width:40%;">कुक कम हेल्पर का नाम</th><th style="width:20%;">श्रेणी SC/ST/OBC/OTHER</th><th style="width:30%;">आधार कार्ड संख्या</th></tr>' + cookRowsHtml + '</table>' +
 
-                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' +
-                    '<div>' +
-                        '<div class="uc-sec-hd">5. अन्य सूचनायें</div>' +
-                        '<table>' +
-                            '<tr><td class="l">अधिकारियों द्वारा निरीक्षण</td><td style="width:28%;">' + inspOff + '</td></tr>' +
-                            '<tr><td class="l">जनप्रतिनिधियों द्वारा निरीक्षण</td><td>' + inspRep + '</td></tr>' +
-                            '<tr><td class="l">एस.एम.सी. सदस्यों द्वारा निरीक्षण</td><td>' + inspSmc + '</td></tr>' +
-                            '<tr><td class="l">वाटर टैंक की अंतिम सफाई दिनांक</td><td>' + escH(waterDate) + '</td></tr>' +
-                            '<tr><td class="l">चिकित्सा जांच की तिथि</td><td>' + escH(medDate) + '</td></tr>' +
-                        '</table>' +
-                    '</div>' +
-                    '<div>' +
-                        '<div class="uc-sec-hd">6. वित्तीय सूचना</div>' +
-                        '<table>' +
-                            '<tr><td class="l">पूर्व की बकाया अग्रिम राशि</td><td style="width:32%;">₹' + advPrev.toFixed(2) + '</td></tr>' +
-                            '<tr><td class="l">माह में स्वीकृत अग्रिम राशि</td><td>₹' + advCur.toFixed(2) + '</td></tr>' +
-                            '<tr><td class="l"><b>कुल अग्रिम राशि</b></td><td><b>₹' + advTot.toFixed(2) + '</b></td></tr>' +
-                            '<tr><td class="l" style="color:#b91c1c;"><b>बकाया भुगतान (माह अंकित करें)</b></td><td style="color:#b91c1c;"><b>' + escH(dueMonth) + '</b></td></tr>' +
-                        '</table>' +
-                    '</div>' +
+                '<div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:6px;">' +
+                    '<div><div class="uc-sec-hd">5. अन्य सूचनायें</div><table>' +
+                        '<tr><th colspan="2">माह के दौरान किये गये निरीक्षण (संख्या में दर्शायें)</th></tr>' +
+                        '<tr><td class="l">अधिकारियों द्वारा निरीक्षण</td><td style="width:24%;">' + inspOff + '</td></tr>' +
+                        '<tr><td class="l">जनप्रतिनिधियों द्वारा निरीक्षण</td><td>' + inspRep + '</td></tr>' +
+                        '<tr><td class="l">एस.एम.सी सदस्यों द्वारा निरीक्षण</td><td>' + inspSmc + '</td></tr>' +
+                        '<tr><td class="l">पेयजल सुविधा एवं वाटर टैंक की अंतिम सफाई की दिनांक अंकित करें</td><td>' + escH(waterDate) + '</td></tr>' +
+                        '<tr><td class="l">चिकित्सा जांच की तिथि</td><td>' + escH(medDate) + '</td></tr>' +
+                    '</table></div>' +
+                    '<div><div class="uc-sec-hd">6. वित्तीय सूचना</div><table>' +
+                        '<tr><th>पूर्व की बकाया अग्रिम राशि</th><th>माह में स्वीकृत अग्रिम राशि</th><th>कुल अग्रिम राशि</th><th>कुकिंग कन्वर्जन एवं कुक कम हेल्पर का बकाया भुगतान (माह अंकित करें)</th></tr>' +
+                        '<tr><td style="height:44px;">₹' + advPrev.toFixed(2) + '</td><td>₹' + advCur.toFixed(2) + '</td><td><b>₹' + advTot.toFixed(2) + '</b></td><td style="color:#b91c1c;font-weight:800;">' + escH(dueMonth) + '<br><span style="font-size:7.8px;font-weight:600;">नोटः (लाल स्याही से अंकित करें)</span></td></tr>' +
+                    '</table></div>' +
                 '</div>' +
 
                 '<div class="uc-cert">' +
@@ -14659,15 +14658,12 @@ onFYChange();
                     '<p>2. प्रमाणित किया जाता है कि लगाये गये कुक कम हेल्पर संख्या <b>' + cookN + '</b> को माह <b>' + escH(mName) + ' ' + yr + '</b> तक का भुगतान उनके बैंक खाते में कर दिया गया है।</p>' +
                     '<p>3. प्रमाणित किया जाता है कि विद्यालय में खाद्यान्न उपलब्ध नहीं होने पर राशन डीलर से <b>0</b> किग्रा गेहूं / चावल उधार लिये गये।</p>' +
                     '<p>4. प्रमाणित किया जाता है कि पोषाहार पकाने एवं वितरण व्यवस्था में पूर्ण सावधानी बरती जा रही है।</p>' +
-                    '<p>5. माह के दौरान जनसहयोग से खाद्यान्न (यदि जनसहयोग से प्राप्त किया हो तो मात्रा): गेहूं <b>0 किग्रा</b>, चावल <b>0 किग्रा</b>।</p>' +
-                    '<p>6. माह के दौरान उत्सव भोज के रूप में लाभान्वित छात्र/छात्राओं की संख्या: कक्षा 1 से 5: <b>' + utsav15 + '</b>, कक्षा 6 से 8: <b>' + utsav68 + '</b>।</p>' +
-                    '<p style="font-size:8.6px;margin-top:4px;border-top:1px dashed #64748b;padding-top:3px;"><b>नोट:</b> 1. राशन डीलर के अतिरिक्त किसी अन्य से लिया गया खाद्यान्न लौटाने योग्य नहीं होगा। 2. उक्त प्रपत्र के सभी कॉलम की पूर्ति कर प्रतिमाह 5 तारीख तक भिजवाना सुनिश्चित करें। 3. दूध के बिल की प्रति एवं चैक संख्या जिससे भुगतान किया गया है, आवश्यक रूप से संलग्न करें।</p>' +
+                    '<p>5. माह के दौरान जनसहयोग से खाद्यान्न (यदि जनसहयोग से प्राप्त किया हो तो मात्रा अंकित करें गेहूं <b>0 किग्रा</b> चावल <b>0 किग्रा</b>)</p>' +
+                    '<p>6. माह के दौरान उत्सव भोज के रूप में लाभान्वित छात्र / छात्राओं की संख्या कक्षा 1 से 5: <b>' + utsav15 + '</b>, कक्षा 6 से 8: <b>' + utsav68 + '</b></p>' +
+                    '<p style="font-size:8.5px;margin-top:4px;border-top:1px dashed #64748b;padding-top:3px;"><b>नोट :</b> 1. राशन डीलर के अतिरिक्त किसी अन्य से लिया गया खाद्यान्न लौटाने योग्य नहीं होगा। 2. उक्त प्रपत्र के सभी कॉलम की पूर्ति कर प्रतिमाह 5 तारीख तक भिजवाना सुनिश्चित करें। 3. दूध के बिल की प्रति एवं चैक संख्या तथा संख्या जिससे भुगतान किया गया है, आवश्यक रूप से संलग्न करें।</p>' +
                 '</div>' +
-
-                '<div class="uc-sign-foot">' +
-                    '<div>पोषाहार प्रभारी मोबाइल नंबर : ' + escH(mob) + '</div>' +
-                    '<div>प्रधानाध्यापक / संस्था प्रधान (विद्यालय सील)</div>' +
                 '</div>' +
+                '<div class="uc-sign-foot"><div>पोषाहार प्रभारी मोबाइल नंबर : ' + escH(mob) + '</div><div style="text-align:center;min-width:190px;"><div style="border-top:1px solid #000;padding-top:3px;">प्रधानाध्यापक / संस्था प्रधान (विद्यालय सील)</div></div></div>' +
             '</div>';
 
         root.innerHTML = page1 + page2;
