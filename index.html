@@ -2474,6 +2474,291 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
     #arrear-maker .ar-grid2, #arrear-maker .ar-grid3 { grid-template-columns: 1fr; }
 }
 
+
+/* ===== एमडीएम कैलकुलेटर (PM POSHAN / MDM Calculator) स्टाइल ===== */
+#mdm-calc .mdm-hero {
+    background: linear-gradient(135deg, #7c2d12 0%, #c2410c 52%, #ea580c 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border-bottom: 4px solid #fbbf24;
+    box-shadow: 0 8px 22px rgba(194, 65, 12, 0.24);
+}
+#mdm-calc .mdm-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+#mdm-calc .mdm-hero h2 { margin: 0; font-size: clamp(18px, 2.5vw, 24px); font-weight: 800; color: #fff; }
+#mdm-calc .mdm-hero-sub { font-size: 12.5px; color: #ffedd5; margin-top: 4px; }
+#mdm-calc .mdm-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+#mdm-calc .mdm-kpi {
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.14);
+}
+#mdm-calc .mdm-kpi small { font-size: 11.5px; opacity: 0.92; font-weight: 600; display: block; }
+#mdm-calc .mdm-kpi strong { font-size: 20px; font-weight: 800; display: block; margin: 2px 0; line-height: 1.2; }
+#mdm-calc .mdm-kpi span { font-size: 11px; opacity: 0.9; }
+#mdm-calc .mdm-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+#mdm-calc .mdm-card-hd {
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+#mdm-calc .mdm-card-hd.orange { background: linear-gradient(90deg, #c2410c 0%, #ea580c 100%); }
+#mdm-calc .mdm-card-hd.green { background: linear-gradient(90deg, #14532d 0%, #15803d 100%); }
+#mdm-calc .mdm-card-hd.teal { background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%); }
+#mdm-calc .mdm-card-bd { padding: 14px; }
+#mdm-calc .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+#mdm-calc .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+#mdm-calc .row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+#mdm-calc .row > div, #mdm-calc .row3 > div, #mdm-calc .row4 > div { min-width: 0; }
+#mdm-calc label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+#mdm-calc .input, #mdm-calc .select { max-width: 100%; box-sizing: border-box; }
+#mdm-calc .mdm-summary-box {
+    background: #fff7ed;
+    border: 1.5px solid #fdba74;
+    color: #0f172a;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    margin: 10px 0 12px;
+}
+body.dark #mdm-calc .mdm-summary-box {
+    background: #271a0e;
+    border-color: #ea580c;
+    color: #fef3c7;
+}
+#mdm-calc .mdm-att-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+#mdm-calc .mdm-att-tbl th, #mdm-calc .mdm-att-tbl td { border: 1px solid var(--border); padding: 4px 6px; text-align: center; }
+#mdm-calc .mdm-att-tbl th { background: var(--navy); color: #fff; font-weight: 700; }
+#mdm-calc .mdm-att-tbl tr.sun-row td { background: #fef2f2; color: #b91c1c; }
+body.dark #mdm-calc .mdm-att-tbl tr.sun-row td { background: #2c1518; color: #fca5a5; }
+#mdm-calc .mdm-att-in {
+    width: 66px;
+    padding: 4px 5px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 12.5px;
+}
+#mdm-calc .mdm-print-preview {
+    background: #ffffff;
+    color: #000000;
+    border: 1.5px solid #334155;
+    border-radius: 10px;
+    padding: 16px 18px;
+    overflow-x: auto;
+}
+#mdm-calc .mdm-print-preview table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 12px; background: #fff; color: #000; }
+#mdm-calc .mdm-print-preview th, #mdm-calc .mdm-print-preview td { border: 1px solid #334155; padding: 6px 8px; text-align: center; color: #000; }
+#mdm-calc .mdm-print-preview th { background: #ea580c; color: #fff; font-weight: 800; }
+@media (max-width: 900px) {
+    #mdm-calc .mdm-kpi-grid, #mdm-calc .row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #mdm-calc .row3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    #mdm-calc .row, #mdm-calc .mdm-kpi-grid, #mdm-calc .row4 { grid-template-columns: 1fr; }
+}
+
+/* ===== ओवरलैप फिक्स (Navbar, Sticky Sidebars & Preview Columns) ===== */
+:root { --nav-h: 112px; }
+.nav-inner { padding: 8px 14px; gap: 10px; }
+.nav-links { gap: 4px 5px; }
+.nav-links a { padding: 6px 9px; font-size: 12.5px; line-height: 1.25; }
+.orders-sidebar, .news-sidebar,
+#pl-maker .pl-preview-col,
+#qp-maker .qp-preview-col,
+#arrear-maker .ar-preview-col {
+    top: calc(var(--nav-h, 112px) + 12px) !important;
+    z-index: 10;
+}
+@media (max-width: 1060px) {
+    .nav-links.open {
+        max-height: 78vh;
+        overflow-y: auto;
+        z-index: 250;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+}
+
+
+/* ===== MDM Signup / Login - Master Sheet स्टाइल ===== */
+#mdm-calc #authBox {
+    background: var(--bg);
+    border: 2px solid #2563eb;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    padding: 0;
+}
+#mdm-calc #authBox .mdm-auth-hd {
+    background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+#mdm-calc #authBox .mdm-auth-bd { padding: 14px; }
+#mdm-calc .btn.blue { background: #2563eb; color: #fff; }
+#mdm-calc .btn.green { background: #16a34a; color: #fff; }
+#mdm-calc #userInfo {
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    color: #14532d;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+body.dark #mdm-calc #userInfo {
+    background: #0f291e;
+    border-color: #16a34a;
+    color: #dcfce7;
+}
+
+
+/* ===== MDM मासिक उपयोगिता प्रमाण पत्र (New-MDM-Monthly-UC A4 2-Page) स्टाइल ===== */
+#mdm-calc .mdm-uc-stage {
+    background: #cbd5e1;
+    padding: 14px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
+.mdm-uc-page {
+    background: #ffffff;
+    color: #000000;
+    width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 16px;
+    padding: 16px 20px;
+    border: 1.5px solid #334155;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
+    font-size: 10.5px;
+    line-height: 1.32;
+    box-sizing: border-box;
+}
+.mdm-uc-page:last-child { margin-bottom: 0; }
+.mdm-uc-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.6px;
+    background: #fff;
+    color: #000;
+    margin-bottom: 6px;
+}
+.mdm-uc-page th, .mdm-uc-page td {
+    border: 1px solid #000;
+    padding: 2.2px 4px;
+    text-align: center;
+    color: #000;
+    background: #fff;
+    vertical-align: middle;
+}
+.mdm-uc-page th {
+    background: #f1f5f9 !important;
+    font-weight: 800;
+    color: #000 !important;
+}
+.mdm-uc-page td.l { text-align: left; }
+.mdm-uc-page td.r { text-align: right; }
+.mdm-uc-page .uc-hd-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+.mdm-uc-page .uc-title {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 2px 0;
+}
+.mdm-uc-page .uc-sub {
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.mdm-uc-page .uc-sec-hd {
+    font-size: 10.5px;
+    font-weight: 800;
+    margin: 5px 0 3px;
+    text-align: left;
+}
+.mdm-uc-page .uc-cert {
+    font-size: 9.4px;
+    line-height: 1.42;
+    text-align: left;
+    margin-top: 4px;
+}
+.mdm-uc-page .uc-cert p { margin: 2px 0; }
+.mdm-uc-page .uc-sign-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 18px;
+    font-size: 10.5px;
+    font-weight: 800;
+}
+.mdm-uc-break { page-break-after: always; break-after: page; }
+@media print {
+    #print-root .mdm-uc-page {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 4mm 5mm !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    #print-root .mdm-uc-page table { font-size: 8.8px !important; }
+    #print-root .mdm-uc-page th, #print-root .mdm-uc-page td {
+        border: 1px solid #000 !important;
+        padding: 1.8px 3px !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+    #print-root .mdm-uc-page th {
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -2525,6 +2810,7 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
             <a href="#pl-maker">📝 PL आदेश मेकर</a>
             <a href="#arrear-maker">💰 एरियर मेकर</a>
             <a href="#qp-maker">📄 प्रश्न पत्र मेकर</a>
+            <a href="#mdm-calc">🍲 एमडीएम कैलकुलेटर</a>
             <a href="#useful-links">🔗 Useful Links</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
         </nav>
@@ -2682,6 +2968,11 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
             <div class="quick-card-icon">📄</div>
             <div class="quick-card-title">प्रश्न पत्र मेकर (RBSE 6–8)</div>
             <div class="quick-card-sub">कक्षा 6, 7 व 8 (हिन्दी माध्यम) • अर्द्धवार्षिक व वार्षिक • 10 रैंडम सेट + उत्तर कुंजी व A4 PDF</div>
+        </a>
+        <a href="#mdm-calc" class="quick-card">
+            <div class="quick-card-icon">🍲</div>
+            <div class="quick-card-title">एमडीएम कैलकुलेटर (PM POSHAN)</div>
+            <div class="quick-card-sub">माहवार Conversion Cost (₹6.19 / ₹9.29), खाद्यान्न, कुक मानदेय, रेट हिस्ट्री एवं A4 प्रिंट</div>
         </a>
         <a href="#useful-links" class="quick-card">
             <div class="quick-card-icon">🔗</div>
@@ -4300,6 +4591,450 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
             </div>
         </div>
     </div>
+</section>
+
+
+<!-- ===== 17. एमडीएम कैलकुलेटर (PM POSHAN — मासिक Conversion Cost, खाद्यान्न एवं व्यय कैलकुलेटर) ===== -->
+<section class="tab-section panel" id="mdm-calc">
+    <div class="mdm-hero no-print">
+        <div class="mdm-hero-top">
+            <div>
+                <span style="display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.45);color:#fef3c7;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">PM POSHAN (मिड-डे मील) • राजस्थान सरकार • माहवार Auto Conversion Cost &amp; खाद्यान्न</span>
+                <h2>🍲 एमडीएम कैलकुलेटर (MDM Conversion Cost &amp; Monthly Register)</h2>
+                <div class="mdm-hero-sub">दैनिक / मासिक लाभान्वित छात्र-दिन • हर महीने/साल बदलने योग्य Conversion Cost Rate + History • गेहूँ/चावल खाद्यान्न, कुक मानदेय, Excel व A4 प्रिंट</div>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmLoadSample()">🧪 सैंपल भरें</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmResetMonth()">🧹 माह रीसेट</button>
+                <button type="button" class="btn btn-sm btn-saffron" style="background:#2563eb;" onclick="cloudSave()">☁️ Cloud Save</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="mdmDownloadExcel()">📊 Excel</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">📄 UC A4 PDF</button>
+                <button type="button" class="btn btn-sm btn-navy" onclick="mdmPrintUC()">🖨️ UC A4 प्रिंट</button>
+                <button type="button" class="btn btn-sm btn-success" style="background:#16a34a;" onclick="mdmShareWhatsApp()">💬 WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-kpi-grid no-print">
+        <div class="mdm-kpi" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a);">
+            <small>कुल लाभान्वित छात्र-दिन (1–8)</small>
+            <strong id="mdm-kpi-days">0</strong>
+            <span id="mdm-kpi-days-sub">1–5: 0 | 6–8: 0</span>
+        </div>
+        <div class="mdm-kpi" style="background:linear-gradient(135deg,#0f766e,#0d9488);">
+            <small>कुल खाद्यान्न व्यय (गेहूँ/चावल)</small>
+            <strong id="mdm-kpi-grain">0.000 किग्रा</strong>
+            <span id="mdm-kpi-grain-sub">1–5: 100g | 6–8: 150g</span>
+        </div>
+        <div class="mdm-kpi" style="background:linear-gradient(135deg,#ea580c,#c2410c);">
+            <small>कुल Conversion Cost</small>
+            <strong id="mdm-kpi-cc">₹ 0.00</strong>
+            <span id="mdm-kpi-cc-sub">Rate: ₹6.19 / ₹9.29</span>
+        </div>
+        <div class="mdm-kpi" style="background:linear-gradient(135deg,#15803d,#166534);">
+            <small>कुल मासिक व्यय (CC + कुक मानदेय)</small>
+            <strong id="mdm-kpi-final">₹ 0.00</strong>
+            <span id="mdm-kpi-cook-sub">कुक मानदेय: ₹ 0</span>
+        </div>
+    </div>
+
+    <!-- ===== SIGNUP / LOGIN - MASTER SHEET ===== -->
+    <div id="authBox" class="no-print">
+        <div class="mdm-auth-hd">
+            <span>🔐 MDM - Signup / Login (Master Sheet Cloud Sync)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Google Sheet Auto-Store</span>
+        </div>
+        <div class="mdm-auth-bd">
+            <div id="loginForm">
+                <div class="row">
+                    <div><label>🏫 MDM कोड *</label><input id="authCode" class="input" placeholder="जैसे: MDM-12345"></div>
+                    <div><label>🔑 Password *</label><input id="authPass" class="input" type="password" placeholder="Password"></div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn blue" onclick="doLogin()">🔓 Login करो</button>
+                    <button type="button" class="btn btn-outline" onclick="showSignup()">📝 पहली बार हो? यहाँ Signup करो</button>
+                </div>
+            </div>
+
+            <div id="signupForm" style="display:none">
+                <div class="row">
+                    <div><label>🏫 विद्यालय का नाम *</label><input id="suSchool" class="input" placeholder="राजकीय उच्च प्राथमिक विद्यालय..."></div>
+                    <div><label>🏫 MDM कोड *</label><input id="suCode" class="input" placeholder="जैसे: MDM-12345"></div>
+                </div>
+                <div class="row">
+                    <div><label>📱 मोबाइल नंबर *</label><input id="suMobile" class="input" placeholder="98290XXXXX" maxlength="10"></div>
+                    <div><label>🔑 Password बनाओ *</label><input id="suPass" class="input" type="password" placeholder="कम से कम 4 अंक"></div>
+                </div>
+                <div class="row">
+                    <div><label>📍 ब्लॉक</label><input id="suBlock" class="input" placeholder="जैसे: पीपाड़ शहर"></div>
+                    <div><label>📍 जिला</label><input id="suDistrict" class="input" placeholder="जैसे: जोधपुर"></div>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn green" onclick="doSignup()">✅ Signup करो - Account बनाओ</button>
+                    <button type="button" class="btn btn-outline" onclick="showLogin()">👉 पहले से Account है? Login करो</button>
+                </div>
+            </div>
+
+            <div id="userInfo" style="display:none;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                    <div><b>✅ Login है:</b> <span id="uiName"></span> | MDM: <b id="uiCode"></b> | मोबाइल: <span id="uiMobile"></span></div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-sm blue" onclick="cloudSave()">☁️ इस माह का डाटा Cloud Save करो</button>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="loadMyData(document.getElementById('uiCode').innerText)">🔄 Cloud से लाएं</button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="doLogout()">Logout</button>
+                    </div>
+                </div>
+                <div id="annualBox" style="margin-top:8px;font-size:12.5px;line-height:1.7;"></div>
+            </div>
+
+            <div id="authMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;color:var(--navy);"></div>
+
+            <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                    <label style="margin:0;">🌐 Master Sheet Web App URL (एक बार डालो - BEEO / अपने Apps Script से लो)</label>
+                    <button type="button" class="btn btn-sm btn-outline" style="min-height:26px;font-size:11.5px;padding:2px 8px;" onclick="mdmToggleGasGuide()">❓ URL कहाँ से मिलेगा? (Apps Script कोड)</button>
+                </div>
+                <input id="cloudURL" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+                <div id="mdm-gas-guide" style="display:none;margin-top:8px;padding:10px 12px;background:var(--card);border:1.5px solid #2563eb;border-radius:10px;font-size:12px;">
+                    <div style="font-weight:800;color:#1d4ed8;margin-bottom:6px;">📌 अपना Master Sheet Web App URL 2 मिनट में कैसे बनाएं:</div>
+                    <ol style="margin:0 0 8px;padding-left:18px;line-height:1.6;">
+                        <li><b>Google Sheets</b> (sheets.google.com) में एक नई Sheet बनाएं (नाम: <code>MDM_Master_Sheet</code>)।</li>
+                        <li>ऊपर मेनू में <b>Extensions → Apps Script</b> खोलें।</li>
+                        <li>पुराना कोड हटाकर नीचे दिया गया कोड पेस्ट करें और <b>Save (💾)</b> करें।</li>
+                        <li>ऊपर दाएँ <b>Deploy → New deployment → Web app</b> चुनें।</li>
+                        <li><i>Execute as:</i> <b>Me</b> और <i>Who has access:</i> <b>Anyone</b> चुनकर <b>Deploy</b> करें।</li>
+                        <li>जो <b>Web App URL</b> (<code>https://script.google.com/macros/s/.../exec</code>) मिले, उसे कॉपी करके ऊपर बॉक्स में पेस्ट कर दें!</li>
+                    </ol>
+                    <button type="button" class="btn btn-sm blue" onclick="mdmCopyMasterGas()">📋 Master Sheet Apps Script कोड कॉपी करें</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card no-print">
+        <div class="mdm-card-hd">
+            <span>🏫 1. विद्यालय, सत्र एवं माह विवरण</span>
+            <span id="mdm-save-badge" class="badge badge-saffron">ऑटो-सेव चालू ✓</span>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="row4">
+                <div>
+                    <label>विद्यालय का नाम</label>
+                    <input type="text" id="mdmSchool" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                </div>
+                <div>
+                    <label>MDM कोड</label>
+                    <input type="text" id="mdmSchoolCode" class="input" placeholder="जैसे: MDM-12345" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                </div>
+                <div>
+                    <label>UDISE+ कोड</label>
+                    <input type="text" id="mdmUdise" class="input" value="08151408901" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                </div>
+                <div>
+                    <label>सत्र (Session)</label>
+                    <select id="session" class="select">
+                        <option value="2024-25">2024-25</option>
+                        <option value="2025-26">2025-26</option>
+                        <option value="2026-27" selected>2026-27</option>
+                        <option value="2027-28">2027-28</option>
+                        <option value="2028-29">2028-29</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row4">
+                <div>
+                    <label>महीना (Month)</label>
+                    <select id="month" class="select">
+                        <option value="0">जनवरी</option><option value="1">फरवरी</option><option value="2">मार्च</option>
+                        <option value="3">अप्रैल</option><option value="4">मई</option><option value="5">जून</option>
+                        <option value="6">जुलाई</option><option value="7">अगस्त</option><option value="8">सितंबर</option>
+                        <option value="9">अक्टूबर</option><option value="10">नवंबर</option><option value="11" selected>दिसंबर</option>
+                    </select>
+                </div>
+                <div>
+                    <label>नामांकन (कक्षा 1 से 5)</label>
+                    <input type="number" id="mdmEnr15" class="input" value="23" min="0" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                </div>
+                <div>
+                    <label>नामांकन (कक्षा 6 से 8)</label>
+                    <input type="number" id="mdmEnr68" class="input" value="24" min="0" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                </div>
+                <div>
+                    <label>MDM कार्यदिवस (Auto / Manual)</label>
+                    <input type="number" id="mdmWorkDays" class="input" value="24" min="0" max="31" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card no-print">
+        <div class="mdm-card-hd teal">
+            <span>📋 2. लाभान्वित छात्र-दिन (Direct Total या दैनिक उपस्थिति शीट)</span>
+            <div class="btn-group">
+                <button type="button" id="mdm-btn-toggle-daily" class="btn btn-sm btn-ghost" onclick="mdmToggleDailySheet()">📅 दैनिक शीट (1–31 तारीख) खोलें / बंद करें</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="row3">
+                <div>
+                    <label>👦 कक्षा 1 से 5 — कुल लाभान्वित छात्र-दिन</label>
+                    <input type="number" id="mdmDirect15" class="input" value="480" min="0" oninput="mdmOnDirectInput()">
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">सक्रिय योग (t1): <strong id="t1">480</strong> छात्र-दिन</div>
+                </div>
+                <div>
+                    <label>🧑‍🎓 कक्षा 6 से 8 — कुल लाभान्वित छात्र-दिन</label>
+                    <input type="number" id="mdmDirect68" class="input" value="504" min="0" oninput="mdmOnDirectInput()">
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">सक्रिय योग (t5): <strong id="t5">504</strong> छात्र-दिन</div>
+                </div>
+                <div>
+                    <label>⚡ दैनिक शीट में औसत त्वरित भरें</label>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                        <input type="number" id="mdmAvg15" class="input" placeholder="1-5 औसत" value="20" min="0" style="padding:7px;flex:1 1 70px;min-width:0;">
+                        <input type="number" id="mdmAvg68" class="input" placeholder="6-8 औसत" value="21" min="0" style="padding:7px;flex:1 1 70px;min-width:0;">
+                        <button type="button" class="btn btn-sm btn-saffron" onclick="mdmQuickFillDaily()" style="white-space:nowrap;flex-shrink:0;">⚡ भरें</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mdm-daily-wrap" style="display:none;margin-top:10px;max-height:360px;overflow:auto;border:1px solid var(--border);border-radius:10px;">
+                <table class="mdm-att-tbl">
+                    <thead>
+                        <tr>
+                            <th>दिनांक</th><th>वार</th><th>मेन्यू (गेहूँ / चावल)</th>
+                            <th>कक्षा 1–5 लाभान्वित</th><th>कक्षा 6–8 लाभान्वित</th><th>कुल (1–8)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mdm-daily-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card no-print" style="border:2px solid #ea580c;">
+        <div class="mdm-card-hd orange">
+            <span>💰 3. Conversion Cost — हर महीने / हर साल बदल सकते हो</span>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">माह अनुसार Rate Save</span>
+        </div>
+        <div class="mdm-card-bd">
+            <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">सामान्य तौर पर अप्रैल में बदलता है, पर कभी भी बदल सकते हो। ये Rate सिर्फ इसी महीने के लिए लगेगा, पिछले महीने का हिसाब नहीं बदलेगा।</p>
+
+            <div class="row3">
+                <div>
+                    <label>📅 ये Rate किस महीने से लागू है?</label>
+                    <select id="ccMonth" class="select">
+                        <option value="0">जनवरी</option><option value="1">फरवरी</option><option value="2">मार्च</option>
+                        <option value="3" selected>अप्रैल</option><option value="4">मई</option><option value="5">जून</option>
+                        <option value="6">जुलाई</option><option value="7">अगस्त</option><option value="8">सितंबर</option>
+                        <option value="9">अक्टूबर</option><option value="10">नवंबर</option><option value="11">दिसंबर</option>
+                    </select>
+                </div>
+                <div>
+                    <label>📅 सत्र (Auto)</label>
+                    <input id="ccSession" class="input" value="2026-27" readonly style="background:var(--card);font-weight:800;">
+                </div>
+                <div>
+                    <label>🕒 लागू तिथि</label>
+                    <input id="ccDate" class="input" type="date" value="2026-04-01">
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>🍲 कक्षा 1 से 5 - Conversion Cost (₹ / छात्र / दिन)</label>
+                    <input id="ccRate15" class="input" type="number" step="0.01" value="6.19" oninput="calcCC()">
+                    <p style="font-size:11px;color:var(--text-muted);margin:3px 0 0;">उदा. 2026-27 में: ₹6.19 | नया आदेश आए तो यहाँ बदल दो</p>
+                </div>
+                <div>
+                    <label>🍲 कक्षा 6 से 8 - Conversion Cost (₹ / छात्र / दिन)</label>
+                    <input id="ccRate68" class="input" type="number" step="0.01" value="9.29" oninput="calcCC()">
+                    <p style="font-size:11px;color:var(--text-muted);margin:3px 0 0;">उदा. 2026-27 में: ₹9.29 | नया आदेश आए तो यहाँ बदल दो</p>
+                </div>
+            </div>
+
+            <div class="row3" style="margin-top:6px;padding-top:10px;border-top:1px dashed var(--border);">
+                <div>
+                    <label>👩‍🍳 कुक-कम-हेल्पर संख्या</label>
+                    <input id="cookN" class="input" type="number" min="0" value="2" oninput="calcCC()">
+                </div>
+                <div>
+                    <label>💵 मानदेय दर (₹ / कुक / माह)</label>
+                    <input id="cookRate" class="input" type="number" min="0" value="2143" oninput="calcCC()">
+                </div>
+                <div>
+                    <label>🧾 कुल Conversion Cost (Auto ₹)</label>
+                    <input id="convCost" class="input" type="number" step="0.01" value="0.00" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                </div>
+            </div>
+
+            <div class="mdm-summary-box">
+                <b>इस महीने का हिसाब (Auto):</b><br>
+                1-5: <span id="ccDays15">0</span> छात्र-दिन × ₹<span id="ccShow15">6.19</span> = <b>₹<span id="ccTotal15">0.00</span></b><br>
+                6-8: <span id="ccDays68">0</span> छात्र-दिन × ₹<span id="ccShow68">9.29</span> = <b>₹<span id="ccTotal68">0.00</span></b><br>
+                <b style="font-size:15px;">कुल Conversion Cost = ₹<span id="ccGrand">0.00</span></b> &nbsp;+&nbsp; कुक मानदेय ₹<span id="ccCook">0</span> = <b style="color:#16a34a;font-size:15.5px;">कुल व्यय ₹<span id="ccFinal">0.00</span></b>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-saffron" style="background:#ea580c;" onclick="saveCCRate()">💾 इस Rate को Save करो (अगले महीने भी यही रहेगा)</button>
+                <button type="button" class="btn btn-outline" onclick="showCCHistory()">📜 पुराने Rates की History देखो</button>
+            </div>
+            <div id="ccHistory" style="font-size:12px;margin-top:10px;background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--border);display:none;"></div>
+        </div>
+    </div>
+
+    <div class="mdm-card no-print">
+        <div class="mdm-card-hd green">
+            <span>🌾 4. खाद्यान्न (गेहूँ/चावल) एवं बैंक राशि शेष विवरण</span>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="row4">
+                <div><label>खाद्यान्न पिछला शेष (किग्रा)</label><input id="mdmGrainOpen" class="input" type="number" step="0.001" value="150" oninput="mdmCalcGrainMoney()"></div>
+                <div><label>इस माह प्राप्त खाद्यान्न (किग्रा)</label><input id="mdmGrainRec" class="input" type="number" step="0.001" value="100" oninput="mdmCalcGrainMoney()"></div>
+                <div><label>व्यय खाद्यान्न (Auto किग्रा)</label><input id="mdmGrainUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;"></div>
+                <div><label>अंतिम शेष खाद्यान्न (किग्रा)</label><input id="mdmGrainClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;"></div>
+            </div>
+            <div class="row4">
+                <div><label>राशि पिछला शेष (₹)</label><input id="mdmMoneyOpen" class="input" type="number" step="0.01" value="15000" oninput="mdmCalcGrainMoney()"></div>
+                <div><label>इस माह प्राप्त राशि (₹)</label><input id="mdmMoneyRec" class="input" type="number" step="0.01" value="10000" oninput="mdmCalcGrainMoney()"></div>
+                <div><label>कुल व्यय राशि (CC + कुक ₹)</label><input id="mdmMoneyUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;"></div>
+                <div><label>अंतिम शेष राशि (₹)</label><input id="mdmMoneyClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;"></div>
+            </div>
+            <div style="margin-top:8px;padding-top:10px;border-top:1px dashed var(--border);">
+                <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">🥛 Master Sheet विवरण (गेहूँ / चावल / दूध पाउडर स्टॉक — Cloud Sync हेतु)</div>
+                <div class="row4">
+                    <div><label>गेहूँ पिछला शेष (Kg)</label><input id="openGehu" class="input" type="number" step="0.001" value="100" oninput="mdmSyncStockToGrain()"></div>
+                    <div><label>गेहूँ प्राप्त (Kg)</label><input id="recvGehu" class="input" type="number" step="0.001" value="50" oninput="mdmSyncStockToGrain()"></div>
+                    <div><label>चावल पिछला शेष (Kg)</label><input id="openChawal" class="input" type="number" step="0.001" value="50" oninput="mdmSyncStockToGrain()"></div>
+                    <div><label>चावल प्राप्त (Kg)</label><input id="recvChawal" class="input" type="number" step="0.001" value="50" oninput="mdmSyncStockToGrain()"></div>
+                </div>
+                <div class="row2 row">
+                    <div><label>दूध पाउडर पिछला शेष (Kg)</label><input id="openMilk" class="input" type="number" step="0.001" value="10" oninput="mdmSaveMonthData()"></div>
+                    <div><label>दूध पाउडर प्राप्त (Kg)</label><input id="recvMilk" class="input" type="number" step="0.001" value="5" oninput="mdmSaveMonthData()"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card">
+        <div class="mdm-card-hd">
+            <span>🖨️ 5. मासिक MDM रिपोर्ट प्रीव्यू (Print / PDF Ready)</span>
+            <div class="btn-group no-print">
+                <button type="button" class="btn btn-sm btn-success" onclick="mdmDownloadExcel()">📊 Excel</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrint()">🖨️ प्रिंट करें</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div id="mdm-print-sheet" class="mdm-print-preview">
+                <div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:8px;margin-bottom:10px;">
+                    <div style="font-size:12px;font-weight:700;color:#ea580c;">राजस्थान सरकार — प्रधानमंत्री पोषण शक्ति निर्माण (PM POSHAN / MDM)</div>
+                    <div id="printMdmSchool" style="font-size:16px;font-weight:800;color:#0f2b5b;margin:2px 0;">राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</div>
+                    <div id="printMdmMeta" style="font-size:12px;font-weight:700;color:#334155;">UDISE+: 08151408901 • सत्र: 2026-27 • माह: दिसंबर</div>
+                </div>
+
+                <table>
+                    <tr><th colspan="6" style="background:#0f2b5b;">मासिक लाभान्वित एवं खाद्यान्न विवरण (1–5: 100 ग्राम | 6–8: 150 ग्राम)</th></tr>
+                    <tr><th>कक्षा वर्ग</th><th>नामांकन</th><th>कार्यदिवस</th><th>कुल लाभान्वित छात्र-दिन</th><th>खाद्यान्न दर</th><th>कुल खाद्यान्न व्यय (किग्रा)</th></tr>
+                    <tr><td>कक्षा 1 से 5</td><td id="printEnr15">23</td><td id="printWD15">24</td><td id="printDays15">0</td><td>100 ग्राम</td><td id="printGrain15">0.000</td></tr>
+                    <tr><td>कक्षा 6 से 8</td><td id="printEnr68">24</td><td id="printWD68">24</td><td id="printDays68">0</td><td>150 ग्राम</td><td id="printGrain68">0.000</td></tr>
+                    <tr style="font-weight:800;background:#f1f5f9;"><td>योग (1 से 8)</td><td id="printEnrTot">47</td><td id="printWDTot">24</td><td id="printDaysTot">0</td><td>—</td><td id="printGrainTot">0.000</td></tr>
+                </table>
+
+                <table style="margin-top:12px;">
+                    <tr><th colspan="4" style="background:#ea580c;">वित्तीय विवरण - Conversion Cost (माह अनुसार Rate)</th></tr>
+                    <tr><th>कक्षा</th><th>कुल छात्र-दिन</th><th>Rate (₹/छात्र/दिन)</th><th>कुल राशि</th></tr>
+                    <tr><td>1 से 5</td><td id="printCCDays15">-</td><td id="printCCRate15">-</td><td id="printCC15">-</td></tr>
+                    <tr><td>6 से 8</td><td id="printCCDays68">-</td><td id="printCCRate68">-</td><td id="printCC68">-</td></tr>
+                    <tr><td colspan="3" style="text-align:right;font-weight:800;">कुल Conversion Cost</td><td id="printCCGrand" style="font-weight:800;">-</td></tr>
+                    <tr><td colspan="3" style="text-align:right;font-weight:700;">कुक-कम-हेल्पर मानदेय (<span id="printCookInfo">2 × ₹2143</span>)</td><td id="printCookAmt" style="font-weight:700;">₹0.00</td></tr>
+                    <tr style="background:#f0fdf4;"><td colspan="3" style="text-align:right;font-weight:800;color:#14532d;">कुल मासिक व्यय (Conversion Cost + कुक मानदेय)</td><td id="printFinalExp" style="font-weight:800;color:#14532d;">₹0.00</td></tr>
+                </table>
+
+                <table style="margin-top:12px;">
+                    <tr><th colspan="4" style="background:#15803d;">खाद्यान्न एवं राशि शेष सारांश (Opening / Received / Used / Closing)</th></tr>
+                    <tr><th>विवरण</th><th>पिछला शेष</th><th>प्राप्त</th><th>व्यय / अंतिम शेष</th></tr>
+                    <tr><td><b>खाद्यान्न (किग्रा)</b></td><td id="printGOpen">0.000</td><td id="printGRec">0.000</td><td id="printGClose">व्यय: 0.000 | शेष: 0.000</td></tr>
+                    <tr><td><b>राशि (₹)</b></td><td id="printMOpen">₹0.00</td><td id="printMRec">₹0.00</td><td id="printMClose">व्यय: ₹0.00 | शेष: ₹0.00</td></tr>
+                </table>
+
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12.5px;font-weight:800;">
+                    <div>हस्ताक्षर MDM प्रभारी</div>
+                    <div>हस्ताक्षर संस्था प्रधान (मय मोहर)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card no-print">
+        <div class="mdm-card-hd" style="background:linear-gradient(90deg,#1e3a8a,#2563eb);">
+            <span>🏛️ 4B. मासिक उपयोगिता प्रमाण पत्र (UC) अतिरिक्त विवरण — बैंक, दूध, कुक एवं निरीक्षण</span>
+            <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleUcExtra()">📂 विवरण खोलें / बंद करें</button>
+        </div>
+        <div class="mdm-card-bd" id="mdm-uc-extra-bd">
+            <div class="row4">
+                <div><label>ग्राम पंचायत</label><input id="ucGP" class="input" value="रावनियाना" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>ब्लॉक</label><input id="ucBlock" class="input" value="पीपाड़ शहर" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>संस्था प्रधान / प्रभारी मोबाइल</label><input id="ucMob" class="input" value="9828188214" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>व्हाट्सएप्प नंबर</label><input id="ucWaMob" class="input" value="9828188214" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+            </div>
+            <div class="row3">
+                <div><label>बैंक का नाम / पता</label><input id="ucBank" class="input" placeholder="उदा. SBI पीपाड़ शहर" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>खाता संख्या</label><input id="ucAcc" class="input" placeholder="बैंक खाता संख्या" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>IFSC कोड</label><input id="ucIfsc" class="input" placeholder="उदा. SBIN0031XXX" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+            </div>
+            <div class="row4">
+                <div><label>दूध की दर (1–5) ₹/छात्र</label><input id="ucMilkRate15" class="input" type="number" step="0.01" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>दूध की दर (6–8) ₹/छात्र</label><input id="ucMilkRate68" class="input" type="number" step="0.01" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>पूर्व की बकाया अग्रिम राशि ₹</label><input id="ucAdvPrev" class="input" type="number" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>माह में स्वीकृत अग्रिम राशि ₹</label><input id="ucAdvCur" class="input" type="number" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+            </div>
+            <div class="row4">
+                <div><label>अधिकारी निरीक्षण संख्या</label><input id="ucInspOff" class="input" type="number" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>जनप्रतिनिधि निरीक्षण</label><input id="ucInspRep" class="input" type="number" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>SMC सदस्य निरीक्षण</label><input id="ucInspSmc" class="input" type="number" value="1" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>बकाया भुगतान माह (यदि कोई हो)</label><input id="ucDueMonth" class="input" placeholder="निरंक" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+            </div>
+            <div class="row4">
+                <div><label>वाटर टैंक सफाई दिनांक</label><input id="ucWaterDate" class="input" placeholder="DD/MM/YYYY" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>चिकित्सा जांच की तिथि</label><input id="ucMedDate" class="input" placeholder="DD/MM/YYYY" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>उत्सव भोज लाभान्वित (1–5)</label><input id="ucUtsav15" class="input" type="number" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>उत्सव भोज लाभान्वित (6–8)</label><input id="ucUtsav68" class="input" type="number" value="0" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+            </div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+                <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">👩‍🍳 कुक-कम-हेल्पर की सूचना (UC तालिका 4 हेतु)</div>
+                <div class="row3" style="margin-bottom:6px;">
+                    <div><label>कुक 1 का नाम</label><input id="ucCook1Name" class="input" placeholder="कुक-कम-हेल्पर 1 का नाम" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                    <div><label>श्रेणी (1)</label><select id="ucCook1Cat" class="select" onchange="mdmSaveMonthData(); mdmRenderUC()"><option value="">चुनें</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="OTHER">OTHER</option></select></div>
+                    <div><label>आधार कार्ड संख्या (1)</label><input id="ucCook1Uid" class="input" placeholder="वैकल्पिक" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                </div>
+                <div class="row3" style="margin-bottom:6px;">
+                    <div><label>कुक 2 का नाम</label><input id="ucCook2Name" class="input" placeholder="कुक-कम-हेल्पर 2 का नाम" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                    <div><label>श्रेणी (2)</label><select id="ucCook2Cat" class="select" onchange="mdmSaveMonthData(); mdmRenderUC()"><option value="">चुनें</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="OTHER">OTHER</option></select></div>
+                    <div><label>आधार कार्ड संख्या (2)</label><input id="ucCook2Uid" class="input" placeholder="वैकल्पिक" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                </div>
+                <div class="row3" style="margin-bottom:0;">
+                    <div><label>कुक 3 का नाम</label><input id="ucCook3Name" class="input" placeholder="वैकल्पिक" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                    <div><label>श्रेणी (3)</label><select id="ucCook3Cat" class="select" onchange="mdmSaveMonthData(); mdmRenderUC()"><option value="">चुनें</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="OTHER">OTHER</option></select></div>
+                    <div><label>आधार कार्ड संख्या (3)</label><input id="ucCook3Uid" class="input" placeholder="वैकल्पिक" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card" style="border:2px solid #0f2b5b;">
+        <div class="mdm-card-hd" style="background:linear-gradient(90deg,#0f2b5b,#1d4ed8);">
+            <span>📄 6. मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र (New-MDM-Monthly-UC • A4 Size 2-Page Auto-Fill)</span>
+            <div class="btn-group no-print">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderUC()">🔄 Auto-Fill रिफ्रेश</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">⬇️ A4 PDF डाउनलोड</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintUC()">🖨️ A4 प्रिंट करें</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="mdm-uc-stage">
+                <div id="mdm-uc-root"></div>
+            </div>
+        </div>
+    </div>
+
 </section>
 
 </main>
@@ -12854,6 +13589,1131 @@ onFYChange();
     initSelects();
     renderDaSlabTable();
     arRender();
+})();
+</script>
+
+
+<!-- ===== एमडीएम कैलकुलेटर (PM POSHAN / Conversion Cost + History Engine) ===== -->
+<script>
+(function(){
+    'use strict';
+    var DAYS_HI = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+    var MENU_HI = ['अवकाश','रोटी-सब्जी','दाल-चावल','दाल-रोटी','खिचड़ी','दाल-रोटी','रोटी-सब्जी'];
+    var dailyOpen = false;
+    var dailyData = {};
+
+    function g(id){ return document.getElementById(id); }
+
+    function getSessionYearForMonth(sess, mIdx){
+        var parts = String(sess || '2026-27').split('-');
+        var y1 = parseInt(parts[0], 10) || 2026;
+        return (mIdx <= 2) ? (y1 + 1) : y1;
+    }
+
+    function getMonthDataKey(){
+        var s = g('session') ? g('session').value : '2026-27';
+        var m = g('month') ? g('month').value : '11';
+        return 'MDM_MONTH_DATA_' + s + '_' + m;
+    }
+
+    window.getCCKey = function(){
+        var s = g('session') ? g('session').value : '2026-27';
+        var m = g('month') ? g('month').value : '11';
+        return 'MDM_CC_' + s + '_' + m;
+    };
+
+    function buildDailyTable(){
+        var tb = g('mdm-daily-tbody');
+        if(!tb) return;
+        var sess = g('session').value;
+        var mIdx = parseInt(g('month').value, 10) || 0;
+        var yr = getSessionYearForMonth(sess, mIdx);
+        var daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
+        var rows = '';
+        for(var d = 1; d <= daysInMonth; d++){
+            var dt = new Date(yr, mIdx, d);
+            var dow = dt.getDay();
+            var isSun = (dow === 0);
+            var rec = dailyData[d] || { c15: '', c68: '' };
+            var v15 = rec.c15 !== '' ? rec.c15 : '';
+            var v68 = rec.c68 !== '' ? rec.c68 : '';
+            var tot = (Number(v15) || 0) + (Number(v68) || 0);
+            rows += '<tr class="' + (isSun ? 'sun-row' : '') + '">' +
+                '<td><strong>' + String(d).padStart(2,'0') + '/' + String(mIdx+1).padStart(2,'0') + '/' + yr + '</strong></td>' +
+                '<td>' + DAYS_HI[dow] + '</td>' +
+                '<td>' + MENU_HI[dow] + '</td>' +
+                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="15" value="' + v15 + '" ' + (isSun ? 'placeholder="अवकाश"' : '') + '></td>' +
+                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="68" value="' + v68 + '" ' + (isSun ? 'placeholder="अवकाश"' : '') + '></td>' +
+                '<td id="mdm-dtot-' + d + '"><strong>' + (tot || '-') + '</strong></td>' +
+            '</tr>';
+        }
+        tb.innerHTML = rows;
+    }
+
+    window.mdmToggleDailySheet = function(){
+        dailyOpen = !dailyOpen;
+        var wrap = g('mdm-daily-wrap');
+        if(wrap) wrap.style.display = dailyOpen ? 'block' : 'none';
+        if(dailyOpen) buildDailyTable();
+    };
+
+    window.mdmQuickFillDaily = function(){
+        var avg15 = Math.max(0, parseInt(g('mdmAvg15').value, 10) || 0);
+        var avg68 = Math.max(0, parseInt(g('mdmAvg68').value, 10) || 0);
+        var sess = g('session').value;
+        var mIdx = parseInt(g('month').value, 10) || 0;
+        var yr = getSessionYearForMonth(sess, mIdx);
+        var daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
+        dailyData = {};
+        var wd = 0, sum15 = 0, sum68 = 0;
+        for(var d = 1; d <= daysInMonth; d++){
+            var dow = new Date(yr, mIdx, d).getDay();
+            if(dow !== 0){
+                dailyData[d] = { c15: avg15, c68: avg68 };
+                wd++;
+                sum15 += avg15;
+                sum68 += avg68;
+            }
+        }
+        g('mdmWorkDays').value = wd;
+        g('mdmDirect15').value = sum15;
+        g('mdmDirect68').value = sum68;
+        g('t1').innerText = sum15;
+        g('t5').innerText = sum68;
+        if(dailyOpen) buildDailyTable();
+        calcCC();
+        mdmSaveMonthData();
+    };
+
+    window.mdmOnDirectInput = function(){
+        var d15 = Math.max(0, parseInt(g('mdmDirect15').value, 10) || 0);
+        var d68 = Math.max(0, parseInt(g('mdmDirect68').value, 10) || 0);
+        g('t1').innerText = d15;
+        g('t5').innerText = d68;
+        calcCC();
+        mdmSaveMonthData();
+    };
+
+    function syncFromDailyInputs(){
+        var sum15 = 0, sum68 = 0, wd = 0;
+        Object.keys(dailyData).forEach(function(k){
+            var r = dailyData[k];
+            var a = Number(r.c15) || 0;
+            var b = Number(r.c68) || 0;
+            if(a > 0 || b > 0) wd++;
+            sum15 += a;
+            sum68 += b;
+        });
+        g('mdmWorkDays').value = wd;
+        g('mdmDirect15').value = sum15;
+        g('mdmDirect68').value = sum68;
+        g('t1').innerText = sum15;
+        g('t5').innerText = sum68;
+        calcCC();
+        mdmSaveMonthData();
+    }
+
+    document.addEventListener('input', function(ev){
+        var el = ev.target;
+        if(!el || !el.classList || !el.classList.contains('mdm-att-in')) return;
+        var d = el.getAttribute('data-mdm-d');
+        var grp = el.getAttribute('data-mdm-g');
+        if(!dailyData[d]) dailyData[d] = { c15: '', c68: '' };
+        if(grp === '15') dailyData[d].c15 = el.value === '' ? '' : Math.max(0, parseInt(el.value, 10) || 0);
+        else dailyData[d].c68 = el.value === '' ? '' : Math.max(0, parseInt(el.value, 10) || 0);
+        var tot = (Number(dailyData[d].c15) || 0) + (Number(dailyData[d].c68) || 0);
+        var cell = g('mdm-dtot-' + d);
+        if(cell) cell.innerHTML = '<strong>' + (tot || '-') + '</strong>';
+        syncFromDailyInputs();
+    });
+
+    window.mdmCalcGrainMoney = function(){
+        var days15 = +(g('t1') && g('t1').innerText) || 0;
+        var days68 = +(g('t5') && g('t5').innerText) || 0;
+        var g15 = days15 * 0.100;
+        var g68 = days68 * 0.150;
+        var gTot = g15 + g68;
+
+        var gOpen = +(g('mdmGrainOpen') && g('mdmGrainOpen').value) || 0;
+        var gRec  = +(g('mdmGrainRec') && g('mdmGrainRec').value) || 0;
+        var gClose = gOpen + gRec - gTot;
+
+        if(g('mdmGrainUsed')) g('mdmGrainUsed').value = gTot.toFixed(3);
+        if(g('mdmGrainClose')) g('mdmGrainClose').value = gClose.toFixed(3);
+
+        var ccGrand = +(g('ccGrand') && g('ccGrand').innerText) || 0;
+        var cookAmt = +(g('ccCook') && g('ccCook').innerText) || 0;
+        var finalExp = ccGrand + cookAmt;
+
+        var mOpen = +(g('mdmMoneyOpen') && g('mdmMoneyOpen').value) || 0;
+        var mRec  = +(g('mdmMoneyRec') && g('mdmMoneyRec').value) || 0;
+        var mClose = mOpen + mRec - finalExp;
+
+        if(g('mdmMoneyUsed')) g('mdmMoneyUsed').value = finalExp.toFixed(2);
+        if(g('mdmMoneyClose')) g('mdmMoneyClose').value = mClose.toFixed(2);
+
+        if(g('mdm-kpi-days')) g('mdm-kpi-days').innerText = (days15 + days68);
+        if(g('mdm-kpi-days-sub')) g('mdm-kpi-days-sub').innerText = '1–5: ' + days15 + ' | 6–8: ' + days68;
+        if(g('mdm-kpi-grain')) g('mdm-kpi-grain').innerText = gTot.toFixed(3) + ' किग्रा';
+        if(g('mdm-kpi-grain-sub')) g('mdm-kpi-grain-sub').innerText = '1–5: ' + g15.toFixed(2) + 'kg | 6–8: ' + g68.toFixed(2) + 'kg';
+        if(g('mdm-kpi-cc')) g('mdm-kpi-cc').innerText = '₹ ' + ccGrand.toFixed(2);
+        if(g('mdm-kpi-cc-sub')) g('mdm-kpi-cc-sub').innerText = 'Rate: ₹' + (+g('ccRate15').value||0).toFixed(2) + ' / ₹' + (+g('ccRate68').value||0).toFixed(2);
+        if(g('mdm-kpi-final')) g('mdm-kpi-final').innerText = '₹ ' + finalExp.toFixed(2);
+        if(g('mdm-kpi-cook-sub')) g('mdm-kpi-cook-sub').innerText = 'कुक मानदेय: ₹ ' + cookAmt.toFixed(0);
+
+        mdmUpdatePrint();
+        mdmSaveMonthData();
+    };
+
+    window.mdmUpdatePrint = function(){
+        var days15 = +(g('t1') && g('t1').innerText) || 0;
+        var days68 = +(g('t5') && g('t5').innerText) || 0;
+        var r15 = +(g('ccRate15') && g('ccRate15').value) || 0;
+        var r68 = +(g('ccRate68') && g('ccRate68').value) || 0;
+        var total15 = days15 * r15;
+        var total68 = days68 * r68;
+        var grand = total15 + total68;
+        var cookN = +(g('cookN') && g('cookN').value) || 0;
+        var cookRate = +(g('cookRate') && g('cookRate').value) || 0;
+        var cookTotal = cookN * cookRate;
+        var finalExp = grand + cookTotal;
+
+        var g15 = days15 * 0.100;
+        var g68 = days68 * 0.150;
+        var gTot = g15 + g68;
+
+        var sess = g('session') ? g('session').value : '2026-27';
+        var mSel = g('month');
+        var mName = mSel ? mSel.options[mSel.selectedIndex].text : '';
+        var sch = g('mdmSchool') ? g('mdmSchool').value : '';
+        var udise = g('mdmUdise') ? g('mdmUdise').value : '';
+        var enr15 = +(g('mdmEnr15') && g('mdmEnr15').value) || 0;
+        var enr68 = +(g('mdmEnr68') && g('mdmEnr68').value) || 0;
+        var wd = +(g('mdmWorkDays') && g('mdmWorkDays').value) || 0;
+
+        if(g('printMdmSchool')) g('printMdmSchool').innerText = sch;
+        if(g('printMdmMeta')) g('printMdmMeta').innerText = 'UDISE+: ' + udise + ' • सत्र: ' + sess + ' • माह: ' + mName;
+        if(g('printEnr15')) g('printEnr15').innerText = enr15;
+        if(g('printEnr68')) g('printEnr68').innerText = enr68;
+        if(g('printEnrTot')) g('printEnrTot').innerText = enr15 + enr68;
+        if(g('printWD15')) g('printWD15').innerText = wd;
+        if(g('printWD68')) g('printWD68').innerText = wd;
+        if(g('printWDTot')) g('printWDTot').innerText = wd;
+        if(g('printDays15')) g('printDays15').innerText = days15;
+        if(g('printDays68')) g('printDays68').innerText = days68;
+        if(g('printDaysTot')) g('printDaysTot').innerText = days15 + days68;
+        if(g('printGrain15')) g('printGrain15').innerText = g15.toFixed(3);
+        if(g('printGrain68')) g('printGrain68').innerText = g68.toFixed(3);
+        if(g('printGrainTot')) g('printGrainTot').innerText = gTot.toFixed(3);
+
+        if(g('printCCDays15')) g('printCCDays15').innerText = days15;
+        if(g('printCCRate15')) g('printCCRate15').innerText = '₹' + r15.toFixed(2);
+        if(g('printCC15')) g('printCC15').innerText = '₹' + total15.toFixed(2) + ' (' + days15 + ' x ₹' + r15.toFixed(2) + ')';
+        if(g('printCCDays68')) g('printCCDays68').innerText = days68;
+        if(g('printCCRate68')) g('printCCRate68').innerText = '₹' + r68.toFixed(2);
+        if(g('printCC68')) g('printCC68').innerText = '₹' + total68.toFixed(2) + ' (' + days68 + ' x ₹' + r68.toFixed(2) + ')';
+        if(g('printCCGrand')) g('printCCGrand').innerText = '₹' + grand.toFixed(2);
+        if(g('printCookInfo')) g('printCookInfo').innerText = cookN + ' × ₹' + cookRate;
+        if(g('printCookAmt')) g('printCookAmt').innerText = '₹' + cookTotal.toFixed(2);
+        if(g('printFinalExp')) g('printFinalExp').innerText = '₹' + finalExp.toFixed(2);
+
+        var gOpen = +(g('mdmGrainOpen') && g('mdmGrainOpen').value) || 0;
+        var gRec  = +(g('mdmGrainRec') && g('mdmGrainRec').value) || 0;
+        var gClose = gOpen + gRec - gTot;
+        if(g('printGOpen')) g('printGOpen').innerText = gOpen.toFixed(3);
+        if(g('printGRec')) g('printGRec').innerText = gRec.toFixed(3);
+        if(g('printGClose')) g('printGClose').innerText = 'व्यय: ' + gTot.toFixed(3) + ' | शेष: ' + gClose.toFixed(3);
+
+        var mOpen = +(g('mdmMoneyOpen') && g('mdmMoneyOpen').value) || 0;
+        var mRec  = +(g('mdmMoneyRec') && g('mdmMoneyRec').value) || 0;
+        var mClose = mOpen + mRec - finalExp;
+        if(g('printMOpen')) g('printMOpen').innerText = '₹' + mOpen.toFixed(2);
+        if(g('printMRec')) g('printMRec').innerText = '₹' + mRec.toFixed(2);
+        if(g('printMClose')) g('printMClose').innerText = 'व्यय: ₹' + finalExp.toFixed(2) + ' | शेष: ₹' + mClose.toFixed(2);
+    };
+
+    window.calcCC = function(){
+        var days15 = +(g('t1') && g('t1').innerText) || 0;
+        var days68 = +(g('t5') && g('t5').innerText) || 0;
+        var r15 = +(g('ccRate15') && g('ccRate15').value) || 0;
+        var r68 = +(g('ccRate68') && g('ccRate68').value) || 0;
+        var total15 = days15 * r15;
+        var total68 = days68 * r68;
+        var grand = total15 + total68;
+        var cookN = +(g('cookN') && g('cookN').value) || 0;
+        var cookRate = +(g('cookRate') && g('cookRate').value) || 0;
+        var cookTotal = cookN * cookRate;
+
+        if(g('ccDays15')) g('ccDays15').innerText = days15;
+        if(g('ccDays68')) g('ccDays68').innerText = days68;
+        if(g('ccShow15')) g('ccShow15').innerText = r15.toFixed(2);
+        if(g('ccShow68')) g('ccShow68').innerText = r68.toFixed(2);
+        if(g('ccTotal15')) g('ccTotal15').innerText = total15.toFixed(2);
+        if(g('ccTotal68')) g('ccTotal68').innerText = total68.toFixed(2);
+        if(g('ccGrand')) g('ccGrand').innerText = grand.toFixed(2);
+        if(g('ccCook')) g('ccCook').innerText = cookTotal.toFixed(0);
+        if(g('ccFinal')) g('ccFinal').innerText = (grand + cookTotal).toFixed(2);
+
+        var convEl = g('convCost');
+        if(convEl) convEl.value = grand.toFixed(2);
+
+        mdmCalcGrainMoney();
+    };
+
+    window.saveCCRate = function(){
+        var key = getCCKey();
+        var mSel = g('month');
+        var data = {
+            session: g('session').value,
+            month: mSel.value,
+            monthName: mSel.options[mSel.selectedIndex].text,
+            date: g('ccDate').value,
+            r15: g('ccRate15').value,
+            r68: g('ccRate68').value,
+            savedAt: new Date().toLocaleString('hi-IN')
+        };
+        try {
+            var hist = JSON.parse(localStorage.getItem('MDM_CC_HISTORY') || '[]');
+            hist = hist.filter(function(h){ return !(h.session === data.session && h.month === data.month); });
+            hist.push(data);
+            localStorage.setItem('MDM_CC_HISTORY', JSON.stringify(hist));
+            localStorage.setItem(key, JSON.stringify(data));
+        } catch(e){}
+        alert('✅ Rate Save हो गया! ' + data.monthName + ' ' + data.session + ' के लिए\n1-5: ₹' + data.r15 + ' | 6-8: ₹' + data.r68 + '\nअगले महीने खोलोगे तो यही Rate आएगा, बदलना हो तो बदल देना।');
+        calcCC();
+    };
+
+    window.loadCCRate = function(){
+        try {
+            var key = getCCKey();
+            var saved = JSON.parse(localStorage.getItem(key) || 'null');
+            if(saved){
+                g('ccRate15').value = saved.r15;
+                g('ccRate68').value = saved.r68;
+                g('ccDate').value = saved.date || '';
+            } else {
+                var hist = JSON.parse(localStorage.getItem('MDM_CC_HISTORY') || '[]');
+                if(hist.length){
+                    var last = hist[hist.length - 1];
+                    g('ccRate15').value = last.r15;
+                    g('ccRate68').value = last.r68;
+                }
+            }
+        } catch(e){}
+        if(g('ccMonth') && g('month')) g('ccMonth').value = g('month').value;
+        if(g('ccSession') && g('session')) g('ccSession').value = g('session').value;
+        mdmLoadMonthData();
+        calcCC();
+    };
+
+    window.showCCHistory = function(){
+        var box = g('ccHistory');
+        if(!box) return;
+        var hist = [];
+        try { hist = JSON.parse(localStorage.getItem('MDM_CC_HISTORY') || '[]'); } catch(e){}
+        if(!hist.length){
+            box.style.display = 'block';
+            box.innerHTML = 'अभी कोई History नहीं है। पहली बार Rate Save करो।';
+            return;
+        }
+        var html = '<b>📜 Conversion Cost History:</b><br><div class="table-wrap" style="margin-top:6px;"><table style="width:100%;font-size:12px;"><thead><tr><th>सत्र</th><th>महीना</th><th>लागू तिथि</th><th>1-5 Rate</th><th>6-8 Rate</th><th>सेव समय</th></tr></thead><tbody>';
+        hist.forEach(function(h){
+            html += '<tr><td>' + h.session + '</td><td>' + h.monthName + '</td><td>' + (h.date || '-') + '</td><td><strong>₹' + h.r15 + '</strong></td><td><strong>₹' + h.r68 + '</strong></td><td>' + (h.savedAt || '-') + '</td></tr>';
+        });
+        html += '</tbody></table></div><p style="color:var(--text-muted);margin:6px 0 0;">जैसे अप्रैल 2026 में Rate बदला तो अप्रैल से नया Rate लगेगा, मार्च तक पुराना ही रहेगा।</p>';
+        box.style.display = 'block';
+        box.innerHTML = html;
+    };
+
+    window.mdmSaveMonthData = function(){
+        try {
+            var payload = {
+                school: g('mdmSchool') ? g('mdmSchool').value : '',
+                udise: g('mdmUdise') ? g('mdmUdise').value : '',
+                enr15: g('mdmEnr15') ? g('mdmEnr15').value : 0,
+                enr68: g('mdmEnr68') ? g('mdmEnr68').value : 0,
+                wd: g('mdmWorkDays') ? g('mdmWorkDays').value : 0,
+                d15: g('mdmDirect15') ? g('mdmDirect15').value : 0,
+                d68: g('mdmDirect68') ? g('mdmDirect68').value : 0,
+                cookN: g('cookN') ? g('cookN').value : 0,
+                cookRate: g('cookRate') ? g('cookRate').value : 0,
+                gOpen: g('mdmGrainOpen') ? g('mdmGrainOpen').value : 0,
+                gRec: g('mdmGrainRec') ? g('mdmGrainRec').value : 0,
+                mOpen: g('mdmMoneyOpen') ? g('mdmMoneyOpen').value : 0,
+                mRec: g('mdmMoneyRec') ? g('mdmMoneyRec').value : 0,
+                dailyData: dailyData
+            };
+            localStorage.setItem(getMonthDataKey(), JSON.stringify(payload));
+        } catch(e){}
+    };
+
+    function mdmLoadMonthData(){
+        try {
+            var raw = localStorage.getItem(getMonthDataKey());
+            if(raw){
+                var d = JSON.parse(raw);
+                if(d.school) g('mdmSchool').value = d.school;
+                if(d.udise) g('mdmUdise').value = d.udise;
+                if(d.enr15 !== undefined) g('mdmEnr15').value = d.enr15;
+                if(d.enr68 !== undefined) g('mdmEnr68').value = d.enr68;
+                if(d.wd !== undefined) g('mdmWorkDays').value = d.wd;
+                if(d.d15 !== undefined){ g('mdmDirect15').value = d.d15; g('t1').innerText = d.d15; }
+                if(d.d68 !== undefined){ g('mdmDirect68').value = d.d68; g('t5').innerText = d.d68; }
+                if(d.cookN !== undefined) g('cookN').value = d.cookN;
+                if(d.cookRate !== undefined) g('cookRate').value = d.cookRate;
+                if(d.gOpen !== undefined) g('mdmGrainOpen').value = d.gOpen;
+                if(d.gRec !== undefined) g('mdmGrainRec').value = d.gRec;
+                if(d.mOpen !== undefined) g('mdmMoneyOpen').value = d.mOpen;
+                if(d.mRec !== undefined) g('mdmMoneyRec').value = d.mRec;
+                dailyData = d.dailyData || {};
+            } else {
+                dailyData = {};
+            }
+            if(dailyOpen) buildDailyTable();
+        } catch(e){}
+    }
+
+    window.mdmLoadSample = function(){
+        g('mdmEnr15').value = 23;
+        g('mdmEnr68').value = 24;
+        g('mdmAvg15').value = 20;
+        g('mdmAvg68').value = 21;
+        g('ccRate15').value = '6.19';
+        g('ccRate68').value = '9.29';
+        g('cookN').value = 2;
+        g('cookRate').value = 2143;
+        g('mdmGrainOpen').value = 150;
+        g('mdmGrainRec').value = 100;
+        g('mdmMoneyOpen').value = 15000;
+        g('mdmMoneyRec').value = 10000;
+        mdmQuickFillDaily();
+    };
+
+    window.mdmResetMonth = function(){
+        dailyData = {};
+        g('mdmWorkDays').value = 0;
+        g('mdmDirect15').value = 0;
+        g('mdmDirect68').value = 0;
+        g('t1').innerText = 0;
+        g('t5').innerText = 0;
+        if(dailyOpen) buildDailyTable();
+        calcCC();
+        mdmSaveMonthData();
+    };
+
+    window.mdmPrint = function(){
+        var sheet = g('mdm-print-sheet');
+        var pr = g('print-root');
+        if(!sheet || !pr) return;
+        pr.innerHTML = '<div style="padding:10px;">' + sheet.innerHTML + '</div>';
+        window.print();
+    };
+
+    window.mdmDownloadExcel = function(){
+        var sheet = g('mdm-print-sheet');
+        if(!sheet) return;
+        var mSel = g('month');
+        var mName = mSel ? mSel.options[mSel.selectedIndex].text : 'MDM';
+        var sess = g('session') ? g('session').value : '2026-27';
+        var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:5px;text-align:center;}</style></head><body>' + sheet.innerHTML + '</body></html>';
+        var blob = new Blob([docHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'MDM_Report_' + mName + '_' + sess + '.xls';
+        a.click();
+    };
+
+    window.mdmShareWhatsApp = function(){
+        var mSel = g('month');
+        var mName = mSel ? mSel.options[mSel.selectedIndex].text : '';
+        var sess = g('session') ? g('session').value : '2026-27';
+        var sch = g('mdmSchool') ? g('mdmSchool').value : '';
+        var txt = '🍲 *MDM मासिक रिपोर्ट (' + mName + ' ' + sess + ')*\n' +
+            'विद्यालय: ' + sch + '\n' +
+            '1–5 छात्र-दिन: ' + g('t1').innerText + ' (₹' + g('ccTotal15').innerText + ')\n' +
+            '6–8 छात्र-दिन: ' + g('t5').innerText + ' (₹' + g('ccTotal68').innerText + ')\n' +
+            'कुल Conversion Cost: ₹' + g('ccGrand').innerText + '\n' +
+            'कुक मानदेय: ₹' + g('ccCook').innerText + '\n' +
+            'कुल व्यय: ₹' + g('ccFinal').innerText + '\n' +
+            'कुल खाद्यान्न व्यय: ' + g('mdmGrainUsed').value + ' किग्रा';
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
+
+    window.mdmGetDailyData = function(){ return dailyData; };
+    window.mdmSetDailyData = function(obj){
+        dailyData = (obj && typeof obj === 'object') ? obj : {};
+        if(dailyOpen) buildDailyTable();
+        if(Object.keys(dailyData).length) syncFromDailyInputs();
+    };
+    window.mdmSyncStockToGrain = function(){
+        var og = +(g('openGehu') && g('openGehu').value) || 0;
+        var oc = +(g('openChawal') && g('openChawal').value) || 0;
+        var rg = +(g('recvGehu') && g('recvGehu').value) || 0;
+        var rc = +(g('recvChawal') && g('recvChawal').value) || 0;
+        if(g('mdmGrainOpen')) g('mdmGrainOpen').value = (og + oc).toFixed(3);
+        if(g('mdmGrainRec')) g('mdmGrainRec').value = (rg + rc).toFixed(3);
+        mdmCalcGrainMoney();
+    };
+    if(g('month')) g('month').addEventListener('change', loadCCRate);
+    if(g('session')) g('session').addEventListener('change', loadCCRate);
+    loadCCRate();
+})();
+</script>
+<script>
+(function(){
+    function syncNavHeight(){
+        var nav = document.querySelector('.navbar');
+        if(nav){
+            var h = Math.ceil(nav.getBoundingClientRect().height);
+            if(h > 40) document.documentElement.style.setProperty('--nav-h', h + 'px');
+        }
+    }
+    window.addEventListener('load', syncNavHeight);
+    window.addEventListener('resize', syncNavHeight);
+    if(window.ResizeObserver){
+        var navEl = document.querySelector('.navbar');
+        if(navEl) new ResizeObserver(syncNavHeight).observe(navEl);
+    }
+    setTimeout(syncNavHeight, 100);
+})();
+</script>
+
+
+<!-- ===== MDM SIGNUP / LOGIN & MASTER SHEET CLOUD SYNC LOGIC ===== -->
+<script>
+(function(){
+    'use strict';
+    function ge(id){ return document.getElementById(id); }
+
+    window.showSignup = function(){
+        if(ge('loginForm')) ge('loginForm').style.display = 'none';
+        if(ge('signupForm')) ge('signupForm').style.display = 'block';
+    };
+    window.showLogin = function(){
+        if(ge('signupForm')) ge('signupForm').style.display = 'none';
+        if(ge('loginForm')) ge('loginForm').style.display = 'block';
+    };
+    window.getURL = function(){
+        var u = (ge('cloudURL') && ge('cloudURL').value || '').trim();
+        if(!u){ alert('पहले Master Sheet का Web App URL डालो'); return null; }
+        try { localStorage.setItem('MDM_CLOUD_URL', u); } catch(e){}
+        return u;
+    };
+
+    window.doSignup = function(){
+        var url = getURL(); if(!url) return;
+        var school = (ge('suSchool').value || '').trim();
+        var code = (ge('suCode').value || '').trim();
+        var mobile = (ge('suMobile').value || '').trim();
+        var pass = (ge('suPass').value || '').trim();
+        var block = (ge('suBlock').value || '').trim();
+        var dist = (ge('suDistrict').value || '').trim();
+        if(!school || !code || !mobile || !pass){ alert('❌ * वाले सारे Box भरो'); return; }
+        if(mobile.length !== 10){ alert('❌ मोबाइल 10 अंक का डालो'); return; }
+        if(pass.length < 4){ alert('❌ Password कम से कम 4 अंक का रखो'); return; }
+        ge('authMsg').innerText = '⏳ Signup हो रहा है, Master Sheet में Save हो रहा है...';
+        fetch(url, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'signup', schoolName: school, mdmCode: code, mobile: mobile, password: pass, block: block, district: dist })
+        }).then(function(r){ return r.json(); }).then(function(res){
+            ge('authMsg').innerText = res.message || '';
+            if(res.status === 'ok'){
+                alert('✅ Signup हो गया!\n\nUserID: ' + (res.userId || '') + '\nMDM कोड: ' + (res.mdmCode || code) + '\nअब Login करो।');
+                ge('authCode').value = code;
+                showLogin();
+            } else {
+                alert(res.message || 'Signup में समस्या आई');
+            }
+        }).catch(function(e){ alert('❌ Internet / URL में दिक्कत: ' + e); });
+    };
+
+    window.doLogin = function(){
+        var url = getURL(); if(!url) return;
+        var code = (ge('authCode').value || '').trim();
+        var pass = (ge('authPass').value || '').trim();
+        if(!code || !pass){ alert('MDM कोड + Password डालो'); return; }
+        ge('authMsg').innerText = '⏳ Login हो रहा है...';
+        fetch(url, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'login', mdmCode: code, password: pass })
+        }).then(function(r){ return r.json(); }).then(function(res){
+            if(res.status === 'ok'){
+                try { localStorage.setItem('MDM_USER', JSON.stringify(res.user)); } catch(e){}
+                showUser(res.user);
+                ge('authMsg').innerText = '✅ Login हो गया!';
+                loadMyData(code);
+            } else {
+                ge('authMsg').innerText = res.message || 'Login असफल';
+                alert(res.message || 'Login असफल');
+            }
+        }).catch(function(e){ alert('❌ ' + e); });
+    };
+
+    window.showUser = function(u){
+        if(!u) return;
+        if(ge('loginForm')) ge('loginForm').style.display = 'none';
+        if(ge('signupForm')) ge('signupForm').style.display = 'none';
+        if(ge('userInfo')) ge('userInfo').style.display = 'block';
+        if(ge('uiName')) ge('uiName').innerText = u.schoolName || '';
+        if(ge('uiCode')) ge('uiCode').innerText = u.mdmCode || '';
+        if(ge('uiMobile')) ge('uiMobile').innerText = u.mobile || '';
+        if(ge('mdmSchool') && u.schoolName) ge('mdmSchool').value = u.schoolName;
+        if(ge('mdmSchoolCode') && u.mdmCode) ge('mdmSchoolCode').value = u.mdmCode;
+        if(typeof window.mdmUpdatePrint === 'function') window.mdmUpdatePrint();
+    };
+
+    window.doLogout = function(){
+        try { localStorage.removeItem('MDM_USER'); } catch(e){}
+        if(ge('userInfo')) ge('userInfo').style.display = 'none';
+        if(ge('loginForm')) ge('loginForm').style.display = 'block';
+        if(ge('authMsg')) ge('authMsg').innerText = 'Logout हो गया।';
+    };
+
+    window.loadMyData = function(code){
+        var url = '';
+        try { url = localStorage.getItem('MDM_CLOUD_URL') || ''; } catch(e){}
+        if(!url && ge('cloudURL')) url = ge('cloudURL').value.trim();
+        if(!url || !code) return;
+        var sessVal = ge('session') ? ge('session').value : '2026-27';
+        fetch(url, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'load', schoolCode: code, session: sessVal })
+        }).then(function(r){ return r.json(); }).then(function(res){
+            if(res.status === 'ok' && Array.isArray(res.data) && res.data.length){
+                if(res.annual && ge('annualBox')){
+                    var a = res.annual;
+                    ge('annualBox').innerHTML = '<b>📊 वार्षिक डाटा - ' + sessVal + ' (अब तक):</b><br>' +
+                        'दिन: ' + (a.days || 0) + ' | छात्र-दिन: ' + (a.stud || 0) + ' | गेहूं: ' + (a.gRecv || 0) + ' Kg प्राप्त, ' + (a.gExp || 0) + ' Kg व्यय, ' + (a.gClose || 0) + ' Kg शेष<br>' +
+                        'चावल: ' + (a.cRecv || 0) + ' Kg प्राप्त, ' + (a.cExp || 0) + ' Kg व्यय, ' + (a.cClose || 0) + ' Kg शेष | पैसा: ₹' + (a.moRecv || 0) + ' प्राप्त, ₹' + (a.moExp || 0) + ' व्यय, ₹' + (a.moClose || 0) + ' शेष';
+                }
+                var curMonth = ge('month') ? +ge('month').value : 0;
+                var cur = res.data.find(function(d){ return Number(d.month) === curMonth; });
+                if(cur){
+                    if(ge('openGehu')) ge('openGehu').value = cur.openGehu || 0;
+                    if(ge('recvGehu')) ge('recvGehu').value = cur.recvGehu || 0;
+                    if(ge('openChawal')) ge('openChawal').value = cur.openChawal || 0;
+                    if(ge('recvChawal')) ge('recvChawal').value = cur.recvChawal || 0;
+                    if(ge('openMilk')) ge('openMilk').value = cur.openMilk || 0;
+                    if(ge('recvMilk')) ge('recvMilk').value = cur.recvMilk || 0;
+                    if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = cur.openMoney || 0;
+                    if(cur.a15 !== undefined && ge('mdmDirect15')){ ge('mdmDirect15').value = cur.a15; if(ge('t1')) ge('t1').innerText = cur.a15; }
+                    if(cur.a68 !== undefined && ge('mdmDirect68')){ ge('mdmDirect68').value = cur.a68; if(ge('t5')) ge('t5').innerText = cur.a68; }
+                    if(cur.attendance && typeof window.mdmSetDailyData === 'function'){
+                        try { window.mdmSetDailyData(JSON.parse(cur.attendance || '{}')); } catch(e){}
+                    }
+                    if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
+                    alert('✅ ' + (cur.monthName || '') + ' का पुराना डाटा Cloud से आ गया!');
+                } else {
+                    var prev = res.data[res.data.length - 1];
+                    if(ge('openGehu')) ge('openGehu').value = prev.closeGehu || 0;
+                    if(ge('openChawal')) ge('openChawal').value = prev.closeChawal || 0;
+                    if(ge('openMilk')) ge('openMilk').value = prev.closeMilk || 0;
+                    if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = prev.closeMoney || 0;
+                    if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
+                    alert('✅ नया महीना - पिछले महीने (' + (prev.monthName || '') + ') का शेष Auto आ गया!\nगेहूं: ' + (prev.closeGehu || 0) + ' Kg');
+                }
+                if(typeof window.calcCC === 'function') window.calcCC();
+            } else if(ge('annualBox')){
+                ge('annualBox').innerHTML = 'ℹ️ अभी इस सत्र का कोई डाटा नहीं है - अप्रैल से शुरू करो।';
+            }
+        }).catch(function(e){
+            if(ge('authMsg')) ge('authMsg').innerText = '⚠️ Cloud लोड में समस्या: ' + e;
+        });
+    };
+
+    window.cloudSave = function(){
+        var u = null;
+        try { u = JSON.parse(localStorage.getItem('MDM_USER') || 'null'); } catch(e){}
+        if(!u){ alert('पहले MDM Signup / Login बॉक्स में Login करो'); return; }
+        var url = getURL(); if(!url) return;
+
+        var days15 = +(ge('t1') && ge('t1').innerText) || 0;
+        var days68 = +(ge('t5') && ge('t5').innerText) || 0;
+        var grainExp = +(ge('mdmGrainUsed') && ge('mdmGrainUsed').value) || 0;
+        var openG = +(ge('openGehu') && ge('openGehu').value) || 0;
+        var recvG = +(ge('recvGehu') && ge('recvGehu').value) || 0;
+        var openC = +(ge('openChawal') && ge('openChawal').value) || 0;
+        var recvC = +(ge('recvChawal') && ge('recvChawal').value) || 0;
+        var expG = +(grainExp * 0.67).toFixed(3);
+        var expC = +(grainExp - expG).toFixed(3);
+        var closeG = +Math.max(0, openG + recvG - expG).toFixed(3);
+        var closeC = +Math.max(0, openC + recvC - expC).toFixed(3);
+
+        var openM = +(ge('openMilk') && ge('openMilk').value) || 0;
+        var recvM = +(ge('recvMilk') && ge('recvMilk').value) || 0;
+        var expM = +((days15 * 0.015) + (days68 * 0.020)).toFixed(3);
+        var closeM = +Math.max(0, openM + recvM - expM).toFixed(3);
+        var milkLit = +((days15 * 0.150) + (days68 * 0.200)).toFixed(2);
+
+        var mSel = ge('month');
+        var payload = {
+            action: 'saveMonth',
+            schoolCode: u.mdmCode,
+            schoolName: u.schoolName,
+            session: ge('session') ? ge('session').value : '2026-27',
+            month: mSel ? +mSel.value : 0,
+            monthName: mSel ? mSel.options[mSel.selectedIndex].text : '',
+            enroll15: +(ge('mdmEnr15') && ge('mdmEnr15').value) || 0,
+            enroll68: +(ge('mdmEnr68') && ge('mdmEnr68').value) || 0,
+            days: +(ge('mdmWorkDays') && ge('mdmWorkDays').value) || 0,
+            a15: days15,
+            a68: days68,
+            openGehu: openG, recvGehu: recvG, expGehu: expG, closeGehu: closeG,
+            openChawal: openC, recvChawal: recvC, expChawal: expC, closeChawal: closeC,
+            openMilk: openM, recvMilk: recvM, expMilk: expM, closeMilk: closeM,
+            openMoney: +(ge('mdmMoneyOpen') && ge('mdmMoneyOpen').value) || 0,
+            recvMoney: +(ge('mdmMoneyRec') && ge('mdmMoneyRec').value) || 0,
+            expMoney: +(ge('mdmMoneyUsed') && ge('mdmMoneyUsed').value) || 0,
+            closeMoney: +(ge('mdmMoneyClose') && ge('mdmMoneyClose').value) || 0,
+            cc15: +(ge('ccRate15') && ge('ccRate15').value) || 0,
+            cc68: +(ge('ccRate68') && ge('ccRate68').value) || 0,
+            ccTotal: +(ge('ccGrand') && ge('ccGrand').innerText) || 0,
+            cookTotal: +(ge('ccCook') && ge('ccCook').innerText) || 0,
+            grandTotal: +(ge('ccFinal') && ge('ccFinal').innerText) || 0,
+            milkLit: milkLit,
+            dailyAttendance: (typeof window.mdmGetDailyData === 'function') ? window.mdmGetDailyData() : {}
+        };
+
+        ge('authMsg').innerText = '⏳ Cloud में Save हो रहा है...';
+        fetch(url, { method: 'POST', body: JSON.stringify(payload) })
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+            if(res.status === 'ok'){
+                ge('authMsg').innerText = '✅ Cloud में Save हो गया!';
+                alert('✅ Cloud में Save हो गया! वार्षिक डाटा भी Update हो गया।');
+                loadMyData(u.mdmCode);
+            } else {
+                ge('authMsg').innerText = res.message || 'Save असफल';
+                alert(res.message || 'Save असफल');
+            }
+        }).catch(function(e){ alert('❌ ' + e); });
+    };
+
+    window.addEventListener('load', function(){
+        try {
+            var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
+            if(u) showUser(u);
+            var cu = localStorage.getItem('MDM_CLOUD_URL');
+            if(cu && ge('cloudURL')) ge('cloudURL').value = cu;
+        } catch(e){}
+    });
+})();
+</script>
+
+
+<!-- ===== MDM MONTHLY UC (A4 2-PAGE AUTO-FILL) & MASTER SHEET APPS SCRIPT GUIDE ===== -->
+<script>
+(function(){
+    'use strict';
+    function ge(id){ return document.getElementById(id); }
+    function val(id, def){ var el = ge(id); return el ? String(el.value || '').trim() : (def || ''); }
+    function num(id){ var el = ge(id); return el ? (parseFloat(el.value) || 0) : 0; }
+    function escH(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function getSessionYearForM(sess, mIdx){
+        var p = String(sess || '2026-27').split('-');
+        var y1 = parseInt(p[0], 10) || 2026;
+        return (mIdx <= 2) ? (y1 + 1) : y1;
+    }
+
+    window.mdmToggleGasGuide = function(){
+        var box = ge('mdm-gas-guide');
+        if(box) box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+    };
+
+    window.mdmToggleUcExtra = function(){
+        var bd = ge('mdm-uc-extra-bd');
+        if(bd) bd.style.display = (bd.style.display === 'none') ? 'block' : 'none';
+    };
+
+    window.mdmCopyMasterGas = function(){
+        var gasCode = [
+            'function doPost(e) {',
+            '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '  var req = JSON.parse(e.postData.contents || "{}");',
+            '  var act = req.action;',
+            '  var uSheet = ss.getSheetByName("Users") || ss.insertSheet("Users");',
+            '  if (uSheet.getLastRow() === 0) uSheet.appendRow(["UserID","SchoolName","MDMCode","Mobile","Password","Block","District","CreatedAt"]);',
+            '  var dSheet = ss.getSheetByName("MonthlyData") || ss.insertSheet("MonthlyData");',
+            '  if (dSheet.getLastRow() === 0) dSheet.appendRow(["MDMCode","SchoolName","Session","Month","MonthName","Enroll15","Enroll68","Days","A15","A68","OpenGehu","RecvGehu","ExpGehu","CloseGehu","OpenChawal","RecvChawal","ExpChawal","CloseChawal","OpenMilk","RecvMilk","ExpMilk","CloseMilk","OpenMoney","RecvMoney","ExpMoney","CloseMoney","CC15","CC68","CCTotal","CookTotal","GrandTotal","MilkLit","AttendanceJSON","UpdatedAt"]);',
+            '  if (act === "signup") {',
+            '    var rows = uSheet.getDataRange().getValues();',
+            '    for (var i = 1; i < rows.length; i++) {',
+            '      if (String(rows[i][2]).trim().toLowerCase() === String(req.mdmCode).trim().toLowerCase()) {',
+            '        return out({ status: "error", message: "❌ यह MDM कोड पहले से पंजीकृत है। सीधे Login करें।" });',
+            '      }',
+            '    }',
+            '    var uid = "U" + Date.now();',
+            '    uSheet.appendRow([uid, req.schoolName, req.mdmCode, req.mobile, req.password, req.block || "", req.district || "", new Date().toISOString()]);',
+            '    return out({ status: "ok", userId: uid, mdmCode: req.mdmCode, message: "✅ Signup सफल!" });',
+            '  }',
+            '  if (act === "login") {',
+            '    var uRows = uSheet.getDataRange().getValues();',
+            '    for (var j = 1; j < uRows.length; j++) {',
+            '      if (String(uRows[j][2]).trim().toLowerCase() === String(req.mdmCode).trim().toLowerCase() && String(uRows[j][4]) === String(req.password)) {',
+            '        return out({ status: "ok", user: { userId: uRows[j][0], schoolName: uRows[j][1], mdmCode: uRows[j][2], mobile: uRows[j][3], block: uRows[j][5], district: uRows[j][6] } });',
+            '      }',
+            '    }',
+            '    return out({ status: "error", message: "❌ MDM कोड या Password गलत है।" });',
+            '  }',
+            '  if (act === "saveMonth") {',
+            '    var mRows = dSheet.getDataRange().getValues();',
+            '    var foundRow = -1;',
+            '    for (var r = 1; r < mRows.length; r++) {',
+            '      if (String(mRows[r][0]) === String(req.schoolCode) && String(mRows[r][2]) === String(req.session) && Number(mRows[r][3]) === Number(req.month)) { foundRow = r + 1; break; }',
+            '    }',
+            '    var rowData = [req.schoolCode, req.schoolName, req.session, req.month, req.monthName, req.enroll15, req.enroll68, req.days, req.a15, req.a68, req.openGehu, req.recvGehu, req.expGehu, req.closeGehu, req.openChawal, req.recvChawal, req.expChawal, req.closeChawal, req.openMilk, req.recvMilk, req.expMilk, req.closeMilk, req.openMoney, req.recvMoney, req.expMoney, req.closeMoney, req.cc15, req.cc68, req.ccTotal, req.cookTotal, req.grandTotal, req.milkLit, JSON.stringify(req.dailyAttendance || {}), new Date().toISOString()];',
+            '    if (foundRow > 0) dSheet.getRange(foundRow, 1, 1, rowData.length).setValues([rowData]);',
+            '    else dSheet.appendRow(rowData);',
+            '    return out({ status: "ok", message: "✅ Master Sheet में Save हो गया!" });',
+            '  }',
+            '  if (act === "load") {',
+            '    var all = dSheet.getDataRange().getValues();',
+            '    var list = [], annual = { days:0, stud:0, gRecv:0, gExp:0, gClose:0, cRecv:0, cExp:0, cClose:0, moRecv:0, moExp:0, moClose:0 };',
+            '    for (var k = 1; k < all.length; k++) {',
+            '      if (String(all[k][0]) === String(req.schoolCode) && String(all[k][2]) === String(req.session)) {',
+            '        var item = { month: all[k][3], monthName: all[k][4], days: all[k][7], a15: all[k][8], a68: all[k][9], openGehu: all[k][10], recvGehu: all[k][11], expGehu: all[k][12], closeGehu: all[k][13], openChawal: all[k][14], recvChawal: all[k][15], expChawal: all[k][16], closeChawal: all[k][17], openMilk: all[k][18], recvMilk: all[k][19], expMilk: all[k][20], closeMilk: all[k][21], openMoney: all[k][22], recvMoney: all[k][23], expMoney: all[k][24], closeMoney: all[k][25], attendance: all[k][32] };',
+            '        list.push(item);',
+            '        annual.days += Number(item.days)||0; annual.stud += (Number(item.a15)||0)+(Number(item.a68)||0);',
+            '        annual.gRecv += Number(item.recvGehu)||0; annual.gExp += Number(item.expGehu)||0; annual.gClose = Number(item.closeGehu)||0;',
+            '        annual.cRecv += Number(item.recvChawal)||0; annual.cExp += Number(item.expChawal)||0; annual.cClose = Number(item.closeChawal)||0;',
+            '        annual.moRecv += Number(item.recvMoney)||0; annual.moExp += Number(item.expMoney)||0; annual.moClose = Number(item.closeMoney)||0;',
+            '      }',
+            '    }',
+            '    return out({ status: "ok", data: list, annual: annual });',
+            '  }',
+            '  return out({ status: "error", message: "Unknown action" });',
+            '}',
+            'function out(obj) {',
+            '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+            '}'
+        ].join('\n');
+        if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(gasCode).then(function(){
+                alert('✅ Master Sheet Apps Script कोड कॉपी हो गया! अब Google Sheets → Extensions → Apps Script में पेस्ट करके Deploy करें।');
+            });
+        } else {
+            prompt('नीचे से पूरा कोड कॉपी करें:', gasCode);
+        }
+    };
+
+    window.mdmRenderUC = function(){
+        var root = ge('mdm-uc-root');
+        if(!root) return;
+
+        var sess = val('session', '2026-27');
+        var mSel = ge('month');
+        var mIdx = mSel ? (parseInt(mSel.value, 10) || 0) : 11;
+        var mName = mSel ? mSel.options[mSel.selectedIndex].text : 'दिसंबर';
+        var yr = getSessionYearForM(sess, mIdx);
+        var yrShort = String(yr).slice(-2);
+        var daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
+
+        var school = val('mdmSchool', 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना');
+        var mdmCode = val('mdmSchoolCode', val('mdmUdise', '08151408901'));
+        var gp = val('ucGP', 'रावनियाना');
+        var block = val('ucBlock', 'पीपाड़ शहर');
+        var bank = val('ucBank', '');
+        var acc = val('ucAcc', '');
+        var ifsc = val('ucIfsc', '');
+        var mob = val('ucMob', '9828188214');
+        var waMob = val('ucWaMob', mob);
+        var enr15 = num('mdmEnr15');
+        var enr68 = num('mdmEnr68');
+        var wdManual = num('mdmWorkDays');
+
+        var dData = (typeof window.mdmGetDailyData === 'function') ? (window.mdmGetDailyData() || {}) : {};
+        var hasDaily = Object.keys(dData).some(function(k){ return (Number(dData[k].c15)||0) > 0 || (Number(dData[k].c68)||0) > 0; });
+
+        var sum15 = 0, sumW15 = 0, sumR15 = 0, sumM15 = 0;
+        var sum68 = 0, sumW68 = 0, sumR68 = 0, sumM68 = 0;
+        var activeDays = 0;
+        var dailyRowsHtml = '';
+
+        for(var d = 1; d <= 31; d++){
+            var ds = String(d).padStart(2, '0');
+            if(d <= daysInMonth){
+                var dow = new Date(yr, mIdx, d).getDay();
+                var isRiceDay = (dow === 2 || dow === 4); /* मंगलवार दाल-चावल, गुरुवार खिचड़ी */
+                var rec = dData[d] || {};
+                var c15 = Number(rec.c15) || 0;
+                var c68 = Number(rec.c68) || 0;
+                var w15 = (!isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
+                var r15 = (isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
+                var w68 = (!isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
+                var r68 = (isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
+                if(c15 > 0 || c68 > 0) activeDays++;
+                sum15 += c15; sumW15 += w15; sumR15 += r15; sumM15 += c15;
+                sum68 += c68; sumW68 += w68; sumR68 += r68; sumM68 += c68;
+                dailyRowsHtml += '<tr>' +
+                    '<td>' + ds + '</td><td>' + ds + '</td>' +
+                    '<td>' + (c15 || '') + '</td>' +
+                    '<td>' + (w15 ? w15.toFixed(3) : '') + '</td>' +
+                    '<td>' + (r15 ? r15.toFixed(3) : '') + '</td>' +
+                    '<td>' + (c15 || '') + '</td>' +
+                    '<td>' + (c68 || '') + '</td>' +
+                    '<td>' + (w68 ? w68.toFixed(3) : '') + '</td>' +
+                    '<td>' + (r68 ? r68.toFixed(3) : '') + '</td>' +
+                    '<td>' + (c68 || '') + '</td>' +
+                '</tr>';
+            } else {
+                dailyRowsHtml += '<tr><td>' + ds + '</td><td>' + ds + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+            }
+        }
+
+        if(!hasDaily){
+            sum15 = +(ge('t1') && ge('t1').innerText) || 0;
+            sum68 = +(ge('t5') && ge('t5').innerText) || 0;
+            sumM15 = sum15; sumM68 = sum68;
+            sumW15 = +(sum15 * 0.100 * 0.67).toFixed(3);
+            sumR15 = +((sum15 * 0.100) - sumW15).toFixed(3);
+            sumW68 = +(sum68 * 0.150 * 0.67).toFixed(3);
+            sumR68 = +((sum68 * 0.150) - sumW68).toFixed(3);
+            activeDays = wdManual;
+        }
+
+        /* Section 1: Payment Details */
+        var ccR15 = num('ccRate15');
+        var ccR68 = num('ccRate68');
+        var ccAmt15 = sum15 * ccR15;
+        var ccAmt68 = sum68 * ccR68;
+        var cookN = num('cookN');
+        var cookRate = num('cookRate');
+        var cookAmt = cookN * cookRate;
+        var col10 = ccAmt15 + ccAmt68 + cookAmt;
+
+        var mR15 = num('ucMilkRate15');
+        var mR68 = num('ucMilkRate68');
+        var mAmt15 = sumM15 * mR15;
+        var mAmt68 = sumM68 * mR68;
+        var col17 = mAmt15 + mAmt68;
+        var col18 = col10 + col17;
+
+        /* Section 2: Grain Balance (split 1-5 and 6-8 proportionally from Open/Recv) */
+        var totG15 = sumW15 + sumR15, totG68 = sumW68 + sumR68;
+        var gShare15 = (totG15 + totG68) > 0 ? (totG15 / (totG15 + totG68)) : 0.45;
+        var openG = num('openGehu'), recvG = num('recvGehu');
+        var openC = num('openChawal'), recvC = num('recvChawal');
+
+        var og15 = +(openG * gShare15).toFixed(3), og68 = +(openG - og15).toFixed(3);
+        var rg15 = +(recvG * gShare15).toFixed(3), rg68 = +(recvG - rg15).toFixed(3);
+        var oc15 = +(openC * gShare15).toFixed(3), oc68 = +(openC - oc15).toFixed(3);
+        var rc15 = +(recvC * gShare15).toFixed(3), rc68 = +(recvC - rc15).toFixed(3);
+
+        var tW15 = og15 + rg15, clW15 = tW15 - sumW15;
+        var tR15 = oc15 + rc15, clR15 = tR15 - sumR15;
+        var tW68 = og68 + rg68, clW68 = tW68 - sumW68;
+        var tR68 = oc68 + rc68, clR68 = tR68 - sumR68;
+
+        var totOpen = og15 + oc15 + og68 + oc68;
+        var totRecv = rg15 + rc15 + rg68 + rc68;
+        var totAvail = tW15 + tR15 + tW68 + tR68;
+        var totExp = sumW15 + sumR15 + sumW68 + sumR68;
+        var totClose = totAvail - totExp;
+
+        /* Section 3 & 4: Cooks & Category */
+        var cooks = [
+            { name: val('ucCook1Name',''), cat: val('ucCook1Cat',''), uid: val('ucCook1Uid','') },
+            { name: val('ucCook2Name',''), cat: val('ucCook2Cat',''), uid: val('ucCook2Uid','') },
+            { name: val('ucCook3Name',''), cat: val('ucCook3Cat',''), uid: val('ucCook3Uid','') },
+            { name: '', cat: '', uid: '' },
+            { name: '', cat: '', uid: '' }
+        ];
+        var cookSC = 0, cookST = 0, cookOth = 0;
+        cooks.forEach(function(ck){
+            if(!ck.name && !ck.cat) return;
+            if(ck.cat === 'SC') cookSC++;
+            else if(ck.cat === 'ST') cookST++;
+            else cookOth++;
+        });
+        var cookRowsHtml = cooks.map(function(ck, idx){
+            return '<tr><td>' + (idx + 1) + '</td><td class="l">' + escH(ck.name) + '</td><td>' + escH(ck.cat) + '</td><td>' + escH(ck.uid) + '</td></tr>';
+        }).join('');
+
+        var advPrev = num('ucAdvPrev'), advCur = num('ucAdvCur'), advTot = advPrev + advCur;
+        var dueMonth = val('ucDueMonth', 'निरंक');
+        var inspOff = num('ucInspOff'), inspRep = num('ucInspRep'), inspSmc = num('ucInspSmc');
+        var waterDate = val('ucWaterDate', '.............'), medDate = val('ucMedDate', '.............');
+        var utsav15 = num('ucUtsav15'), utsav68 = num('ucUtsav68');
+
+        var page1 =
+            '<div class="mdm-uc-page mdm-uc-break" id="mdm-uc-page1">' +
+                '<div class="uc-hd-top"><span>सत्र: ' + escH(sess) + '</span><span>1 जुलाई 2018 से प्रभावी (नवीनतम दर सहित)</span></div>' +
+                '<div class="uc-title">मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र</div>' +
+                '<div class="uc-sub">सभी कॉलम की पूर्ति आवश्यक रूप से करें &nbsp;|&nbsp; कक्षा 1 से 5 तथा 6 से 8 का पोषाहार मानदेय एवं दूध का बिल माह : <u>' + escH(mName) + '</u> 20<u>' + escH(yrShort) + '</u></div>' +
+                '<table>' +
+                    '<tr><td class="l" style="width:18%;"><b>विद्यालय का नाम</b></td><td class="l" colspan="3">' + escH(school) + '</td><td class="l" style="width:17%;"><b>बैंक का नाम / पता</b></td><td class="l" style="width:23%;">' + escH(bank) + '</td></tr>' +
+                    '<tr><td class="l"><b>ग्राम पंचायत</b></td><td class="l">' + escH(gp) + '</td><td class="l"><b>ब्लॉक</b></td><td class="l">' + escH(block) + '</td><td class="l"><b>खाता संख्या</b></td><td class="l">' + escH(acc) + '</td></tr>' +
+                    '<tr><td class="l"><b>MDM कोड</b></td><td class="l">' + escH(mdmCode) + '</td><td class="l"><b>नामांकन (1 से 5)</b></td><td><b>' + enr15 + '</b></td><td class="l"><b>IFSC कोड</b></td><td class="l">' + escH(ifsc) + '</td></tr>' +
+                    '<tr><td class="l"><b>UDISE+ कोड</b></td><td class="l">' + escH(val('mdmUdise','')) + '</td><td class="l"><b>नामांकन (6 से 8)</b></td><td><b>' + enr68 + '</b></td><td class="l"><b>कुल नामांकन (1–8)</b></td><td><b>' + (enr15 + enr68) + '</b></td></tr>' +
+                '</table>' +
+                '<table>' +
+                    '<thead>' +
+                        '<tr>' +
+                            '<th rowspan="2" style="width:4%;">क्र.सं.</th>' +
+                            '<th rowspan="2" style="width:5%;">दिनांक</th>' +
+                            '<th colspan="4">कक्षा 1 से 5 (100 ग्राम / प्रति छात्र) (दूध 150 ml)</th>' +
+                            '<th colspan="4">कक्षा 6 से 8 (150 ग्राम / प्रति छात्र) (दूध 200 ml)</th>' +
+                        '</tr>' +
+                        '<tr>' +
+                            '<th>पोषाहार लाभान्वित छात्र</th><th>गेहूं की खपत (Kg)</th><th>चावल की खपत (Kg)</th><th>दूध लाभान्वित छात्र</th>' +
+                            '<th>पोषाहार लाभान्वित छात्र</th><th>गेहूं की खपत (Kg)</th><th>चावल की खपत (Kg)</th><th>दूध लाभान्वित छात्र</th>' +
+                        '</tr>' +
+                    '</thead>' +
+                    '<tbody>' + dailyRowsHtml +
+                        '<tr style="font-weight:800;background:#f8fafc;">' +
+                            '<td colspan="2"><b>सर्वयोग</b></td>' +
+                            '<td><b>' + sum15 + '</b></td><td><b>' + sumW15.toFixed(3) + '</b></td><td><b>' + sumR15.toFixed(3) + '</b></td><td><b>' + sumM15 + '</b></td>' +
+                            '<td><b>' + sum68 + '</b></td><td><b>' + sumW68.toFixed(3) + '</b></td><td><b>' + sumR68.toFixed(3) + '</b></td><td><b>' + sumM68 + '</b></td>' +
+                        '</tr>' +
+                        '<tr style="font-weight:800;">' +
+                            '<td colspan="2"><b>दिनों की संख्या</b></td>' +
+                            '<td colspan="4"><b>' + activeDays + ' दिवस</b></td>' +
+                            '<td colspan="4"><b>' + activeDays + ' दिवस</b></td>' +
+                        '</tr>' +
+                    '</tbody>' +
+                '</table>' +
+                '<div class="uc-sign-foot">' +
+                    '<div>संस्था प्रधान / पोषाहार प्रभारी मोबाइल : ' + escH(mob) + '</div>' +
+                    '<div>वाट्सएप्प नंबर : ' + escH(waMob) + '</div>' +
+                '</div>' +
+            '</div>';
+
+        var page2 =
+            '<div class="mdm-uc-page" id="mdm-uc-page2">' +
+                '<div class="uc-sec-hd">1. माह <u>' + escH(mName) + '</u> 20<u>' + escH(yrShort) + '</u> भुगतान योग्य राशि हेतू विवरण</div>' +
+                '<table>' +
+                    '<tr>' +
+                        '<th>लाभान्वित छात्र 1 से 5<br>(1)</th><th>कुक कन्वर्जन दर<br>(2)</th><th>राशि (1×2)<br>(3)</th>' +
+                        '<th>लाभान्वित छात्र 6 से 8<br>(4)</th><th>कुक कन्वर्जन दर<br>(5)</th><th>राशि (4×5)<br>(6)</th>' +
+                        '<th>कुक कम हेल्पर संख्या<br>(7)</th><th>दर ₹/माह<br>(8)</th><th>कुक कम हेल्पर राशि<br>(9)</th><th>योग (3+6+9)<br>(10)</th>' +
+                    '</tr>' +
+                    '<tr>' +
+                        '<td>' + sum15 + '</td><td>₹' + ccR15.toFixed(2) + '</td><td><b>₹' + ccAmt15.toFixed(2) + '</b></td>' +
+                        '<td>' + sum68 + '</td><td>₹' + ccR68.toFixed(2) + '</td><td><b>₹' + ccAmt68.toFixed(2) + '</b></td>' +
+                        '<td>' + cookN + '</td><td>₹' + cookRate + '</td><td><b>₹' + cookAmt.toFixed(2) + '</b></td><td><b>₹' + col10.toFixed(2) + '</b></td>' +
+                    '</tr>' +
+                    '<tr>' +
+                        '<th>दूध लाभान्वित 1 से 5<br>(11)</th><th>दूध की दर<br>(12)</th><th>राशि (11×12)<br>(13)</th>' +
+                        '<th>दूध लाभान्वित 6 से 8<br>(14)</th><th>दूध की दर<br>(15)</th><th>राशि (14×15)<br>(16)</th>' +
+                        '<th colspan="2">कॉलम (13+16) योग<br>(17)</th><th>भुगतान योग्य राशि (10+17)<br>(18)</th><th>कार्यालय पारित राशि<br>(19)</th>' +
+                    '</tr>' +
+                    '<tr>' +
+                        '<td>' + sumM15 + '</td><td>₹' + mR15.toFixed(2) + '</td><td>₹' + mAmt15.toFixed(2) + '</td>' +
+                        '<td>' + sumM68 + '</td><td>₹' + mR68.toFixed(2) + '</td><td>₹' + mAmt68.toFixed(2) + '</td>' +
+                        '<td colspan="2"><b>₹' + col17.toFixed(2) + '</b></td><td style="background:#f0fdf4 !important;"><b>₹' + col18.toFixed(2) + '</b></td><td></td>' +
+                    '</tr>' +
+                '</table>' +
+
+                '<div class="uc-sec-hd">2. खाद्यान्न (मात्रा किलोग्राम में अंकित करें)</div>' +
+                '<table>' +
+                    '<tr>' +
+                        '<th>कक्षा / मद<br>(1)</th><th>पिछला शेष<br>(2)</th><th>गत माह तक प्राप्त<br>(3)</th><th>माह के दौरान प्राप्त<br>(4)</th>' +
+                        '<th>अन्य स्त्रोत से प्राप्त<br>(5)</th><th>राशन डीलर उधार (+/-)<br>(6)</th><th>कुल योग (2 से 6)<br>(7)</th>' +
+                        '<th>गत माह तक व्यय<br>(8)</th><th>माह के दौरान व्यय<br>(9)</th><th>कुल व्यय (8+9)<br>(10)</th><th>माह अंत में शेष (7-10)<br>(11)</th>' +
+                    '</tr>' +
+                    '<tr><td class="l"><b>1 से 5 — गेहूं</b></td><td>' + og15.toFixed(3) + '</td><td>0.000</td><td>' + rg15.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tW15.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumW15.toFixed(3) + '</b></td><td>' + sumW15.toFixed(3) + '</td><td><b>' + clW15.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td class="l"><b>1 से 5 — चावल</b></td><td>' + oc15.toFixed(3) + '</td><td>0.000</td><td>' + rc15.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tR15.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumR15.toFixed(3) + '</b></td><td>' + sumR15.toFixed(3) + '</td><td><b>' + clR15.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td class="l"><b>6 से 8 — गेहूं</b></td><td>' + og68.toFixed(3) + '</td><td>0.000</td><td>' + rg68.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tW68.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumW68.toFixed(3) + '</b></td><td>' + sumW68.toFixed(3) + '</td><td><b>' + clW68.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td class="l"><b>6 से 8 — चावल</b></td><td>' + oc68.toFixed(3) + '</td><td>0.000</td><td>' + rc68.toFixed(3) + '</td><td>0</td><td>0</td><td><b>' + tR68.toFixed(3) + '</b></td><td>0.000</td><td><b>' + sumR68.toFixed(3) + '</b></td><td>' + sumR68.toFixed(3) + '</td><td><b>' + clR68.toFixed(3) + '</b></td></tr>' +
+                    '<tr style="font-weight:800;"><td class="l"><b>योग</b></td><td><b>' + totOpen.toFixed(3) + '</b></td><td>0.000</td><td><b>' + totRecv.toFixed(3) + '</b></td><td>0</td><td>0</td><td><b>' + totAvail.toFixed(3) + '</b></td><td>0.000</td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totClose.toFixed(3) + '</b></td></tr>' +
+                '</table>' +
+
+                '<div class="uc-sec-hd">3. माह के दौरान श्रेणीवार लाभान्वित छात्र / छात्राओं / कुक कम हेल्परों की संख्या</div>' +
+                '<table>' +
+                    '<tr><th colspan="4">माह के दौरान लाभान्वित छात्र/छात्रा 1 से 5</th><th colspan="4">माह के दौरान लाभान्वित छात्र/छात्रा 6 से 8</th><th colspan="3">नियुक्त कुक कम हेल्पर श्रेणी</th></tr>' +
+                    '<tr><th>OTHER</th><th>SC</th><th>ST</th><th>TOTAL</th><th>OTHER</th><th>SC</th><th>ST</th><th>TOTAL</th><th>SC</th><th>ST</th><th>OTHER</th></tr>' +
+                    '<tr><td>' + sum15 + '</td><td>0</td><td>0</td><td><b>' + sum15 + '</b></td><td>' + sum68 + '</td><td>0</td><td>0</td><td><b>' + sum68 + '</b></td><td>' + cookSC + '</td><td>' + cookST + '</td><td>' + cookOth + '</td></tr>' +
+                '</table>' +
+
+                '<div class="uc-sec-hd">4. कुक कम हेल्पर की सूचना</div>' +
+                '<table>' +
+                    '<tr><th style="width:10%;">क्रम संख्या</th><th style="width:40%;">कुक कम हेल्पर का नाम</th><th style="width:20%;">श्रेणी SC/ST/OBC/OTHER</th><th style="width:30%;">आधार कार्ड संख्या</th></tr>' +
+                    cookRowsHtml +
+                '</table>' +
+
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' +
+                    '<div>' +
+                        '<div class="uc-sec-hd">5. अन्य सूचनायें</div>' +
+                        '<table>' +
+                            '<tr><td class="l">अधिकारियों द्वारा निरीक्षण</td><td style="width:28%;">' + inspOff + '</td></tr>' +
+                            '<tr><td class="l">जनप्रतिनिधियों द्वारा निरीक्षण</td><td>' + inspRep + '</td></tr>' +
+                            '<tr><td class="l">एस.एम.सी. सदस्यों द्वारा निरीक्षण</td><td>' + inspSmc + '</td></tr>' +
+                            '<tr><td class="l">वाटर टैंक की अंतिम सफाई दिनांक</td><td>' + escH(waterDate) + '</td></tr>' +
+                            '<tr><td class="l">चिकित्सा जांच की तिथि</td><td>' + escH(medDate) + '</td></tr>' +
+                        '</table>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div class="uc-sec-hd">6. वित्तीय सूचना</div>' +
+                        '<table>' +
+                            '<tr><td class="l">पूर्व की बकाया अग्रिम राशि</td><td style="width:32%;">₹' + advPrev.toFixed(2) + '</td></tr>' +
+                            '<tr><td class="l">माह में स्वीकृत अग्रिम राशि</td><td>₹' + advCur.toFixed(2) + '</td></tr>' +
+                            '<tr><td class="l"><b>कुल अग्रिम राशि</b></td><td><b>₹' + advTot.toFixed(2) + '</b></td></tr>' +
+                            '<tr><td class="l" style="color:#b91c1c;"><b>बकाया भुगतान (माह अंकित करें)</b></td><td style="color:#b91c1c;"><b>' + escH(dueMonth) + '</b></td></tr>' +
+                        '</table>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="uc-cert">' +
+                    '<p>1. प्रमाणित किया जाता है कि विद्यालय में पोषाहार निर्धारित मीन्यू के अनुसार वितरित किया जा रहा है तथा प्रति सप्ताह फल वितरित किये जा रहे हैं।</p>' +
+                    '<p>2. प्रमाणित किया जाता है कि लगाये गये कुक कम हेल्पर संख्या <b>' + cookN + '</b> को माह <b>' + escH(mName) + ' ' + yr + '</b> तक का भुगतान उनके बैंक खाते में कर दिया गया है।</p>' +
+                    '<p>3. प्रमाणित किया जाता है कि विद्यालय में खाद्यान्न उपलब्ध नहीं होने पर राशन डीलर से <b>0</b> किग्रा गेहूं / चावल उधार लिये गये।</p>' +
+                    '<p>4. प्रमाणित किया जाता है कि पोषाहार पकाने एवं वितरण व्यवस्था में पूर्ण सावधानी बरती जा रही है।</p>' +
+                    '<p>5. माह के दौरान जनसहयोग से खाद्यान्न (यदि जनसहयोग से प्राप्त किया हो तो मात्रा): गेहूं <b>0 किग्रा</b>, चावल <b>0 किग्रा</b>।</p>' +
+                    '<p>6. माह के दौरान उत्सव भोज के रूप में लाभान्वित छात्र/छात्राओं की संख्या: कक्षा 1 से 5: <b>' + utsav15 + '</b>, कक्षा 6 से 8: <b>' + utsav68 + '</b>।</p>' +
+                    '<p style="font-size:8.6px;margin-top:4px;border-top:1px dashed #64748b;padding-top:3px;"><b>नोट:</b> 1. राशन डीलर के अतिरिक्त किसी अन्य से लिया गया खाद्यान्न लौटाने योग्य नहीं होगा। 2. उक्त प्रपत्र के सभी कॉलम की पूर्ति कर प्रतिमाह 5 तारीख तक भिजवाना सुनिश्चित करें। 3. दूध के बिल की प्रति एवं चैक संख्या जिससे भुगतान किया गया है, आवश्यक रूप से संलग्न करें।</p>' +
+                '</div>' +
+
+                '<div class="uc-sign-foot">' +
+                    '<div>पोषाहार प्रभारी मोबाइल नंबर : ' + escH(mob) + '</div>' +
+                    '<div>प्रधानाध्यापक / संस्था प्रधान (विद्यालय सील)</div>' +
+                '</div>' +
+            '</div>';
+
+        root.innerHTML = page1 + page2;
+    };
+
+    window.mdmPrintUC = function(){
+        window.mdmRenderUC();
+        var root = ge('mdm-uc-root');
+        var pr = ge('print-root');
+        if(!root || !pr) return;
+        pr.innerHTML = root.innerHTML;
+        window.print();
+    };
+
+    window.mdmDownloadUCPdf = function(){
+        window.mdmRenderUC();
+        var root = ge('mdm-uc-root');
+        if(!root) return;
+        var mSel = ge('month');
+        var mName = mSel ? mSel.options[mSel.selectedIndex].text : 'MDM';
+        var sess = val('session', '2026-27');
+        if(typeof window.html2pdf === 'function'){
+            var opt = {
+                margin: [5, 5, 5, 5],
+                filename: 'MDM_Monthly_UC_' + mName + '_' + sess + '.pdf',
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
+            };
+            window.html2pdf().set(opt).from(root).save();
+        } else {
+            window.mdmPrintUC();
+        }
+    };
+
+    /* Hook into existing mdmUpdatePrint so UC auto-refreshes whenever ANY MDM value changes */
+    var origUpdatePrint = window.mdmUpdatePrint;
+    window.mdmUpdatePrint = function(){
+        if(typeof origUpdatePrint === 'function') origUpdatePrint();
+        window.mdmRenderUC();
+    };
+
+    window.addEventListener('load', function(){
+        setTimeout(window.mdmRenderUC, 180);
+    });
 })();
 </script>
 
