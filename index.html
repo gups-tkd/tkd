@@ -3669,7 +3669,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div><label>LIC ₹/माह</label><input type="number" id="lic" value="2007" oninput="onManualInput()"></div>
             <div><label>Group Ins. / GPA / GIS ₹ (अप्रैल)</label><input type="number" id="gis" value="1400" oninput="onManualInput()"></div>
             <div><label>Bonus ₹</label><input type="number" id="bonusAmt" value="6774" oninput="onManualInput()"></div>
-            <div><label>मासिक Income Tax / TDS ₹</label><input type="number" id="tdsM" value="0" oninput="onManualInput()"></div>
+            <div><label>मासिक Income Tax / TDS ₹ (Auto-Sync)</label><input type="number" id="tdsM" value="0" oninput="onTdsManualInput()"></div>
             <div><label>समर्पित PL (Surrender 15 दिन)?</label><select id="plYes" onchange="onManualInput()"><option value="no">NO</option><option value="yes">YES</option></select></div>
         </div>
     </div>
@@ -3688,14 +3688,67 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
     </div>
 
-    <div class="itx-card">
-        <h3>🔀 REGIME</h3>
-        <select id="regimeMode" onchange="calc()">
-            <option value="auto">AUTO-COMPARE</option>
-            <option value="new">सिर्फ NEW</option>
-            <option value="old">सिर्फ OLD</option>
-        </select>
+    <div class="itx-card" style="border:2px solid #2563eb;">
+        <h3>🏛️ आयकरदाता प्रोफाइल व टैक्स नियम <span class="itx-autoBadge" style="background:#2563eb;">Income-tax Act, 2025 (Amended by Finance Act, 2026)</span></h3>
+        <div class="itx-row">
+            <div>
+                <label>Tax payer * (करदाता का प्रकार)</label>
+                <select id="taxPayer" onchange="onTaxProfileChange()">
+                    <option value="Individual" selected>Individual</option>
+                    <option value="HUF">HUF</option>
+                    <option value="AOPs/BOI">AOPs/BOI</option>
+                    <option value="Firms/LLP">Firms/LLP</option>
+                    <option value="Domestic Company">Domestic Company</option>
+                    <option value="Foreign Company">Foreign Company</option>
+                </select>
+            </div>
+            <div id="ageCatWrap">
+                <label>Category (age) * (आयु वर्ग)</label>
+                <select id="ageCat" onchange="calc()">
+                    <option value="lt60" selected>Less than 60 years</option>
+                    <option value="60to80">Equal to 60 years or more but less than 80 years</option>
+                    <option value="gte80">Equal to 80 years or more</option>
+                </select>
+            </div>
+            <div id="resStatusWrap">
+                <label>Residential status * (आवासीय स्थिति)</label>
+                <select id="resStatus" onchange="calc()">
+                    <option value="Resident" selected>Resident</option>
+                    <option value="Non-Resident">Non-Resident</option>
+                </select>
+            </div>
+            <div id="optOut202Wrap">
+                <label>Whether opting out of new tax regime under section 202(1)? *</label>
+                <select id="optOut202" onchange="onOptOut202Change()">
+                    <option value="no" selected>No (New Tax Regime — Default u/s 202)</option>
+                    <option value="yes">Yes (Old Tax Regime)</option>
+                    <option value="auto">Auto-Compare (OLD vs NEW)</option>
+                </select>
+            </div>
+            <div>
+                <label>🔀 Regime View (तुलना मोड)</label>
+                <select id="regimeMode" onchange="onRegimeModeChange()">
+                    <option value="new" selected>सिर्फ NEW (Section 202 Default)</option>
+                    <option value="old">सिर्फ OLD (Opting Out u/s 202(1))</option>
+                    <option value="auto">AUTO-COMPARE (OLD vs NEW)</option>
+                </select>
+            </div>
+            <div>
+                <label>Net taxable income * (वैकल्पिक सीधी जांच — खाली रखें तो GA-55A से Auto)</label>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <input type="number" id="directTaxableInc" placeholder="उदा. 1250130 (खाली = GA-55A Auto)" oninput="calc()">
+                    <button type="button" class="itx-btn itx-b4" style="width:auto;padding:9px 12px;white-space:nowrap;" onclick="calc()">Calculate</button>
+                    <button type="button" class="itx-btn" style="width:auto;padding:9px 10px;background:#64748b;white-space:nowrap;" onclick="resetDirectTaxable()">Reset</button>
+                </div>
+            </div>
+        </div>
         <div id="compareBox" style="margin-top:10px;padding:12px;background:#fef3c7;color:#0f172a;border-radius:10px;font-weight:bold;text-align:center"></div>
+        <div id="directResultsBox" style="margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;"><small style="color:var(--text-muted);font-weight:700;">Income tax</small><div id="resIncomeTax" style="font-size:16px;font-weight:800;color:var(--navy);">₹ 0</div></div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;"><small style="color:var(--text-muted);font-weight:700;">Marginal Relief / 87A</small><div id="resRelief87A" style="font-size:16px;font-weight:800;color:#15803d;">₹ 0</div></div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;"><small style="color:var(--text-muted);font-weight:700;">Surcharge</small><div id="resSurcharge" style="font-size:16px;font-weight:800;color:#b45309;">₹ 0</div></div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;"><small style="color:var(--text-muted);font-weight:700;">Health &amp; Ed. Cess (4%)</small><div id="resCess" style="font-size:16px;font-weight:800;color:#7c3aed;">₹ 0</div></div>
+        </div>
     </div>
 
     <div class="itx-card itx-kpi">
@@ -10616,16 +10669,17 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 const FY_CONFIG = {
- "2024-25": { da:[0.50,0.50,0.53,0.53,0.53,0.53,0.53,0.53,0.55,0.55,0.55,0.55], stdNew:50000, stdOld:50000, rebateNewLimit:700000, rebateNewMax:25000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[300000,0],[600000,.05],[900000,.10],[1200000,.15],[1500000,.20],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
- "2025-26": { da:[0.55,0.55,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
- "2026-27": { da:[0.58,0.58,0.60,0.60,0.60,0.60,0.60,0.60,0.63,0.63,0.63,0.63], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
- "2027-28": { da:[0.63,0.63,0.66,0.66,0.66,0.66,0.66,0.66,0.68,0.68,0.68,0.68], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
- "2028-29": { da:[0.68,0.68,0.70,0.70,0.70,0.70,0.70,0.70,0.72,0.72,0.72,0.72], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
- "2029-30": { da:[0.72,0.72,0.74,0.74,0.74,0.74,0.74,0.74,0.76,0.76,0.76,0.76], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] },
- "2030-31": { da:[0.76,0.76,0.78,0.78,0.78,0.78,0.78,0.78,0.80,0.80,0.80,0.80], stdNew:75000, stdOld:50000, rebateNewLimit:1275000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e9,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e9,.30]] }
+ "2024-25": { da:[0.50,0.50,0.53,0.53,0.53,0.53,0.53,0.53,0.55,0.55,0.55,0.55], stdNew:75000, stdOld:50000, rebateNewLimit:700000, rebateNewMax:25000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[300000,0],[700000,.05],[1000000,.10],[1200000,.15],[1500000,.20],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] },
+ "2025-26": { da:[0.55,0.55,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58,0.58], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] },
+ "2026-27": { da:[0.58,0.58,0.60,0.60,0.60,0.60,0.60,0.60,0.63,0.63,0.63,0.63], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] },
+ "2027-28": { da:[0.63,0.63,0.66,0.66,0.66,0.66,0.66,0.66,0.68,0.68,0.68,0.68], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] },
+ "2028-29": { da:[0.68,0.68,0.70,0.70,0.70,0.70,0.70,0.70,0.72,0.72,0.72,0.72], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] },
+ "2029-30": { da:[0.72,0.72,0.74,0.74,0.74,0.74,0.74,0.74,0.76,0.76,0.76,0.76], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] },
+ "2030-31": { da:[0.76,0.76,0.78,0.78,0.78,0.78,0.78,0.78,0.80,0.80,0.80,0.80], stdNew:75000, stdOld:50000, rebateNewLimit:1200000, rebateNewMax:60000, rebateOldLimit:500000, rebateOldMax:12500, newSlabs:[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[1e12,.30]], oldSlabs:[[250000,0],[500000,.05],[1000000,.20],[1e12,.30]] }
 };
 
 let ifmsData = null;
+let tdsManualOverride = false;
 const shortMonths = ["Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb"];
 const fullMonths = ["March","April","May","June","July","August","September","October","November","December","January","February"];
 
@@ -10649,8 +10703,15 @@ function onManualInput(){
   calc();
 }
 
+function onTdsManualInput(){
+  let el = document.getElementById('tdsM');
+  tdsManualOverride = !!(el && el.value.trim() !== '');
+  onManualInput();
+}
+
 function resetToAutoCalc(){
   ifmsData = null;
+  tdsManualOverride = false;
   let fi = document.getElementById('ifmsPdfFile');
   if(fi) fi.value = '';
   let ps = document.getElementById('pdfStatus');
@@ -10680,6 +10741,40 @@ function onFYChange(){
   calc();
 }
 
+function onTaxProfileChange(){
+  let tp = document.getElementById('taxPayer') ? document.getElementById('taxPayer').value : 'Individual';
+  let ageW = document.getElementById('ageCatWrap');
+  let resW = document.getElementById('resStatusWrap');
+  let optW = document.getElementById('optOut202Wrap');
+  if(ageW) ageW.style.display = (tp === 'Individual') ? 'block' : 'none';
+  if(resW) resW.style.display = (tp === 'Individual' || tp === 'HUF' || tp === 'AOPs/BOI') ? 'block' : 'none';
+  if(optW) optW.style.display = (tp === 'Individual' || tp === 'HUF' || tp === 'AOPs/BOI') ? 'block' : 'none';
+  calc();
+}
+function onOptOut202Change(){
+  let v = document.getElementById('optOut202').value;
+  let rm = document.getElementById('regimeMode');
+  if(rm) rm.value = (v === 'yes') ? 'old' : (v === 'no' ? 'new' : 'auto');
+  calc();
+}
+function onRegimeModeChange(){
+  let v = document.getElementById('regimeMode').value;
+  let oo = document.getElementById('optOut202');
+  if(oo) oo.value = (v === 'old') ? 'yes' : (v === 'new' ? 'no' : 'auto');
+  calc();
+}
+function resetDirectTaxable(){
+  let el = document.getElementById('directTaxableInc');
+  if(el) el.value = '';
+  calc();
+}
+function getOldSlabsByAge(c, tp, resStatus, ageCat){
+  if(tp === 'Individual' && resStatus === 'Resident'){
+    if(ageCat === 'gte80') return [[500000,0],[1000000,.20],[1e12,.30]];
+    if(ageCat === '60to80') return [[300000,0],[500000,.05],[1000000,.20],[1e12,.30]];
+  }
+  return c.oldSlabs;
+}
 function calcSlab(x, slabs){
   let t = 0, p = 0;
   for(let [l, r] of slabs){
@@ -10687,7 +10782,88 @@ function calcSlab(x, slabs){
     p = l;
     if(x <= l) break;
   }
-  return Math.round(t);
+  return t;
+}
+function calcSurchargeWithMR(income, baseTax, tp, regime){
+  if(baseTax <= 0) return 0;
+  let rate = 0, thresh = 0;
+  if(tp === 'Firms/LLP'){
+    if(income > 10000000){ rate = 0.12; thresh = 10000000; }
+  } else if(tp === 'Domestic Company'){
+    if(income > 100000000){ rate = 0.12; thresh = 100000000; }
+    else if(income > 10000000){ rate = 0.07; thresh = 10000000; }
+  } else if(tp === 'Foreign Company'){
+    if(income > 100000000){ rate = 0.05; thresh = 100000000; }
+    else if(income > 10000000){ rate = 0.02; thresh = 10000000; }
+  } else {
+    if(income > 50000000){ rate = (regime === 'new') ? 0.25 : 0.37; thresh = 50000000; }
+    else if(income > 20000000){ rate = 0.25; thresh = 20000000; }
+    else if(income > 10000000){ rate = 0.15; thresh = 10000000; }
+    else if(income > 5000000){ rate = 0.10; thresh = 5000000; }
+  }
+  if(rate === 0) return 0;
+  let sur = baseTax * rate;
+  // Marginal relief on surcharge: tax + surcharge cannot exceed (tax at threshold + excess over threshold)
+  let prevRate = (thresh === 50000000) ? 0.25 : (thresh === 20000000 ? 0.15 : (thresh === 10000000 && tp === 'Domestic Company' ? 0 : (thresh === 100000000 && tp === 'Domestic Company' ? 0.07 : (thresh === 10000000 && tp === 'Individual' ? 0.10 : 0))));
+  let taxAtThresh = baseTax * (thresh / income); // safe approximation; exact for flat rates
+  let maxAllowable = (taxAtThresh * (1 + prevRate)) + (income - thresh);
+  if(baseTax + sur > maxAllowable){
+    sur = Math.max(0, maxAllowable - baseTax);
+  }
+  return Math.round(sur);
+}
+function computeTaxRule(taxableRaw, regime, c, relief89, cessP){
+  let tp = document.getElementById('taxPayer') ? document.getElementById('taxPayer').value : 'Individual';
+  let ageCat = document.getElementById('ageCat') ? document.getElementById('ageCat').value : 'lt60';
+  let resStatus = document.getElementById('resStatus') ? document.getElementById('resStatus').value : 'Resident';
+  let base = Math.max(0, Math.round(taxableRaw / 10) * 10);
+  let slabTax = 0, reb87A = 0, mr87A = 0;
+
+  if(tp === 'Firms/LLP'){
+    slabTax = base * 0.30;
+  } else if(tp === 'Domestic Company'){
+    slabTax = base * 0.25;
+  } else if(tp === 'Foreign Company'){
+    slabTax = base * 0.35;
+  } else if(regime === 'new'){
+    slabTax = calcSlab(base, c.newSlabs);
+    if(tp === 'Individual' && resStatus === 'Resident'){
+      if(base <= c.rebateNewLimit){
+        reb87A = Math.min(slabTax, c.rebateNewMax);
+      } else {
+        // Section 87A Marginal Relief (Income-tax Act, 2025 / Finance Act 2025-26)
+        let excessInc = base - c.rebateNewLimit;
+        if(slabTax > excessInc){
+          mr87A = slabTax - excessInc;
+        }
+      }
+    }
+  } else {
+    let oSlabs = getOldSlabsByAge(c, tp, resStatus, ageCat);
+    slabTax = calcSlab(base, oSlabs);
+    if(tp === 'Individual' && resStatus === 'Resident' && base <= c.rebateOldLimit){
+      reb87A = Math.min(slabTax, c.rebateOldMax);
+    }
+  }
+
+  let taxAfterReb = Math.max(0, slabTax - reb87A - mr87A);
+  let surcharge = calcSurchargeWithMR(base, taxAfterReb, tp, regime);
+  let taxAfter89 = Math.max(0, taxAfterReb + surcharge - (relief89 || 0));
+  let cess = Math.round(taxAfter89 * (cessP || 0.04));
+  let totalExact = Math.round(taxAfter89) + cess;
+  let totalRounded = Math.round(totalExact / 10) * 10; // Section 288B rounding to nearest Rs. 10
+  return {
+    base: base,
+    slabTax: Math.round(slabTax),
+    reb87A: Math.round(reb87A),
+    mr87A: Math.round(mr87A),
+    totalRelief87A: Math.round(reb87A + mr87A),
+    taxAfterReb: Math.round(taxAfterReb),
+    surcharge: surcharge,
+    cess: cess,
+    total: totalRounded,
+    totalExact: totalExact
+  };
 }
 
 function getRows(){
@@ -10753,21 +10929,30 @@ function getRows(){
 
   if(auto){
     let tmpGross = rows.reduce((s, r) => s + r.gross, 0) + (+document.getElementById('otherInc').value || 0) + (+document.getElementById('houseInc').value || 0);
-    let newBase = Math.max(0, Math.round((tmpGross - c.stdNew) / 10) * 10);
-    let newRaw = calcSlab(newBase, c.newSlabs), reb = newBase <= c.rebateNewLimit ? Math.min(newRaw, c.rebateNewMax) : 0;
-    let totalNew = Math.max(0, newRaw - reb - (+document.getElementById('relief89').value || 0));
-    totalNew += Math.round(totalNew * (+document.getElementById('cessCfg').value || 4) / 100);
-
-    let oldBase = Math.max(0, Math.round((tmpGross - c.stdOld - Math.min(150000, +document.getElementById('d80c').value || 0) - (+document.getElementById('d80d').value || 0) - (+document.getElementById('hraExempt').value || 0) - Math.min(200000, +document.getElementById('d24b').value || 0)) / 10) * 10);
-    let oldRaw = calcSlab(oldBase, c.oldSlabs), rebO = oldBase <= c.rebateOldLimit ? Math.min(oldRaw, c.rebateOldMax) : 0;
-    let totalOld = Math.max(0, oldRaw - rebO - (+document.getElementById('relief89').value || 0));
-    totalOld += Math.round(totalOld * (+document.getElementById('cessCfg').value || 4) / 100);
+    let r89 = +document.getElementById('relief89').value || 0;
+    let cessP = (+document.getElementById('cessCfg').value || 4) / 100;
+    let nRes = computeTaxRule(Math.max(0, tmpGross - c.stdNew), 'new', c, r89, cessP);
+    let oTaxable = Math.max(0, tmpGross - c.stdOld - Math.min(150000, +document.getElementById('d80c').value || 0) - (+document.getElementById('d80d').value || 0) - (+document.getElementById('hraExempt').value || 0) - Math.min(200000, +document.getElementById('d24b').value || 0));
+    let oRes = computeTaxRule(oTaxable, 'old', c, r89, cessP);
 
     let modeR = document.getElementById('regimeMode').value;
-    let chosen = modeR == 'old' ? totalOld : modeR == 'new' ? totalNew : Math.min(totalOld, totalNew);
+    let chosen = modeR == 'old' ? oRes.total : modeR == 'new' ? nRes.total : Math.min(oRes.total, nRes.total);
+    let extraTdsVal = +document.getElementById('extraTDS').value || 0;
+    let netAnnualTds = Math.max(0, chosen - extraTdsVal);
+    if(!tdsManualOverride){
+      let monthlyAutoTds = Math.floor(netAnnualTds / 12);
+      let tdsEl = document.getElementById('tdsM');
+      if(tdsEl && document.activeElement !== tdsEl) tdsEl.value = monthlyAutoTds;
+      rows.forEach((r, idx) => {
+        if(idx < 11){
+          r.tds = monthlyAutoTds;
+          recalcRow(r);
+        }
+      });
+    }
     let febRow = rows.find(r => r.isFeb);
     if(febRow){
-      let paidOther = rows.filter(r => !r.isFeb).reduce((s, r) => s + r.tds, 0) + (+document.getElementById('extraTDS').value || 0);
+      let paidOther = rows.filter(r => !r.isFeb).reduce((s, r) => s + r.tds, 0) + extraTdsVal;
       febRow.tds = Math.max(0, chosen - paidOther);
       recalcRow(febRow);
     }
@@ -10870,62 +11055,72 @@ function calc(){
   document.getElementById('dOffice').innerText = document.getElementById('officeName').value;
   document.getElementById('dMob').innerText = document.getElementById('empMob').value;
 
-  // Tax Computation
+  // Tax Computation (As per Income-tax Act, 2025 — Amended by Finance Act, 2026)
   let other = +document.getElementById('otherInc').value || 0;
   let house = +document.getElementById('houseInc').value || 0;
   let relief = +document.getElementById('relief89').value || 0;
   let extra = +document.getElementById('extraTDS').value || 0;
   let cessP = (+document.getElementById('cessCfg').value || 4) / 100;
   let grossSal = tot.gross + other + house;
-
-  let newBase = Math.max(0, Math.round((grossSal - c.stdNew) / 10) * 10);
-  let newRaw = calcSlab(newBase, c.newSlabs);
-  let rebN = newBase <= c.rebateNewLimit ? Math.min(newRaw, c.rebateNewMax) : 0;
-  let netN = Math.max(0, newRaw - rebN - relief);
-  let totalNew = netN + Math.round(netN * cessP);
-
   let d80c = Math.min(150000, +document.getElementById('d80c').value || 0);
   let d80d = +document.getElementById('d80d').value || 0;
   let hraEx = +document.getElementById('hraExempt').value || 0;
   let d24b = Math.min(200000, +document.getElementById('d24b').value || 0);
-  let oldBase = Math.max(0, Math.round((grossSal - c.stdOld - hraEx - d80c - d80d - d24b) / 10) * 10);
-  let oldRaw = calcSlab(oldBase, c.oldSlabs);
-  let rebO = oldBase <= c.rebateOldLimit ? Math.min(oldRaw, c.rebateOldMax) : 0;
-  let netO = Math.max(0, oldRaw - rebO - relief);
-  let totalOld = netO + Math.round(netO * cessP);
+
+  let directInp = document.getElementById('directTaxableInc') ? document.getElementById('directTaxableInc').value.trim() : '';
+  let useDirect = (directInp !== '' && !isNaN(parseFloat(directInp)) && parseFloat(directInp) > 0);
+  let newTaxableIn = useDirect ? parseFloat(directInp) : Math.max(0, grossSal - c.stdNew);
+  let oldTaxableIn = useDirect ? parseFloat(directInp) : Math.max(0, grossSal - c.stdOld - hraEx - d80c - d80d - d24b);
+
+  let nCalc = computeTaxRule(newTaxableIn, 'new', c, relief, cessP);
+  let oCalc = computeTaxRule(oldTaxableIn, 'old', c, relief, cessP);
+
+  let newBase = nCalc.base, newRaw = nCalc.slabTax, rebN = nCalc.totalRelief87A, totalNew = nCalc.total;
+  let oldBase = oCalc.base, oldRaw = oCalc.slabTax, rebO = oCalc.totalRelief87A, totalOld = oCalc.total;
 
   let modeR = document.getElementById('regimeMode').value;
-  let chosen = modeR == 'old' ? {name:'OLD', base:oldBase, total:totalOld}
-    : modeR == 'new' ? {name:'NEW', base:newBase, total:totalNew}
-    : (totalNew <= totalOld ? {name:'NEW (Auto)', base:newBase, total:totalNew} : {name:'OLD (Auto)', base:oldBase, total:totalOld});
+  let chosenObj = modeR == 'old' ? {name:'OLD (Opt-out u/s 202(1))', res: oCalc}
+    : modeR == 'new' ? {name:'NEW (Default u/s 202)', res: nCalc}
+    : (totalNew <= totalOld ? {name:'NEW (Auto)', res: nCalc} : {name:'OLD (Auto)', res: oCalc});
+  let chosen = { name: chosenObj.name, base: chosenObj.res.base, total: chosenObj.res.total };
+
+  let tpLbl = document.getElementById('taxPayer') ? document.getElementById('taxPayer').value : 'Individual';
+  let rsLbl = document.getElementById('resStatus') ? document.getElementById('resStatus').value : 'Resident';
+  if(document.getElementById('resIncomeTax')) document.getElementById('resIncomeTax').innerText = inr(chosenObj.res.taxAfterReb);
+  if(document.getElementById('resRelief87A')) document.getElementById('resRelief87A').innerText = inr(chosenObj.res.totalRelief87A) + (chosenObj.res.mr87A > 0 ? ' (MR)' : '');
+  if(document.getElementById('resSurcharge')) document.getElementById('resSurcharge').innerText = inr(chosenObj.res.surcharge);
+  if(document.getElementById('resCess')) document.getElementById('resCess').innerText = inr(chosenObj.res.cess);
 
   let totalTDS = tot.tds + extra, due = chosen.total - totalTDS;
-  document.getElementById('gross').innerText = inr(grossSal);
-  document.getElementById('grossSub').innerText = `कुल कटौती: ${inr(tot.totDed)} • Net: ${inr(tot.net)}`;
+  document.getElementById('gross').innerText = inr(useDirect ? chosen.base : grossSal);
+  document.getElementById('grossSub').innerText = useDirect ? `Direct Net Taxable Mode (${tpLbl} • ${rsLbl})` : `कुल कटौती: ${inr(tot.totDed)} • Net: ${inr(tot.net)}`;
   document.getElementById('taxable').innerText = inr(chosen.base);
-  document.getElementById('taxableSub').innerText = chosen.name + ' | FY ' + getFY();
+  document.getElementById('taxableSub').innerText = `${chosen.name} | ${tpLbl} (${rsLbl}) | FY ${getFY()}`;
   document.getElementById('taxTotal').innerText = inr(chosen.total);
   document.getElementById('taxBreak').innerText = `OLD: ${inr(totalOld)} | NEW: ${inr(totalNew)}`;
   document.getElementById('taxDue').innerText = inr(Math.max(0, due));
   document.getElementById('tdsInfo').innerText = `जमा TDS: ${inr(totalTDS)}${due < 0 ? ' • Refund: ' + inr(-due) : ''}`;
 
   let diff = Math.abs(totalOld - totalNew);
-  document.getElementById('compareBox').innerHTML = totalNew < totalOld
+  document.getElementById('compareBox').innerHTML = (totalNew < totalOld
     ? `✅ NEW सस्ता - ₹ ${diff.toLocaleString('en-IN')} बचत`
-    : totalOld < totalNew ? `✅ OLD सस्ता - ₹ ${diff.toLocaleString('en-IN')} बचत` : `⚖️ दोनों बराबर`;
+    : totalOld < totalNew ? `✅ OLD सस्ता - ₹ ${diff.toLocaleString('en-IN')} बचत` : `⚖️ दोनों बराबर`) +
+    (nCalc.mr87A > 0 ? ` &nbsp;|&nbsp; 💡 New Regime में ₹${nCalc.mr87A.toLocaleString('en-IN')} Marginal Relief (87A) लागू!` : '');
   document.getElementById('winnerText').innerText = totalNew < totalOld
     ? `🏆 सिफारिश: NEW Regime - FY ${getFY()}`
     : totalOld < totalNew ? `🏆 सिफारिश: OLD Regime - FY ${getFY()}` : '🏆 दोनों बराबर';
 
   document.getElementById('taxBody').innerHTML = `
-    <tr><td>Gross Salary + अन्य आय</td><td>${inr(grossSal)}</td><td>${inr(grossSal)}</td></tr>
-    <tr><td>Standard + HRA + 80C/80D/24(b)</td><td>${inr(c.stdOld + hraEx + d80c + d80d + d24b)}</td><td>${inr(c.stdNew)}</td></tr>
+    <tr><td>Gross Salary + अन्य आय</td><td>${inr(useDirect ? oldBase : grossSal)}</td><td>${inr(useDirect ? newBase : grossSal)}</td></tr>
+    <tr><td>Standard + HRA + 80C/80D/24(b)</td><td>${inr(useDirect ? 0 : (c.stdOld + hraEx + d80c + d80d + d24b))}</td><td>${inr(useDirect ? 0 : c.stdNew)}</td></tr>
     <tr><td><b>कर योग्य आय (288A)</b></td><td><b>${inr(oldBase)}</b></td><td><b>${inr(newBase)}</b></td></tr>
     <tr><td>Slab अनुसार कर</td><td>${inr(oldRaw)}</td><td>${inr(newRaw)}</td></tr>
-    <tr><td>87A / 89 राहत</td><td>${inr(rebO + relief)}</td><td>${inr(rebN + relief)}</td></tr>
-    <tr><td>कुल कर (${document.getElementById('cessCfg').value}% Cess)</td><td><b>${inr(totalOld)}</b></td><td><b>${inr(totalNew)}</b></td></tr>
+    <tr><td>87A छूट / Marginal Relief</td><td>${inr(rebO)}${oCalc.mr87A > 0 ? ' (MR)' : ''}</td><td>${inr(rebN)}${nCalc.mr87A > 0 ? ' (MR ₹' + nCalc.mr87A.toLocaleString('en-IN') + ')' : ''}</td></tr>
+    <tr><td>Surcharge + धारा 89 राहत</td><td>Sur: ${inr(oCalc.surcharge)} | 89: ${inr(relief)}</td><td>Sur: ${inr(nCalc.surcharge)} | 89: ${inr(relief)}</td></tr>
+    <tr><td>Health &amp; Education Cess (${document.getElementById('cessCfg').value}%)</td><td>${inr(oCalc.cess)}</td><td>${inr(nCalc.cess)}</td></tr>
+    <tr><td><b>कुल देय कर (Rounded u/s 288B)</b></td><td><b>${inr(totalOld)}</b></td><td><b>${inr(totalNew)}</b></td></tr>
     <tr><td>जमा TDS</td><td>${inr(totalTDS)}</td><td>${inr(totalTDS)}</td></tr>
-    <tr><td>शेष देय</td><td><b>${inr(totalOld - totalTDS)}</b></td><td><b>${inr(totalNew - totalTDS)}</b></td></tr>`;
+    <tr><td><b>शेष देय / Refund</b></td><td><b>${inr(totalOld - totalTDS)}</b></td><td><b>${inr(totalNew - totalTDS)}</b></td></tr>`;
 
   renderForm124({
     c, rows, tot, grossSal, other, house, relief, extra, cessP,
@@ -11242,7 +11437,7 @@ async function readIFMS(e){
     }
 
     // Parse IFMS 3.0 GA55 A bill entries
-    let rowRe = /(March|April|May|June|July|August|September|October|November|December|January|February)\s+(20\d\d)\s+(Regular\s+Salary|Bonus|DA|Surrender|Arrear)\b([\s\S]*?)(?=(?:March|April|May|June|July|August|September|October|November|December|January|February)\s+20\d\d\s+(?:Regular\s+Salary|Bonus|DA|Surrender|Arrear)\b|Total\s+Allowances|Note:|$)/gi;
+    let rowRe = /(March|April|May|June|July|August|September|October|November|December|January|February)\s+(20\d\d)\s+(Regular\s+Salary|Bonus|DA(?:\s+Arrear)?|PL\s+Surrender|Surrender|Salary\s+Arrear|Arrear)\b([\s\S]*?)(?=(?:March|April|May|June|July|August|September|October|November|December|January|February)\s+20\d\d\s+(?:Regular\s+Salary|Bonus|DA(?:\s+Arrear)?|PL\s+Surrender|Surrender|Salary\s+Arrear|Arrear)\b|Total\s+Allowances|Total\s+Deductions|Note:|$)/gi;
     let fy = getFY(), y1 = fy.slice(2, 4), y2 = fy.slice(5, 7);
     let monthMap = {};
     shortMonths.forEach((sm, idx) => {
@@ -11282,7 +11477,24 @@ async function readIFMS(e){
       let rghs = grab(/\bRGHS\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
       let lic = grab(/\bLIC\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
       let gis = grab(/\b(?:GIS|GPA(?:\s*Proposal)?|Group\s*Ins\.?|Group\s*Personal\s*Accid\.?)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
-      let tds = grab(/\b(?:Income\s*Tax|TDS|IT)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
+      function grabTds(txt){
+        let patterns = [
+          /(?:Income[\s\.\-]*Tax|Inc\.?[\s\.\-]*Tax|I\.?\s*Tax|I\.?\s*T\.?(?:\s*Ded(?:uction)?)?|T\.?\s*D\.?\s*S\.?)(?:\s*\(?\s*202\s*\)?)?\s*[:\-–=]?\s*(?:Rs\.?|₹)?\s*([\d,]+(?:\.\d{1,2})?)/gi,
+          /\b202\s*[-–:]\s*(?:Income\s*Tax|Inc\.?\s*Tax|I\.?\s*Tax|I\.?T\.?|TDS)\s*[:\-–=]?\s*([\d,]+(?:\.\d{1,2})?)/gi,
+          /(?:Income\s*Tax|Inc\.?\s*Tax|I\.?\s*Tax|TDS|I\.?T\.?)\s+202\s+([\d,]+(?:\.\d{1,2})?)/gi,
+          /Tax\s+Deducted(?:\s+at\s+Source)?\s*[:\-–=]?\s*([\d,]+(?:\.\d{1,2})?)/gi
+        ];
+        for(let re of patterns){
+          let sum = 0, mm;
+          while((mm = re.exec(txt)) !== null){
+            let val = parseMoneyVal(mm[1]);
+            if(val > 0 && val !== 202) sum += val;
+          }
+          if(sum > 0) return sum;
+        }
+        return 0;
+      }
+      let tds = grabTds(seg);
       let hit = grab(/\bHitkari(?:\s*Nidhi)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
       let coop = grab(/\bCo-?op\.?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
 
@@ -11341,13 +11553,33 @@ async function readIFMS(e){
       let totGis = finalRows.reduce((s, r) => s + (r.gis || 0), 0);
       if(totGis > 0) document.getElementById('gis').value = totGis;
 
+      // Fallback check: if monthly rows had 0 TDS, check Total Deductions summary in PDF
+      let totTdsParsed = finalRows.reduce((s, r) => s + (r.tds || 0), 0);
+      if(totTdsParsed === 0){
+        let mSumSec = full.match(/Total\s+Deductions([\s\S]*?)(?:Total\s+Net|Note:|$)/i);
+        if(mSumSec){
+          let mSumTds = mSumSec[1].match(/(?:Income[\s\.\-]*Tax|I\.?\s*T\.?|T\.?\s*D\.?\s*S\.?)(?:\s*\(?\s*202\s*\)?)?\s*[:\-–=]?\s*([\d,]+(?:\.\d{1,2})?)/i);
+          if(mSumTds){
+            let sumVal = parseMoneyVal(mSumTds[1]);
+            if(sumVal > 0 && sumVal !== 202){
+              let febR = finalRows.find(r => r.isFeb) || finalRows[11];
+              if(febR){ febR.tds = sumVal; recalcRow(febR); totTdsParsed = sumVal; }
+            }
+          }
+        }
+      }
+      let regularTdsRows = finalRows.slice(0, 12).filter(r => (r.tds || 0) > 0);
+      let firstNonZeroTdsRow = regularTdsRows.length ? regularTdsRows[regularTdsRows.length - 1] : finalRows.find(r => (r.tds || 0) > 0);
+      tdsManualOverride = false;
+      if(document.getElementById('tdsM')) document.getElementById('tdsM').value = firstNonZeroTdsRow ? firstNonZeroTdsRow.tds : 0;
+
       let tot80c = finalRows.reduce((s, r) => s + r.gpf + r.si + r.lic + r.gis, 0);
       let totRghs = finalRows.reduce((s, r) => s + r.rghs, 0);
       document.getElementById('d80c').value = Math.min(150000, tot80c);
       document.getElementById('d80d').value = totRghs;
 
       document.getElementById('srcLabel').innerText = 'Source: IFMS 3.0 GA55 A PDF ✅';
-      ps.innerText = `✅ IFMS 3.0 GA55 A PDF से ${matchedCount} बिल प्रविष्टियाँ ऑटो-सिंक हो गईं! (Gross, Deductions व 80C/80D अपडेट)`;
+      ps.innerText = `✅ IFMS 3.0 GA55 A PDF से ${matchedCount} बिल प्रविष्टियाँ ऑटो-सिंक हो गईं! (कुल TDS: ₹${totTdsParsed.toLocaleString('en-IN')}, 80C/80D अपडेट)`;
       onFYChange();
     } else {
       ps.innerText = '⚠️ इस PDF में मानक IFMS 3.0 GA55 A पंक्तियाँ नहीं मिलीं। कृपया मूल IFMS 3.0 GA55 A PDF अपलोड करें।';
