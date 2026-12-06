@@ -2047,7 +2047,9 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
 #income-tax table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
 #income-tax th, #income-tax td { border: 1px solid var(--border); padding: 6px; text-align: center; }
 #income-tax th { background: #1e1b4b; color: #fff; }
-#income-tax td[contenteditable] { background: #fffbe6; color: #0f172a; font-weight: 600; }
+#income-tax td[contenteditable] { background: #fffbe6; color: #0f172a; font-weight: 600; cursor: text; }
+#income-tax td[contenteditable]:focus { background: #dbeafe; outline: 2px solid #2563eb; }
+#income-tax td.itx-edited { background: #dcfce7 !important; color: #14532d !important; font-weight: 800; }
 @media (max-width: 720px) {
     #income-tax .itx-row, #income-tax .itx-kpi { grid-template-columns: 1fr; }
     #income-tax .itx-actions { grid-template-columns: 1fr 1fr; }
@@ -3803,6 +3805,10 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <div><b>SI No / ID:</b> <span id="dEmpId"></span></div>
                 <div><b>Mobile No.:</b> <span id="dMob"></span></div>
             </div>
+        </div>
+        <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding:7px 10px;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;font-size:12px;color:#1e3a8a;">
+            <span>✏️ <b>Deduction Detail एडिट सुविधा:</b> डिफ़ॉल्ट रूप से सभी कटौतियाँ Auto रहेंगी। किसी भी माह की कटौती (GPF, SI, RGHS, LIC, GIS, TDS आदि) बढ़ाने या घटाने के लिए सीधे उस कॉलम पर क्लिक करके संख्या बदलें और <b>Enter</b> दबाएँ।</span>
+            <button type="button" class="btn btn-sm btn-outline" style="min-height:26px;padding:2px 9px;font-size:11.5px;background:#fff;color:#1e3a8a;border-color:#93c5fd;" onclick="resetGaCellEdits()">🔄 सभी कॉलम Auto पर रीसेट करें</button>
         </div>
         <div style="overflow-x:auto">
             <table id="ga55Table">
@@ -10778,8 +10784,21 @@ function clearItxLocal(){
     var el = document.getElementById(id);
     if(el) el.value = 0;
   });
+  gaCellOverrides = {};
+  try { localStorage.removeItem(ITX_CELL_EDITS_KEY); } catch(e){}
   if(typeof resetToAutoCalc === 'function') resetToAutoCalc();
   else if(typeof calc === 'function') calc();
+}
+var ITX_CELL_EDITS_KEY = 'ITX_CELL_OVERRIDES_V1';
+var gaCellOverrides = {};
+try { gaCellOverrides = JSON.parse(localStorage.getItem(ITX_CELL_EDITS_KEY) || '{}') || {}; } catch(e){ gaCellOverrides = {}; }
+function saveGaCellOverrides(){
+  try { localStorage.setItem(ITX_CELL_EDITS_KEY, JSON.stringify(gaCellOverrides)); } catch(e){}
+}
+function resetGaCellEdits(){
+  gaCellOverrides = {};
+  try { localStorage.removeItem(ITX_CELL_EDITS_KEY); } catch(e){}
+  calc();
 }
 loadItxLocal();
 
@@ -11025,35 +11044,33 @@ function calc(){
   if(!document.getElementById('fy')) return;
   let c = getCfg(), rows = getRows();
   let tot = makeBlankRow('TOTAL', false);
-  rows.forEach(r => {
+  let allKeys = ['b','da','hra','spl','cca','wash','rop','bonus','othAllow','gpf','si','sil','rghs','lic','gis','tds','hit','coop','othDed'];
+  rows.forEach((r, i) => {
+    allKeys.forEach(k => {
+      let ovKey = i + '_' + k;
+      if(gaCellOverrides[ovKey] !== undefined) r[k] = gaCellOverrides[ovKey];
+    });
     recalcRow(r);
     ['b','da','hra','spl','cca','wash','rop','bonus','othAllow','gross','gpf','si','sil','rghs','lic','gis','tds','hit','coop','othDed','totDed','net'].forEach(k => {
       tot[k] += (r[k] || 0);
     });
   });
 
+  function mkCell(i, k, val){
+    let cls = gaCellOverrides[i + '_' + k] !== undefined ? ' class="itx-edited" title="मैनुअल एडिटेड (Auto पर लौटने हेतु ऊपर रीसेट दबाएँ)"' : ' title="एडिट करने के लिए क्लिक करें"';
+    return `<td contenteditable="true"${cls} onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" onblur="editCell(${i},'${k}',this)">${val||0}</td>`;
+  }
+
   document.getElementById('gaBody').innerHTML = rows.map((r, i) => `<tr>
     <td>${r.m}${r.isFeb && !ifmsData && document.getElementById('calcMode').value == 'auto' ? ' ⭐' : ''}</td>
-    <td contenteditable oninput="editCell(${i},'b',this)">${r.b||0}</td>
-    <td contenteditable oninput="editCell(${i},'da',this)">${r.da||0}</td>
-    <td contenteditable oninput="editCell(${i},'hra',this)">${r.hra||0}</td>
-    <td contenteditable oninput="editCell(${i},'spl',this)">${r.spl||0}</td>
-    <td contenteditable oninput="editCell(${i},'cca',this)">${r.cca||0}</td>
-    <td contenteditable oninput="editCell(${i},'wash',this)">${r.wash||0}</td>
-    <td contenteditable oninput="editCell(${i},'rop',this)">${r.rop||0}</td>
-    <td contenteditable oninput="editCell(${i},'bonus',this)">${r.bonus||0}</td>
-    <td contenteditable oninput="editCell(${i},'othAllow',this)">${r.othAllow||0}</td>
+    ${mkCell(i,'b',r.b)}${mkCell(i,'da',r.da)}${mkCell(i,'hra',r.hra)}
+    ${mkCell(i,'spl',r.spl)}${mkCell(i,'cca',r.cca)}${mkCell(i,'wash',r.wash)}
+    ${mkCell(i,'rop',r.rop)}${mkCell(i,'bonus',r.bonus)}${mkCell(i,'othAllow',r.othAllow)}
     <td><b>${fmtNum(r.gross)}</b></td>
-    <td contenteditable oninput="editCell(${i},'gpf',this)">${r.gpf||0}</td>
-    <td contenteditable oninput="editCell(${i},'si',this)">${r.si||0}</td>
-    <td contenteditable oninput="editCell(${i},'sil',this)">${r.sil||0}</td>
-    <td contenteditable oninput="editCell(${i},'rghs',this)">${r.rghs||0}</td>
-    <td contenteditable oninput="editCell(${i},'lic',this)">${r.lic||0}</td>
-    <td contenteditable oninput="editCell(${i},'gis',this)">${r.gis||0}</td>
-    <td contenteditable oninput="editCell(${i},'tds',this)">${r.tds||0}</td>
-    <td contenteditable oninput="editCell(${i},'hit',this)">${r.hit||0}</td>
-    <td contenteditable oninput="editCell(${i},'coop',this)">${r.coop||0}</td>
-    <td contenteditable oninput="editCell(${i},'othDed',this)">${r.othDed||0}</td>
+    ${mkCell(i,'gpf',r.gpf)}${mkCell(i,'si',r.si)}${mkCell(i,'sil',r.sil)}
+    ${mkCell(i,'rghs',r.rghs)}${mkCell(i,'lic',r.lic)}${mkCell(i,'gis',r.gis)}
+    ${mkCell(i,'tds',r.tds)}${mkCell(i,'hit',r.hit)}${mkCell(i,'coop',r.coop)}
+    ${mkCell(i,'othDed',r.othDed)}
     <td><b>${fmtNum(r.totDed)}</b></td>
     <td><b>${fmtNum(r.net)}</b></td>
     <td>${r.billInfo || ''}</td>
@@ -11424,9 +11441,11 @@ function printForm124(){
 }
 
 function editCell(i, key, el){
-  let v = parseInt(el.innerText.replace(/[^0-9]/g, ''), 10) || 0;
-  if(!ifmsData) ifmsData = getRows();
-  if(ifmsData[i]){
+  let raw = (el.innerText || '').trim();
+  let v = parseInt(raw.replace(/[^0-9]/g, ''), 10) || 0;
+  gaCellOverrides[i + '_' + key] = v;
+  saveGaCellOverrides();
+  if(ifmsData && ifmsData[i]){
     ifmsData[i][key] = v;
     recalcRow(ifmsData[i]);
   }
