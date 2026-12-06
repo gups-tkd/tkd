@@ -3664,26 +3664,26 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     </div>
 
     <div class="itx-card no-print">
-        <h3>👤 MASTER DATA (कार्मिक एवं वेतन विवरण)</h3>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><h3 style="margin:0;">👤 MASTER DATA (कार्मिक एवं वेतन विवरण — केवल आपके ब्राउज़र में निजी रूप से सुरक्षित)</h3><button type="button" class="btn btn-sm btn-danger" onclick="clearItxLocal()">🧹 मेरा डेटा साफ़ करें</button></div>
         <div class="itx-row">
-            <div><label>Name (कार्मिक का नाम)</label><input id="empName" value="FAKARUDEEN" oninput="calc()"></div>
-            <div><label>Post (पद व लेवल)</label><input id="empDesig" value="Teacher (अध्यापक) (L-12)" oninput="calc()"></div>
-            <div><label>SI No / Employee ID</label><input id="empId" value="RJJO200825003532" oninput="calc()"></div>
-            <div><label>GPF No</label><input id="gpfNo" value="GPF0565178" oninput="calc()"></div>
-            <div><label>Bank A/c No</label><input id="accNo" value="61041250459" oninput="calc()"></div>
-            <div><label>PAN</label><input id="pan" value="AAUPF7547D" oninput="calc()"></div>
-            <div><label>TAN</label><input id="tanNo" value="JDHG09151C" oninput="calc()"></div>
-            <div><label>Office Name &amp; DDO Code</label><input id="officeName" value="GSSS, RAAVNIYANA (DDO: 12340)" oninput="calc()"></div>
-            <div><label>Mobile No.</label><input id="empMob" value="9875281166" oninput="calc()"></div>
-            <div><label>मार्च का मूल वेतन ₹ (Basic Pay)</label><input type="number" id="basicMar" value="54500" oninput="onManualInput()"></div>
+            <div><label>Name (कार्मिक का नाम)</label><input id="empName" value="" placeholder="कार्मिक का नाम लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>Post (पद व लेवल)</label><input id="empDesig" value="" placeholder="पद व पे-लेवल लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>SI No / Employee ID</label><input id="empId" value="" placeholder="Employee ID लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>GPF No</label><input id="gpfNo" value="" placeholder="GPF नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>Bank A/c No</label><input id="accNo" value="" placeholder="बैंक खाता संख्या लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>PAN</label><input id="pan" value="" placeholder="PAN नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>TAN</label><input id="tanNo" value="" placeholder="DDO TAN नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>Office Name &amp; DDO Code</label><input id="officeName" value="" placeholder="कार्यालय का नाम व DDO कोड लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>Mobile No.</label><input id="empMob" value="" placeholder="मोबाइल नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>मार्च का मूल वेतन ₹ (Basic Pay)</label><input type="number" id="basicMar" value="0" placeholder="मार्च का मूल वेतन ₹" oninput="saveItxLocal(); onManualInput()"></div>
             <div><label>वेतन वृद्धि माह (Increment Month)</label><select id="incMonth" onchange="onManualInput()"><option value="7">July</option><option value="1">January</option></select></div>
             <div><label>HRA दर</label><select id="hraRate" onchange="onManualInput()"><option value="0.10">10%</option><option value="0.20">20%</option><option value="0">0%</option></select></div>
-            <div><label>GPF / GPF 2004 ₹/माह</label><input type="number" id="gpf2004" value="3575" oninput="onManualInput()"></div>
-            <div><label>SI / SIP ₹/माह</label><input type="number" id="si" value="7000" oninput="onManualInput()"></div>
-            <div><label>RGHS ₹/माह</label><input type="number" id="rghs" value="875" oninput="onManualInput()"></div>
-            <div><label>LIC ₹/माह</label><input type="number" id="lic" value="2007" oninput="onManualInput()"></div>
-            <div><label>Group Ins. / GPA / GIS ₹ (अप्रैल)</label><input type="number" id="gis" value="1400" oninput="onManualInput()"></div>
-            <div><label>Bonus ₹</label><input type="number" id="bonusAmt" value="6774" oninput="onManualInput()"></div>
+            <div><label>GPF / GPF 2004 ₹/माह</label><input type="number" id="gpf2004" value="0" oninput="saveItxLocal(); onManualInput()"></div>
+            <div><label>SI / SIP ₹/माह</label><input type="number" id="si" value="0" oninput="saveItxLocal(); onManualInput()"></div>
+            <div><label>RGHS ₹/माह</label><input type="number" id="rghs" value="0" oninput="saveItxLocal(); onManualInput()"></div>
+            <div><label>LIC ₹/माह</label><input type="number" id="lic" value="0" oninput="saveItxLocal(); onManualInput()"></div>
+            <div><label>Group Ins. / GPA / GIS ₹ (अप्रैल)</label><input type="number" id="gis" value="0" oninput="saveItxLocal(); onManualInput()"></div>
+            <div><label>Bonus ₹</label><input type="number" id="bonusAmt" value="0" oninput="saveItxLocal(); onManualInput()"></div>
             <div><label>मासिक Income Tax / TDS ₹ (Auto-Sync)</label><input type="number" id="tdsM" value="0" oninput="onTdsManualInput()"></div>
             <div><label>समर्पित PL (Surrender 15 दिन)?</label><select id="plYes" onchange="onManualInput()"><option value="no">NO</option><option value="yes">YES</option></select></div>
         </div>
@@ -3696,8 +3696,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div><label>गृह संपत्ति आय</label><input type="number" id="houseInc" value="0" oninput="calc()"></div>
             <div><label>धारा 89 राहत</label><input type="number" id="relief89" value="0" oninput="calc()"></div>
             <div><label>अतिरिक्त TDS</label><input type="number" id="extraTDS" value="0" oninput="calc()"></div>
-            <div><label>OLD - 80C Max 1.5L (GPF+SI+LIC+GIS)</label><input type="number" id="d80c" value="150000" oninput="calc()"></div>
-            <div><label>OLD - 80D Mediclaim / RGHS</label><input type="number" id="d80d" value="10500" oninput="calc()"></div>
+            <div><label>OLD - 80C Max 1.5L (GPF+SI+LIC+GIS)</label><input type="number" id="d80c" value="0" oninput="saveItxLocal(); calc()"></div>
+            <div><label>OLD - 80D Mediclaim / RGHS</label><input type="number" id="d80d" value="0" oninput="saveItxLocal(); calc()"></div>
             <div><label>OLD - HRA छूट</label><input type="number" id="hraExempt" value="0" oninput="calc()"></div>
             <div><label>OLD - Home Loan 24(b) Max 2L</label><input type="number" id="d24b" value="0" oninput="calc()"></div>
         </div>
@@ -10744,6 +10744,44 @@ function resetToAutoCalc(){
   if(plEl) plEl.value = 'no';
   calc();
 }
+
+var ITX_LS_KEY = 'ITX_PRIVATE_USER_DATA_V1';
+var ITX_FIELDS = ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','empMob','basicMar','incMonth','hraRate','gpf2004','si','rghs','lic','gis','bonusAmt','tdsM','plYes','otherInc','houseInc','relief89','extraTDS','d80c','d80d','hraExempt','d24b'];
+function saveItxLocal(){
+  try {
+    var obj = {};
+    ITX_FIELDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) obj[id] = el.value;
+    });
+    localStorage.setItem(ITX_LS_KEY, JSON.stringify(obj));
+  } catch(e){}
+}
+function loadItxLocal(){
+  try {
+    var raw = localStorage.getItem(ITX_LS_KEY);
+    if(!raw) return;
+    var obj = JSON.parse(raw);
+    ITX_FIELDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && obj[id] !== undefined) el.value = obj[id];
+    });
+  } catch(e){}
+}
+function clearItxLocal(){
+  try { localStorage.removeItem(ITX_LS_KEY); } catch(e){}
+  ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','empMob'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  ['basicMar','gpf2004','si','rghs','lic','gis','bonusAmt','tdsM','otherInc','houseInc','relief89','extraTDS','d80c','d80d','hraExempt','d24b'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.value = 0;
+  });
+  if(typeof resetToAutoCalc === 'function') resetToAutoCalc();
+  else if(typeof calc === 'function') calc();
+}
+loadItxLocal();
 
 function onFYChange(){
   if(!document.getElementById('fy')) return;
