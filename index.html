@@ -2559,6 +2559,14 @@ body.dark #mdm-calc .mdm-summary-box {
 #mdm-calc .mdm-att-tbl tr.sun-row td { background: #fef2f2; color: #b91c1c; }
 #mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #fffbeb; color: #b45309; }
 body.dark #mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #2d210a; color: #fcd34d; }
+#mdm-calc .mdm-att-tbl tr.kb-mdm-row td { background: #f0fdf4; color: #166534; }
+body.dark #mdm-calc .mdm-att-tbl tr.kb-mdm-row td { background: #0f291e; color: #86efac; }
+#mdm-calc .mdm-att-tbl tr.kb-donor-row td { background: #fff7ed; color: #9a3412; }
+body.dark #mdm-calc .mdm-att-tbl tr.kb-donor-row td { background: #2b1a0a; color: #fdba74; }
+#mdm-calc .kb-sub-box { margin-top: 4px; padding: 5px 6px; border-radius: 6px; border: 1px dashed var(--saffron); background: rgba(255,255,255,0.75); text-align: left; font-size: 11px; }
+body.dark #mdm-calc .kb-sub-box { background: rgba(15,23,42,0.7); }
+#mdm-calc .kb-mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+#mdm-calc .kb-mini-in { width: 100%; padding: 2px 4px; font-size: 10.8px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--text); }
 .mdm-uc-page .uc-colnum td { font-size: 8.6px; font-weight: 800; background: #f8fafc !important; padding: 1px 2px; }
 .mdm-uc-page tr.uc-hol-row td.hol-cell { background: #f8fafc !important; font-weight: 700; color: #334155; }
 body.dark #mdm-calc .mdm-att-tbl tr.sun-row td { background: #2c1518; color: #fca5a5; }
@@ -2665,43 +2673,48 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     background: #ffffff;
     color: #000000;
     width: 794px;
-    min-height: 1090px;
+    min-height: auto;
     margin: 0 auto 16px;
-    padding: 14px 18px 12px;
+    padding: 12px 16px 12px;
     border: 1.5px solid #000000;
     box-shadow: 0 4px 18px rgba(0,0,0,0.18);
     font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 10.2px;
-    line-height: 1.28;
+    font-size: 10px;
+    line-height: 1.26;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
-.mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 10px; margin-bottom: 0; }
-.mdm-uc-page.uc-p1 .uc-daily-tbl th { padding: 3.5px 3px; font-size: 9.6px; }
-.mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 3.9px 3px; line-height: 1.22; }
+.mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 9.8px; margin-bottom: 0; table-layout: fixed; width: 100%; }
+.mdm-uc-page.uc-p1 .uc-daily-tbl th { padding: 4px 2px; font-size: 9px; line-height: 1.22; white-space: normal !important; word-break: break-word; overflow-wrap: break-word; }
+.mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 4.3px 2px; line-height: 1.2; white-space: normal !important; word-break: break-word; }
 .mdm-uc-page:last-child { margin-bottom: 0; }
 .mdm-uc-page table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
-    font-size: 9.6px;
+    font-size: 9.4px;
     background: #fff;
     color: #000;
     margin-bottom: 6px;
 }
 .mdm-uc-page th, .mdm-uc-page td {
     border: 1px solid #000;
-    padding: 2.2px 4px;
+    padding: 2.5px 3px;
     text-align: center;
     color: #000;
     background: #fff;
     vertical-align: middle;
+    white-space: normal !important;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 .mdm-uc-page th {
     background: #f1f5f9 !important;
     font-weight: 800;
     color: #000 !important;
+    line-height: 1.2;
 }
 .mdm-uc-page td.l { text-align: left; }
 .mdm-uc-page td.r { text-align: right; }
@@ -2741,29 +2754,31 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-top: 10px;
-    padding-top: 26px;
-    font-size: 10.2px;
+    margin-top: 14px;
+    padding-top: 18px;
+    font-size: 10px;
     font-weight: 800;
 }
 .mdm-uc-break { page-break-after: always; break-after: page; }
 @media print {
     #print-root .mdm-uc-page {
         width: 100% !important;
-        min-height: 282mm !important;
+        min-height: auto !important;
         margin: 0 !important;
-        padding: 3mm 4mm !important;
+        padding: 2mm 3mm !important;
         border: none !important;
         box-shadow: none !important;
     }
-    #print-root .mdm-uc-page table { font-size: 8.6px !important; }
-    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 9.4px !important; }
-    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 3.4px 2.5px !important; }
+    #print-root .mdm-uc-page table { font-size: 8.5px !important; table-layout: fixed !important; width: 100% !important; }
+    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 9.2px !important; }
+    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 3.2px 2px !important; }
     #print-root .mdm-uc-page th, #print-root .mdm-uc-page td {
         border: 1px solid #000 !important;
-        padding: 1.8px 3px !important;
+        padding: 2px 2.5px !important;
         color: #000 !important;
         background: #fff !important;
+        white-space: normal !important;
+        word-break: break-word !important;
     }
     #print-root .mdm-uc-page th {
         background: #f1f5f9 !important;
@@ -4862,17 +4877,18 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 </div>
             </div>
 
-            <div id="mdm-daily-wrap" style="display:none;margin-top:10px;max-height:360px;overflow:auto;border:1px solid var(--border);border-radius:10px;">
+            <div id="mdm-daily-wrap" style="display:none;margin-top:10px;max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:10px;">
                 <table class="mdm-att-tbl">
                     <thead>
                         <tr>
-                            <th>दिनांक</th><th>वार</th><th>स्थिति / अवकाश चयन</th><th>मेन्यू (गेहूँ / चावल)</th>
-                            <th>कक्षा 1–5 लाभान्वित</th><th>कक्षा 6–8 लाभान्वित</th><th>कुल (1–8)</th>
+                            <th>दिनांक</th><th>वार</th><th>स्थिति / अवकाश चयन</th><th>मेन्यू / कृष्ण भोग प्रकार</th>
+                            <th>कक्षा 1–5 लाभान्वित</th><th>कक्षा 6–8 लाभान्वित</th><th>कुल (1–8)</th><th>Remark (विशेष टिप्पणी)</th>
                         </tr>
                     </thead>
                     <tbody id="mdm-daily-tbody"></tbody>
                 </table>
             </div>
+            <div id="mdm-kb-registers" style="display:none;margin-top:12px;"></div>
         </div>
     </div>
 
@@ -5021,6 +5037,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <tr><td><b>राशि (₹)</b></td><td id="printMOpen">₹0.00</td><td id="printMRec">₹0.00</td><td id="printMClose">व्यय: ₹0.00 | शेष: ₹0.00</td></tr>
                 </table>
 
+                <div id="printKbSection" style="margin-top:12px;"></div>
                 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12.5px;font-weight:800;">
                     <div>हस्ताक्षर MDM प्रभारी</div>
                     <div>हस्ताक्षर संस्था प्रधान (मय मोहर)</div>
@@ -13867,6 +13884,79 @@ onFYChange();
         return 'MDM_CC_' + s + '_' + m;
     };
 
+    function escM(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function makeAutoKbRemark(d, mIdx, yr, rec){
+        var dtStr = String(d).padStart(2,'0') + '/' + String(mIdx+1).padStart(2,'0') + '/' + yr;
+        if(rec.status !== 'krishna') return rec.remark || '';
+        var src = rec.kbSource || 'mdm';
+        if(src === 'donor'){
+            var donor = (rec.kbDonor || '').trim() || 'भामाशाह / ग्रामवासी';
+            var ben = Number(rec.kbBenef) || ((Number(rec.c15)||0) + (Number(rec.c68)||0));
+            return 'दिनांक ' + dtStr + ' - कृष्ण भोग - दाता: ' + donor + ' - ' + ben + ' बच्चों को भोजन करवाया - MDM स्टॉक से कुछ नहीं लिया';
+        }
+        var totB = (Number(rec.c15)||0) + (Number(rec.c68)||0);
+        var parts = [];
+        if(Number(rec.kbWheat) > 0) parts.push('गेहूं ' + rec.kbWheat + ' Kg');
+        if(Number(rec.kbRice) > 0) parts.push('चावल ' + rec.kbRice + ' Kg');
+        if(Number(rec.kbMilk) > 0) parts.push('दूध पाउडर ' + rec.kbMilk + ' Kg');
+        var stockTxt = parts.length ? ('MDM स्टॉक से ' + parts.join(', ') + ' व्यय') : 'MDM स्टॉक से विशेष भोजन (मानक दर अनुसार व्यय - शून्य )';
+        return 'दिनांक ' + dtStr + ' - कृष्ण भोग - ' + stockTxt + ' - लाभान्वित बच्चे: ' + totB;
+    }
+
+    function renderKbRegisters(){
+        var box = g('mdm-kb-registers');
+        var prBox = g('printKbSection');
+        var sess = g('session') ? g('session').value : '2026-27';
+        var mIdx = g('month') ? (parseInt(g('month').value, 10) || 0) : 11;
+        var yr = getSessionYearForMonth(sess, mIdx);
+        var mdmList = [], donorList = [];
+        Object.keys(dailyData).sort(function(a,b){ return Number(a)-Number(b); }).forEach(function(k){
+            var r = dailyData[k];
+            if(!r || r.status !== 'krishna') return;
+            var dtStr = String(k).padStart(2,'0') + '/' + String(mIdx+1).padStart(2,'0') + '/' + yr;
+            var rem = (r.remark && r.remark.trim()) ? r.remark.trim() : makeAutoKbRemark(k, mIdx, yr, r);
+            if((r.kbSource || 'mdm') === 'donor'){
+                donorList.push({ dt: dtStr, donor: r.kbDonor || 'भामाशाह / ग्रामवासी', benef: Number(r.kbBenef) || 0, rem: rem });
+            } else {
+                mdmList.push({
+                    dt: dtStr,
+                    tot: (Number(r.c15)||0) + (Number(r.c68)||0),
+                    w: Number(r.kbWheat) || 0,
+                    ri: Number(r.kbRice) || 0,
+                    mk: Number(r.kbMilk) || 0,
+                    rem: rem
+                });
+            }
+        });
+        if(!mdmList.length && !donorList.length){
+            if(box){ box.style.display = 'none'; box.innerHTML = ''; }
+            if(prBox) prBox.innerHTML = '';
+            return;
+        }
+        var htmlOut = '';
+        if(mdmList.length){
+            htmlOut += '<div style="border:1.5px solid #16a34a;border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#f0fdf4;color:#14532d;">' +
+                '<div style="font-weight:800;font-size:13px;margin-bottom:6px;">🙏 कृष्ण भोग — विशेष भोजन (केवल गेहूं/चावल/दूध स्टॉक व्यय • कन्वर्शन राशि ₹0)</div>' +
+                '<table style="width:100%;border-collapse:collapse;font-size:11.8px;background:#fff;color:#000;">' +
+                '<thead><tr><th style="background:#15803d;color:#fff;padding:4px;">दिनांक</th><th style="background:#15803d;color:#fff;padding:4px;">विवरण</th><th style="background:#15803d;color:#fff;padding:4px;">लाभान्वित बच्चे</th><th style="background:#15803d;color:#fff;padding:4px;">Remark (स्टॉक व्यय)</th></tr></thead><tbody>' +
+                mdmList.map(function(x){
+                    return '<tr><td style="border:1px solid #334155;padding:4px;text-align:center;"><b>' + x.dt + '</b></td><td style="border:1px solid #334155;padding:4px;text-align:center;">कृष्ण भोग - विशेष भोजन</td><td style="border:1px solid #334155;padding:4px;text-align:center;"><b>' + x.tot + '</b></td><td style="border:1px solid #334155;padding:4px;text-align:left;">' + escM(x.rem) + '</td></tr>';
+                }).join('') + '</tbody></table></div>';
+        }
+        if(donorList.length){
+            htmlOut += '<div style="border:1.5px solid #ea580c;border-radius:10px;padding:10px 12px;background:#fff7ed;color:#9a3412;">' +
+                '<div style="font-weight:800;font-size:13px;margin-bottom:6px;">🎁 सामुदायिक सहयोग / भामाशाह Register (दान/चंदा से कृष्ण भोग • MDM स्टॉक से शून्य व्यय)</div>' +
+                '<table style="width:100%;border-collapse:collapse;font-size:11.8px;background:#fff;color:#000;">' +
+                '<thead><tr><th style="background:#ea580c;color:#fff;padding:4px;">दिनांक</th><th style="background:#ea580c;color:#fff;padding:4px;">दाता / भामाशाह का नाम</th><th style="background:#ea580c;color:#fff;padding:4px;">भोजन करने वाले बच्चे</th><th style="background:#ea580c;color:#fff;padding:4px;">रजिस्टर प्रविष्टि / Remark</th></tr></thead><tbody>' +
+                donorList.map(function(x){
+                    return '<tr><td style="border:1px solid #334155;padding:4px;text-align:center;"><b>' + x.dt + '</b></td><td style="border:1px solid #334155;padding:4px;text-align:left;"><b>' + escM(x.donor) + '</b></td><td style="border:1px solid #334155;padding:4px;text-align:center;"><b>' + x.benef + '</b></td><td style="border:1px solid #334155;padding:4px;text-align:left;">' + escM(x.rem) + '</td></tr>';
+                }).join('') + '</tbody></table></div>';
+        }
+        if(box){ box.style.display = 'block'; box.innerHTML = htmlOut; }
+        if(prBox) prBox.innerHTML = htmlOut;
+    }
+
     function buildDailyTable(){
         var tb = g('mdm-daily-tbody');
         if(!tb) return;
@@ -13879,54 +13969,130 @@ onFYChange();
             var dt = new Date(yr, mIdx, d);
             var dow = dt.getDay();
             var isSun = (dow === 0);
-            var rec = dailyData[d] || { status: isSun ? 'sun' : 'work', holName: '', c15: '', c68: '' };
+            var rec = dailyData[d] || { status: isSun ? 'sun' : 'work', holName: '', c15: '', c68: '', kbSource: 'mdm', kbWheat: '', kbRice: '', kbMilk: '', kbDonor: '', kbBenef: '', remark: '' };
             if(!rec.status) rec.status = isSun ? 'sun' : 'work';
-            var isHol = (rec.status !== 'work');
+            var isKrishna = (rec.status === 'krishna');
+            var isHol = (rec.status !== 'work' && !isKrishna);
+            var kbSrc = rec.kbSource || 'mdm';
             var v15 = (!isHol && rec.c15 !== '' && rec.c15 !== undefined) ? rec.c15 : '';
             var v68 = (!isHol && rec.c68 !== '' && rec.c68 !== undefined) ? rec.c68 : '';
             var tot = (Number(v15) || 0) + (Number(v68) || 0);
-            var rowCls = rec.status === 'sun' ? 'sun-row' : (isHol ? 'hol-gaz-row' : '');
+            var rowCls = rec.status === 'sun' ? 'sun-row'
+                : (isKrishna ? (kbSrc === 'donor' ? 'kb-donor-row' : 'kb-mdm-row')
+                : (isHol ? 'hol-gaz-row' : ''));
             var holInput = (isHol && rec.status !== 'sun')
-                ? '<br><input type="text" class="input mdm-hol-name" data-mdm-d="' + d + '" placeholder="अवकाश नाम (वैकल्पिक)" value="' + String(rec.holName || '').replace(/"/g, '&quot;') + '" style="width:125px;padding:2px 5px;font-size:11px;margin-top:3px;">'
+                ? '<br><input type="text" class="input mdm-hol-name" data-mdm-d="' + d + '" placeholder="अवकाश नाम (वैकल्पिक)" value="' + escM(rec.holName || '') + '" style="width:136px;padding:2px 5px;font-size:11px;margin-top:3px;">'
                 : '';
+
+            var menuCell = isHol ? 'अवकाश' : MENU_HI[dow];
+            if(isKrishna){
+                if(kbSrc === 'mdm'){
+                    menuCell = '<strong>🙏 कृष्ण भोग - विशेष भोजन</strong><br><span style="font-size:10px;color:#15803d;">(केवल गेहूं/चावल/दूध स्टॉक से कम • कन्वर्शन राशि ₹0)</span>' +
+                        '<div class="kb-sub-box">' +
+                        '<select class="select mdm-kb-src" data-mdm-d="' + d + '" style="padding:2px 4px;font-size:10.8px;font-weight:700;">' +
+                            '<option value="mdm" selected>1. MDM स्टॉक से बना (केवल स्टॉक व्यय, CC ₹0)</option>' +
+                            '<option value="donor">2. दान/भामाशाह से आया (MDM में शून्य)</option>' +
+                        '</select>' +
+                        '<div class="kb-mini-grid">' +
+                            '<input type="number" step="0.1" min="0" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbWheat" placeholder="गेहूं Kg" value="' + escM(rec.kbWheat || '') + '" title="गेहूं व्यय (Kg) - खाली रखें तो मानक दर">' +
+                            '<input type="number" step="0.1" min="0" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbRice" placeholder="चावल Kg" value="' + escM(rec.kbRice || '') + '" title="चावल व्यय (Kg)">' +
+                            '<input type="number" step="0.1" min="0" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbMilk" placeholder="दूध Kg" value="' + escM(rec.kbMilk || '') + '" title="Milk Powder व्यय (Kg)">' +
+                        '</div></div>';
+                } else {
+                    menuCell = '<strong>🎁 कृष्ण भोग (दान/भामाशाह)</strong><br><span style="font-size:10px;color:#c2410c;">(MDM स्टॉक से शून्य • भामाशाह रजिस्टर)</span>' +
+                        '<div class="kb-sub-box">' +
+                        '<select class="select mdm-kb-src" data-mdm-d="' + d + '" style="padding:2px 4px;font-size:10.8px;font-weight:700;">' +
+                            '<option value="mdm">1. MDM स्टॉक से बना (केवल स्टॉक व्यय, CC ₹0)</option>' +
+                            '<option value="donor" selected>2. दान/भामाशाह से आया (MDM में शून्य)</option>' +
+                        '</select>' +
+                        '<div style="display:grid;grid-template-columns:1.4fr 0.6fr;gap:4px;margin-top:4px;">' +
+                            '<input type="text" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbDonor" placeholder="दाता/भामाशाह नाम" value="' + escM(rec.kbDonor || '') + '">' +
+                            '<input type="number" min="0" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbBenef" placeholder="बच्चे" value="' + escM(rec.kbBenef || '') + '" title="भोग लाभान्वित बच्चे">' +
+                        '</div></div>';
+                }
+            }
+
+            var remVal = (rec.remark && rec.remark.trim()) ? rec.remark : (isKrishna ? makeAutoKbRemark(d, mIdx, yr, rec) : '');
+            var c15Ph = isHol ? 'अवकाश' : (isKrishna && kbSrc === 'donor' ? 'Normal 1-5' : '');
+            var c68Ph = isHol ? 'अवकाश' : (isKrishna && kbSrc === 'donor' ? 'Normal 6-8' : '');
+
             rows += '<tr class="' + rowCls + '">' +
                 '<td><strong>' + String(d).padStart(2,'0') + '/' + String(mIdx+1).padStart(2,'0') + '/' + yr + '</strong></td>' +
                 '<td>' + DAYS_HI[dow] + '</td>' +
-                '<td><select class="select mdm-hol-sel" data-mdm-d="' + d + '" style="width:136px;padding:3px;font-size:11.5px;font-weight:700;">' +
+                '<td><select class="select mdm-hol-sel" data-mdm-d="' + d + '" style="width:142px;padding:3px;font-size:11.5px;font-weight:700;">' +
                     '<option value="work"' + (rec.status==='work'?' selected':'') + '>✅ कार्यदिवस</option>' +
+                    '<option value="krishna"' + (rec.status==='krishna'?' selected':'') + '>🙏 कृष्ण भोग</option>' +
                     '<option value="sun"' + (rec.status==='sun'?' selected':'') + '>🔴 रविवार अवकाश</option>' +
                     '<option value="gaz"' + (rec.status==='gaz'?' selected':'') + '>🟠 राजपत्रित अवकाश</option>' +
                     '<option value="vac"' + (rec.status==='vac'?' selected':'') + '>🟡 शीत/ग्रीष्म अवकाश</option>' +
                     '<option value="loc"' + (rec.status==='loc'?' selected':'') + '>🟣 स्थानीय/अन्य अवकाश</option>' +
                 '</select>' + holInput + '</td>' +
-                '<td>' + (isHol ? 'अवकाश' : MENU_HI[dow]) + '</td>' +
-                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="15" value="' + v15 + '" ' + (isHol ? 'disabled placeholder="अवकाश"' : '') + '></td>' +
-                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="68" value="' + v68 + '" ' + (isHol ? 'disabled placeholder="अवकाश"' : '') + '></td>' +
+                '<td style="min-width:190px;">' + menuCell + '</td>' +
+                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="15" value="' + v15 + '" ' + (isHol ? 'disabled ' : '') + 'placeholder="' + c15Ph + '"></td>' +
+                '<td><input type="number" min="0" class="mdm-att-in" data-mdm-d="' + d + '" data-mdm-g="68" value="' + v68 + '" ' + (isHol ? 'disabled ' : '') + 'placeholder="' + c68Ph + '"></td>' +
                 '<td id="mdm-dtot-' + d + '"><strong>' + (isHol ? 'अवकाश' : (tot || '-')) + '</strong></td>' +
+                '<td><input type="text" class="input mdm-rem-in" id="mdm-rem-' + d + '" data-mdm-d="' + d + '" placeholder="Remark..." value="' + escM(remVal) + '" style="min-width:165px;padding:3px 5px;font-size:11px;"></td>' +
             '</tr>';
         }
         tb.innerHTML = rows;
+        renderKbRegisters();
     }
 
     document.addEventListener('change', function(ev){
         var el = ev.target;
-        if(!el || !el.classList || !el.classList.contains('mdm-hol-sel')) return;
-        var d = el.getAttribute('data-mdm-d');
-        if(!dailyData[d]) dailyData[d] = { status: 'work', holName: '', c15: '', c68: '' };
-        dailyData[d].status = el.value;
-        if(el.value !== 'work'){ dailyData[d].c15 = ''; dailyData[d].c68 = ''; }
-        buildDailyTable();
-        syncFromDailyInputs();
+        if(!el || !el.classList) return;
+        if(el.classList.contains('mdm-hol-sel')){
+            var d = el.getAttribute('data-mdm-d');
+            if(!dailyData[d]) dailyData[d] = { status: 'work', holName: '', c15: '', c68: '', kbSource: 'mdm', kbWheat: '', kbRice: '', kbMilk: '', kbDonor: '', kbBenef: '', remark: '' };
+            dailyData[d].status = el.value;
+            if(el.value !== 'work' && el.value !== 'krishna'){
+                dailyData[d].c15 = ''; dailyData[d].c68 = '';
+            }
+            if(el.value === 'krishna'){
+                if(!dailyData[d].kbSource) dailyData[d].kbSource = 'mdm';
+                dailyData[d].remark = '';
+            }
+            buildDailyTable();
+            syncFromDailyInputs();
+        } else if(el.classList.contains('mdm-kb-src')){
+            var d2 = el.getAttribute('data-mdm-d');
+            if(!dailyData[d2]) dailyData[d2] = { status: 'krishna', holName: '', c15: '', c68: '', kbSource: el.value, kbWheat: '', kbRice: '', kbMilk: '', kbDonor: '', kbBenef: '', remark: '' };
+            dailyData[d2].kbSource = el.value;
+            dailyData[d2].remark = '';
+            buildDailyTable();
+            syncFromDailyInputs();
+        }
     });
 
     document.addEventListener('input', function(ev){
         var el = ev.target;
-        if(!el || !el.classList || !el.classList.contains('mdm-hol-name')) return;
-        var d = el.getAttribute('data-mdm-d');
-        if(!dailyData[d]) dailyData[d] = { status: 'gaz', holName: '', c15: '', c68: '' };
-        dailyData[d].holName = el.value;
-        mdmSaveMonthData();
-        if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
+        if(!el || !el.classList) return;
+        if(el.classList.contains('mdm-hol-name')){
+            var d = el.getAttribute('data-mdm-d');
+            if(!dailyData[d]) dailyData[d] = { status: 'gaz', holName: '', c15: '', c68: '' };
+            dailyData[d].holName = el.value;
+            mdmSaveMonthData();
+            if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
+        } else if(el.classList.contains('mdm-kb-field')){
+            var d3 = el.getAttribute('data-mdm-d');
+            var k = el.getAttribute('data-kb-k');
+            if(!dailyData[d3]) dailyData[d3] = { status: 'krishna', kbSource: 'mdm', c15: '', c68: '' };
+            dailyData[d3][k] = el.value;
+            var sess = g('session').value, mIdx = parseInt(g('month').value, 10) || 0;
+            var yr = getSessionYearForMonth(sess, mIdx);
+            var autoR = makeAutoKbRemark(d3, mIdx, yr, dailyData[d3]);
+            dailyData[d3].remark = autoR;
+            var remIn = g('mdm-rem-' + d3);
+            if(remIn) remIn.value = autoR;
+            renderKbRegisters();
+            mdmCalcGrainMoney();
+        } else if(el.classList.contains('mdm-rem-in')){
+            var d4 = el.getAttribute('data-mdm-d');
+            if(!dailyData[d4]) dailyData[d4] = { status: 'work', c15: '', c68: '' };
+            dailyData[d4].remark = el.value;
+            renderKbRegisters();
+            mdmSaveMonthData();
+        }
     });
 
     window.mdmToggleDailySheet = function(){
@@ -14006,15 +14172,41 @@ onFYChange();
         var tot = (Number(dailyData[d].c15) || 0) + (Number(dailyData[d].c68) || 0);
         var cell = g('mdm-dtot-' + d);
         if(cell) cell.innerHTML = '<strong>' + (tot || '-') + '</strong>';
+        if(dailyData[d].status === 'krishna'){
+            var sV = g('session').value, mI = parseInt(g('month').value, 10) || 0;
+            var autoR2 = makeAutoKbRemark(d, mI, getSessionYearForMonth(sV, mI), dailyData[d]);
+            dailyData[d].remark = autoR2;
+            var rEl = g('mdm-rem-' + d);
+            if(rEl) rEl.value = autoR2;
+        }
         syncFromDailyInputs();
     });
+
+    function getKbMdmStats(){
+        var st = { c15: 0, c68: 0, wheat: 0, rice: 0, milk: 0 };
+        Object.keys(dailyData).forEach(function(k){
+            var r = dailyData[k];
+            if(r && r.status === 'krishna' && (r.kbSource || 'mdm') === 'mdm'){
+                st.c15 += Number(r.c15) || 0;
+                st.c68 += Number(r.c68) || 0;
+                st.wheat += Number(r.kbWheat) || 0;
+                st.rice += Number(r.kbRice) || 0;
+                st.milk += Number(r.kbMilk) || 0;
+            }
+        });
+        return st;
+    }
 
     window.mdmCalcGrainMoney = function(){
         var days15 = +(g('t1') && g('t1').innerText) || 0;
         var days68 = +(g('t5') && g('t5').innerText) || 0;
-        var g15 = days15 * 0.100;
-        var g68 = days68 * 0.150;
-        var gTot = g15 + g68;
+        var kb = getKbMdmStats();
+        var reg15 = Math.max(0, days15 - kb.c15);
+        var reg68 = Math.max(0, days68 - kb.c68);
+        var g15 = reg15 * 0.100;
+        var g68 = reg68 * 0.150;
+        var gTot = Math.max(0, g15 + g68 + kb.wheat + kb.rice);
+        renderKbRegisters();
 
         var gOpen = +(g('mdmGrainOpen') && g('mdmGrainOpen').value) || 0;
         var gRec  = +(g('mdmGrainRec') && g('mdmGrainRec').value) || 0;
@@ -14050,19 +14242,22 @@ onFYChange();
     window.mdmUpdatePrint = function(){
         var days15 = +(g('t1') && g('t1').innerText) || 0;
         var days68 = +(g('t5') && g('t5').innerText) || 0;
+        var kb = getKbMdmStats();
+        var ccD15 = Math.max(0, days15 - kb.c15);
+        var ccD68 = Math.max(0, days68 - kb.c68);
         var r15 = +(g('ccRate15') && g('ccRate15').value) || 0;
         var r68 = +(g('ccRate68') && g('ccRate68').value) || 0;
-        var total15 = days15 * r15;
-        var total68 = days68 * r68;
+        var total15 = Math.round(ccD15 * r15);
+        var total68 = Math.round(ccD68 * r68);
         var grand = total15 + total68;
         var cookN = +(g('cookN') && g('cookN').value) || 0;
         var cookRate = +(g('cookRate') && g('cookRate').value) || 0;
-        var cookTotal = cookN * cookRate;
+        var cookTotal = Math.round(cookN * cookRate);
         var finalExp = grand + cookTotal;
 
-        var g15 = days15 * 0.100;
-        var g68 = days68 * 0.150;
-        var gTot = g15 + g68;
+        var g15 = ccD15 * 0.100;
+        var g68 = ccD68 * 0.150;
+        var gTot = Math.max(0, g15 + g68 + kb.wheat + kb.rice);
 
         var sess = g('session') ? g('session').value : '2026-27';
         var mSel = g('month');
@@ -14088,12 +14283,12 @@ onFYChange();
         if(g('printGrain68')) g('printGrain68').innerText = g68.toFixed(3);
         if(g('printGrainTot')) g('printGrainTot').innerText = gTot.toFixed(3);
 
-        if(g('printCCDays15')) g('printCCDays15').innerText = days15;
+        if(g('printCCDays15')) g('printCCDays15').innerText = ccD15;
         if(g('printCCRate15')) g('printCCRate15').innerText = '₹' + r15.toFixed(2);
-        if(g('printCC15')) g('printCC15').innerText = '₹' + total15.toFixed(2) + ' (' + days15 + ' x ₹' + r15.toFixed(2) + ')';
-        if(g('printCCDays68')) g('printCCDays68').innerText = days68;
+        if(g('printCC15')) g('printCC15').innerText = '₹' + total15.toFixed(2) + ' (' + ccD15 + ' x ₹' + r15.toFixed(2) + ')';
+        if(g('printCCDays68')) g('printCCDays68').innerText = ccD68;
         if(g('printCCRate68')) g('printCCRate68').innerText = '₹' + r68.toFixed(2);
-        if(g('printCC68')) g('printCC68').innerText = '₹' + total68.toFixed(2) + ' (' + days68 + ' x ₹' + r68.toFixed(2) + ')';
+        if(g('printCC68')) g('printCC68').innerText = '₹' + total68.toFixed(2) + ' (' + ccD68 + ' x ₹' + r68.toFixed(2) + ')';
         if(g('printCCGrand')) g('printCCGrand').innerText = '₹' + grand.toFixed(2);
         if(g('printCookInfo')) g('printCookInfo').innerText = cookN + ' × ₹' + cookRate;
         if(g('printCookAmt')) g('printCookAmt').innerText = '₹' + cookTotal.toFixed(2);
@@ -14115,29 +14310,30 @@ onFYChange();
     };
 
     window.calcCC = function(){
-        var days15 = +(g('t1') && g('t1').innerText) || 0;
-        var days68 = +(g('t5') && g('t5').innerText) || 0;
+        var kb = getKbMdmStats();
+        var days15 = Math.max(0, (+(g('t1') && g('t1').innerText) || 0) - kb.c15);
+        var days68 = Math.max(0, (+(g('t5') && g('t5').innerText) || 0) - kb.c68);
         var r15 = +(g('ccRate15') && g('ccRate15').value) || 0;
         var r68 = +(g('ccRate68') && g('ccRate68').value) || 0;
-        var total15 = days15 * r15;
-        var total68 = days68 * r68;
+        var total15 = Math.round(days15 * r15);
+        var total68 = Math.round(days68 * r68);
         var grand = total15 + total68;
         var cookN = +(g('cookN') && g('cookN').value) || 0;
         var cookRate = +(g('cookRate') && g('cookRate').value) || 0;
-        var cookTotal = cookN * cookRate;
+        var cookTotal = Math.round(cookN * cookRate);
 
         if(g('ccDays15')) g('ccDays15').innerText = days15;
         if(g('ccDays68')) g('ccDays68').innerText = days68;
         if(g('ccShow15')) g('ccShow15').innerText = r15.toFixed(2);
         if(g('ccShow68')) g('ccShow68').innerText = r68.toFixed(2);
-        if(g('ccTotal15')) g('ccTotal15').innerText = total15.toFixed(2);
-        if(g('ccTotal68')) g('ccTotal68').innerText = total68.toFixed(2);
-        if(g('ccGrand')) g('ccGrand').innerText = grand.toFixed(2);
-        if(g('ccCook')) g('ccCook').innerText = cookTotal.toFixed(0);
-        if(g('ccFinal')) g('ccFinal').innerText = (grand + cookTotal).toFixed(2);
+        if(g('ccTotal15')) g('ccTotal15').innerText = total15;
+        if(g('ccTotal68')) g('ccTotal68').innerText = total68;
+        if(g('ccGrand')) g('ccGrand').innerText = grand;
+        if(g('ccCook')) g('ccCook').innerText = cookTotal;
+        if(g('ccFinal')) g('ccFinal').innerText = (grand + cookTotal);
 
         var convEl = g('convCost');
-        if(convEl) convEl.value = grand.toFixed(2);
+        if(convEl) convEl.value = grand;
 
         mdmCalcGrainMoney();
     };
@@ -14717,6 +14913,8 @@ onFYChange();
 
         var sum15 = 0, sumW15 = 0, sumR15 = 0, sumM15 = 0;
         var sum68 = 0, sumW68 = 0, sumR68 = 0, sumM68 = 0;
+        var kbCcEx15 = 0, kbCcEx68 = 0;
+        var kbSummaryParts = [];
         var activeDays = 0;
         var dailyRowsHtml = '';
 
@@ -14726,10 +14924,15 @@ onFYChange();
                 var dow = new Date(yr, mIdx, d).getDay();
                 var rec = dData[d] || {};
                 var st = rec.status || (dow === 0 ? 'sun' : 'work');
-                if(st !== 'work'){
+                if(st !== 'work' && st !== 'krishna'){
                     var hLbl = UC_HOL_LABELS[st] || 'अवकाश';
                     if(rec.holName) hLbl += ' — ' + rec.holName;
                     dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(hLbl) + '</td></tr>';
+                } else if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor' && !(Number(rec.c15)||0) && !(Number(rec.c68)||0)){
+                    var dLbl = 'कृष्ण भोग (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ' • ' + (Number(rec.kbBenef)||0) + ' बच्चे • MDM स्टॉक शून्य)';
+                    var dtKbD = ds + '/' + String(mIdx + 1).padStart(2, '0') + '/' + yr;
+                    kbSummaryParts.push('दिनांक ' + dtKbD + ' (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ', लाभान्वित: ' + (Number(rec.kbBenef)||0) + ' बच्चे, MDM स्टॉक व कन्वर्शन व्यय: शून्य)');
+                    dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(dLbl) + '</td></tr>';
                 } else {
                     var isRiceDay = (dow === 2 || dow === 4);
                     var c15 = Number(rec.c15) || 0;
@@ -14738,6 +14941,23 @@ onFYChange();
                     var r15 = (isRiceDay && c15 > 0) ? (c15 * 0.100) : 0;
                     var w68 = (!isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
                     var r68 = (isRiceDay && c68 > 0) ? (c68 * 0.150) : 0;
+                    if(st === 'krishna' && (rec.kbSource || 'mdm') === 'mdm'){
+                        kbCcEx15 += c15;
+                        kbCcEx68 += c68;
+                        var cw = Number(rec.kbWheat) || 0, cr = Number(rec.kbRice) || 0;
+                        var totStd = (c15 * 0.100) + (c68 * 0.150);
+                        var sh15 = totStd > 0 ? ((c15 * 0.100) / totStd) : 0.45;
+                        w15 = cw > 0 ? +(cw * sh15).toFixed(3) : 0;
+                        w68 = cw > 0 ? +(cw - w15).toFixed(3) : 0;
+                        r15 = cr > 0 ? +(cr * sh15).toFixed(3) : 0;
+                        r68 = cr > 0 ? +(cr - r15).toFixed(3) : 0;
+                        var dtKbM = ds + '/' + String(mIdx + 1).padStart(2, '0') + '/' + yr;
+                        var kbStParts = [];
+                        if(cw > 0) kbStParts.push('गेहूँ ' + cw.toFixed(3) + ' किग्रा');
+                        if(cr > 0) kbStParts.push('चावल ' + cr.toFixed(3) + ' किग्रा');
+                        var kbStTxt = kbStParts.length ? ('MDM स्टॉक से ' + kbStParts.join(', ') + ' व्यय, कन्वर्शन राशि शून्य') : 'MDM स्टॉक व कन्वर्शन राशि व्यय - शून्य';
+                        kbSummaryParts.push('दिनांक ' + dtKbM + ' (लाभान्वित 1-5: ' + c15 + ', 6-8: ' + c68 + ', कुल: ' + (c15 + c68) + ' — ' + kbStTxt + ')');
+                    }
                     if(c15 > 0 || c68 > 0) activeDays++;
                     sum15 += c15; sumW15 += w15; sumR15 += r15; sumM15 += c15;
                     sum68 += c68; sumW68 += w68; sumR68 += r68; sumM68 += c68;
@@ -14764,7 +14984,8 @@ onFYChange();
         }
 
         var ccR15 = num('ccRate15'), ccR68 = num('ccRate68');
-        var ccAmt15 = sum15 * ccR15, ccAmt68 = sum68 * ccR68;
+        var ccSum15 = Math.max(0, sum15 - kbCcEx15), ccSum68 = Math.max(0, sum68 - kbCcEx68);
+        var ccAmt15 = Math.round(ccSum15 * ccR15), ccAmt68 = Math.round(ccSum68 * ccR68);
         var cookN = num('cookN'), cookRate = num('cookRate'), cookAmt = cookN * cookRate;
         var col10 = ccAmt15 + ccAmt68 + cookAmt;
         var mR15 = num('ucMilkRate15'), mR68 = num('ucMilkRate68');
@@ -14820,8 +15041,9 @@ onFYChange();
                     '<tr><td class="l"><b>MDM कोड</b></td><td class="l">' + escH(mdmCode) + '</td><td class="l" colspan="2"><b>इस माह का विद्यालय नामांकन :-</b></td><td class="l"><b>कक्षा 1 से 5</b></td><td><b>' + enr15 + '</b></td><td class="l"><b>कक्षा 6 से 8</b></td><td><b>' + enr68 + '</b></td></tr>' +
                 '</table>' +
                 '<table class="uc-daily-tbl">' +
+                    '<colgroup><col style="width:5%;"><col style="width:7%;"><col style="width:11%;"><col style="width:11%;"><col style="width:11%;"><col style="width:11%;"><col style="width:11%;"><col style="width:11%;"><col style="width:11%;"><col style="width:11%;"></colgroup>' +
                     '<thead>' +
-                        '<tr><th rowspan="2" style="width:4%;">क्र<br>सं</th><th rowspan="2" style="width:5%;">दिनांक</th><th colspan="4">कक्षा 1 से 5 (100 ग्राम / प्रति छात्र) (दूध 150 ml)</th><th colspan="4">कक्षा 6 से 8 (150 ग्राम / प्रति छात्र) (दूध 200 ml)</th></tr>' +
+                        '<tr><th rowspan="2">क्र<br>सं</th><th rowspan="2">दिनांक</th><th colspan="4">कक्षा 1 से 5 (100 ग्राम / प्रति छात्र) (दूध 150 ml)</th><th colspan="4">कक्षा 6 से 8 (150 ग्राम / प्रति छात्र) (दूध 200 ml)</th></tr>' +
                         '<tr><th>पोषाहार से लाभान्वित छात्र संख्या</th><th>गेहूं की खपत</th><th>चावल की खपत</th><th>दूध से लाभान्वित छात्र संख्या</th><th>पोषाहार से लाभान्वित छात्र संख्या</th><th>गेहूं की खपत</th><th>चावल की खपत</th><th>दूध से लाभान्वित छात्र संख्या</th></tr>' +
                     '</thead>' +
                     '<tbody>' + dailyRowsHtml +
@@ -14840,7 +15062,7 @@ onFYChange();
                 '<table>' +
                     '<tr><th>लाभान्वित छात्रों की संख्या 1 से 5</th><th>कुक कन्वर्जन की दर</th><th>राशि (1X2)</th><th>लाभान्वित छात्रों की संख्या 6 से 8</th><th>कुक कन्वर्जन की दर</th><th>राशि (4X5)</th><th>कुक कम हेल्पर की संख्या</th><th>भुगतान योग्य दर</th><th>कुक कम हेल्पर की राशि</th><th>कॉलम संख्या 3+6+9 का योग</th></tr>' +
                     '<tr class="uc-colnum"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>' +
-                    '<tr><td>' + sum15 + '</td><td>₹' + ccR15.toFixed(2) + '</td><td><b>₹' + ccAmt15.toFixed(2) + '</b></td><td>' + sum68 + '</td><td>₹' + ccR68.toFixed(2) + '</td><td><b>₹' + ccAmt68.toFixed(2) + '</b></td><td>' + cookN + '</td><td>₹' + cookRate + '</td><td><b>₹' + cookAmt.toFixed(2) + '</b></td><td><b>₹' + col10.toFixed(2) + '</b></td></tr>' +
+                    '<tr><td>' + ccSum15 + '</td><td>₹' + ccR15.toFixed(2) + '</td><td><b>₹' + ccAmt15.toFixed(2) + '</b></td><td>' + ccSum68 + '</td><td>₹' + ccR68.toFixed(2) + '</td><td><b>₹' + ccAmt68.toFixed(2) + '</b></td><td>' + cookN + '</td><td>₹' + cookRate + '</td><td><b>₹' + cookAmt.toFixed(2) + '</b></td><td><b>₹' + col10.toFixed(2) + '</b></td></tr>' +
                 '</table>' +
                 '<table>' +
                     '<tr><th>दूध से लाभान्वित छात्रों की संख्या 1 से 5</th><th>दूध की दर</th><th>राशि</th><th>दूध से लाभान्वित छात्रों की संख्या 6 से 8</th><th>दूध की दर</th><th>राशि</th><th>कॉलम संख्या 13+16 का योग</th><th>कॉलम संख्या 10+17 का योग</th><th>कार्यालय द्वारा भुगतान योग्य पारित राशि</th></tr>' +
@@ -14893,6 +15115,7 @@ onFYChange();
                     '<p>5. माह के दौरान जनसहयोग से खाद्यान्न (यदि जनसहयोग से प्राप्त किया हो तो मात्रा अंकित करें गेहूं <b>0 किग्रा</b> चावल <b>0 किग्रा</b>)</p>' +
                     '<p>6. माह के दौरान उत्सव भोज के रूप में लाभान्वित छात्र / छात्राओं की संख्या कक्षा 1 से 5: <b>' + utsav15 + '</b>, कक्षा 6 से 8: <b>' + utsav68 + '</b></p>' +
                     '<p style="font-size:8.5px;margin-top:4px;border-top:1px dashed #64748b;padding-top:3px;"><b>नोट :</b> 1. राशन डीलर के अतिरिक्त किसी अन्य से लिया गया खाद्यान्न लौटाने योग्य नहीं होगा। 2. उक्त प्रपत्र के सभी कॉलम की पूर्ति कर प्रतिमाह 5 तारीख तक भिजवाना सुनिश्चित करें। 3. दूध के बिल की प्रति एवं चैक संख्या तथा संख्या जिससे भुगतान किया गया है, आवश्यक रूप से संलग्न करें।</p>' +
+                    '<p style="font-size:8.5px;margin-top:3px;padding:3px 5px;background:#fff7ed;border:1px solid #fdba74;border-radius:3px;"><b>कृष्ण भोग विवरण :</b> ' + (kbSummaryParts.length ? escH(kbSummaryParts.join(' | ')) : 'माह में कोई कृष्ण भोग आयोजित नहीं (शून्य)।') + '</p>' +
                 '</div>' +
                 '</div>' +
                 '<div class="uc-sign-foot"><div>पोषाहार प्रभारी मोबाइल नंबर : ' + escH(mob) + '</div><div style="text-align:center;min-width:190px;"><div style="border-top:1px solid #000;padding-top:3px;">प्रधानाध्यापक / संस्था प्रधान (विद्यालय सील)</div></div></div>' +
