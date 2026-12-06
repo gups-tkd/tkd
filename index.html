@@ -4801,7 +4801,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div class="row4">
                 <div>
                     <label>विद्यालय का नाम</label>
-                    <input type="text" id="mdmSchool" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                    <input type="text" id="mdmSchool" class="input" value="" placeholder="अपने विद्यालय का नाम लिखें" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
                 </div>
                 <div>
                     <label>MDM कोड</label>
@@ -4809,7 +4809,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 </div>
                 <div>
                     <label>UDISE+ कोड</label>
-                    <input type="text" id="mdmUdise" class="input" value="08151408901" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                    <input type="text" id="mdmUdise" class="input" value="" placeholder="UDISE+ कोड लिखें" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
                 </div>
                 <div>
                     <label>सत्र (Session)</label>
@@ -4834,11 +4834,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 </div>
                 <div>
                     <label>नामांकन (कक्षा 1 से 5)</label>
-                    <input type="number" id="mdmEnr15" class="input" value="23" min="0" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                    <input type="number" id="mdmEnr15" class="input" value="0" min="0" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
                 </div>
                 <div>
                     <label>नामांकन (कक्षा 6 से 8)</label>
-                    <input type="number" id="mdmEnr68" class="input" value="24" min="0" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
+                    <input type="number" id="mdmEnr68" class="input" value="0" min="0" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
                 </div>
                 <div>
                     <label>MDM कार्यदिवस (Auto / Manual)</label>
@@ -5008,8 +5008,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div id="mdm-print-sheet" class="mdm-print-preview">
                 <div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:8px;margin-bottom:10px;">
                     <div style="font-size:12px;font-weight:700;color:#ea580c;">राजस्थान सरकार — प्रधानमंत्री पोषण शक्ति निर्माण (PM POSHAN / MDM)</div>
-                    <div id="printMdmSchool" style="font-size:16px;font-weight:800;color:#0f2b5b;margin:2px 0;">राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</div>
-                    <div id="printMdmMeta" style="font-size:12px;font-weight:700;color:#334155;">UDISE+: 08151408901 • सत्र: 2026-27 • माह: दिसंबर</div>
+                    <div id="printMdmSchool" style="font-size:16px;font-weight:800;color:#0f2b5b;margin:2px 0;">विद्यालय का नाम</div>
+                    <div id="printMdmMeta" style="font-size:12px;font-weight:700;color:#334155;">UDISE+: — • सत्र: 2026-27 • माह: दिसंबर</div>
                 </div>
 
                 <table>
@@ -5053,10 +5053,10 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
         <div class="mdm-card-bd" id="mdm-uc-extra-bd">
             <div class="row4">
-                <div><label>ग्राम पंचायत</label><input id="ucGP" class="input" value="रावनियाना" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
-                <div><label>ब्लॉक</label><input id="ucBlock" class="input" value="पीपाड़ शहर" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
-                <div><label>संस्था प्रधान / प्रभारी मोबाइल</label><input id="ucMob" class="input" value="9828188214" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
-                <div><label>व्हाट्सएप्प नंबर</label><input id="ucWaMob" class="input" value="9828188214" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>ग्राम पंचायत</label><input id="ucGP" class="input" value="" placeholder="ग्राम पंचायत लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>ब्लॉक</label><input id="ucBlock" class="input" value="" placeholder="ब्लॉक लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>संस्था प्रधान / प्रभारी मोबाइल</label><input id="ucMob" class="input" value="" placeholder="मोबाइल नंबर लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>व्हाट्सएप्प नंबर</label><input id="ucWaMob" class="input" value="" placeholder="व्हाट्सएप्प नंबर लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
             </div>
             <div class="row3">
                 <div><label>बैंक का नाम / पता</label><input id="ucBank" class="input" placeholder="उदा. SBI पीपाड़ शहर" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
@@ -13872,16 +13872,24 @@ onFYChange();
         return (mIdx <= 2) ? (y1 + 1) : y1;
     }
 
+    function getMdmUserScope(){
+        try {
+            var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
+            if(u && u.code) return String(u.code).trim().toUpperCase();
+        } catch(e){}
+        return 'GUEST';
+    }
+
     function getMonthDataKey(){
         var s = g('session') ? g('session').value : '2026-27';
         var m = g('month') ? g('month').value : '11';
-        return 'MDM_MONTH_DATA_' + s + '_' + m;
+        return 'MDM_MONTH_DATA_' + getMdmUserScope() + '_' + s + '_' + m;
     }
 
     window.getCCKey = function(){
         var s = g('session') ? g('session').value : '2026-27';
         var m = g('month') ? g('month').value : '11';
-        return 'MDM_CC_' + s + '_' + m;
+        return 'MDM_CC_' + getMdmUserScope() + '_' + s + '_' + m;
     };
 
     function escM(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -14656,7 +14664,12 @@ onFYChange();
         try { localStorage.removeItem('MDM_USER'); } catch(e){}
         if(ge('userInfo')) ge('userInfo').style.display = 'none';
         if(ge('loginForm')) ge('loginForm').style.display = 'block';
-        if(ge('authMsg')) ge('authMsg').innerText = 'Logout हो गया।';
+        ['mdmSchool','mdmSchoolCode','mdmUdise','ucGP','ucBlock','ucMob','ucWaMob','ucBank','ucAcc','ucIfsc','ucCook1Name','ucCook1Uid','ucCook2Name','ucCook2Uid','ucCook3Name','ucCook3Uid'].forEach(function(id){
+            if(ge(id)) ge(id).value = '';
+        });
+        if(ge('authMsg')) ge('authMsg').innerText = 'Logout हो गया। आपकी सभी निजी डिटेल्स स्क्रीन से हटा दी गई हैं।';
+        if(typeof window.mdmUpdatePrint === 'function') window.mdmUpdatePrint();
+        if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
     };
 
     window.loadMyData = function(code){
@@ -14907,14 +14920,14 @@ onFYChange();
         var yrShort = String(yr).slice(-2);
         var daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
 
-        var school = val('mdmSchool', 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना');
-        var mdmCode = val('mdmSchoolCode', val('mdmUdise', '08151408901'));
-        var gp = val('ucGP', 'रावनियाना');
-        var block = val('ucBlock', 'पीपाड़ शहर');
+        var school = val('mdmSchool', '');
+        var mdmCode = val('mdmSchoolCode', val('mdmUdise', ''));
+        var gp = val('ucGP', '');
+        var block = val('ucBlock', '');
         var bank = val('ucBank', '');
         var acc = val('ucAcc', '');
         var ifsc = val('ucIfsc', '');
-        var mob = val('ucMob', '9828188214');
+        var mob = val('ucMob', '');
         var waMob = val('ucWaMob', mob);
         var enr15 = num('mdmEnr15');
         var enr68 = num('mdmEnr68');
