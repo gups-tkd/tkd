@@ -13991,7 +13991,7 @@ onFYChange();
                         '<div class="kb-sub-box">' +
                         '<select class="select mdm-kb-src" data-mdm-d="' + d + '" style="padding:2px 4px;font-size:10.8px;font-weight:700;">' +
                             '<option value="mdm" selected>1. MDM स्टॉक से बना (केवल स्टॉक व्यय, CC ₹0)</option>' +
-                            '<option value="donor">2. दान/भामाशाह से आया (MDM में शून्य)</option>' +
+                            '<option value="donor">2. दान/भामाशाह से आया (MDM व CC व्यय ₹0)</option>' +
                         '</select>' +
                         '<div class="kb-mini-grid">' +
                             '<input type="number" step="0.1" min="0" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbWheat" placeholder="गेहूं Kg" value="' + escM(rec.kbWheat || '') + '" title="गेहूं व्यय (Kg) - खाली रखें तो मानक दर">' +
@@ -13999,11 +13999,11 @@ onFYChange();
                             '<input type="number" step="0.1" min="0" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbMilk" placeholder="दूध Kg" value="' + escM(rec.kbMilk || '') + '" title="Milk Powder व्यय (Kg)">' +
                         '</div></div>';
                 } else {
-                    menuCell = '<strong>🎁 कृष्ण भोग (दान/भामाशाह)</strong><br><span style="font-size:10px;color:#c2410c;">(MDM स्टॉक से शून्य • भामाशाह रजिस्टर)</span>' +
+                    menuCell = '<strong>🎁 कृष्ण भोग (दान/भामाशाह)</strong><br><span style="font-size:10px;color:#c2410c;">(MDM स्टॉक व CC व्यय ₹0 • भामाशाह रजिस्टर)</span>' +
                         '<div class="kb-sub-box">' +
                         '<select class="select mdm-kb-src" data-mdm-d="' + d + '" style="padding:2px 4px;font-size:10.8px;font-weight:700;">' +
                             '<option value="mdm">1. MDM स्टॉक से बना (केवल स्टॉक व्यय, CC ₹0)</option>' +
-                            '<option value="donor" selected>2. दान/भामाशाह से आया (MDM में शून्य)</option>' +
+                            '<option value="donor" selected>2. दान/भामाशाह से आया (MDM व CC व्यय ₹0)</option>' +
                         '</select>' +
                         '<div style="display:grid;grid-template-columns:1.4fr 0.6fr;gap:4px;margin-top:4px;">' +
                             '<input type="text" class="kb-mini-in mdm-kb-field" data-mdm-d="' + d + '" data-kb-k="kbDonor" placeholder="दाता/भामाशाह नाम" value="' + escM(rec.kbDonor || '') + '">' +
@@ -14013,8 +14013,8 @@ onFYChange();
             }
 
             var remVal = (rec.remark && rec.remark.trim()) ? rec.remark : (isKrishna ? makeAutoKbRemark(d, mIdx, yr, rec) : '');
-            var c15Ph = isHol ? 'अवकाश' : (isKrishna && kbSrc === 'donor' ? 'Normal 1-5' : '');
-            var c68Ph = isHol ? 'अवकाश' : (isKrishna && kbSrc === 'donor' ? 'Normal 6-8' : '');
+            var c15Ph = isHol ? 'अवकाश' : (isKrishna && kbSrc === 'donor' ? '1-5 (CC ₹0)' : '');
+            var c68Ph = isHol ? 'अवकाश' : (isKrishna && kbSrc === 'donor' ? '6-8 (CC ₹0)' : '');
 
             rows += '<tr class="' + rowCls + '">' +
                 '<td><strong>' + String(d).padStart(2,'0') + '/' + String(mIdx+1).padStart(2,'0') + '/' + yr + '</strong></td>' +
@@ -14058,6 +14058,11 @@ onFYChange();
             var d2 = el.getAttribute('data-mdm-d');
             if(!dailyData[d2]) dailyData[d2] = { status: 'krishna', holName: '', c15: '', c68: '', kbSource: el.value, kbWheat: '', kbRice: '', kbMilk: '', kbDonor: '', kbBenef: '', remark: '' };
             dailyData[d2].kbSource = el.value;
+            if(el.value === 'donor'){
+                dailyData[d2].kbWheat = '';
+                dailyData[d2].kbRice = '';
+                dailyData[d2].kbMilk = '';
+            }
             dailyData[d2].remark = '';
             buildDailyTable();
             syncFromDailyInputs();
@@ -14183,15 +14188,22 @@ onFYChange();
     });
 
     function getKbMdmStats(){
-        var st = { c15: 0, c68: 0, wheat: 0, rice: 0, milk: 0 };
+        var st = { c15: 0, c68: 0, donorC15: 0, donorC68: 0, wheat: 0, rice: 0, milk: 0 };
         Object.keys(dailyData).forEach(function(k){
             var r = dailyData[k];
-            if(r && r.status === 'krishna' && (r.kbSource || 'mdm') === 'mdm'){
-                st.c15 += Number(r.c15) || 0;
-                st.c68 += Number(r.c68) || 0;
-                st.wheat += Number(r.kbWheat) || 0;
-                st.rice += Number(r.kbRice) || 0;
-                st.milk += Number(r.kbMilk) || 0;
+            if(r && r.status === 'krishna'){
+                var a = Number(r.c15) || 0;
+                var b = Number(r.c68) || 0;
+                st.c15 += a;
+                st.c68 += b;
+                if((r.kbSource || 'mdm') === 'donor'){
+                    st.donorC15 += a;
+                    st.donorC68 += b;
+                } else {
+                    st.wheat += Number(r.kbWheat) || 0;
+                    st.rice += Number(r.kbRice) || 0;
+                    st.milk += Number(r.kbMilk) || 0;
+                }
             }
         });
         return st;
@@ -14928,10 +14940,11 @@ onFYChange();
                     var hLbl = UC_HOL_LABELS[st] || 'अवकाश';
                     if(rec.holName) hLbl += ' — ' + rec.holName;
                     dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(hLbl) + '</td></tr>';
-                } else if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor' && !(Number(rec.c15)||0) && !(Number(rec.c68)||0)){
-                    var dLbl = 'कृष्ण भोग (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ' • ' + (Number(rec.kbBenef)||0) + ' बच्चे • MDM स्टॉक शून्य)';
+                } else if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor'){
+                    var dBenef = (Number(rec.kbBenef)||0) || ((Number(rec.c15)||0) + (Number(rec.c68)||0));
+                    var dLbl = 'कृष्ण भोग (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ' • ' + dBenef + ' बच्चे • MDM स्टॉक व CC व्यय ₹0)';
                     var dtKbD = ds + '/' + String(mIdx + 1).padStart(2, '0') + '/' + yr;
-                    kbSummaryParts.push('दिनांक ' + dtKbD + ' (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ', लाभान्वित: ' + (Number(rec.kbBenef)||0) + ' बच्चे, MDM स्टॉक व कन्वर्शन व्यय: शून्य)');
+                    kbSummaryParts.push('दिनांक ' + dtKbD + ' (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ', लाभान्वित: ' + dBenef + ' बच्चे, MDM स्टॉक व कन्वर्शन व्यय: ₹0 / शून्य)');
                     dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(dLbl) + '</td></tr>';
                 } else {
                     var isRiceDay = (dow === 2 || dow === 4);
