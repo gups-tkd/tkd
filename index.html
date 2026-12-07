@@ -198,6 +198,33 @@ body.dark .notice-item-date {
     background: rgba(249, 115, 22, 0.28);
     color: #fed7aa;
 }
+.notice-nav-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #ffffff !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(249, 115, 22, 0.55);
+    transition: background 0.18s, transform 0.15s;
+    vertical-align: middle;
+}
+.notice-nav-chip:hover {
+    background: var(--saffron);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+body.dark .notice-nav-chip {
+    background: #1e3a8a;
+    border-color: #fb923c;
+}
+body.dark .notice-nav-chip:hover {
+    background: var(--saffron);
+}
 .notice-manage-list {
     display: grid;
     gap: 8px;
@@ -7104,17 +7131,33 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             var label = b.kind === 'staff' ? 'आदरणीय ' + b.name + ' जी' : 'प्रिय विद्यार्थी ' + b.name + ' (' + b.sub.split(' • ')[0] + ')';
             return '<span><span class="notice-item-date">🎂 जन्मदिन शुभकामना</span>' + esc(label) + ' को जन्मदिन की हार्दिक शुभकामनाएँ! 🎉</span>';
         });
-        if (!list.length && !bdayParts.length) {
+        var navParts = [];
+        var navChars = 0;
+        var excludeNav = {
+            '#home': 1, '#school': 1, '#staff': 1, '#students': 1,
+            '#gallery': 1, '#downloads': 1, '#contact': 1,
+            '#portals': 1, '#schemes': 1, '#teacher-login': 1
+        };
+        document.querySelectorAll('#nav-links a[href^="#"]').forEach(function (a) {
+            var href = a.getAttribute('href') || '';
+            if (!href || excludeNav[href]) return;
+            var txt = (a.textContent || '').trim();
+            if (!txt) return;
+            navChars += txt.length + 4;
+            navParts.push('<a href="' + esc(href) + '" class="notice-nav-chip">' + esc(txt) + '</a>');
+        });
+        var noticeParts = list.map(function (n) {
+            var dtTag = n.date ? '<span class="notice-item-date">' + esc(n.date) + '</span>' : '';
+            return '<span>' + dtTag + esc(n.text) + '</span>';
+        });
+        var parts = navParts.concat(bdayParts, noticeParts);
+        if (!parts.length) {
             track.innerHTML = '<span>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना में आपका स्वागत है।</span>';
             track.style.animationDuration = '22s';
         } else {
-            var parts = bdayParts.concat(list.map(function (n) {
-                var dtTag = n.date ? '<span class="notice-item-date">' + esc(n.date) + '</span>' : '';
-                return '<span>' + dtTag + esc(n.text) + '</span>';
-            }));
             track.innerHTML = parts.join('<span class="notice-sep">★</span>');
-            var totalChars = list.reduce(function (acc, n) { return acc + String(n.text || '').length; }, 0) + bdays.length * 60;
-            var dur = Math.max(18, Math.min(90, Math.round(totalChars * 0.22 + 12)));
+            var totalChars = navChars + list.reduce(function (acc, n) { return acc + String(n.text || '').length; }, 0) + bdays.length * 60;
+            var dur = Math.max(24, Math.min(110, Math.round(totalChars * 0.16 + 14)));
             track.style.animation = 'none';
             track.offsetHeight;
             track.style.animation = 'noticeScrollRTL ' + dur + 's linear infinite';
