@@ -14421,8 +14421,20 @@ onFYChange();
                 var dow = new Date(yr, mIdx, d).getDay();
                 var st = rec.status || (dow === 0 ? 'sun' : 'work');
                 if(st !== 'work' && st !== 'krishna') continue;
-                if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor') continue;
                 var c15 = Number(rec.c15) || 0, c68 = Number(rec.c68) || 0;
+                if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor'){
+                    if(c15 > 0 || c68 > 0){
+                        m15 += c15; m68 += c68;
+                    } else if((Number(rec.kbBenef) || 0) > 0){
+                        var bTot = Number(rec.kbBenef) || 0;
+                        var e15 = +(g('mdmEnr15') && g('mdmEnr15').value) || 0;
+                        var e68 = +(g('mdmEnr68') && g('mdmEnr68').value) || 0;
+                        var sh = (e15 + e68) > 0 ? (e15 / (e15 + e68)) : 0.5;
+                        var d15e = Math.round(bTot * sh);
+                        m15 += d15e; m68 += Math.max(0, bTot - d15e);
+                    }
+                    continue;
+                }
                 if(st === 'krishna' && (rec.kbSource || 'mdm') === 'mdm'){
                     var cw = Number(rec.kbWheat) || 0, cr = Number(rec.kbRice) || 0;
                     var totStd = (c15 * 0.100) + (c68 * 0.150);
@@ -14431,6 +14443,7 @@ onFYChange();
                     var kr15 = cr > 0 ? +(cr * sh15).toFixed(3) : 0;
                     w15 += kw15; w68 += +(cw - kw15).toFixed(3);
                     r15 += kr15; r68 += +(cr - kr15).toFixed(3);
+                    m15 += c15; m68 += c68;
                     kbMilk += Number(rec.kbMilk) || 0;
                 } else {
                     var isRiceDay = (dow === 2 || dow === 4);
@@ -15701,10 +15714,18 @@ onFYChange();
                     if(rec.holName) hLbl += ' — ' + rec.holName;
                     dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(hLbl) + '</td></tr>';
                 } else if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor'){
-                    var dBenef = (Number(rec.kbBenef)||0) || ((Number(rec.c15)||0) + (Number(rec.c68)||0));
-                    var dLbl = 'कृष्ण भोग (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ' • ' + dBenef + ' बच्चे • MDM स्टॉक व CC व्यय ₹0)';
+                    var dc15 = Number(rec.c15) || 0, dc68 = Number(rec.c68) || 0;
+                    var dBenef = (Number(rec.kbBenef)||0) || (dc15 + dc68);
+                    if(dc15 > 0 || dc68 > 0){
+                        sumM15 += dc15; sumM68 += dc68;
+                    } else if(dBenef > 0){
+                        var dSh = (enr15 + enr68) > 0 ? (enr15 / (enr15 + enr68)) : 0.5;
+                        var est15 = Math.round(dBenef * dSh);
+                        sumM15 += est15; sumM68 += Math.max(0, dBenef - est15);
+                    }
+                    var dLbl = 'कृष्ण भोग (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ' • ' + dBenef + ' बच्चे • खाद्यान्न व CC व्यय ₹0, दूध पाउडर नियमित)';
                     var dtKbD = ds + '/' + String(mIdx + 1).padStart(2, '0') + '/' + yr;
-                    kbSummaryParts.push('दिनांक ' + dtKbD + ' (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ', लाभान्वित: ' + dBenef + ' बच्चे, MDM स्टॉक व कन्वर्शन व्यय: ₹0 / शून्य)');
+                    kbSummaryParts.push('दिनांक ' + dtKbD + ' (भामाशाह: ' + (rec.kbDonor || 'जनसहयोग') + ', लाभान्वित: ' + dBenef + ' बच्चे, खाद्यान्न व कन्वर्शन व्यय: ₹0, दूध पाउडर नियमित)');
                     dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(dLbl) + '</td></tr>';
                 } else {
                     var isRiceDay = (dow === 2 || dow === 4);
