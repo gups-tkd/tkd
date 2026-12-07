@@ -2593,6 +2593,8 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
     margin-bottom: 14px;
 }
 #mdm-calc .mdm-card-hd {
+    cursor: pointer;
+    user-select: none;
     background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
     color: #fff;
     padding: 10px 14px;
@@ -4817,7 +4819,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-success" onclick="mdmDownloadExcel()">📊 Excel</button>
                 <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">📄 UC A4 PDF</button>
                 <button type="button" class="btn btn-sm btn-navy" onclick="mdmPrintUC()">🖨️ UC A4 प्रिंट</button>
-                <button type="button" class="btn btn-sm btn-saffron" style="background:#0f766e;" onclick="document.getElementById('mdm-adcf-card').scrollIntoView({behavior:'smooth'})">📋 Annual Format-1</button>
+                <button type="button" class="btn btn-sm btn-saffron" style="background:#0f766e;" onclick="mdmOpenCard('mdm-adcf-card'); mdmOpenCard('mdm-adcf-preview-card'); document.getElementById('mdm-adcf-card').scrollIntoView({behavior:'smooth'})">📋 Annual Format-1</button>
                 <button type="button" class="btn btn-sm btn-success" style="background:#16a34a;" onclick="mdmShareWhatsApp()">💬 WhatsApp</button>
             </div>
         </div>
@@ -4924,7 +4926,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>🏫 1. विद्यालय, सत्र एवं माह विवरण</span>
             <span id="mdm-save-badge" class="badge badge-saffron">ऑटो-सेव चालू ✓</span>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <div class="row4">
                 <div>
                     <label>विद्यालय का नाम</label>
@@ -4986,7 +4988,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" id="mdm-btn-toggle-daily" class="btn btn-sm btn-ghost" onclick="mdmToggleDailySheet()">📅 दैनिक शीट (1–31 तारीख) खोलें / बंद करें</button>
             </div>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <div class="row3">
                 <div>
                     <label>👦 कक्षा 1 से 5 — कुल लाभान्वित छात्र-दिन</label>
@@ -5028,7 +5030,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>💰 3. Conversion Cost — हर महीने / हर साल बदल सकते हो</span>
             <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">माह अनुसार Rate Save</span>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">सामान्य तौर पर अप्रैल में बदलता है, पर कभी भी बदल सकते हो। ये Rate सिर्फ इसी महीने के लिए लगेगा, पिछले महीने का हिसाब नहीं बदलेगा।</p>
 
             <div class="row3">
@@ -5101,7 +5103,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>🌾 4. खाद्यान्न (गेहूँ / चावल), बैंक राशि एवं दूध पाउडर स्टॉक विवरण</span>
             <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px;font-size:11px;padding:2px 8px;" onclick="mdmAutoFillPrevCarry(true)">🔄 गत माह से सभी शेष Auto लाएँ</button>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <input id="mdmGrainOpen" type="hidden" value="150">
             <input id="mdmGrainRec" type="hidden" value="100">
             <input id="mdmGrainUsed" type="hidden" value="0">
@@ -5271,7 +5273,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrint()">🖨️ प्रिंट करें</button>
             </div>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <div id="mdm-print-sheet" class="mdm-print-preview">
                 <div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:8px;margin-bottom:10px;">
                     <div style="font-size:12px;font-weight:700;color:#ea580c;">राजस्थान सरकार — प्रधानमंत्री पोषण शक्ति निर्माण (PM POSHAN / MDM)</div>
@@ -5321,7 +5323,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>🏛️ 4B. मासिक उपयोगिता प्रमाण पत्र (UC) अतिरिक्त विवरण — बैंक, दूध, कुक एवं निरीक्षण</span>
             <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleUcExtra()">📂 विवरण खोलें / बंद करें</button>
         </div>
-        <div class="mdm-card-bd" id="mdm-uc-extra-bd">
+        <div class="mdm-card-bd" id="mdm-uc-extra-bd" style="display:none;">
             <div class="row4">
                 <div><label>ग्राम पंचायत</label><input id="ucGP" class="input" value="" placeholder="ग्राम पंचायत लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
                 <div><label>ब्लॉक</label><input id="ucBlock" class="input" value="" placeholder="ब्लॉक लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
@@ -5370,7 +5372,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintUC()">🖨️ A4 प्रिंट करें</button>
             </div>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <div class="mdm-uc-stage">
                 <div id="mdm-uc-root"></div>
             </div>
@@ -5386,7 +5388,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmRenderADCF()">🔄 Auto-Sync रिफ्रेश</button>
             </div>
         </div>
-        <div class="mdm-card-bd" id="mdm-adcf-form-bd">
+        <div class="mdm-card-bd" id="mdm-adcf-form-bd" style="display:none;">
             <div style="font-size:12px;background:#f0fdf4;border:1px solid #86efac;color:#14532d;padding:8px 10px;border-radius:8px;margin-bottom:10px;font-weight:600;">
                 ✅ विद्यालय का नाम, MDM कोड, UDISE+, सत्र, ग्राम/ब्लॉक, बैंक खाता, कुक-कम-हेल्पर और पूरे 12 माह (अप्रैल से मार्च) का MDM डेटा अपने आप Auto-Sync होकर नीचे Annual Format-1 में जुड़ जाता है। मार्च समाप्त होने पर सीधे A4 PDF डाउनलोड या प्रिंट करके BEEO कार्यालय में भेजें।
             </div>
@@ -5586,7 +5588,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
     </div>
 
-    <div class="mdm-card" style="border:2px solid #0f766e;">
+    <div class="mdm-card" id="mdm-adcf-preview-card" style="border:2px solid #0f766e;">
         <div class="mdm-card-hd teal">
             <span>📄 7B. PM POSHAN — School Annual Data Capture Format (MDM-Annual-Format-1 • A4 2-Page Live Preview)</span>
             <div class="btn-group no-print">
@@ -5595,7 +5597,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintADCF()">🖨️ ADCF A4 प्रिंट (BEEO Office)</button>
             </div>
         </div>
-        <div class="mdm-card-bd">
+        <div class="mdm-card-bd" style="display:none;">
             <div class="mdm-uc-stage">
                 <div id="mdm-adcf-root"></div>
             </div>
@@ -16099,6 +16101,78 @@ onFYChange();
     if(g('session')) g('session').addEventListener('change', function(){ mdmLoadADCF(); mdmRenderADCF(); });
     mdmLoadADCF();
     setTimeout(mdmRenderADCF, 150);
+
+
+    /* ===== सभी MDM सेक्शन (1, 2, 3, 4, 5, 4B, 6, 7A, 7B) डिफ़ॉल्ट बंद व खोलें/बंद करें कंट्रोल ===== */
+    function setCardState(card, open){
+        if(!card) return;
+        var bd = card.querySelector('.mdm-card-bd');
+        var btn = card.querySelector('.mdm-sec-toggle-btn');
+        if(!bd) return;
+        bd.style.display = open ? '' : 'none';
+        if(btn) btn.textContent = open ? '🔼 बंद करें' : '📂 खोलें';
+    }
+    window.mdmOpenCard = function(idOrEl){
+        var el = (typeof idOrEl === 'string') ? g(idOrEl) : idOrEl;
+        if(el) setCardState(el, true);
+    };
+    window.mdmToggleUcExtra = function(){
+        var bd = g('mdm-uc-extra-bd');
+        if(bd) setCardState(bd.closest('.mdm-card'), bd.style.display === 'none');
+    };
+    window.mdmToggleAdcfForm = function(){
+        var bd = g('mdm-adcf-form-bd');
+        if(bd) setCardState(bd.closest('.mdm-card'), bd.style.display === 'none');
+    };
+    function initMdmCollapsibleCards(){
+        var sec = g('mdm-calc');
+        if(!sec) return;
+        var cards = sec.querySelectorAll('.mdm-card');
+        cards.forEach(function(card){
+            var hd = card.querySelector('.mdm-card-hd');
+            var bd = card.querySelector('.mdm-card-bd');
+            if(!hd || !bd) return;
+            // Remove old dedicated toggle buttons in 4B / 7A to avoid duplicates
+            var oldBtns = hd.querySelectorAll('button[onclick*="mdmToggleUcExtra"], button[onclick*="mdmToggleAdcfForm"]');
+            oldBtns.forEach(function(b){ b.remove(); });
+            if(!hd.querySelector('.mdm-sec-toggle-btn')){
+                var tbtn = document.createElement('button');
+                tbtn.type = 'button';
+                tbtn.className = 'btn btn-sm btn-ghost mdm-sec-toggle-btn no-print';
+                tbtn.style.cssText = 'min-height:26px;font-size:11.5px;padding:2px 9px;';
+                tbtn.textContent = (bd.style.display === 'none') ? '📂 खोलें' : '🔼 बंद करें';
+                tbtn.addEventListener('click', function(ev){
+                    ev.stopPropagation();
+                    setCardState(card, bd.style.display === 'none');
+                });
+                var grp = hd.querySelector('.btn-group');
+                if(grp) grp.appendChild(tbtn);
+                else hd.appendChild(tbtn);
+            }
+            hd.addEventListener('click', function(ev){
+                if(ev.target.closest('button, a, input, select')) return;
+                setCardState(card, bd.style.display === 'none');
+            });
+        });
+    }
+    // Ensure PDF capture opens hidden UC / ADCF cards automatically so PDF is never blank
+    var _origUcPdf = window.mdmDownloadUCPdf;
+    if(typeof _origUcPdf === 'function'){
+        window.mdmDownloadUCPdf = function(){
+            var ucRoot = g('mdm-uc-root');
+            if(ucRoot){ var c = ucRoot.closest('.mdm-card'); if(c) setCardState(c, true); }
+            return _origUcPdf.apply(this, arguments);
+        };
+    }
+    var _origAdcfPdf = window.mdmDownloadADCFPdf;
+    if(typeof _origAdcfPdf === 'function'){
+        window.mdmDownloadADCFPdf = function(){
+            var ar = g('mdm-adcf-root');
+            if(ar){ var c = ar.closest('.mdm-card'); if(c) setCardState(c, true); }
+            return _origAdcfPdf.apply(this, arguments);
+        };
+    }
+    initMdmCollapsibleCards();
 
     if(g('month')) g('month').addEventListener('change', loadCCRate);
     if(g('session')) g('session').addEventListener('change', loadCCRate);
