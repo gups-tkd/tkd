@@ -4997,7 +4997,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                             <input id="mdmWheatApr1" class="input" type="number" step="0.001" value="100" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
                         </div>
                         <div>
-                            <label>सरकार से 01.04.<span class="mdm-fy-yr">2026</span> से गत माह तक प्राप्त <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span></label>
+                            <label>सरकार से 01.04.<span class="mdm-fy-yr">2026</span> से गत माह तक प्राप्त <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span> <a href="javascript:void(0)" onclick="mdmAutoFillFyPrev(true)" style="font-size:10px;color:#2563eb;text-decoration:underline;margin-left:4px;">🔄 Auto योग</a></label>
                             <input id="mdmWheatPrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
                         </div>
                         <div>
@@ -5025,7 +5025,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                             <input id="mdmRiceApr1" class="input" type="number" step="0.001" value="50" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
                         </div>
                         <div>
-                            <label>सरकार से 01.04.<span class="mdm-fy-yr">2026</span> से गत माह तक प्राप्त <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span></label>
+                            <label>सरकार से 01.04.<span class="mdm-fy-yr">2026</span> से गत माह तक प्राप्त <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span> <a href="javascript:void(0)" onclick="mdmAutoFillFyPrev(true)" style="font-size:10px;color:#2563eb;text-decoration:underline;margin-left:4px;">🔄 Auto योग</a></label>
                             <input id="mdmRicePrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
                         </div>
                         <div>
@@ -5052,13 +5052,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <div><label>अंतिम शेष राशि (₹)</label><input id="mdmMoneyClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;"></div>
             </div>
             <div style="margin-top:8px;padding-top:10px;border-top:1px dashed var(--border);">
-                <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">🥛 Master Sheet विवरण (गेहूँ / चावल / दूध पाउडर स्टॉक — Cloud Sync हेतु)</div>
-                <div class="row4">
-                    <div><label>गेहूँ पिछला शेष (Kg)</label><input id="openGehu" class="input" type="number" step="0.001" value="100" oninput="mdmSyncStockToGrain()"></div>
-                    <div><label>गेहूँ प्राप्त (Kg)</label><input id="recvGehu" class="input" type="number" step="0.001" value="50" oninput="mdmSyncStockToGrain()"></div>
-                    <div><label>चावल पिछला शेष (Kg)</label><input id="openChawal" class="input" type="number" step="0.001" value="50" oninput="mdmSyncStockToGrain()"></div>
-                    <div><label>चावल प्राप्त (Kg)</label><input id="recvChawal" class="input" type="number" step="0.001" value="50" oninput="mdmSyncStockToGrain()"></div>
-                </div>
+                <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">🥛 दूध पाउडर स्टॉक विवरण (Cloud Sync हेतु)</div>
+                <input id="openGehu" type="hidden" value="100">
+                <input id="recvGehu" type="hidden" value="50">
+                <input id="openChawal" type="hidden" value="50">
+                <input id="recvChawal" type="hidden" value="50">
                 <div class="row2 row">
                     <div><label>दूध पाउडर पिछला शेष (Kg)</label><input id="openMilk" class="input" type="number" step="0.001" value="10" oninput="mdmSaveMonthData()"></div>
                     <div><label>दूध पाउडर प्राप्त (Kg)</label><input id="recvMilk" class="input" type="number" step="0.001" value="5" oninput="mdmSaveMonthData()"></div>
@@ -14705,11 +14703,13 @@ onFYChange();
                 gRec: g('mdmGrainRec') ? g('mdmGrainRec').value : 0,
                 wApr1: g('mdmWheatApr1') ? g('mdmWheatApr1').value : 0,
                 wPrevRec: g('mdmWheatPrevRec') ? g('mdmWheatPrevRec').value : 0,
+                wPrevManual: !!(g('mdmWheatPrevRec') && g('mdmWheatPrevRec').dataset.manual === '1'),
                 wCurRec: g('mdmWheatCurRec') ? g('mdmWheatCurRec').value : 0,
                 wOtherRec: g('mdmWheatOtherRec') ? g('mdmWheatOtherRec').value : 0,
                 wDealer: g('mdmWheatDealer') ? g('mdmWheatDealer').value : 0,
                 rApr1: g('mdmRiceApr1') ? g('mdmRiceApr1').value : 0,
                 rPrevRec: g('mdmRicePrevRec') ? g('mdmRicePrevRec').value : 0,
+                rPrevManual: !!(g('mdmRicePrevRec') && g('mdmRicePrevRec').dataset.manual === '1'),
                 rCurRec: g('mdmRiceCurRec') ? g('mdmRiceCurRec').value : 0,
                 rOtherRec: g('mdmRiceOtherRec') ? g('mdmRiceOtherRec').value : 0,
                 rDealer: g('mdmRiceDealer') ? g('mdmRiceDealer').value : 0,
@@ -14763,10 +14763,61 @@ onFYChange();
         }
     }
 
+    var FY_MONTH_ORDER = [3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2];
+    window.mdmCalcFyPrevRec = function(sess, curM){
+        var s = sess || (g('session') ? g('session').value : '2026-27');
+        var m = (curM !== undefined && curM !== null) ? Number(curM) : (g('month') ? Number(g('month').value) : 11);
+        var pos = FY_MONTH_ORDER.indexOf(m);
+        if(pos <= 0) return { wheat: 0, rice: 0 };
+        var scope = getMdmUserScope();
+        var wSum = 0, rSum = 0;
+        var cloudMap = window._mdmCloudMonths || {};
+        for(var i = 0; i < pos; i++){
+            var pm = FY_MONTH_ORDER[i];
+            var foundLocal = false;
+            try {
+                var rawM = localStorage.getItem('MDM_MONTH_DATA_' + scope + '_' + s + '_' + pm);
+                if(rawM){
+                    var md = JSON.parse(rawM);
+                    if(md.wCurRec !== undefined || md.rCurRec !== undefined){
+                        wSum += Number(md.wCurRec) || 0;
+                        rSum += Number(md.rCurRec) || 0;
+                        foundLocal = true;
+                    }
+                }
+            } catch(e){}
+            if(!foundLocal){
+                var cd = cloudMap[s + '_' + pm];
+                if(cd){
+                    wSum += Number(cd.recvGehu) || 0;
+                    rSum += Number(cd.recvChawal) || 0;
+                }
+            }
+        }
+        return { wheat: +wSum.toFixed(3), rice: +rSum.toFixed(3) };
+    };
+
+    window.mdmAutoFillFyPrev = function(force){
+        var prev = window.mdmCalcFyPrevRec();
+        var wp = g('mdmWheatPrevRec'), rp = g('mdmRicePrevRec');
+        if(wp && (force || wp.dataset.manual !== '1')){
+            if(force) wp.dataset.manual = '';
+            wp.value = prev.wheat;
+        }
+        if(rp && (force || rp.dataset.manual !== '1')){
+            if(force) rp.dataset.manual = '';
+            rp.value = prev.rice;
+        }
+        if(force && typeof window.mdmSyncWRTotals === 'function') window.mdmSyncWRTotals();
+    };
+
     function mdmLoadMonthData(){
         try {
             var defRaw = localStorage.getItem('mdm_uc_defaults_v1');
             if(defRaw){ mdmApplyUcFields(JSON.parse(defRaw)); }
+            if(g('mdmWheatPrevRec')) g('mdmWheatPrevRec').dataset.manual = '';
+            if(g('mdmRicePrevRec')) g('mdmRicePrevRec').dataset.manual = '';
+            var fyPrev = window.mdmCalcFyPrevRec();
             var raw = localStorage.getItem(getMonthDataKey());
             if(raw){
                 mdmApplyUcFields(JSON.parse(raw));
@@ -14783,12 +14834,18 @@ onFYChange();
                 if(d.gOpen !== undefined) g('mdmGrainOpen').value = d.gOpen;
                 if(d.gRec !== undefined) g('mdmGrainRec').value = d.gRec;
                 if(d.wApr1 !== undefined && g('mdmWheatApr1')) g('mdmWheatApr1').value = d.wApr1;
-                if(d.wPrevRec !== undefined && g('mdmWheatPrevRec')) g('mdmWheatPrevRec').value = d.wPrevRec;
+                if(g('mdmWheatPrevRec')){
+                    if(d.wPrevManual && d.wPrevRec !== undefined){ g('mdmWheatPrevRec').value = d.wPrevRec; g('mdmWheatPrevRec').dataset.manual = '1'; }
+                    else { g('mdmWheatPrevRec').value = fyPrev.wheat; }
+                }
                 if(d.wCurRec !== undefined && g('mdmWheatCurRec')) g('mdmWheatCurRec').value = d.wCurRec;
                 if(d.wOtherRec !== undefined && g('mdmWheatOtherRec')) g('mdmWheatOtherRec').value = d.wOtherRec;
                 if(d.wDealer !== undefined && g('mdmWheatDealer')) g('mdmWheatDealer').value = d.wDealer;
                 if(d.rApr1 !== undefined && g('mdmRiceApr1')) g('mdmRiceApr1').value = d.rApr1;
-                if(d.rPrevRec !== undefined && g('mdmRicePrevRec')) g('mdmRicePrevRec').value = d.rPrevRec;
+                if(g('mdmRicePrevRec')){
+                    if(d.rPrevManual && d.rPrevRec !== undefined){ g('mdmRicePrevRec').value = d.rPrevRec; g('mdmRicePrevRec').dataset.manual = '1'; }
+                    else { g('mdmRicePrevRec').value = fyPrev.rice; }
+                }
                 if(d.rCurRec !== undefined && g('mdmRiceCurRec')) g('mdmRiceCurRec').value = d.rCurRec;
                 if(d.rOtherRec !== undefined && g('mdmRiceOtherRec')) g('mdmRiceOtherRec').value = d.rOtherRec;
                 if(d.rDealer !== undefined && g('mdmRiceDealer')) g('mdmRiceDealer').value = d.rDealer;
@@ -14800,7 +14857,19 @@ onFYChange();
                 dailyData = d.dailyData || {};
             } else {
                 dailyData = {};
+                if(g('mdmWheatPrevRec')) g('mdmWheatPrevRec').value = fyPrev.wheat;
+                if(g('mdmRicePrevRec')) g('mdmRicePrevRec').value = fyPrev.rice;
+                if(g('mdmWheatCurRec')) g('mdmWheatCurRec').value = 0;
+                if(g('mdmRiceCurRec')) g('mdmRiceCurRec').value = 0;
+                if(g('mdmWheatOtherRec')) g('mdmWheatOtherRec').value = 0;
+                if(g('mdmRiceOtherRec')) g('mdmRiceOtherRec').value = 0;
+                if(g('mdmWheatDealer')) g('mdmWheatDealer').value = 0;
+                if(g('mdmRiceDealer')) g('mdmRiceDealer').value = 0;
             }
+            if(g('openGehu') && g('mdmWheatApr1')) g('openGehu').value = g('mdmWheatApr1').value || 0;
+            if(g('openChawal') && g('mdmRiceApr1')) g('openChawal').value = g('mdmRiceApr1').value || 0;
+            if(g('recvGehu') && g('mdmWheatCurRec')) g('recvGehu').value = g('mdmWheatCurRec').value || 0;
+            if(g('recvChawal') && g('mdmRiceCurRec')) g('recvChawal').value = g('mdmRiceCurRec').value || 0;
             if(typeof window.mdmRenderCookInputs === 'function') window.mdmRenderCookInputs();
             if(dailyOpen) buildDailyTable();
         } catch(e){}
@@ -15025,6 +15094,8 @@ onFYChange();
                         'दिन: ' + (a.days || 0) + ' | छात्र-दिन: ' + (a.stud || 0) + ' | गेहूं: ' + (a.gRecv || 0) + ' Kg प्राप्त, ' + (a.gExp || 0) + ' Kg व्यय, ' + (a.gClose || 0) + ' Kg शेष<br>' +
                         'चावल: ' + (a.cRecv || 0) + ' Kg प्राप्त, ' + (a.cExp || 0) + ' Kg व्यय, ' + (a.cClose || 0) + ' Kg शेष | पैसा: ₹' + (a.moRecv || 0) + ' प्राप्त, ₹' + (a.moExp || 0) + ' व्यय, ₹' + (a.moClose || 0) + ' शेष';
                 }
+                window._mdmCloudMonths = window._mdmCloudMonths || {};
+                res.data.forEach(function(d){ window._mdmCloudMonths[sessVal + '_' + Number(d.month)] = d; });
                 var curMonth = ge('month') ? +ge('month').value : 0;
                 var cur = res.data.find(function(d){ return Number(d.month) === curMonth; });
                 if(cur){
@@ -15032,6 +15103,9 @@ onFYChange();
                     if(ge('recvGehu')) ge('recvGehu').value = cur.recvGehu || 0;
                     if(ge('openChawal')) ge('openChawal').value = cur.openChawal || 0;
                     if(ge('recvChawal')) ge('recvChawal').value = cur.recvChawal || 0;
+                    if(ge('mdmWheatCurRec')) ge('mdmWheatCurRec').value = cur.recvGehu || 0;
+                    if(ge('mdmRiceCurRec')) ge('mdmRiceCurRec').value = cur.recvChawal || 0;
+                    if(typeof window.mdmAutoFillFyPrev === 'function') window.mdmAutoFillFyPrev(false);
                     if(ge('openMilk')) ge('openMilk').value = cur.openMilk || 0;
                     if(ge('recvMilk')) ge('recvMilk').value = cur.recvMilk || 0;
                     if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = cur.openMoney || 0;
@@ -15049,6 +15123,7 @@ onFYChange();
                     if(ge('openChawal')) ge('openChawal').value = prev.closeChawal || 0;
                     if(ge('openMilk')) ge('openMilk').value = prev.closeMilk || 0;
                     if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = prev.closeMoney || 0;
+                    if(typeof window.mdmAutoFillFyPrev === 'function') window.mdmAutoFillFyPrev(false);
                     if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
                     if(showPopup) alert('✅ नया महीना - पिछले महीने (' + (prev.monthName || '') + ') का शेष Auto आ गया!\nगेहूं: ' + (prev.closeGehu || 0) + ' Kg');
                 }
