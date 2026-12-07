@@ -3938,17 +3938,17 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
         <div class="pl-kpi" style="background:linear-gradient(135deg,#15803d,#166534);">
             <small>कार्मिक / लाइव स्थिति</small>
-            <strong id="pl-kpi-emp">FAKARUDEEN</strong>
+            <strong id="pl-kpi-emp">—</strong>
             <span>UDISE / NIC-SD Ready ✓</span>
         </div>
         <div class="pl-kpi" style="background:linear-gradient(135deg,#ea580c,#c2410c);">
             <small id="pl-kpi-lbl3">कुल कार्यदिवस</small>
-            <strong id="pl-kpi-val3">15 दिन</strong>
+            <strong id="pl-kpi-val3">0 दिन</strong>
             <span id="pl-kpi-sub3">RSR 92(B) अनुसार</span>
         </div>
         <div class="pl-kpi" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);">
             <small id="pl-kpi-lbl4">देय उपार्जित अवकाश (PL)</small>
-            <strong id="pl-kpi-val4">5 दिन</strong>
+            <strong id="pl-kpi-val4">0 दिन</strong>
             <span id="pl-kpi-sub4">A4 Print Ready</span>
         </div>
     </div>
@@ -3967,11 +3967,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div class="pl-grid2">
                         <div class="pl-field">
                             <label>UDISE Code (बाएँ कोने में)</label>
-                            <input type="text" id="pl-udise" class="input" value="08151408901" oninput="plRender()">
+                            <input type="text" id="pl-udise" class="input" value="" placeholder="UDISE कोड लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>NIC-SD ID (दाएँ कोने में)</label>
-                            <input type="text" id="pl-nic" class="input" value="467416" oninput="plRender()">
+                            <input type="text" id="pl-nic" class="input" value="" placeholder="NIC-SD ID लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field full">
                             <label>शीर्ष शीर्षक (Government Header)</label>
@@ -3981,21 +3981,21 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                         <!-- आवेदन मोड (1 व 3) के मुख्य फ़ील्ड -->
                         <div class="pl-field full pl-only-app">
                             <label>सेवा में (अधिकारी पद व पता)</label>
-                            <input type="text" id="pl-to-officer" class="input" value="श्रीमान प्रधानाचार्य / कार्यालय अध्यक्ष / DDO, रावनियाना" oninput="plRender()">
+                            <input type="text" id="pl-to-officer" class="input" value="" placeholder="श्रीमान प्रधानाचार्य / कार्यालय अध्यक्ष / DDO..." oninput="plRender()">
                         </div>
                         <div class="pl-field full pl-only-app">
                             <label>विद्यालय / कार्यालय का नाम</label>
-                            <input type="text" id="pl-app-office" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="plRender()">
+                            <input type="text" id="pl-app-office" class="input" value="" placeholder="विद्यालय / कार्यालय का नाम लिखें" oninput="plRender()">
                         </div>
 
                         <!-- कार्यालय आदेश मोड (2 व 4) के मुख्य फ़ील्ड -->
                         <div class="pl-field full pl-only-order" style="display:none;">
                             <label>कार्यालय / विद्यालय का नाम (आदेश हेडर में)</label>
-                            <input type="text" id="pl-order-office" class="input" value="कार्यालय प्रधानाचार्य, राजकीय उच्च माध्यमिक विद्यालय, रावनियाना" oninput="plRender()">
+                            <input type="text" id="pl-order-office" class="input" value="" placeholder="कार्यालय / विद्यालय का नाम लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field pl-only-order" style="display:none;">
                             <label>क्रमांक (Order No.)</label>
-                            <input type="text" id="pl-order-no" class="input" value="राउमावि/2026-27/......" oninput="plRender()">
+                            <input type="text" id="pl-order-no" class="input" value="" placeholder="क्रमांक लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>दिनांक (Date)</label>
@@ -4003,25 +4003,25 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                         </div>
                         <div class="pl-field pl-only-app">
                             <label>स्थान (Place)</label>
-                            <input type="text" id="pl-place" class="input" value="रावनियाना" oninput="plRender()">
+                            <input type="text" id="pl-place" class="input" value="" placeholder="स्थान लिखें" oninput="plRender()">
                         </div>
 
                         <!-- मोड 2 विशेष (PL जमा आदेश संदर्भ) -->
                         <div class="pl-field full pl-only-m2" style="display:none;">
                             <label>आदेश देने वाले अधिकारी (संदर्भ)</label>
-                            <input type="text" id="pl-ref-officer" class="input" value="श्रीमती/श्रीमान ब्लॉक शिक्षा अधिकारी (CBEO) / उपखण्ड अधिकारी, पीपाड़ शहर" oninput="plRender()">
+                            <input type="text" id="pl-ref-officer" class="input" value="" placeholder="अधिकारी का पद व स्थान लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field pl-only-m2" style="display:none;">
                             <label>संदर्भ आदेश क्रमांक</label>
-                            <input type="text" id="pl-ref-no" class="input" value="2026/32" oninput="plRender()">
+                            <input type="text" id="pl-ref-no" class="input" value="" placeholder="संदर्भ आदेश क्रमांक" oninput="plRender()">
                         </div>
                         <div class="pl-field pl-only-m2" style="display:none;">
                             <label>संदर्भ आदेश दिनांक</label>
-                            <input type="text" id="pl-ref-date" class="input" value="02/05/2026" oninput="plRender()">
+                            <input type="text" id="pl-ref-date" class="input" value="" placeholder="DD.MM.YYYY" oninput="plRender()">
                         </div>
                         <div class="pl-field pl-only-m2" style="display:none;">
                             <label>कार्य का नाम / विवरण</label>
-                            <input type="text" id="pl-ref-work" class="input" value="ग्रीष्मावकाश / चुनाव / BLO कार्य" oninput="plRender()">
+                            <input type="text" id="pl-ref-work" class="input" value="" placeholder="कार्य का नाम / विवरण" oninput="plRender()">
                         </div>
                         <div class="pl-field pl-only-m2" style="display:none;">
                             <label>शैक्षिक सत्र (Session)</label>
@@ -4066,19 +4066,19 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div id="pl-m1-fields" class="pl-grid2">
                         <div class="pl-field">
                             <label>कार्मिक का नाम</label>
-                            <input type="text" id="pl-m1-name" class="input" value="FAKARUDEEN" oninput="plRender()">
+                            <input type="text" id="pl-m1-name" class="input" value="" placeholder="कार्मिक का नाम लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>Employee ID</label>
-                            <input type="text" id="pl-m1-empid" class="input" value="RJJO200825003532" oninput="plRender()">
+                            <input type="text" id="pl-m1-empid" class="input" value="" placeholder="Employee ID लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>पद (Designation)</label>
-                            <input type="text" id="pl-m1-desig" class="input" value="अध्यापक लेवल-2 (संस्कृत)" oninput="plRender()">
+                            <input type="text" id="pl-m1-desig" class="input" value="" placeholder="पद (Designation) लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>पदस्थापन विद्यालय / कार्यालय</label>
-                            <input type="text" id="pl-m1-school" class="input" value="रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना" oninput="plRender()">
+                            <input type="text" id="pl-m1-school" class="input" value="" placeholder="पदस्थापन विद्यालय / कार्यालय लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field full">
                             <label>अवकाश का प्रकार</label>
@@ -4091,23 +4091,23 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                         </div>
                         <div class="pl-field">
                             <label>अवकाश दिनांक से</label>
-                            <input type="text" id="pl-m1-from" class="input" value="17.05.2026" placeholder="DD.MM.YYYY" oninput="plRender()">
+                            <input type="text" id="pl-m1-from" class="input" value="" placeholder="DD.MM.YYYY" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>अवकाश दिनांक तक</label>
-                            <input type="text" id="pl-m1-to" class="input" value="31.05.2026" placeholder="DD.MM.YYYY" oninput="plRender()">
+                            <input type="text" id="pl-m1-to" class="input" value="" placeholder="DD.MM.YYYY" oninput="plRender()">
                         </div>
                         <div class="pl-field full">
                             <label>किस अधिकारी के आदेश के तहत कार्य किया गया (आदेश क्रमांक व दिनांक)</label>
-                            <input type="text" id="pl-m1-orderref" class="input" value="उपखण्ड अधिकारी, पीपाड़ शहर के आदेश क्र. 2026/32 दिनांक 02.05.2026" oninput="plRender()">
+                            <input type="text" id="pl-m1-orderref" class="input" value="" placeholder="आदेश क्रमांक व दिनांक लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>कुल कार्यदिवस (दिन)</label>
-                            <input type="number" id="pl-m1-workdays" class="input" value="15" min="1" max="60" oninput="plCalcM1Days()">
+                            <input type="number" id="pl-m1-workdays" class="input" value="0" min="0" max="60" oninput="plCalcM1Days()">
                         </div>
                         <div class="pl-field">
                             <label>देय उपार्जित अवकाश (PL दिन — Auto 1/3)</label>
-                            <input type="number" id="pl-m1-pldays" class="input" value="5" min="0" max="15" oninput="plRender()">
+                            <input type="number" id="pl-m1-pldays" class="input" value="0" min="0" max="15" oninput="plRender()">
                         </div>
                         <div class="pl-field full">
                             <label>क्या उक्त अवधि में दैनिक भत्ता (TA/DA) लिया गया है?</label>
@@ -4126,23 +4126,23 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div id="pl-m3-fields" class="pl-grid2" style="display:none;">
                         <div class="pl-field">
                             <label>कार्मिक का नाम</label>
-                            <input type="text" id="pl-m3-name" class="input" value="FAKARUDEEN" oninput="plRender()">
+                            <input type="text" id="pl-m3-name" class="input" value="" placeholder="कार्मिक का नाम लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>Employee ID</label>
-                            <input type="text" id="pl-m3-empid" class="input" value="RJJO200825003532" oninput="plRender()">
+                            <input type="text" id="pl-m3-empid" class="input" value="" placeholder="Employee ID लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>पद (Designation)</label>
-                            <input type="text" id="pl-m3-desig" class="input" value="अध्यापक लेवल-2 (संस्कृत)" oninput="plRender()">
+                            <input type="text" id="pl-m3-desig" class="input" value="" placeholder="पद (Designation) लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>पदस्थापन विद्यालय / कार्यालय</label>
-                            <input type="text" id="pl-m3-school" class="input" value="रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना" oninput="plRender()">
+                            <input type="text" id="pl-m3-school" class="input" value="" placeholder="पदस्थापन विद्यालय / कार्यालय लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field">
                             <label>वर्तमान मूल वेतन (Basic Pay) ₹</label>
-                            <input type="number" id="pl-m3-basic" class="input" value="56100" min="0" oninput="plCalcM3()">
+                            <input type="number" id="pl-m3-basic" class="input" value="0" min="0" placeholder="मूल वेतन ₹" oninput="plCalcM3()">
                         </div>
                         <div class="pl-field">
                             <label>समर्पित PL दिन (अधिकतम 15)</label>
@@ -4150,15 +4150,15 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                         </div>
                         <div class="pl-field">
                             <label>वर्तमान में शेष PL (पूर्व में)</label>
-                            <input type="number" id="pl-m3-prevpl" class="input" value="165" min="0" oninput="plCalcM3()">
+                            <input type="number" id="pl-m3-prevpl" class="input" value="0" min="0" oninput="plCalcM3()">
                         </div>
                         <div class="pl-field">
                             <label>समर्पण के बाद शेष PL (Auto)</label>
-                            <input type="number" id="pl-m3-rempl" class="input" value="150" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                            <input type="number" id="pl-m3-rempl" class="input" value="0" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
                         </div>
                         <div class="pl-field">
                             <label>अनुमानित नकद भुगतान राशि ₹ (Auto)</label>
-                            <input type="text" id="pl-m3-amt" class="input" value="44880" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                            <input type="text" id="pl-m3-amt" class="input" value="0" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
                         </div>
                         <div class="pl-field">
                             <label>पूर्व में PL समर्पण लिया गया?</label>
@@ -4184,7 +4184,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                         </div>
                         <div class="pl-field full pl-only-order" style="display:none;">
                             <label>हस्ताक्षर के नीचे कार्यालय का नाम</label>
-                            <input type="text" id="pl-sign-office" class="input" value="रा.उ.मा.वि. रावनियाना (जोधपुर)" oninput="plRender()">
+                            <input type="text" id="pl-sign-office" class="input" value="" placeholder="कार्यालय का नाम लिखें" oninput="plRender()">
                         </div>
                         <div class="pl-field full">
                             <label id="pl-extra-lbl">संलग्नक (Enclosures — प्रति पंक्ति एक)</label>
@@ -4469,21 +4469,21 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     </div>
                     <div class="ar-field">
                         <label>कार्यालय / विद्यालय का नाम (Office Name)</label>
-                        <input type="text" id="ar-office" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="arRender()">
+                        <input type="text" id="ar-office" class="input" value="" placeholder="कार्यालय / विद्यालय का नाम लिखें" oninput="arRender()">
                     </div>
                     <!-- Single Employee Fields -->
                     <div id="ar-single-emp-box" class="ar-grid2">
                         <div class="ar-field">
                             <label>कार्मिक का नाम (Employee Name)</label>
-                            <input type="text" id="ar-name" class="input" value="FAKARUDEEN" oninput="arRender()">
+                            <input type="text" id="ar-name" class="input" value="" placeholder="कार्मिक का नाम लिखें" oninput="arRender()">
                         </div>
                         <div class="ar-field">
                             <label>Employee ID</label>
-                            <input type="text" id="ar-empid" class="input" value="RJJO200825003532" oninput="arRender()">
+                            <input type="text" id="ar-empid" class="input" value="" placeholder="Employee ID लिखें" oninput="arRender()">
                         </div>
                         <div class="ar-field">
                             <label>पद (Designation)</label>
-                            <input type="text" id="ar-post" class="input" value="अध्यापक लेवल-2 (संस्कृत)" oninput="arRender()">
+                            <input type="text" id="ar-post" class="input" value="" placeholder="पद (Designation) लिखें" oninput="arRender()">
                         </div>
                         <div class="ar-field">
                             <label>Pay Level</label>
@@ -4533,11 +4533,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div class="ar-grid2">
                         <div id="ar-single-basic-new-wrap" class="ar-field">
                             <label>नया मूल वेतन (NEW / DUE Basic ₹)</label>
-                            <input type="number" id="ar-new-basic" class="input" value="56100" min="0" oninput="arRender()">
+                            <input type="number" id="ar-new-basic" class="input" value="0" min="0" placeholder="नया मूल वेतन ₹" oninput="arRender()">
                         </div>
                         <div id="ar-single-basic-old-wrap" class="ar-field">
                             <label>पुराना मूल वेतन (OLD / DRAWN Basic ₹)</label>
-                            <input type="number" id="ar-old-basic" class="input" value="52900" min="0" oninput="arRender()">
+                            <input type="number" id="ar-old-basic" class="input" value="0" min="0" placeholder="पुराना मूल वेतन ₹" oninput="arRender()">
                         </div>
                     </div>
                     <div class="ar-grid2">
@@ -4569,11 +4569,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                             </div>
                             <div class="ar-field">
                                 <label>बदलाव बाद NEW Basic ₹</label>
-                                <input type="number" id="ar-mid-new" class="input" value="57800" min="0" oninput="arRender()">
+                                <input type="number" id="ar-mid-new" class="input" value="0" min="0" oninput="arRender()">
                             </div>
                             <div class="ar-field">
                                 <label>बदलाव बाद OLD Basic ₹</label>
-                                <input type="number" id="ar-mid-old" class="input" value="54500" min="0" oninput="arRender()">
+                                <input type="number" id="ar-mid-old" class="input" value="0" min="0" oninput="arRender()">
                             </div>
                         </div>
                     </div>
@@ -11905,11 +11905,10 @@ onFYChange();
     var plMode = 1;
     var plSignDataUrl = '';
     var plM2Rows = [
-        { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 }
+        { name: '', desig: '', period: '', workDays: 0, plDays: 0 }
     ];
     var plM4Rows = [
-        { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', empId: 'RJJO200825003532', basic: 56100, days: 15, prevPl: 165 },
-        { name: 'श्री BHARMAL KHADAV', desig: 'वरिष्ठ अध्यापक', empId: 'RJJO199925001255', basic: 62200, days: 15, prevPl: 210 }
+        { name: '', desig: '', empId: '', basic: 0, days: 15, prevPl: 0 }
     ];
 
     var PL_DEFAULTS_EXTRA = {
@@ -12016,7 +12015,7 @@ onFYChange();
             plM2Rows.push({ name: 'श्री ', desig: 'अध्यापक', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 });
             renderM2Inputs();
         } else if(plMode === 4){
-            plM4Rows.push({ name: 'श्री ', desig: 'अध्यापक', empId: 'RJJO', basic: 44300, days: 15, prevPl: 120 });
+            plM4Rows.push({ name: '', desig: '', empId: '', basic: 0, days: 15, prevPl: 0 });
             renderM4Inputs();
         }
         plRender();
@@ -12128,11 +12127,11 @@ onFYChange();
     window.plRender = function(){
         var sheet = g('pl-a4-sheet');
         if(!sheet) return;
-        var udise = v('pl-udise') || '08151408901';
-        var nic = v('pl-nic') || '467416';
+        var udise = v('pl-udise') || '—';
+        var nic = v('pl-nic') || '—';
         var gov = v('pl-gov-title') || 'राजस्थान सरकार';
         var dt = v('pl-date') || todayDDMMYYYY();
-        var place = v('pl-place') || 'रावनियाना';
+        var place = v('pl-place') || '........';
         var extraHtml = linesToHtml(v('pl-extra-text'));
         var signImgHtml = plSignDataUrl ? '<img src="' + plSignDataUrl + '" class="a4-sign-img" alt="Signature">' : '<div style="height:40px;"></div>';
 
@@ -12375,32 +12374,42 @@ onFYChange();
     };
 
     window.plLoadSample = function(){
-        if(g('pl-udise')) g('pl-udise').value = '08151408901';
-        if(g('pl-nic')) g('pl-nic').value = '467416';
+        if(g('pl-udise')) g('pl-udise').value = '08000000001';
+        if(g('pl-nic')) g('pl-nic').value = '123456';
+        if(g('pl-to-officer')) g('pl-to-officer').value = 'श्रीमान प्रधानाचार्य / कार्यालय अध्यक्ष / DDO';
+        if(g('pl-app-office')) g('pl-app-office').value = 'राजकीय उच्च प्राथमिक विद्यालय (उदाहरण)';
+        if(g('pl-order-office')) g('pl-order-office').value = 'कार्यालय प्रधानाचार्य, राजकीय उच्च माध्यमिक विद्यालय (उदाहरण)';
+        if(g('pl-place')) g('pl-place').value = 'जोधपुर';
         if(g('pl-date')) g('pl-date').value = todayDDMMYYYY();
-        if(g('pl-m1-name')) g('pl-m1-name').value = 'FAKARUDEEN';
-        if(g('pl-m1-empid')) g('pl-m1-empid').value = 'RJJO200825003532';
+        if(g('pl-m1-name')) g('pl-m1-name').value = 'रमेश कुमार (सैंपल)';
+        if(g('pl-m1-empid')) g('pl-m1-empid').value = 'RJXX202000000001';
+        if(g('pl-m1-desig')) g('pl-m1-desig').value = 'अध्यापक लेवल-2';
+        if(g('pl-m1-school')) g('pl-m1-school').value = 'राजकीय विद्यालय (उदाहरण)';
         if(g('pl-m1-workdays')) g('pl-m1-workdays').value = '15';
         if(g('pl-m1-pldays')) g('pl-m1-pldays').value = '5';
-        if(g('pl-m3-name')) g('pl-m3-name').value = 'FAKARUDEEN';
+        if(g('pl-m3-name')) g('pl-m3-name').value = 'रमेश कुमार (सैंपल)';
+        if(g('pl-m3-empid')) g('pl-m3-empid').value = 'RJXX202000000001';
+        if(g('pl-m3-desig')) g('pl-m3-desig').value = 'अध्यापक लेवल-2';
+        if(g('pl-m3-school')) g('pl-m3-school').value = 'राजकीय विद्यालय (उदाहरण)';
         if(g('pl-m3-basic')) g('pl-m3-basic').value = '56100';
         if(g('pl-m3-days')) g('pl-m3-days').value = '15';
         if(g('pl-m3-prevpl')) g('pl-m3-prevpl').value = '165';
         if(g('pl-da')) g('pl-da').value = '60';
         plM2Rows = [
-            { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 },
-            { name: 'श्री RAMESH CHANDRA KHADAV', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 }
+            { name: 'श्री रमेश कुमार (सैंपल)', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 },
+            { name: 'श्री सुरेश शर्मा (सैंपल)', desig: 'अध्यापक लेवल-2', period: '17.05.2026 से 31.05.2026', workDays: 15, plDays: 5 }
         ];
         plM4Rows = [
-            { name: 'श्री FAKARUDEEN', desig: 'अध्यापक लेवल-2', empId: 'RJJO200825003532', basic: 56100, days: 15, prevPl: 165 },
-            { name: 'श्री BHARMAL KHADAV', desig: 'वरिष्ठ अध्यापक', empId: 'RJJO199925001255', basic: 62200, days: 15, prevPl: 210 }
+            { name: 'श्री रमेश कुमार (सैंपल)', desig: 'अध्यापक लेवल-2', empId: 'RJXX202000000001', basic: 56100, days: 15, prevPl: 165 },
+            { name: 'श्री सुरेश शर्मा (सैंपल)', desig: 'वरिष्ठ अध्यापक', empId: 'RJXX201800000002', basic: 62200, days: 15, prevPl: 210 }
         ];
         plSetMode(plMode);
     };
 
     window.plResetForm = function(){
-        ['pl-m1-name','pl-m1-empid','pl-m1-desig','pl-m1-from','pl-m1-to','pl-m1-orderref','pl-m1-remark',
-         'pl-m3-name','pl-m3-empid','pl-m3-desig','pl-m3-basic','pl-m3-prevpl','pl-order-no'].forEach(function(id){
+        ['pl-udise','pl-nic','pl-to-officer','pl-app-office','pl-order-office','pl-place','pl-ref-officer','pl-ref-no','pl-ref-date','pl-ref-work',
+         'pl-m1-name','pl-m1-empid','pl-m1-desig','pl-m1-school','pl-m1-from','pl-m1-to','pl-m1-orderref','pl-m1-remark',
+         'pl-m3-name','pl-m3-empid','pl-m3-desig','pl-m3-school','pl-m3-basic','pl-m3-prevpl','pl-order-no','pl-sign-office'].forEach(function(id){
             if(g(id)) g(id).value = '';
         });
         if(g('pl-m1-workdays')) g('pl-m1-workdays').value = '0';
@@ -13197,8 +13206,7 @@ onFYChange();
     var ifmsDrawnMap = {};
     var arEmpMode = 'single';
     var arMultiEmps = [
-        { id: 1, name: 'BHARMAL KHADAV', empId: 'RJJO199925001255', post: 'वरिष्ठ अध्यापक (हिन्दी)', level: 'L-12', newBasic: 68000, oldBasic: 68000 },
-        { id: 2, name: 'FAKARUDEEN', empId: 'RJJO200825003532', post: 'अध्यापक लेवल-2 (संस्कृत)', level: 'L-12', newBasic: 56100, oldBasic: 56100 }
+        { id: 1, name: '', empId: '', post: '', level: 'L-10', newBasic: 0, oldBasic: 0 }
     ];
 
     window.arSetEmpMode = function(mode){
@@ -13601,10 +13609,15 @@ onFYChange();
     };
 
     window.arLoadSample = function(){
-        if(el('ar-office')) el('ar-office').value = 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना';
-        if(el('ar-name')) el('ar-name').value = 'FAKARUDEEN';
-        if(el('ar-empid')) el('ar-empid').value = 'RJJO200825003532';
-        if(el('ar-post')) el('ar-post').value = 'अध्यापक लेवल-2 (संस्कृत)';
+        if(el('ar-office')) el('ar-office').value = 'राजकीय विद्यालय (उदाहरण)';
+        if(el('ar-name')) el('ar-name').value = 'रमेश कुमार (सैंपल)';
+        if(el('ar-empid')) el('ar-empid').value = 'RJXX202000000001';
+        if(el('ar-post')) el('ar-post').value = 'अध्यापक लेवल-2';
+        arMultiEmps = [
+            { id: 1, name: 'रमेश कुमार (सैंपल)', empId: 'RJXX202000000001', post: 'अध्यापक लेवल-2', level: 'L-12', newBasic: 56100, oldBasic: 52900 },
+            { id: 2, name: 'सुरेश शर्मा (सैंपल)', empId: 'RJXX201800000002', post: 'वरिष्ठ अध्यापक', level: 'L-12', newBasic: 62200, oldBasic: 58600 }
+        ];
+        if(arEmpMode === 'multi') renderMultiEmpList();
         if(el('ar-level')) el('ar-level').value = 'L-12';
         if(el('ar-from-day')) el('ar-from-day').value = '1';
         if(el('ar-from-mon')) el('ar-from-mon').value = '10';
@@ -13621,6 +13634,9 @@ onFYChange();
     };
 
     window.arResetForm = function(){
+        ['ar-office','ar-name','ar-empid','ar-post'].forEach(function(id){ if(el(id)) el(id).value = ''; });
+        arMultiEmps = [{ id: 1, name: '', empId: '', post: '', level: 'L-10', newBasic: 0, oldBasic: 0 }];
+        if(arEmpMode === 'multi') renderMultiEmpList();
         if(el('ar-new-basic')) el('ar-new-basic').value = '0';
         if(el('ar-old-basic')) el('ar-old-basic').value = '0';
         if(el('ar-gpf-pct')) el('ar-gpf-pct').value = '0';
@@ -13756,8 +13772,8 @@ onFYChange();
         var periodStr = fDay + '-' + fMon + '-' + fYr + ' TO ' + tLastDay + '-' + String(tMon).padStart(2,'0') + '-' + tYr;
 
         var udiseEl = el('top-udise'), nicEl = el('top-nic');
-        var udise = udiseEl ? udiseEl.textContent : 'UDISE+: 08151408901';
-        var nic   = nicEl   ? nicEl.textContent   : 'NIC-SD: 467416';
+        var udise = '';
+        var nic   = '';
 
         var gTot = { dueB:0, dueDA:0, dueHRA:0, dueTot:0, drnTot:0, difB:0, difDA:0, difHRA:0, gross:0, gpf:0, rghs:0, it:0, ded:0, net:0 };
         var empRowsHtml = arMultiEmps.map(function(emp, idx){
@@ -13888,8 +13904,8 @@ onFYChange();
         var periodStr = fDay + '-' + fMon + '-' + fYr + ' TO ' + tLastDay + '-' + String(tMon).padStart(2,'0') + '-' + tYr;
 
         var udiseEl = el('top-udise'), nicEl = el('top-nic');
-        var udise = udiseEl ? udiseEl.textContent : 'UDISE+: 08151408901';
-        var nic   = nicEl   ? nicEl.textContent   : 'NIC-SD: 467416';
+        var udise = '';
+        var nic   = '';
 
         var bodyHtml = rows.length ? rows.map(function(r){
             return '<tr>' +
