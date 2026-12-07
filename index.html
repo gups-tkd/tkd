@@ -4767,7 +4767,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div><b>✅ Login है:</b> <span id="uiName"></span> | MDM: <b id="uiCode"></b> | मोबाइल: <span id="uiMobile"></span></div>
                     <div class="btn-group">
                         <span class="badge" style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:4px 8px;font-size:11px;">☁️ Auto Cloud Save: चालू ✓</span><button type="button" class="btn btn-sm blue" onclick="cloudSave(false)">☁️ इस माह का डाटा Cloud Save करो</button>
-                        <button type="button" class="btn btn-sm btn-outline" onclick="loadMyData(document.getElementById('uiCode').innerText)">🔄 Cloud से लाएं</button>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="loadMyData(document.getElementById('uiCode').innerText, true)">🔄 Cloud से लाएं</button>
                         <button type="button" class="btn btn-sm btn-danger" onclick="doLogout()">Logout</button>
                     </div>
                 </div>
@@ -15008,7 +15008,7 @@ onFYChange();
         if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
     };
 
-    window.loadMyData = function(code){
+    window.loadMyData = function(code, showPopup){
         var url = '';
         try { url = localStorage.getItem('MDM_CLOUD_URL') || ''; } catch(e){}
         if(!url && ge('cloudURL')) url = ge('cloudURL').value.trim();
@@ -15041,7 +15041,8 @@ onFYChange();
                         try { window.mdmSetDailyData(JSON.parse(cur.attendance || '{}')); } catch(e){}
                     }
                     if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
-                    alert('✅ ' + (cur.monthName || '') + ' का पुराना डाटा Cloud से आ गया!');
+                    if(ge('authMsg')) ge('authMsg').innerText = '✅ ' + (cur.monthName || '') + ' का डाटा Cloud से सिंक हो गया!';
+                    if(showPopup) alert('✅ ' + (cur.monthName || '') + ' का पुराना डाटा Cloud से आ गया!');
                 } else {
                     var prev = res.data[res.data.length - 1];
                     if(ge('openGehu')) ge('openGehu').value = prev.closeGehu || 0;
@@ -15049,7 +15050,7 @@ onFYChange();
                     if(ge('openMilk')) ge('openMilk').value = prev.closeMilk || 0;
                     if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = prev.closeMoney || 0;
                     if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
-                    alert('✅ नया महीना - पिछले महीने (' + (prev.monthName || '') + ') का शेष Auto आ गया!\nगेहूं: ' + (prev.closeGehu || 0) + ' Kg');
+                    if(showPopup) alert('✅ नया महीना - पिछले महीने (' + (prev.monthName || '') + ') का शेष Auto आ गया!\nगेहूं: ' + (prev.closeGehu || 0) + ' Kg');
                 }
                 if(typeof window.calcCC === 'function') window.calcCC();
             } else if(ge('annualBox')){
