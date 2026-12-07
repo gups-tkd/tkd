@@ -218,6 +218,80 @@ body.dark .notice-item-date {
     border-radius: 10px;
 }
 
+/* ===== नीली लाइव लिंक पट्टी (ताज़ा सूचना पट्टी के ठीक नीचे) ===== */
+.live-link-bar {
+    background: linear-gradient(90deg, #0f2b5b 0%, #1d4ed8 55%, #1e40af 100%);
+    border-bottom: 2px solid #38bdf8;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(15, 43, 91, 0.18);
+}
+body.dark .live-link-bar {
+    background: linear-gradient(90deg, #091a3a 0%, #1e3a8a 55%, #172554 100%);
+    border-bottom-color: #38bdf8;
+}
+.live-link-bar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.live-link-label {
+    background: #0284c7;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12.2px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+}
+.live-link-marquee-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+}
+.live-link-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+    padding: 2px 0 2px 100%;
+    will-change: transform;
+    animation: noticeScrollRTL 28s linear infinite;
+}
+.live-link-marquee-wrap:hover .live-link-scroll {
+    animation-play-state: paused;
+}
+.live-link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.18s, transform 0.15s, border-color 0.18s;
+}
+.live-link-chip:hover {
+    background: var(--saffron);
+    border-color: #fed7aa;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
 /* ===== जन्मदिन शुभकामना बैनर (Student & Teacher) ===== */
 .bday-banner {
     display: none;
@@ -2789,6 +2863,41 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     }
 }
 
+
+/* ===== MDM-Annual-Format-1 (PM POSHAN School Annual Data Capture Format - ADCF) स्टाइल ===== */
+.adcf-page {
+    background: #ffffff;
+    color: #000000;
+    width: 794px;
+    margin: 0 auto 16px;
+    padding: 14px 18px;
+    border: 1.5px solid #000000;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    font-family: 'Inter', 'Noto Sans Devanagari', Arial, sans-serif;
+    font-size: 9.6px;
+    line-height: 1.28;
+    box-sizing: border-box;
+}
+.adcf-page:last-child { margin-bottom: 0; }
+.adcf-title { text-align: center; font-size: 13.5px; font-weight: 800; margin: 0 0 2px; color: #000; }
+.adcf-sub { text-align: center; font-size: 11.5px; font-weight: 800; text-decoration: underline; margin: 0 0 4px; color: #000; }
+.adcf-inst { font-size: 9.2px; font-weight: 700; display: flex; justify-content: space-between; margin-bottom: 5px; border-bottom: 1.5px solid #000; padding-bottom: 3px; }
+.adcf-sec-hd { font-size: 10.2px; font-weight: 800; background: #e2e8f0; border: 1px solid #000; border-bottom: none; padding: 2.5px 6px; text-align: left; color: #000; margin-top: 5px; }
+.adcf-page table { width: 100%; border-collapse: collapse; font-size: 9.1px; background: #fff; color: #000; margin-bottom: 4px; table-layout: fixed; }
+.adcf-page th, .adcf-page td { border: 1px solid #000; padding: 2.5px 4px; text-align: left; color: #000; background: #fff; vertical-align: middle; word-break: break-word; }
+.adcf-page th { background: #f1f5f9 !important; font-weight: 800; text-align: center; }
+.adcf-page td.c { text-align: center; }
+.adcf-page td.r { text-align: right; }
+.adcf-chk { display: inline-block; width: 11px; height: 11px; border: 1px solid #000; text-align: center; line-height: 10px; font-size: 9px; font-weight: 800; margin: 0 3px 0 2px; vertical-align: middle; }
+.adcf-digit-row { display: inline-flex; gap: 2px; vertical-align: middle; }
+.adcf-digit { display: inline-block; width: 15px; height: 15px; border: 1px solid #000; text-align: center; line-height: 14px; font-weight: 800; font-size: 9.5px; }
+.adcf-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; padding-top: 14px; font-size: 10px; font-weight: 800; }
+.adcf-break { page-break-after: always; break-after: page; }
+@media print {
+    #print-root .adcf-page { width: 100% !important; margin: 0 !important; padding: 2mm 3mm !important; border: none !important; box-shadow: none !important; }
+    #print-root .adcf-page th, #print-root .adcf-page td { border: 1px solid #000 !important; padding: 2px 3px !important; font-size: 8.6px !important; color: #000 !important; }
+    #print-root .adcf-page th, #print-root .adcf-sec-hd { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 </style>
 </head>
 <body>
@@ -2855,6 +2964,17 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div class="notice-marquee-track" id="notice-marquee-track"></div>
         </div>
         <button type="button" id="btn-manage-notices" class="btn btn-sm btn-saffron admin-only" style="white-space:nowrap;flex-shrink:0;">✏️ सूचना जोड़ें / बदलें</button>
+    </div>
+</div>
+
+<!-- ===== नीली लाइव लिंक पट्टी (त्वरित विभागीय पोर्टल लिंक) ===== -->
+<div class="live-link-bar no-print" id="live-link-bar">
+    <div class="live-link-bar-inner">
+        <span class="live-link-label">🔗 लाइव लिंक</span>
+        <div class="live-link-marquee-wrap" title="लिंक पर क्लिक करने के लिए माउस ऊपर रखें (पॉज़)">
+            <div class="live-link-scroll" id="live-link-track"></div>
+        </div>
+        <button type="button" id="btn-manage-live-links" class="btn btn-sm btn-saffron admin-only" style="white-space:nowrap;flex-shrink:0;">✏️ लिंक जोड़ें</button>
     </div>
 </div>
 
@@ -4697,6 +4817,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-success" onclick="mdmDownloadExcel()">📊 Excel</button>
                 <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">📄 UC A4 PDF</button>
                 <button type="button" class="btn btn-sm btn-navy" onclick="mdmPrintUC()">🖨️ UC A4 प्रिंट</button>
+                <button type="button" class="btn btn-sm btn-saffron" style="background:#0f766e;" onclick="document.getElementById('mdm-adcf-card').scrollIntoView({behavior:'smooth'})">📋 Annual Format-1</button>
                 <button type="button" class="btn btn-sm btn-success" style="background:#16a34a;" onclick="mdmShareWhatsApp()">💬 WhatsApp</button>
             </div>
         </div>
@@ -5256,6 +5377,231 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
     </div>
 
+    <!-- ===== 7. MDM-Annual-Format-1 (PM POSHAN School Annual Data Capture Format - ADCF) ===== -->
+    <div class="mdm-card no-print" id="mdm-adcf-card" style="border:2px solid #0f766e;">
+        <div class="mdm-card-hd teal">
+            <span>📋 7A. MDM-Annual-Format-1 (ADCF) विवरण प्रविष्टि — 12 माह (अप्रैल–मार्च) ऑटो-सिंक</span>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleAdcfForm()">📂 फ़ॉर्म खोलें / बंद करें</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmRenderADCF()">🔄 Auto-Sync रिफ्रेश</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd" id="mdm-adcf-form-bd">
+            <div style="font-size:12px;background:#f0fdf4;border:1px solid #86efac;color:#14532d;padding:8px 10px;border-radius:8px;margin-bottom:10px;font-weight:600;">
+                ✅ विद्यालय का नाम, MDM कोड, UDISE+, सत्र, ग्राम/ब्लॉक, बैंक खाता, कुक-कम-हेल्पर और पूरे 12 माह (अप्रैल से मार्च) का MDM डेटा अपने आप Auto-Sync होकर नीचे Annual Format-1 में जुड़ जाता है। मार्च समाप्त होने पर सीधे A4 PDF डाउनलोड या प्रिंट करके BEEO कार्यालय में भेजें।
+            </div>
+            <div class="row4">
+                <div><label>1. School Type</label>
+                    <select id="adcfType" class="select" onchange="mdmSaveADCF()">
+                        <option value="Government" selected>1) Government</option>
+                        <option value="Local Body">2) Local Body</option>
+                        <option value="EGS/AIE Centres">3) EGS/AIE Centres</option>
+                        <option value="NCLP">4) NCLP</option>
+                        <option value="Madarsa/Maqtab">5) Madarsa/Maqtab</option>
+                    </select>
+                </div>
+                <div><label>Category</label>
+                    <select id="adcfCat" class="select" onchange="mdmSaveADCF()">
+                        <option value="Primary">1) Primary</option>
+                        <option value="Upper Primary">2) Upper Primary</option>
+                        <option value="Primary with Upper Primary" selected>3) Primary with Upper Primary</option>
+                        <option value="Primary with Secondary/Senior Secondary">4) Primary with Secondary/Senior Secondary</option>
+                    </select>
+                </div>
+                <div><label>Area</label>
+                    <select id="adcfArea" class="select" onchange="mdmSaveADCF()">
+                        <option value="Rural" selected>1) Rural</option>
+                        <option value="Urban">2) Urban</option>
+                    </select>
+                </div>
+                <div><label>District &amp; State</label>
+                    <input id="adcfDistState" class="input" value="Jodhpur, Rajasthan" oninput="mdmSaveADCF()">
+                </div>
+            </div>
+
+            <div style="font-size:12px;font-weight:800;color:var(--navy);margin:6px 0 4px;">2(A). Social Category Wise Enrollment (Primary 1–5 | Upper Primary 6–8 | Bal Vatika)</div>
+            <div class="row4">
+                <div><label>SC (1–5 B / G | 6–8 B / G)</label>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+                        <input id="adcf_sc_pb" type="number" class="input" value="0" min="0" placeholder="1-5 B" oninput="mdmSaveADCF()">
+                        <input id="adcf_sc_pg" type="number" class="input" value="0" min="0" placeholder="1-5 G" oninput="mdmSaveADCF()">
+                        <input id="adcf_sc_ub" type="number" class="input" value="0" min="0" placeholder="6-8 B" oninput="mdmSaveADCF()">
+                        <input id="adcf_sc_ug" type="number" class="input" value="0" min="0" placeholder="6-8 G" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>ST (1–5 B / G | 6–8 B / G)</label>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+                        <input id="adcf_st_pb" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_st_pg" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_st_ub" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_st_ug" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>OBC (1–5 B / G | 6–8 B / G)</label>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+                        <input id="adcf_obc_pb" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_obc_pg" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_obc_ub" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_obc_ug" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>GEN (1–5 B / G | 6–8 B / G)</label>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+                        <input id="adcf_gen_pb" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_gen_pg" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_gen_ub" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                        <input id="adcf_gen_ug" type="number" class="input" value="0" min="0" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row4">
+                <div><label>2(B). Aadhaar (Primary / UP)</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <input id="adcf_aad_p" type="number" class="input" value="0" min="0" placeholder="1-5" oninput="mdmSaveADCF()">
+                        <input id="adcf_aad_u" type="number" class="input" value="0" min="0" placeholder="6-8" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>Authenticated Aadhaar (1–5 / 6–8)</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <input id="adcf_auth_p" type="number" class="input" value="0" min="0" placeholder="1-5" oninput="mdmSaveADCF()">
+                        <input id="adcf_auth_u" type="number" class="input" value="0" min="0" placeholder="6-8" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>3. Type of Kitchen</label>
+                    <select id="adcfKitchenType" class="select" onchange="mdmSaveADCF()">
+                        <option value="School Kitchen" selected>1) School Kitchen</option>
+                        <option value="NGO">2a) Centralized - NGO</option>
+                        <option value="Self help Group">2b) Centralized - SHG</option>
+                        <option value="Cluster Kitchen">2c) Centralized - Cluster Kitchen</option>
+                    </select>
+                </div>
+                <div><label>Mode of Cooking</label>
+                    <select id="adcfCookMode" class="select" onchange="mdmSaveADCF()">
+                        <option value="Gas" selected>2) Gas</option>
+                        <option value="Firewood">1) Firewood</option>
+                        <option value="Kerosene Stove">3) Kerosene Stove</option>
+                        <option value="Any other">4) Any other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row4">
+                <div><label>4. Separate MDM Bank A/c</label>
+                    <select id="adcfSepAcc" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select>
+                </div>
+                <div><label>Mode of Receiving Funds</label>
+                    <select id="adcfFundMode" class="select" onchange="mdmSaveADCF()"><option value="Bank" selected>Bank</option><option value="Cash">Cash</option></select>
+                </div>
+                <div><label>CBS Account</label>
+                    <select id="adcfCbs" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select>
+                </div>
+                <div><label>6. Weighing Machine / Year</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <select id="adcfWeigh" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select>
+                        <input id="adcfWeighYr" class="input" placeholder="Year" value="2023" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row4">
+                <div><label>Height Tool / Year</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <select id="adcfHeight" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select>
+                        <input id="adcfHeightYr" class="input" placeholder="Year" value="2023" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>7. Water Source</label>
+                    <select id="adcfWater" class="select" onchange="mdmSaveADCF()">
+                        <option value="Tap Water" selected>Tap Water</option>
+                        <option value="Hand pump">Hand pump</option>
+                        <option value="Storage">Storage</option>
+                        <option value="Water Harvesting">Water Harvesting</option>
+                        <option value="No Source of water">No Source of water</option>
+                    </select>
+                </div>
+                <div><label>Toilet Facility</label>
+                    <select id="adcfToilet" class="select" onchange="mdmSaveADCF()">
+                        <option value="Seprate for both" selected>Separate for both</option>
+                        <option value="only Boys">Only Boys</option>
+                        <option value="only girls">Only Girls</option>
+                        <option value="Common">Common</option>
+                        <option value="No Toilet">No Toilet</option>
+                    </select>
+                </div>
+                <div><label>Electricity / SNG / SWH</label>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+                        <select id="adcfElec" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Elec:Y</option><option value="No">Elec:N</option></select>
+                        <select id="adcfSng" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>SNG:Y</option><option value="No">SNG:N</option></select>
+                        <select id="adcfSwh" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>SWH:Y</option><option value="No">SWH:N</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row3">
+                <div><label>8. Principal/HM (Name | Mobile | Email)</label>
+                    <input id="adcfT1" class="input" placeholder="नाम | मोबाइल | ईमेल" oninput="mdmSaveADCF()">
+                </div>
+                <div><label>MDM Incharge (Name | Mobile | Email)</label>
+                    <input id="adcfT2" class="input" placeholder="नाम | मोबाइल | ईमेल" oninput="mdmSaveADCF()">
+                </div>
+                <div><label>Teacher (Name | Mobile | Email)</label>
+                    <input id="adcfT3" class="input" placeholder="नाम | मोबाइल | ईमेल" oninput="mdmSaveADCF()">
+                </div>
+            </div>
+
+            <div class="row4">
+                <div><label>9. Cooking Utensils / Year</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <select id="adcfUtCook" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select>
+                        <input id="adcfUtYr" class="input" placeholder="Year" value="2022" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>Eating Utensils / Source</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <select id="adcfUtEat" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select>
+                        <select id="adcfUtSrc" class="select" onchange="mdmSaveADCF()"><option value="MME" selected>MME</option><option value="By Community">Community</option><option value="Convergences">Convergences</option></select>
+                    </div>
+                </div>
+                <div><label>10. Kitchen-cum-Store / Status</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <select id="adcfKcsProg" class="select" onchange="mdmSaveADCF()"><option value="Complete" selected>Complete</option><option value="In progress">In progress</option><option value="Yet to Start">Yet to Start</option><option value="No">Not Sanctioned</option></select>
+                        <input id="adcfKcsYr" class="input" placeholder="Year" value="2018" oninput="mdmSaveADCF()">
+                    </div>
+                </div>
+                <div><label>10A. Status &amp; 11. Location</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                        <select id="adcfKcsUse" class="select" onchange="mdmSaveADCF()"><option value="Available in Use" selected>In Use</option><option value="Available, but not in use">Not in use</option></select>
+                        <select id="adcfLoc" class="select" onchange="mdmSaveADCF()"><option value="Normal" selected>Normal</option><option value="Hilly">Hilly</option><option value="Saline">Saline</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row4">
+                <div><label>12. Gas Connection No.</label><input id="adcfGasNo" class="input" placeholder="Consumer / Conn. No." oninput="mdmSaveADCF()"></div>
+                <div><label>Name of Gas Agency</label><input id="adcfGasAgency" class="input" placeholder="Indane / HP / Bharat Gas" oninput="mdmSaveADCF()"></div>
+                <div><label>13A. Kitchen Garden Land</label><select id="adcfKgLand" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select></div>
+                <div><label>13B. Kitchen Garden Water</label><select id="adcfKgWater" class="select" onchange="mdmSaveADCF()"><option value="Yes" selected>Yes</option><option value="No">No</option></select></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card" style="border:2px solid #0f766e;">
+        <div class="mdm-card-hd teal">
+            <span>📄 7B. PM POSHAN — School Annual Data Capture Format (MDM-Annual-Format-1 • A4 2-Page Live Preview)</span>
+            <div class="btn-group no-print">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderADCF()">🔄 Auto-Sync</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadADCFPdf()">⬇️ ADCF A4 PDF</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintADCF()">🖨️ ADCF A4 प्रिंट (BEEO Office)</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="mdm-uc-stage">
+                <div id="mdm-adcf-root"></div>
+            </div>
+        </div>
+    </div>
+
 </section>
 
 </main>
@@ -5266,7 +5612,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     <span style="opacity:0.8;font-size:12px;">© <span id="ft-year">2026</span> सर्वाधिकार सुरक्षित • राजस्थान सरकार शिक्षा विभाग</span>
     <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by Fakarudeen • 📞 <a href="tel:8005755299" style="color:#fde047;text-decoration:underline;">8005755299</a></div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
-        <strong style="color:#fde047;">Disclaimer:</strong> यह विद्यालय की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से प्राप्त की गई हैं।
+        <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
     </div>
 </footer>
 
@@ -5713,6 +6059,36 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
         <div class="modal-foot">
             <button type="button" class="btn btn-navy" data-close="modal-notices">बंद करें</button>
+        </div>
+    </div>
+</div>
+
+<!-- नीली लाइव लिंक पट्टी प्रबंधन मॉडल (केवल एडमिन के लिए) -->
+<div class="modal" id="modal-live-links">
+    <div class="modal-box">
+        <div class="modal-head"><h3>🔗 लाइव लिंक पट्टी प्रबंधन</h3><button type="button" class="modal-close" data-close="modal-live-links">×</button></div>
+        <div class="form-err" id="err-live-link"></div>
+        <input type="hidden" id="ll-edit-id">
+        <div class="form-grid">
+            <div class="field">
+                <label>लिंक का नाम *</label>
+                <input type="text" id="ll-name" class="input" placeholder="उदा. IndiaResult / शाला दर्पण">
+            </div>
+            <div class="field">
+                <label>URL (वेबसाइट लिंक) *</label>
+                <input type="url" id="ll-url" class="input" placeholder="https://...">
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:10px;">
+            <button type="button" id="btn-save-live-link" class="btn btn-saffron">➕ लिंक तुरंत लाइव करें</button>
+            <button type="button" id="btn-cancel-ll-edit" class="btn btn-outline" style="display:none;">रद्द करें</button>
+        </div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-soft);">
+            <strong style="font-size:13.5px;">📋 वर्तमान लाइव लिंक (<span id="ll-count">0</span>)</strong>
+            <div id="live-link-manage-list" class="notice-manage-list"></div>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-navy" data-close="modal-live-links">बंद करें</button>
         </div>
     </div>
 </div>
@@ -6208,6 +6584,17 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         { id: 2, text: 'सभी विद्यार्थियों से अनुरोध है कि विद्यालय में नियमित एवं समय पर उपस्थित रहें। परीक्षा समय सारणी व परिणाम वेबसाइट पर उपलब्ध हैं।', date: getFormattedDate() }
     ];
 
+    var DEFAULT_LIVE_LINKS = [
+        { id: 1, name: 'शाला दर्पण स्कूल लॉगिन', url: 'https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Public2/Default.aspx' },
+        { id: 2, name: 'स्टाफ लॉगिन', url: 'https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Staff/StaffLogin.aspx' },
+        { id: 3, name: 'U-DISE', url: 'https://udiseplus.gov.in/' },
+        { id: 4, name: 'RPSC', url: 'https://rpsc.rajasthan.gov.in/' },
+        { id: 5, name: 'SSO', url: 'https://sso.rajasthan.gov.in/' },
+        { id: 6, name: 'RBSE', url: 'https://rajeduboard.rajasthan.gov.in/' },
+        { id: 7, name: 'IndiaResult', url: 'https://www.indiaresults.com/' },
+        { id: 8, name: 'MDM', url: 'https://pmposhan.education.gov.in/' }
+    ];
+
     var DEFAULT_USEFUL_LINKS = [
         {
             id: 1764828000001,
@@ -6232,6 +6619,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             contacts: [],
             schemes: JSON.parse(JSON.stringify(DEFAULT_SCHEMES)),
             notices: JSON.parse(JSON.stringify(DEFAULT_NOTICES)),
+            liveLinks: JSON.parse(JSON.stringify(DEFAULT_LIVE_LINKS)),
             blockStaff: [],
             calendars: { raj: { yearly: 'https://rajcalendar.online/', months: {} }, shivira: { yearly: '', months: {} } },
             ordersConfig: { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' },
@@ -6259,6 +6647,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     contacts: Array.isArray(parsed.contacts) ? parsed.contacts : [],
                     schemes: Array.isArray(parsed.schemes) ? parsed.schemes : def.schemes,
                     notices: Array.isArray(parsed.notices) ? parsed.notices : def.notices,
+                    liveLinks: Array.isArray(parsed.liveLinks) ? parsed.liveLinks : def.liveLinks,
                     blockStaff: Array.isArray(parsed.blockStaff) ? parsed.blockStaff : [],
                     calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars,
                     ordersConfig: Object.assign({}, def.ordersConfig, (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') ? parsed.ordersConfig : {}),
@@ -6624,6 +7013,45 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             '</div>' +
             '<div class="bday-grid">' + cardsHtml + '</div>';
         box.classList.add('show');
+    }
+
+    function renderLiveLinks() {
+        var track = $('live-link-track');
+        if (!track) return;
+        var list = (Array.isArray(state.liveLinks) && state.liveLinks.length) ? state.liveLinks : DEFAULT_LIVE_LINKS;
+        track.innerHTML = list.map(function (item) {
+            var u = String(item.url || '').trim();
+            if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+            return '<a class="live-link-chip" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(item.name) + ' ↗</a>';
+        }).join('');
+        var dur = Math.max(18, Math.min(75, list.length * 3 + 10));
+        track.style.animation = 'none';
+        track.offsetHeight;
+        track.style.animation = 'noticeScrollRTL ' + dur + 's linear infinite';
+        renderLiveLinksManageList();
+    }
+
+    function renderLiveLinksManageList() {
+        var box = $('live-link-manage-list');
+        if (!box) return;
+        var list = Array.isArray(state.liveLinks) ? state.liveLinks : [];
+        if ($('ll-count')) $('ll-count').textContent = list.length;
+        if (!list.length) {
+            box.innerHTML = '<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:12px;">कोई लाइव लिंक नहीं है। ऊपर से नया लिंक जोड़ें।</div>';
+            return;
+        }
+        box.innerHTML = list.map(function (item) {
+            return '<div class="notice-manage-item">' +
+                '<div style="flex:1;min-width:200px;">' +
+                    '<div style="font-size:13.5px;font-weight:700;">' + esc(item.name) + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--text-muted);word-break:break-all;">' + esc(item.url) + '</div>' +
+                '</div>' +
+                '<div class="btn-group">' +
+                    '<button type="button" class="btn btn-sm btn-outline" data-ll-edit="' + esc(item.id) + '">✏️ एडिट</button>' +
+                    '<button type="button" class="btn btn-sm btn-danger" data-ll-del="' + esc(item.id) + '">🗑️ हटाएं</button>' +
+                '</div>' +
+            '</div>';
+        }).join('');
     }
 
     function renderNotices() {
@@ -8786,6 +9214,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     function renderAll() {
         renderBirthdays();
         renderNotices();
+        renderLiveLinks();
         renderSchool();
         renderStaff();
         renderStudents();
@@ -8957,6 +9386,74 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 renderNoticeManageList();
                 openModal('modal-notices');
             };
+        }
+        function resetLiveLinkForm() {
+            if ($('ll-edit-id')) $('ll-edit-id').value = '';
+            if ($('ll-name')) $('ll-name').value = '';
+            if ($('ll-url')) $('ll-url').value = '';
+            setErr('err-live-link', '');
+            if ($('btn-save-live-link')) $('btn-save-live-link').textContent = '➕ लिंक तुरंत लाइव करें';
+            if ($('btn-cancel-ll-edit')) $('btn-cancel-ll-edit').style.display = 'none';
+        }
+        if ($('btn-manage-live-links')) {
+            $('btn-manage-live-links').onclick = function () {
+                resetLiveLinkForm();
+                renderLiveLinksManageList();
+                openModal('modal-live-links');
+            };
+        }
+        if ($('btn-cancel-ll-edit')) {
+            $('btn-cancel-ll-edit').onclick = resetLiveLinkForm;
+        }
+        if ($('btn-save-live-link')) {
+            $('btn-save-live-link').onclick = function () {
+                var nm = ($('ll-name').value || '').trim();
+                var u = ($('ll-url').value || '').trim();
+                if (!nm || !u) { setErr('err-live-link', 'कृपया लिंक का नाम और URL दोनों भरें।'); return; }
+                if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+                setErr('err-live-link', '');
+                if (!Array.isArray(state.liveLinks)) state.liveLinks = [];
+                var editId = $('ll-edit-id').value;
+                if (editId) {
+                    var idx = state.liveLinks.findIndex(function (x) { return String(x.id) === String(editId); });
+                    if (idx !== -1) {
+                        state.liveLinks[idx].name = nm;
+                        state.liveLinks[idx].url = u;
+                    }
+                    showToast('✅ लाइव लिंक अपडेट हो गया!');
+                } else {
+                    state.liveLinks.push({ id: Date.now(), name: nm, url: u });
+                    showToast('✅ नया लिंक तुरंत लाइव हो गया!');
+                }
+                resetLiveLinkForm();
+                saveState();
+                renderLiveLinks();
+            };
+        }
+        if ($('live-link-manage-list')) {
+            $('live-link-manage-list').addEventListener('click', function (e) {
+                var edBtn = e.target.closest('[data-ll-edit]');
+                var dlBtn = e.target.closest('[data-ll-del]');
+                if (edBtn) {
+                    var id = edBtn.getAttribute('data-ll-edit');
+                    var item = (state.liveLinks || []).find(function (x) { return String(x.id) === String(id); });
+                    if (item) {
+                        $('ll-edit-id').value = item.id;
+                        $('ll-name').value = item.name || '';
+                        $('ll-url').value = item.url || '';
+                        $('btn-save-live-link').textContent = '💾 लिंक अपडेट करें';
+                        $('btn-cancel-ll-edit').style.display = 'inline-flex';
+                    }
+                } else if (dlBtn) {
+                    var did = dlBtn.getAttribute('data-ll-del');
+                    askConfirm('क्या आप इस लाइव लिंक को हटाना चाहते हैं?', function () {
+                        state.liveLinks = (state.liveLinks || []).filter(function (x) { return String(x.id) !== String(did); });
+                        saveState();
+                        renderLiveLinks();
+                        showToast('🗑️ लिंक हटाया गया।');
+                    });
+                }
+            });
         }
         if ($('btn-cancel-notice-edit')) {
             $('btn-cancel-notice-edit').onclick = resetNoticeForm;
@@ -10735,6 +11232,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                             if (Array.isArray(parsed.contacts)) state.contacts = parsed.contacts;
                             if (Array.isArray(parsed.schemes)) state.schemes = parsed.schemes;
                             if (Array.isArray(parsed.notices)) state.notices = parsed.notices;
+                            if (Array.isArray(parsed.liveLinks)) state.liveLinks = parsed.liveLinks;
                             if (Array.isArray(parsed.blockStaff)) state.blockStaff = parsed.blockStaff;
                             if (parsed.calendars && typeof parsed.calendars === 'object') state.calendars = parsed.calendars;
                             if (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, parsed.ordersConfig);
@@ -15299,6 +15797,309 @@ onFYChange();
         if(g('mdmGrainRec')) g('mdmGrainRec').value = (rg + rc).toFixed(3);
         mdmCalcGrainMoney();
     };
+
+    /* ===== 7. MDM-Annual-Format-1 (ADCF) Auto-Sync, Render, PDF & Print ===== */
+    var ADCF_FIELDS = ['adcfType','adcfCat','adcfArea','adcfDistState',
+        'adcf_sc_pb','adcf_sc_pg','adcf_sc_ub','adcf_sc_ug',
+        'adcf_st_pb','adcf_st_pg','adcf_st_ub','adcf_st_ug',
+        'adcf_obc_pb','adcf_obc_pg','adcf_obc_ub','adcf_obc_ug',
+        'adcf_gen_pb','adcf_gen_pg','adcf_gen_ub','adcf_gen_ug',
+        'adcf_aad_p','adcf_aad_u','adcf_auth_p','adcf_auth_u',
+        'adcfKitchenType','adcfCookMode','adcfSepAcc','adcfFundMode','adcfCbs',
+        'adcfWeigh','adcfWeighYr','adcfHeight','adcfHeightYr',
+        'adcfWater','adcfToilet','adcfElec','adcfSng','adcfSwh',
+        'adcfT1','adcfT2','adcfT3','adcfUtCook','adcfUtYr','adcfUtEat','adcfUtSrc',
+        'adcfKcsProg','adcfKcsYr','adcfKcsUse','adcfLoc',
+        'adcfGasNo','adcfGasAgency','adcfKgLand','adcfKgWater'];
+
+    function getAdcfKey(){
+        var s = g('session') ? g('session').value : '2026-27';
+        return 'MDM_ADCF_' + getMdmUserScope() + '_' + s;
+    }
+
+    window.mdmToggleAdcfForm = function(){
+        var bd = g('mdm-adcf-form-bd');
+        if(bd) bd.style.display = (bd.style.display === 'none') ? '' : 'none';
+    };
+
+    window.mdmLoadADCF = function(){
+        try {
+            var raw = localStorage.getItem(getAdcfKey());
+            if(!raw) return;
+            var obj = JSON.parse(raw);
+            ADCF_FIELDS.forEach(function(id){
+                if(g(id) && obj[id] !== undefined) g(id).value = obj[id];
+            });
+        } catch(e){}
+    };
+
+    window.mdmSaveADCF = function(){
+        try {
+            var obj = {};
+            ADCF_FIELDS.forEach(function(id){ if(g(id)) obj[id] = g(id).value; });
+            localStorage.setItem(getAdcfKey(), JSON.stringify(obj));
+        } catch(e){}
+        mdmRenderADCF();
+    };
+
+    function chkBox(cond){ return '<span class="adcf-chk">' + (cond ? '✓' : '&nbsp;') + '</span>'; }
+    function digitBoxes(str, len){
+        var s = String(str || '').replace(/\s+/g,'');
+        var out = '<span class="adcf-digit-row">';
+        for(var i=0; i<len; i++) out += '<span class="adcf-digit">' + escHtml(s[i] || '') + '</span>';
+        return out + '</span>';
+    }
+    function escHtml(s){
+        return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function collectAnnualMonths(sess){
+        var order = [3,4,5,6,7,8,9,10,11,0,1,2]; // Apr to Mar
+        var mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var scope = getMdmUserScope();
+        var rows = [];
+        var tot = { wd:0, d15:0, d68:0, wheat:0, rice:0, cc:0, cook:0 };
+        order.forEach(function(mIdx){
+            var raw = null;
+            try { raw = localStorage.getItem('MDM_MONTH_DATA_' + scope + '_' + sess + '_' + mIdx); } catch(e){}
+            var p = null;
+            if(raw){ try { p = JSON.parse(raw); } catch(e){} }
+            if(p){
+                var wd = +(p.wd || 0);
+                var d15 = +(p.d15 || 0);
+                var d68 = +(p.d68 || 0);
+                var wU = parseFloat(p.wUsed) || 0;
+                var rU = parseFloat(p.rUsed) || 0;
+                var r15 = 6.78, r68 = 10.17;
+                try {
+                    var cRaw = localStorage.getItem('MDM_CC_' + scope + '_' + sess + '_' + mIdx);
+                    if(cRaw){ var cp = JSON.parse(cRaw); if(cp.r15) r15 = +cp.r15; if(cp.r68) r68 = +cp.r68; }
+                } catch(e){}
+                var cc = d15 * r15 + d68 * r68;
+                var cook = (+(p.cookN || 0)) * (+(p.cookRate || 0));
+                tot.wd += wd; tot.d15 += d15; tot.d68 += d68; tot.wheat += wU; tot.rice += rU; tot.cc += cc; tot.cook += cook;
+                rows.push({ m: mNames[mIdx], wd: wd, d15: d15, d68: d68, wheat: wU, rice: rU, cc: cc, cook: cook, has: true });
+            } else {
+                rows.push({ m: mNames[mIdx], wd: 0, d15: 0, d68: 0, wheat: 0, rice: 0, cc: 0, cook: 0, has: false });
+            }
+        });
+        return { rows: rows, tot: tot };
+    }
+
+    window.mdmRenderADCF = function(){
+        var root = g('mdm-adcf-root');
+        if(!root) return;
+        var sess = g('session') ? g('session').value : '2026-27';
+        var yr4 = sess.split('-')[0] || '2026';
+        var school = g('mdmSchool') ? g('mdmSchool').value : '';
+        var mdmCode = g('mdmSchoolCode') ? g('mdmSchoolCode').value : '';
+        var udise = g('mdmUdise') ? g('mdmUdise').value : '';
+        var gp = g('ucGP') ? g('ucGP').value : '';
+        var blk = g('ucBlock') ? g('ucBlock').value : '';
+        var distState = g('adcfDistState') ? g('adcfDistState').value : 'Jodhpur, Rajasthan';
+        var dsParts = distState.split(',');
+        var dist = (dsParts[0] || '').trim();
+        var st = (dsParts[1] || 'Rajasthan').trim();
+
+        var sType = g('adcfType') ? g('adcfType').value : 'Government';
+        var sCat = g('adcfCat') ? g('adcfCat').value : 'Primary with Upper Primary';
+        var sArea = g('adcfArea') ? g('adcfArea').value : 'Rural';
+
+        function n(id){ return +(g(id) && g(id).value) || 0; }
+        function sv(id){ return g(id) ? g(id).value : ''; }
+
+        var cats = [
+            { lbl: '1) SC', pb: n('adcf_sc_pb'), pg: n('adcf_sc_pg'), ub: n('adcf_sc_ub'), ug: n('adcf_sc_ug') },
+            { lbl: '2) ST', pb: n('adcf_st_pb'), pg: n('adcf_st_pg'), ub: n('adcf_st_ub'), ug: n('adcf_st_ug') },
+            { lbl: '3) OBC', pb: n('adcf_obc_pb'), pg: n('adcf_obc_pg'), ub: n('adcf_obc_ub'), ug: n('adcf_obc_ug') },
+            { lbl: '4) GENERAL', pb: n('adcf_gen_pb'), pg: n('adcf_gen_pg'), ub: n('adcf_gen_ub'), ug: n('adcf_gen_ug') }
+        ];
+        var sumPB=0, sumPG=0, sumUB=0, sumUG=0;
+        cats.forEach(function(c){ sumPB+=c.pb; sumPG+=c.pg; sumUB+=c.ub; sumUG+=c.ug; });
+        var enrRows = cats.map(function(c){
+            return '<tr><td><b>' + c.lbl + '</b></td><td class="c">0</td><td class="c">0</td><td class="c">0</td>' +
+                '<td class="c">' + c.pb + '</td><td class="c">' + c.pg + '</td><td class="c"><b>' + (c.pb+c.pg) + '</b></td>' +
+                '<td class="c">' + c.ub + '</td><td class="c">' + c.ug + '</td><td class="c"><b>' + (c.ub+c.ug) + '</b></td></tr>';
+        }).join('') +
+        '<tr style="font-weight:800;background:#f1f5f9;"><td>TOTAL</td><td class="c">0</td><td class="c">0</td><td class="c">0</td>' +
+        '<td class="c">' + sumPB + '</td><td class="c">' + sumPG + '</td><td class="c">' + (sumPB+sumPG) + '</td>' +
+        '<td class="c">' + sumUB + '</td><td class="c">' + sumUG + '</td><td class="c">' + (sumUB+sumUG) + '</td></tr>';
+
+        var aadP = n('adcf_aad_p'), aadU = n('adcf_aad_u'), authP = n('adcf_auth_p'), authU = n('adcf_auth_u');
+        var kType = sv('adcfKitchenType'), cMode = sv('adcfCookMode');
+        var bankName = g('ucBank') ? g('ucBank').value : '';
+        var bankAcc = g('ucAcc') ? g('ucAcc').value : '';
+        var bankIfsc = g('ucIfsc') ? g('ucIfsc').value : '';
+
+        var cooksList = (typeof window.mdmGetCooksList === 'function') ? window.mdmGetCooksList() : [];
+        var cRate = g('cookRate') ? g('cookRate').value : '2467';
+        var cookRows = '';
+        for(var ci=0; ci<Math.max(4, cooksList.length); ci++){
+            var ck = cooksList[ci] || {};
+            var isF = /female|f|महिला|स्त्री/i.test(String(ck.gender || 'F'));
+            cookRows += '<tr>' +
+                '<td>' + escHtml(ck.name || '') + '</td>' +
+                '<td class="c">' + chkBox(!isF && !!ck.name) + 'M ' + chkBox(isF && !!ck.name) + 'F</td>' +
+                '<td class="c">' + escHtml(ck.cat || '') + '</td>' +
+                '<td class="c">' + escHtml(ck.bpl || (ck.name ? 'N' : '')) + '</td>' +
+                '<td class="c">' + (ck.name ? 'Bank' : '') + '</td>' +
+                '<td class="c">' + (ck.name ? escHtml(cRate) : '') + '</td>' +
+                '<td>' + escHtml(ck.acc || '') + '</td>' +
+            '</tr>';
+        }
+
+        function splitT(val){
+            var p = String(val || '').split('|');
+            return { n: (p[0]||'').trim(), m: (p[1]||'').trim(), e: (p[2]||'').trim() };
+        }
+        var t1 = splitT(sv('adcfT1')), t2 = splitT(sv('adcfT2')), t3 = splitT(sv('adcfT3'));
+        var ann = collectAnnualMonths(sess);
+        var annRows = ann.rows.map(function(r){
+            return '<tr><td class="c"><b>' + r.m + '</b></td><td class="c">' + r.wd + '</td><td class="c">' + r.d15 + '</td><td class="c">' + r.d68 + '</td><td class="c">' + (r.d15+r.d68) + '</td>' +
+                '<td class="r">' + r.wheat.toFixed(3) + '</td><td class="r">' + r.rice.toFixed(3) + '</td><td class="r">' + r.cc.toFixed(2) + '</td><td class="r">' + r.cook.toFixed(0) + '</td></tr>';
+        }).join('') +
+        '<tr style="font-weight:800;background:#f1f5f9;"><td class="c">TOTAL</td><td class="c">' + ann.tot.wd + '</td><td class="c">' + ann.tot.d15 + '</td><td class="c">' + ann.tot.d68 + '</td><td class="c">' + (ann.tot.d15+ann.tot.d68) + '</td>' +
+        '<td class="r">' + ann.tot.wheat.toFixed(3) + '</td><td class="r">' + ann.tot.rice.toFixed(3) + '</td><td class="r">₹' + ann.tot.cc.toFixed(2) + '</td><td class="r">₹' + ann.tot.cook.toFixed(0) + '</td></tr>';
+
+        var page1 = '<div class="adcf-page adcf-break">' +
+            '<div class="adcf-title">Pradhan Mantri Poshan Shakti Nirman (PM POSHAN)</div>' +
+            '<div class="adcf-sub">School Annual Data Capture Format (ADCF)</div>' +
+            '<div class="adcf-inst"><span>Instructions: 1) Keep Enrollment Register &nbsp; 2) Keep Account Register at the time of entry.</span><span><b>MDM CODE :- ' + escHtml(mdmCode || '________') + '</b></span></div>' +
+
+            '<div class="adcf-sec-hd">1. School Details</div>' +
+            '<table>' +
+                '<tr><td style="width:18%;"><b>Academic Year</b></td><td style="width:32%;">' + digitBoxes(yr4, 4) + ' (' + escHtml(sess) + ')</td><td style="width:18%;"><b>School Name</b></td><td style="width:32%;"><b>' + escHtml(school) + '</b></td></tr>' +
+                '<tr><td><b>School Code</b></td><td>' + escHtml(mdmCode) + '</td><td><b>Category</b></td><td>' + chkBox(sCat==='Primary') + '1) Primary &nbsp;' + chkBox(sCat==='Upper Primary') + '2) Upper Primary<br>' + chkBox(sCat==='Primary with Upper Primary') + '3) Primary with Upper Primary<br>' + chkBox(sCat==='Primary with Secondary/Senior Secondary') + '4) Primary with Secondary/Senior Secondary</td></tr>' +
+                '<tr><td><b>School Type</b></td><td>' + chkBox(sType==='Government') + '1) Government ' + chkBox(sType==='Local Body') + '2) Local Body<br>' + chkBox(sType==='EGS/AIE Centres') + '3) EGS/AIE ' + chkBox(sType==='NCLP') + '4) NCLP ' + chkBox(sType==='Madarsa/Maqtab') + '5) Madarsa/Maqtab</td><td><b>Village / Ward</b></td><td>' + escHtml(gp) + '</td></tr>' +
+                '<tr><td><b>Area</b></td><td>' + chkBox(sArea==='Rural') + '1) Rural &nbsp;&nbsp;' + chkBox(sArea==='Urban') + '2) Urban</td><td><b>Block</b></td><td>' + escHtml(blk) + '</td></tr>' +
+                '<tr><td><b>1 (A). DISE Code</b></td><td colspan="3">' + digitBoxes(udise, 11) + ' &nbsp;&nbsp; <b>District:</b> ' + escHtml(dist) + ' &nbsp;|&nbsp; <b>State:</b> ' + escHtml(st) + '</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">2 (A). Enrollment (Social Category Wise)</div>' +
+            '<table>' +
+                '<tr><th rowspan="2" style="width:16%;">Social Category</th><th colspan="3">Bal Vatika</th><th colspan="3">Primary (1–5)</th><th colspan="3">Upper Primary (6–8)</th></tr>' +
+                '<tr><th>Boys</th><th>Girls</th><th>Total</th><th>Boys</th><th>Girls</th><th>Total</th><th>Boys</th><th>Girls</th><th>Total</th></tr>' +
+                enrRows +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">2 (B). Aadhaar Enrollment</div>' +
+            '<table>' +
+                '<tr><th style="width:40%;">Particulars</th><th>Bal Vatika</th><th>Primary (1–5)</th><th>Upper Primary (6–8)</th><th>Total</th></tr>' +
+                '<tr><td>Children Having Aadhaar</td><td class="c">0</td><td class="c">' + aadP + '</td><td class="c">' + aadU + '</td><td class="c"><b>' + (aadP+aadU) + '</b></td></tr>' +
+                '<tr><td>Children Having Authenticated Aadhaar</td><td class="c">0</td><td class="c">' + authP + '</td><td class="c">' + authU + '</td><td class="c"><b>' + (authP+authU) + '</b></td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">3. Kitchen</div>' +
+            '<table>' +
+                '<tr><td style="width:22%;"><b>Type of Kitchen</b></td><td colspan="3">' + chkBox(kType==='School Kitchen') + '1) School Kitchen &nbsp;&nbsp; ' + chkBox(kType!=='School Kitchen') + '2) Centralized Kitchen: ' + chkBox(kType==='NGO') + 'a) NGO &nbsp;' + chkBox(kType==='Self help Group') + 'b) Self help Group &nbsp;' + chkBox(kType==='Cluster Kitchen') + 'c) Cluster Kitchen</td></tr>' +
+                '<tr><td><b>Mode of Cooking</b></td><td colspan="3">' + chkBox(cMode==='Firewood') + '1) Firewood &nbsp;&nbsp;' + chkBox(cMode==='Gas') + '2) Gas &nbsp;&nbsp;' + chkBox(cMode==='Kerosene Stove') + '3) Kerosene Stove &nbsp;&nbsp;' + chkBox(cMode==='Any other') + '4) Any other</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">4. School Bank Account Details</div>' +
+            '<table>' +
+                '<tr><td style="width:28%;"><b>Separate Bank Account for MDM</b></td><td style="width:22%;">' + chkBox(sv('adcfSepAcc')==='Yes') + 'Yes &nbsp;' + chkBox(sv('adcfSepAcc')==='No') + 'No</td><td style="width:24%;"><b>Mode of Receiving Funds</b></td><td style="width:26%;">' + chkBox(sv('adcfFundMode')==='Bank') + 'Bank &nbsp;' + chkBox(sv('adcfFundMode')==='Cash') + 'Cash</td></tr>' +
+                '<tr><td><b>Name of Bank</b></td><td>' + escHtml(bankName) + '</td><td><b>CBS Account</b></td><td>' + chkBox(sv('adcfCbs')==='Yes') + 'Yes &nbsp;' + chkBox(sv('adcfCbs')==='No') + 'No</td></tr>' +
+                '<tr><td><b>Bank IFSC Code</b></td><td>' + escHtml(bankIfsc) + '</td><td><b>Account No.</b></td><td>' + escHtml(bankAcc) + '</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">5. Cook-cum-Helper Details</div>' +
+            '<table>' +
+                '<tr><th style="width:20%;">Cook Name</th><th style="width:12%;">Gender (M/F)</th><th style="width:11%;">Category</th><th style="width:10%;">BPL (Y/N)</th><th style="width:12%;">Mode of Payment</th><th style="width:13%;">Honorarium / Month (Rs.)</th><th style="width:22%;">Remarks / A/c</th></tr>' +
+                cookRows +
+            '</table>' +
+        '</div>';
+
+        var page2 = '<div class="adcf-page">' +
+            '<div class="adcf-sec-hd">6. School Health Programme</div>' +
+            '<table>' +
+                '<tr><td style="width:36%;"><b>Weighing Machine Available in School</b></td><td style="width:18%;">' + chkBox(sv('adcfWeigh')==='Yes') + 'Yes &nbsp;' + chkBox(sv('adcfWeigh')==='No') + 'No</td><td style="width:28%;"><b>If yes, Year of procurement</b></td><td style="width:18%;" class="c">' + escHtml(sv('adcfWeighYr')) + '</td></tr>' +
+                '<tr><td><b>Height Measurement Tool</b></td><td>' + chkBox(sv('adcfHeight')==='Yes') + 'Yes &nbsp;' + chkBox(sv('adcfHeight')==='No') + 'No</td><td><b>If yes, Year of procurement*</b></td><td class="c">' + escHtml(sv('adcfHeightYr')) + '</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">7. Infrastructure</div>' +
+            '<table>' +
+                '<tr><td style="width:18%;"><b>Drinking Water</b></td><td colspan="3">' + chkBox(sv('adcfWater')==='Tap Water') + 'Tap Water &nbsp;' + chkBox(sv('adcfWater')==='Hand pump') + 'Hand pump &nbsp;' + chkBox(sv('adcfWater')==='Storage') + 'Storage &nbsp;' + chkBox(sv('adcfWater')==='Water Harvesting') + 'Water Harvesting &nbsp;' + chkBox(sv('adcfWater')==='No Source of water') + 'No Source</td></tr>' +
+                '<tr><td><b>Toilet</b></td><td colspan="3">' + chkBox(sv('adcfToilet')==='only Boys') + 'Only Boys &nbsp;' + chkBox(sv('adcfToilet')==='only girls') + 'Only Girls &nbsp;' + chkBox(sv('adcfToilet')==='Seprate for both') + 'Separate for both &nbsp;' + chkBox(sv('adcfToilet')==='Common') + 'Common &nbsp;' + chkBox(sv('adcfToilet')==='No Toilet') + 'No Toilet</td></tr>' +
+                '<tr><td><b>Electricity</b></td><td>' + chkBox(sv('adcfElec')==='Yes') + 'Yes &nbsp;' + chkBox(sv('adcfElec')==='No') + 'No</td><td><b>School Nutrition Garden (SNG)</b></td><td>' + chkBox(sv('adcfSng')==='Yes') + 'Yes &nbsp;' + chkBox(sv('adcfSng')==='No') + 'No &nbsp;|&nbsp; <b>SWH:</b> ' + chkBox(sv('adcfSwh')==='Yes') + 'Y ' + chkBox(sv('adcfSwh')==='No') + 'N</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">8. Teacher Details</div>' +
+            '<table>' +
+                '<tr><th style="width:28%;">Teacher Name</th><th style="width:22%;">Designation</th><th style="width:22%;">Mobile Number</th><th style="width:28%;">Email ID</th></tr>' +
+                '<tr><td>' + escHtml(t1.n) + '</td><td>Principal/Headmaster</td><td class="c">' + escHtml(t1.m) + '</td><td>' + escHtml(t1.e) + '</td></tr>' +
+                '<tr><td>' + escHtml(t2.n) + '</td><td>MDM Incharge</td><td class="c">' + escHtml(t2.m) + '</td><td>' + escHtml(t2.e) + '</td></tr>' +
+                '<tr><td>' + escHtml(t3.n) + '</td><td>Teacher</td><td class="c">' + escHtml(t3.m) + '</td><td>' + escHtml(t3.e) + '</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">9. Kitchen Utensils &nbsp;|&nbsp; 10. Kitchen-cum-Store &nbsp;|&nbsp; 11–13. Location, Gas &amp; Garden</div>' +
+            '<table>' +
+                '<tr><td style="width:32%;"><b>9(1) Utensils Cooking/Serving</b></td><td style="width:18%;">' + chkBox(sv('adcfUtCook')==='Yes') + 'Yes ' + chkBox(sv('adcfUtCook')==='No') + 'No (Yr: ' + escHtml(sv('adcfUtYr')) + ')</td><td style="width:24%;"><b>9(2) Utensils for Eating</b></td><td style="width:26%;">' + chkBox(sv('adcfUtEat')==='Yes') + 'Yes ' + chkBox(sv('adcfUtEat')==='No') + 'No (' + escHtml(sv('adcfUtSrc')) + ')</td></tr>' +
+                '<tr><td><b>10. Kitchen-cum-Store Progress</b></td><td>' + chkBox(sv('adcfKcsProg')!=='No') + 'Sanctioned: ' + escHtml(sv('adcfKcsProg')) + ' (' + escHtml(sv('adcfKcsYr')) + ')</td><td><b>10A. Status</b></td><td>' + chkBox(sv('adcfKcsUse')==='Available in Use') + 'In Use &nbsp;' + chkBox(sv('adcfKcsUse')!=='Available in Use') + 'Not in Use</td></tr>' +
+                '<tr><td><b>11. Geographical Location</b></td><td>' + chkBox(sv('adcfLoc')==='Hilly') + 'Hilly ' + chkBox(sv('adcfLoc')==='Saline') + 'Saline ' + chkBox(sv('adcfLoc')==='Normal') + 'Normal</td><td><b>12. Gas Connection</b></td><td>No: ' + escHtml(sv('adcfGasNo')) + ' | ' + escHtml(sv('adcfGasAgency')) + '</td></tr>' +
+                '<tr><td><b>13. Kitchen Garden Maintained</b></td><td colspan="3"><b>A. Land Available:</b> ' + chkBox(sv('adcfKgLand')==='Yes') + 'Yes ' + chkBox(sv('adcfKgLand')==='No') + 'No &nbsp;&nbsp;|&nbsp;&nbsp; <b>B. Water Available:</b> ' + chkBox(sv('adcfKgWater')==='Yes') + 'Yes ' + chkBox(sv('adcfKgWater')==='No') + 'No</td></tr>' +
+            '</table>' +
+
+            '<div class="adcf-sec-hd">Annual Monthly MDM Summary (Auto-Sync: April to March — Session ' + escHtml(sess) + ')</div>' +
+            '<table>' +
+                '<tr><th style="width:9%;">Month</th><th style="width:8%;">Days</th><th style="width:11%;">Meals 1–5</th><th style="width:11%;">Meals 6–8</th><th style="width:12%;">Total Meals</th><th style="width:12%;">Wheat (kg)</th><th style="width:12%;">Rice (kg)</th><th style="width:13%;">Conv. Cost (₹)</th><th style="width:12%;">Cook Hon. (₹)</th></tr>' +
+                annRows +
+            '</table>' +
+
+            '<div class="adcf-sign-row">' +
+                '<div>Signature of the SMC Chairperson<br><span style="font-weight:500;font-size:8.8px;">(Name &amp; Seal)</span></div>' +
+                '<div style="text-align:right;">Signature of Head Teacher<br><span style="font-weight:500;font-size:8.8px;">(With School Seal — For BEEO Office)</span></div>' +
+            '</div>' +
+        '</div>';
+
+        root.innerHTML = page1 + page2;
+    };
+
+    window.mdmPrintADCF = function(){
+        mdmRenderADCF();
+        var root = g('mdm-adcf-root');
+        var pr = g('print-root');
+        if(!root || !pr) return;
+        var prevTitle = document.title;
+        document.title = '\u00A0';
+        pr.innerHTML = root.innerHTML;
+        var restore = function(){
+            document.title = prevTitle;
+            window.removeEventListener('afterprint', restore);
+        };
+        window.addEventListener('afterprint', restore);
+        window.print();
+    };
+
+    window.mdmDownloadADCFPdf = function(){
+        mdmRenderADCF();
+        var root = g('mdm-adcf-root');
+        if(!root) return;
+        var sess = g('session') ? g('session').value : '2026-27';
+        var fname = 'MDM_Annual_Format_1_ADCF_' + sess + '.pdf';
+        if(typeof html2pdf !== 'undefined'){
+            html2pdf().set({
+                margin: [5, 5, 5, 5],
+                filename: fname,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
+            }).from(root).save();
+        } else {
+            mdmPrintADCF();
+        }
+    };
+
+    var _origMdmSaveMonth = window.mdmSaveMonthData;
+    window.mdmSaveMonthData = function(){
+        if(typeof _origMdmSaveMonth === 'function') _origMdmSaveMonth.apply(this, arguments);
+        mdmRenderADCF();
+    };
+
+    if(g('session')) g('session').addEventListener('change', function(){ mdmLoadADCF(); mdmRenderADCF(); });
+    mdmLoadADCF();
+    setTimeout(mdmRenderADCF, 150);
+
     if(g('month')) g('month').addEventListener('change', loadCCRate);
     if(g('session')) g('session').addEventListener('change', loadCCRate);
     loadCCRate();
