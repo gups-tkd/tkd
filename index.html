@@ -2900,6 +2900,45 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     #print-root .adcf-page th, #print-root .adcf-page td { border: 1px solid #000 !important; padding: 2px 3px !important; font-size: 8.6px !important; color: #000 !important; }
     #print-root .adcf-page th, #print-root .adcf-sec-hd { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ===== डिफ़ॉल्ट बंद (Collapsible) सेक्शन स्टाइल: Income Tax, PL Maker, Arrear Maker ===== */
+#pl-maker .pl-card-hd, #pl-maker .pl-pv-bar,
+#arrear-maker .ar-card-hd, #arrear-maker .ar-pv-bar {
+    cursor: pointer;
+    user-select: none;
+}
+#income-tax .itx-acc-wrap {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+#income-tax .itx-acc-hd {
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 13.8px;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+#income-tax .itx-acc-hd.green { background: linear-gradient(90deg, #14532d 0%, #16a34a 100%); }
+#income-tax .itx-acc-hd.blue { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%); }
+#income-tax .itx-acc-hd.orange { background: linear-gradient(90deg, #c2410c 0%, #ea580c 100%); }
+#income-tax .itx-acc-hd.purple { background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%); }
+#income-tax .itx-acc-bd > .itx-card {
+    margin-bottom: 0;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none;
+}
 </style>
 </head>
 <body>
@@ -16888,6 +16927,129 @@ onFYChange();
     window.addEventListener('load', function(){
         setTimeout(window.mdmRenderUC, 180);
     });
+})();
+</script>
+
+
+<script>
+/* ===== डिफ़ॉल्ट बंद (Collapsed) सेक्शन इंजन: Income Tax, PL Maker, Arrear Maker ===== */
+(function(){
+    function makeToggleBtn(isOpen){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-sm btn-ghost sec-col-toggle-btn no-print';
+        b.style.cssText = 'min-height:26px;font-size:11.5px;padding:2px 9px;';
+        b.textContent = isOpen ? '🔼 बंद करें' : '📂 खोलें';
+        return b;
+    }
+    function setPair(hd, bd, open){
+        if(!bd) return;
+        bd.style.display = open ? '' : 'none';
+        var btn = hd ? hd.querySelector('.sec-col-toggle-btn') : null;
+        if(btn) btn.textContent = open ? '🔼 बंद करें' : '📂 खोलें';
+    }
+    function bindCollapsible(hd, bd){
+        if(!hd || !bd || hd.dataset.colBound) return;
+        hd.dataset.colBound = '1';
+        var btn = makeToggleBtn(bd.style.display !== 'none');
+        btn.addEventListener('click', function(ev){
+            ev.stopPropagation();
+            setPair(hd, bd, bd.style.display === 'none');
+        });
+        var grp = hd.querySelector('.btn-group');
+        if(grp) grp.appendChild(btn);
+        else hd.appendChild(btn);
+        hd.addEventListener('click', function(ev){
+            if(ev.target.closest('button, a, input, select')) return;
+            setPair(hd, bd, bd.style.display === 'none');
+        });
+    }
+
+    /* 1. PL आदेश मेकर (#pl-maker) */
+    var plSec = document.getElementById('pl-maker');
+    if(plSec){
+        plSec.querySelectorAll('.pl-card').forEach(function(card){
+            bindCollapsible(card.querySelector('.pl-card-hd'), card.querySelector('.pl-card-bd'));
+        });
+        var plPvBar = plSec.querySelector('.pl-pv-bar');
+        var plPvStage = plSec.querySelector('.pl-pv-stage');
+        bindCollapsible(plPvBar, plPvStage);
+        if(typeof window.plDownloadPDF === 'function'){
+            var _origPlPdf = window.plDownloadPDF;
+            window.plDownloadPDF = function(){
+                setPair(plPvBar, plPvStage, true);
+                return _origPlPdf.apply(this, arguments);
+            };
+        }
+    }
+
+    /* 2. एरियर मेकर (#arrear-maker) */
+    var arSec = document.getElementById('arrear-maker');
+    if(arSec){
+        arSec.querySelectorAll('.ar-card').forEach(function(card){
+            bindCollapsible(card.querySelector('.ar-card-hd'), card.querySelector('.ar-card-bd'));
+        });
+        var arPvBar = arSec.querySelector('.ar-pv-bar');
+        var arPvStage = arSec.querySelector('.ar-pv-stage');
+        bindCollapsible(arPvBar, arPvStage);
+        if(typeof window.arDownloadPDF === 'function'){
+            var _origArPdf = window.arDownloadPDF;
+            window.arDownloadPDF = function(){
+                setPair(arPvBar, arPvStage, true);
+                return _origArPdf.apply(this, arguments);
+            };
+        }
+    }
+
+    /* 3. आयकर गणना (#income-tax) — सभी 8 विवरण/प्रीव्यू कार्ड डिफ़ॉल्ट खुले (जरूरत पर बंद करें) */
+    var itxSec = document.getElementById('income-tax');
+    if(itxSec){
+        var itxCards = Array.from(itxSec.children).filter(function(el){
+            return el.classList && el.classList.contains('itx-card')
+                && !el.classList.contains('itx-hero')
+                && !el.classList.contains('itx-kpi')
+                && !el.querySelector('.itx-actions');
+        });
+        var titles = [
+            { t: '📄 1. IFMS 3.0 GA55 A PDF ऑटो-सिंक (Upload & Auto-Fill)', cls: 'green' },
+            { t: '⚙️ 2. AUTO FY CONFIG (DA दरें, Standard Deduction व 87A स्लैब)', cls: '' },
+            { t: '👤 3. MASTER DATA (कार्मिक एवं वेतन विवरण)', cls: '' },
+            { t: '💰 4. OTHER INCOME & OLD REGIME DEDUCTIONS', cls: '' },
+            { t: '🏛️ 5. आयकरदाता प्रोफाइल व टैक्स नियम (Section 202 / Old vs New)', cls: 'blue' },
+            { t: '📊 6. GA-55A Salary & Deduction Statement (A4 Landscape प्रीव्यू)', cls: 'orange' },
+            { t: '🧾 7. आयकर गणना तालिका — OLD vs NEW प्रीव्यू', cls: 'purple' },
+            { t: '📋 8. FORM NO. 124 [See rule 205] — A4 Portrait प्रीव्यू', cls: 'purple' }
+        ];
+        itxCards.forEach(function(card, idx){
+            var info = titles[idx] || { t: '📂 सेक्शन ' + (idx + 1), cls: '' };
+            var wrap = document.createElement('div');
+            wrap.className = 'itx-acc-wrap';
+            var hd = document.createElement('div');
+            hd.className = 'itx-acc-hd no-print' + (info.cls ? ' ' + info.cls : '');
+            var sp = document.createElement('span');
+            sp.textContent = info.t;
+            hd.appendChild(sp);
+            var bd = document.createElement('div');
+            bd.className = 'itx-acc-bd';
+            bd.style.display = '';
+            card.parentNode.insertBefore(wrap, card);
+            bd.appendChild(card);
+            wrap.appendChild(hd);
+            wrap.appendChild(bd);
+            bindCollapsible(hd, bd);
+        });
+        if(typeof window.downloadPDF === 'function'){
+            var _origItxPdf = window.downloadPDF;
+            window.downloadPDF = function(id){
+                var target = document.getElementById(id);
+                if(target){
+                    var w = target.closest('.itx-acc-wrap');
+                    if(w) setPair(w.querySelector('.itx-acc-hd'), w.querySelector('.itx-acc-bd'), true);
+                }
+                return _origItxPdf.apply(this, arguments);
+            };
+        }
+    }
 })();
 </script>
 
