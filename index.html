@@ -5147,8 +5147,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <div><label>बकाया भुगतान माह (यदि कोई हो)</label><input id="ucDueMonth" class="input" placeholder="निरंक" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
             </div>
             <div class="row4">
-                <div><label>वाटर टैंक सफाई दिनांक</label><input id="ucWaterDate" class="input" placeholder="DD/MM/YYYY" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
-                <div><label>चिकित्सा जांच की तिथि</label><input id="ucMedDate" class="input" placeholder="DD/MM/YYYY" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>वाटर टैंक सफाई दिनांक 📅</label><input id="ucWaterDate" class="input" type="date" onchange="mdmSaveMonthData(); mdmRenderUC()" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
+                <div><label>चिकित्सा जांच की तिथि 📅</label><input id="ucMedDate" class="input" type="date" onchange="mdmSaveMonthData(); mdmRenderUC()" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
                 <div><label>उत्सव भोज लाभान्वित (1–5) <span style="color:#15803d;font-size:10.5px;">(Auto-Sync)</span></label><input id="ucUtsav15" class="input" type="number" value="0" style="background:#f0fdf4;font-weight:700;" oninput="this.dataset.manual='1'; mdmSaveMonthData(); mdmRenderUC()"></div>
                 <div><label>उत्सव भोज लाभान्वित (6–8) <span style="color:#15803d;font-size:10.5px;">(Auto-Sync)</span></label><input id="ucUtsav68" class="input" type="number" value="0" style="background:#f0fdf4;font-weight:700;" oninput="this.dataset.manual='1'; mdmSaveMonthData(); mdmRenderUC()"></div>
             </div>
@@ -14717,18 +14717,59 @@ onFYChange();
                 mRec: g('mdmMoneyRec') ? g('mdmMoneyRec').value : 0,
                 utsav15: g('ucUtsav15') ? g('ucUtsav15').value : 0,
                 utsav68: g('ucUtsav68') ? g('ucUtsav68').value : 0,
+                ucGP: g('ucGP') ? g('ucGP').value : '',
+                ucBlock: g('ucBlock') ? g('ucBlock').value : '',
+                ucMob: g('ucMob') ? g('ucMob').value : '',
+                ucWaMob: g('ucWaMob') ? g('ucWaMob').value : '',
+                ucBank: g('ucBank') ? g('ucBank').value : '',
+                ucAcc: g('ucAcc') ? g('ucAcc').value : '',
+                ucIfsc: g('ucIfsc') ? g('ucIfsc').value : '',
+                ucMilkRate15: g('ucMilkRate15') ? g('ucMilkRate15').value : 0,
+                ucMilkRate68: g('ucMilkRate68') ? g('ucMilkRate68').value : 0,
+                ucAdvPrev: g('ucAdvPrev') ? g('ucAdvPrev').value : 0,
+                ucAdvCur: g('ucAdvCur') ? g('ucAdvCur').value : 0,
+                ucInspOff: g('ucInspOff') ? g('ucInspOff').value : 0,
+                ucInspRep: g('ucInspRep') ? g('ucInspRep').value : 0,
+                ucInspSmc: g('ucInspSmc') ? g('ucInspSmc').value : 1,
+                ucDueMonth: g('ucDueMonth') ? g('ucDueMonth').value : '',
+                ucWaterDate: g('ucWaterDate') ? g('ucWaterDate').value : '',
+                ucMedDate: g('ucMedDate') ? g('ucMedDate').value : '',
                 cooks: (typeof window.mdmGetCooksList === 'function') ? window.mdmGetCooksList() : ucCooksData,
                 dailyData: dailyData
             };
             localStorage.setItem(getMonthDataKey(), JSON.stringify(payload));
+            var ucDef = {
+                ucGP: payload.ucGP, ucBlock: payload.ucBlock, ucMob: payload.ucMob, ucWaMob: payload.ucWaMob,
+                ucBank: payload.ucBank, ucAcc: payload.ucAcc, ucIfsc: payload.ucIfsc,
+                ucMilkRate15: payload.ucMilkRate15, ucMilkRate68: payload.ucMilkRate68,
+                ucAdvPrev: payload.ucAdvPrev, ucAdvCur: payload.ucAdvCur,
+                ucInspOff: payload.ucInspOff, ucInspRep: payload.ucInspRep, ucInspSmc: payload.ucInspSmc,
+                ucDueMonth: payload.ucDueMonth, ucWaterDate: payload.ucWaterDate, ucMedDate: payload.ucMedDate,
+                cooks: payload.cooks
+            };
+            localStorage.setItem('mdm_uc_defaults_v1', JSON.stringify(ucDef));
             if(typeof window.mdmScheduleAutoCloudSave === 'function') window.mdmScheduleAutoCloudSave();
         } catch(e){}
     };
 
+    function mdmApplyUcFields(src){
+        if(!src) return;
+        var ids = ['ucGP','ucBlock','ucMob','ucWaMob','ucBank','ucAcc','ucIfsc','ucMilkRate15','ucMilkRate68','ucAdvPrev','ucAdvCur','ucInspOff','ucInspRep','ucInspSmc','ucDueMonth','ucWaterDate','ucMedDate'];
+        ids.forEach(function(id){
+            if(src[id] !== undefined && g(id)) g(id).value = src[id];
+        });
+        if(Array.isArray(src.cooks) && src.cooks.length){
+            ucCooksData = src.cooks;
+        }
+    }
+
     function mdmLoadMonthData(){
         try {
+            var defRaw = localStorage.getItem('mdm_uc_defaults_v1');
+            if(defRaw){ mdmApplyUcFields(JSON.parse(defRaw)); }
             var raw = localStorage.getItem(getMonthDataKey());
             if(raw){
+                mdmApplyUcFields(JSON.parse(raw));
                 var d = JSON.parse(raw);
                 if(d.school) g('mdmSchool').value = d.school;
                 if(d.udise) g('mdmUdise').value = d.udise;
@@ -15375,7 +15416,12 @@ onFYChange();
         var advPrev = num('ucAdvPrev'), advCur = num('ucAdvCur'), advTot = advPrev + advCur;
         var dueMonth = val('ucDueMonth', 'निरंक');
         var inspOff = num('ucInspOff'), inspRep = num('ucInspRep'), inspSmc = num('ucInspSmc');
-        var waterDate = val('ucWaterDate', '.............'), medDate = val('ucMedDate', '.............');
+        function fmtUcDate(v){
+            if(!v) return '.............';
+            if(/^\d{4}-\d{2}-\d{2}$/.test(v)){ var p = v.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+            return v;
+        }
+        var waterDate = fmtUcDate(val('ucWaterDate', '')), medDate = fmtUcDate(val('ucMedDate', ''));
         var kbUtsav = (typeof window.mdmGetKbStats === 'function') ? window.mdmGetKbStats() : { c15: 0, c68: 0 };
         var u15El = document.getElementById('ucUtsav15'), u68El = document.getElementById('ucUtsav68');
         if(u15El && (kbUtsav.c15 > 0 || !u15El.dataset.manual)) u15El.value = kbUtsav.c15;
