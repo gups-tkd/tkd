@@ -864,11 +864,16 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         }).join('');
     }
 
-    /* GitHub API Helper */
+    /* GitHub API Helper (No-Cache for fresh SHA) */
     async function ghApi(cfg, path, method, bodyObj) {
+        var m = (method || 'GET').toUpperCase();
         var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + path;
+        if (m === 'GET') {
+            url += (url.indexOf('?') === -1 ? '?' : '&') + '_ts=' + Date.now();
+        }
         var opts = {
-            method: method || 'GET',
+            method: m,
+            cache: 'no-store',
             headers: {
                 'Accept': 'application/vnd.github+json',
                 'Authorization': 'Bearer ' + cfg.token
