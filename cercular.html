@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>परिपत्र / आदेश - GUPS TKD</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial;background:#f1f5f9;color:#111}
+header{background:#0f3d6b;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.top{max-width:800px;margin:14px auto;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap}
+.top input{flex:1;min-width:180px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.top select,.top a{padding:12px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:14px;text-decoration:none;color:#111}
+.top a{background:#0f3d6b;color:#fff;border-color:#0f3d6b;font-weight:700}
+.wrap{max-width:800px;margin:0 auto;padding:0 12px 30px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.icon{width:48px;height:48px;border-radius:12px;background:#fee2e2;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.card h3{margin:0;font-size:16px;line-height:1.3}
+.card p{margin:5px 0 0;color:#64748b;font-size:13px}
+.btns{margin-left:auto;display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.btns a{padding:9px 12px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700}
+.view{background:#0f3d6b;color:#fff} .down{background:#e0f2fe;color:#0f3d6b}
+#status{text-align:center;color:#64748b;padding:20px}
+.how{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-bottom:14px}
+@media(max-width:560px){.card{flex-direction:column;align-items:flex-start}.btns{margin-left:0;width:100%}.btns a{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📄 परिपत्र / आदेश - GUPS TKD</h1>
+  <p>नया PDF डालते ही यहाँ अपने आप आ जाएगा | लिंक कभी नहीं टूटेगा</p>
+</header>
+
+<div class="top">
+  <input id="search" placeholder="🔍 परिपत्र खोजें... जैसे PL, MDM, परीक्षा">
+  <select id="filter">
+    <option value="all">सभी</option>
+    <option value="pdf">PDF</option>
+    <option value="img">फोटो / Image</option>
+  </select>
+  <a href="index.html">🏠 Home</a>
+</div>
+
+<div class="wrap">
+  <div class="how">
+    <b>📤 नया Circular डालने का तरीका (30 सेकंड):</b><br>
+    Github → Repo <b>tkd</b> → <b>circulars</b> Folder → Add file → Upload files → PDF चुनो → Commit changes → हो गया!<br>
+    <b>नियम:</b> नाम English में रखो, Space मत दो। जैसे - <b>pl-adesh-dec.pdf</b>
+  </div>
+  <div id="status">⏳ Circular लोड हो रहे हैं...</div>
+  <div id="list"></div>
+</div>
+
+<script>
+const GITHUB_USER = "gups-tkd";
+const REPO = "tkd";
+const FOLDER = "circulars";
+
+let allFiles = [];
+
+async function load(){
+  const listEl = document.getElementById('list');
+  const statusEl = document.getElementById('status');
+  try{
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${REPO}/contents/${FOLDER}`);
+    const data = await res.json();
+    if(!Array.isArray(data)){ throw new Error("Folder नहीं मिला"); }
+    allFiles = data.filter(f=>f.type==="file").sort((a,b)=> b.name.localeCompare(a.name));
+    render();
+  }catch(e){
+    statusEl.innerHTML = `❌ Folder <b>${FOLDER}</b> नहीं मिला। Github में <b>${FOLDER}</b> नाम से Folder बनाओ और उसमें PDF डालो।<br><small>${e.message}</small>`;
+  }
+}
+
+function render(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const f = document.getElementById('filter').value;
+  const listEl = document.getElementById('list');
+  const statusEl = document.getElementById('status');
+  let filtered = allFiles.filter(file=>{
+    if(q && !file.name.toLowerCase().includes(q)) return false;
+    if(f==="pdf" && !file.name.toLowerCase().endsWith(".pdf")) return false;
+    if(f==="img" && !/\.(jpg|jpeg|png|webp)$/i.test(file.name)) return false;
+    return true;
+  });
+  if(filtered.length===0){ statusEl.innerHTML = "📭 अभी कोई परिपत्र नहीं है। Github में circulars Folder में PDF डालो।"; listEl.innerHTML=""; return; }
+  statusEl.innerHTML = `✅ कुल <b>${filtered.length}</b> परिपत्र / आदेश मिले`;
+  listEl.innerHTML = filtered.map(file=>{
+    const isPdf = file.name.toLowerCase().endsWith(".pdf");
+    const cleanName = file.name.replace(/[-_]/g," ").replace(/\.pdf$/i,"").replace(/\.(jpg|jpeg|png|webp)$/i,"");
+    const viewUrl = `https://${GITHUB_USER}.github.io/${REPO}/${FOLDER}/${encodeURIComponent(file.name)}`;
+    const downloadUrl = file.download_url;
+    return `<div class="card">
+      <div class="icon">${isPdf?"📕":"🖼️"}</div>
+      <div><h3>${cleanName}</h3><p>${file.name} • ${(file.size/1024).toFixed(0)} KB • ${isPdf?"PDF":"Image"}</p></div>
+      <div class="btns"><a class="view" href="${viewUrl}" target="_blank">👁️ देखें</a><a class="down" href="${downloadUrl}" download>⬇️ Download</a></div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('filter').addEventListener('change', render);
+load();
+</script>
+</body>
+</html>
