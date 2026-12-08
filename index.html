@@ -2966,6 +2966,44 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     border-radius: 0;
     box-shadow: none;
 }
+
+/* ===== निचला सुझाव / समस्या बॉक्स (Footer के ऊपर) ===== */
+.feedback-strip {
+    max-width: 1420px;
+    width: 100%;
+    margin: 0 auto 22px;
+    padding: 0 14px;
+}
+.feedback-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--saffron);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+}
+.feedback-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border-soft);
+}
+.feedback-head h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+}
+body.dark .feedback-head h3 { color: #fbbf24; }
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
 </style>
 </head>
 <body>
@@ -3719,6 +3757,47 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
 
 </main>
+
+<!-- ===== सुझाव / समस्या सेक्शन (वेबसाइट के निचले हिस्से में) ===== -->
+<section class="feedback-strip no-print" id="feedback-box" aria-label="सुझाव एवं समस्या">
+    <div class="feedback-card">
+        <div class="feedback-head">
+            <div>
+                <h3>💬 सुझाव / समस्या (Feedback &amp; Problem)</h3>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">वेबसाइट या किसी टूल के संबंध में अपने सुझाव या समस्या यहाँ साझा करें</div>
+            </div>
+            <span class="badge badge-saffron">आपकी राय महत्वपूर्ण है</span>
+        </div>
+        <form id="footer-feedback-form">
+            <div class="feedback-grid">
+                <div class="field">
+                    <label for="fb-type">प्रकार चुनें *</label>
+                    <select id="fb-type" class="select">
+                        <option value="सुझाव">💡 सुझाव (Suggestion)</option>
+                        <option value="समस्या">⚠️ समस्या (Problem)</option>
+                        <option value="टूल सहायता">🔧 टूल संबंधी सहायता</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="fb-name">आपका नाम *</label>
+                    <input type="text" id="fb-name" class="input" required placeholder="अपना नाम लिखें">
+                </div>
+                <div class="field">
+                    <label for="fb-phone">मोबाइल नंबर (वैकल्पिक)</label>
+                    <input type="tel" id="fb-phone" class="input" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+                </div>
+                <div class="field full">
+                    <label for="fb-msg">सुझाव या समस्या का विवरण *</label>
+                    <textarea id="fb-msg" class="textarea" rows="2" required placeholder="अपना सुझाव या समस्या विस्तार से लिखें..."></textarea>
+                </div>
+            </div>
+            <div class="btn-group" style="margin-top:12px;">
+                <button type="submit" class="btn btn-saffron">📨 सुझाव / समस्या भेजें</button>
+                <button type="button" id="btn-fb-wa" class="btn btn-success">💬 WhatsApp पर सीधे भेजें</button>
+            </div>
+        </form>
+    </div>
+</section>
 
 <footer>
     <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
@@ -8829,6 +8908,49 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             saveState(); renderContacts(); $('contact-form').reset();
             showToast('✅ आपका संदेश सफलतापूर्वक भेज दिया गया है!');
         };
+
+        /* निचला सुझाव / समस्या फ़ॉर्म */
+        if ($('footer-feedback-form')) {
+            $('footer-feedback-form').onsubmit = function (e) {
+                e.preventDefault();
+                var fType = $('fb-type') ? $('fb-type').value : 'सुझाव';
+                var name = ($('fb-name') ? $('fb-name').value : '').trim();
+                var phone = ($('fb-phone') ? $('fb-phone').value : '').trim() || '-';
+                var msg = ($('fb-msg') ? $('fb-msg').value : '').trim();
+                if (!name || !msg) {
+                    showToast('⚠️ कृपया अपना नाम और सुझाव/समस्या लिखें।');
+                    return;
+                }
+                state.contacts.unshift({
+                    id: Date.now(),
+                    date: new Date().toLocaleDateString('hi-IN'),
+                    name: name,
+                    phone: phone,
+                    msg: '[' + fType + '] ' + msg
+                });
+                saveState();
+                renderContacts();
+                $('footer-feedback-form').reset();
+                showToast('✅ आपका ' + fType + ' सफलतापूर्वक दर्ज हो गया है! धन्यवाद।');
+            };
+        }
+        if ($('btn-fb-wa')) {
+            $('btn-fb-wa').onclick = function () {
+                var fType = $('fb-type') ? $('fb-type').value : 'सुझाव';
+                var name = ($('fb-name') ? $('fb-name').value : '').trim();
+                var phone = ($('fb-phone') ? $('fb-phone').value : '').trim();
+                var msg = ($('fb-msg') ? $('fb-msg').value : '').trim();
+                if (!name || !msg) {
+                    showToast('⚠️ WhatsApp पर भेजने से पहले नाम और सुझाव/समस्या लिखें।');
+                    return;
+                }
+                var waText = '📢 *वेबसाइट ' + fType + '*\n' +
+                    'नाम: ' + name + '\n' +
+                    (phone ? ('मोबाइल: ' + phone + '\n') : '') +
+                    'विवरण: ' + msg;
+                window.open('https://wa.me/918005755299?text=' + encodeURIComponent(waText), '_blank', 'noopener');
+            };
+        }
         $('contacts-tbody').addEventListener('click', function (e) {
             var dl = e.target.getAttribute('data-del-cnt');
             if (dl) {
