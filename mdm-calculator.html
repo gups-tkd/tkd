@@ -3124,7 +3124,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>🏫 1. विद्यालय, सत्र एवं माह विवरण</span>
             <span id="mdm-save-badge" class="badge badge-saffron">ऑटो-सेव चालू ✓</span>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <div class="row4">
                 <div>
                     <label>विद्यालय का नाम</label>
@@ -3186,7 +3186,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" id="mdm-btn-toggle-daily" class="btn btn-sm btn-ghost" onclick="mdmToggleDailySheet()">📅 दैनिक शीट (1–31 तारीख) खोलें / बंद करें</button>
             </div>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <div class="row3">
                 <div>
                     <label>👦 कक्षा 1 से 5 — कुल लाभान्वित छात्र-दिन</label>
@@ -3228,7 +3228,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>💰 3. Conversion Cost — हर महीने / हर साल बदल सकते हो</span>
             <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">माह अनुसार Rate Save</span>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">सामान्य तौर पर अप्रैल में बदलता है, पर कभी भी बदल सकते हो। ये Rate सिर्फ इसी महीने के लिए लगेगा, पिछले महीने का हिसाब नहीं बदलेगा।</p>
 
             <div class="row3">
@@ -3301,7 +3301,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>🌾 4. खाद्यान्न (गेहूँ / चावल), बैंक राशि एवं दूध पाउडर स्टॉक विवरण</span>
             <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px;font-size:11px;padding:2px 8px;" onclick="mdmAutoFillPrevCarry(true)">🔄 गत माह से सभी शेष Auto लाएँ</button>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <input id="mdmGrainOpen" type="hidden" value="150">
             <input id="mdmGrainRec" type="hidden" value="100">
             <input id="mdmGrainUsed" type="hidden" value="0">
@@ -3471,7 +3471,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrint()">🖨️ प्रिंट करें</button>
             </div>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <div id="mdm-print-sheet" class="mdm-print-preview">
                 <div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:8px;margin-bottom:10px;">
                     <div style="font-size:12px;font-weight:700;color:#ea580c;">राजस्थान सरकार — प्रधानमंत्री पोषण शक्ति निर्माण (PM POSHAN / MDM)</div>
@@ -3521,7 +3521,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>🏛️ 4B. मासिक उपयोगिता प्रमाण पत्र (UC) अतिरिक्त विवरण — बैंक, दूध, कुक एवं निरीक्षण</span>
             <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleUcExtra()">📂 विवरण खोलें / बंद करें</button>
         </div>
-        <div class="mdm-card-bd" id="mdm-uc-extra-bd" style="display:none;">
+        <div class="mdm-card-bd" id="mdm-uc-extra-bd">
             <div class="row4">
                 <div><label>ग्राम पंचायत</label><input id="ucGP" class="input" value="" placeholder="ग्राम पंचायत लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
                 <div><label>ब्लॉक</label><input id="ucBlock" class="input" value="" placeholder="ब्लॉक लिखें" oninput="mdmSaveMonthData(); mdmRenderUC()"></div>
@@ -3570,7 +3570,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintUC()">🖨️ A4 प्रिंट करें</button>
             </div>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <div class="mdm-uc-stage">
                 <div id="mdm-uc-root"></div>
             </div>
@@ -3586,7 +3586,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmRenderADCF()">🔄 Auto-Sync रिफ्रेश</button>
             </div>
         </div>
-        <div class="mdm-card-bd" id="mdm-adcf-form-bd" style="display:none;">
+        <div class="mdm-card-bd" id="mdm-adcf-form-bd">
             <div style="font-size:12px;background:#f0fdf4;border:1px solid #86efac;color:#14532d;padding:8px 10px;border-radius:8px;margin-bottom:10px;font-weight:600;">
                 ✅ विद्यालय का नाम, MDM कोड, UDISE+, सत्र, ग्राम/ब्लॉक, बैंक खाता, कुक-कम-हेल्पर और पूरे 12 माह (अप्रैल से मार्च) का MDM डेटा अपने आप Auto-Sync होकर नीचे Annual Format-1 में जुड़ जाता है। मार्च समाप्त होने पर सीधे A4 PDF डाउनलोड या प्रिंट करके BEEO कार्यालय में भेजें।
             </div>
@@ -3795,7 +3795,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintADCF()">🖨️ ADCF A4 प्रिंट (BEEO Office)</button>
             </div>
         </div>
-        <div class="mdm-card-bd" style="display:none;">
+        <div class="mdm-card-bd">
             <div class="mdm-uc-stage">
                 <div id="mdm-adcf-root"></div>
             </div>
