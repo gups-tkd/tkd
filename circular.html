@@ -312,6 +312,59 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
     box-shadow: 0 20px 50px rgba(0,0,0,0.35);
 }
 .form-err { color: var(--danger); font-size: 13px; font-weight: 700; margin-bottom: 10px; min-height: 18px; }
+
+/* Protected Photo (No Download for Non-Admin Users) */
+.img-shield-wrap {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    line-height: 0;
+}
+.circ-thumb {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--saffron);
+    display: block;
+    background: #e2e8f0;
+}
+.img-pv-stage {
+    flex: 1;
+    background: #091a3a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 10px;
+}
+.img-pv-stage img {
+    max-width: 100%;
+    max-height: 74vh;
+    border-radius: 8px;
+    display: block;
+    object-fit: contain;
+}
+body:not(.admin-logged-in) .protected-img {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+}
+body:not(.admin-logged-in) .img-shield-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: transparent;
+}
+.badge-lock {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
 </style>
 </head>
 <body>
@@ -356,7 +409,7 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
     <div class="hero">
         <div>
             <h1>📢 विभागीय आदेश, परिपत्र एवं नवीनतम सूचनाएँ (Live)</h1>
-            <p>GitHub स्थायी क्लाउड स्टोरेज से संचालित — PDF अपलोड करते ही तुरंत लाइव अपडेट, लिंक कभी नहीं टूटता।</p>
+            <p>GitHub स्थायी क्लाउड स्टोरेज से संचालित — PDF व फ़ोटो अपलोड करते ही तुरंत लाइव अपडेट (फ़ोटो स्लाइडशो में दिखेंगी और कोई डाउनलोड नहीं कर सकेगा)।</p>
         </div>
         <div class="btn-group">
             <button type="button" id="btn-refresh" class="btn btn-ghost">🔄 रिफ्रेश करें</button>
@@ -425,6 +478,7 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
                         <option value="परिपत्र">📋 परिपत्र (Circular)</option>
                         <option value="सूचना">📢 सूचना (Notification)</option>
                         <option value="परीक्षा">📝 परीक्षा (Exam)</option>
+                        <option value="स्लाइडशो फ़ोटो">🖼️ स्लाइडशो फ़ोटो (Home Slideshow)</option>
                         <option value="अन्य">📁 अन्य (Other)</option>
                     </select>
                 </div>
@@ -437,8 +491,14 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
                     <input type="text" id="up-orderno" class="input" placeholder="उदा. शिविरा/प्रारं/2026/124">
                 </div>
                 <div class="field full">
-                    <label>PDF फ़ाइल चुनें (अधिकतम 25 MB) *</label>
-                    <input type="file" id="up-file" class="input" accept="application/pdf,.pdf" required>
+                    <label>PDF या फ़ोटो चुनें (PDF, JPG, PNG, WebP — अधिकतम 25 MB) *</label>
+                    <input type="file" id="up-file" class="input" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/*" required>
+                </div>
+                <div class="field full" id="up-slideshow-wrap" style="display:none;background:var(--bg);padding:10px 12px;border-radius:10px;border:1.5px dashed var(--saffron);">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:13px;">
+                        <input type="checkbox" id="up-slideshow" checked style="width:18px;height:18px;accent-color:var(--saffron);">
+                        <span>🖼️ <strong>होम पेज स्लाइडशो में दिखाएं</strong> (🔒 अन्य यूज़र इस फ़ोटो को डाउनलोड नहीं कर सकेंगे)</span>
+                    </label>
                 </div>
             </div>
             <div class="btn-group" style="margin-top:14px;">
@@ -465,6 +525,7 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
             <button type="button" class="pill" data-cat="परिपत्र">📋 परिपत्र</button>
             <button type="button" class="pill" data-cat="सूचना">📢 सूचना</button>
             <button type="button" class="pill" data-cat="परीक्षा">📝 परीक्षा</button>
+            <button type="button" class="pill" data-cat="स्लाइडशो फ़ोटो">🖼️ स्लाइडशो फ़ोटो</button>
             <button type="button" class="pill" data-cat="अन्य">📁 अन्य</button>
         </div>
 
@@ -484,6 +545,25 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
             </div>
         </div>
         <iframe id="pdf-iframe" class="pdf-iframe" src=""></iframe>
+    </div>
+</div>
+
+<!-- Protected Image Preview Modal (No Download for Non-Admin) -->
+<div class="modal" id="modal-img">
+    <div class="modal-box" style="height:auto;max-height:92vh;max-width:860px;">
+        <div class="modal-head">
+            <h3 id="img-modal-title">🖼️ फ़ोटो प्रीव्यू</h3>
+            <div class="btn-group">
+                <a id="img-modal-dl" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-saffron admin-only">⬇️ डाउनलोड</a>
+                <button type="button" id="btn-close-img" class="btn btn-sm btn-danger">✖ बंद करें</button>
+            </div>
+        </div>
+        <div class="img-pv-stage">
+            <div class="img-shield-wrap">
+                <img id="img-modal-src" src="" alt="" class="protected-img" draggable="false">
+            </div>
+        </div>
+        <div style="text-align:center;font-size:12px;color:var(--text-muted);font-weight:700;">🔒 सुरक्षित प्रीव्यू — फ़ोटो डाउनलोड केवल शिक्षक लॉगिन पर ही उपलब्ध है</div>
     </div>
 </div>
 
@@ -685,12 +765,14 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
                     .then(function (files) {
                         if (!Array.isArray(files)) { circulars = []; renderList(); return; }
                         circulars = files
-                            .filter(function (f) { return f.type === 'file' && /\.pdf$/i.test(f.name); })
+                            .filter(function (f) { return f.type === 'file' && /\.(pdf|jpe?g|png|webp|gif)$/i.test(f.name); })
                             .map(function (f) {
                                 return {
                                     id: f.sha,
                                     title: f.name.replace(/^\d+_/, '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' '),
-                                    cat: 'आदेश',
+                                    cat: /\.(jpe?g|png|webp|gif)$/i.test(f.name) ? 'स्लाइडशो फ़ोटो' : 'आदेश',
+                                    fileType: /\.(jpe?g|png|webp|gif)$/i.test(f.name) ? 'image' : 'pdf',
+                                    showInSlideshow: /\.(jpe?g|png|webp|gif)$/i.test(f.name),
                                     date: new Date().toISOString().slice(0, 10),
                                     orderNo: '',
                                     fileName: f.name,
@@ -738,31 +820,45 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
         $('circular-list').innerHTML = filtered.map(function (c) {
             var dp = parseDateParts(c.date);
             var isNew = (nowTs - dp.ts) <= (15 * 24 * 60 * 60 * 1000);
+            var isImg = c.fileType === 'image' || /\.(jpe?g|png|webp|gif)$/i.test(String(c.fileName || c.filePath || ''));
             var cdnUrl = c.cdnUrl || getCdnPdfUrl(cfg, c.filePath || (FOLDER_PATH + '/' + c.fileName));
             var rawUrl = c.rawUrl || getRawPdfUrl(cfg, c.filePath || (FOLDER_PATH + '/' + c.fileName));
             var waText = '📢 *' + c.title + '*\nदिनांक: ' + c.date + (c.orderNo ? ('\nक्रमांक: ' + c.orderNo) : '') + '\n📄 PDF लिंक:\n' + cdnUrl;
 
-            return '<div class="circ-card">' +
-                '<div class="date-badge">' +
+            var leftThumb = isImg
+                ? '<div class="img-shield-wrap" style="cursor:pointer;flex-shrink:0;" data-view-img="' + esc(cdnUrl) + '" data-view-title="' + esc(c.title) + '" data-dl-img="' + esc(rawUrl) + '">' +
+                    '<img src="' + esc(cdnUrl) + '" alt="' + esc(c.title) + '" class="circ-thumb protected-img" draggable="false">' +
+                  '</div>'
+                : '<div class="date-badge">' +
                     '<span class="date-day">' + esc(dp.day) + '</span>' +
                     '<span class="date-mon">' + esc(dp.mon) + '</span>' +
                     '<span class="date-yr">' + esc(dp.yr) + '</span>' +
-                '</div>' +
+                  '</div>';
+
+            var actionsHtml = isImg
+                ? '<button type="button" class="btn btn-sm btn-navy" data-view-img="' + esc(cdnUrl) + '" data-view-title="' + esc(c.title) + '" data-dl-img="' + esc(rawUrl) + '">👁️ फ़ोटो देखें</button>' +
+                  '<a href="' + esc(rawUrl) + '" target="_blank" rel="noopener" download="' + esc(c.fileName || 'photo.jpg') + '" class="btn btn-sm btn-saffron admin-only">⬇️ डाउनलोड</a>' +
+                  '<button type="button" class="btn btn-sm btn-outline admin-only" data-copy-url="' + esc(cdnUrl) + '">📋 लिंक कॉपी</button>' +
+                  (canDelete ? '<button type="button" class="btn btn-sm btn-danger" data-del-id="' + esc(c.id) + '">🗑️ हटाएं</button>' : '')
+                : '<button type="button" class="btn btn-sm btn-navy" data-view-pdf="' + esc(cdnUrl) + '" data-view-title="' + esc(c.title) + '" data-dl-pdf="' + esc(rawUrl) + '">👁️ PDF देखें</button>' +
+                  '<a href="' + esc(rawUrl) + '" target="_blank" rel="noopener" download="' + esc(c.fileName || 'circular.pdf') + '" class="btn btn-sm btn-saffron">⬇️ डाउनलोड</a>' +
+                  '<a href="https://wa.me/?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success">📲 WhatsApp</a>' +
+                  '<button type="button" class="btn btn-sm btn-outline" data-copy-url="' + esc(cdnUrl) + '">📋 लिंक कॉपी</button>' +
+                  (canDelete ? '<button type="button" class="btn btn-sm btn-danger" data-del-id="' + esc(c.id) + '">🗑️ हटाएं</button>' : '');
+
+            return '<div class="circ-card">' +
+                leftThumb +
                 '<div class="circ-body">' +
                     '<div class="circ-top">' +
-                        '<span class="badge badge-cat">' + esc(c.cat || 'आदेश') + '</span>' +
+                        '<span class="badge badge-cat">' + esc(c.cat || (isImg ? 'स्लाइडशो फ़ोटो' : 'आदेश')) + '</span>' +
+                        (isImg ? '<span class="badge badge-lock">🔒 डाउनलोड लॉक</span>' : '') +
+                        (isImg && c.showInSlideshow !== false ? '<span class="badge" style="background:#dcfce7;color:#166534;">🖼️ स्लाइडशो में लाइव</span>' : '') +
                         (isNew ? '<span class="badge badge-new">● NEW</span>' : '') +
                         (c.orderNo ? '<span style="font-size:11.5px;color:var(--text-muted);font-weight:700;">क्रमांक: ' + esc(c.orderNo) + '</span>' : '') +
                     '</div>' +
                     '<h3 class="circ-title">' + esc(c.title) + '</h3>' +
-                    '<div class="circ-meta">📅 ' + esc(c.date) + (c.size ? ' • 📦 ' + esc(formatSize(c.size)) : '') + ' • ☁️ GitHub Permanent Link</div>' +
-                    '<div class="circ-actions">' +
-                        '<button type="button" class="btn btn-sm btn-navy" data-view-pdf="' + esc(cdnUrl) + '" data-view-title="' + esc(c.title) + '" data-dl-pdf="' + esc(rawUrl) + '">👁️ PDF देखें</button>' +
-                        '<a href="' + esc(rawUrl) + '" target="_blank" rel="noopener" download="' + esc(c.fileName || 'circular.pdf') + '" class="btn btn-sm btn-saffron">⬇️ डाउनलोड</a>' +
-                        '<a href="https://wa.me/?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success">📲 WhatsApp</a>' +
-                        '<button type="button" class="btn btn-sm btn-outline" data-copy-url="' + esc(cdnUrl) + '">📋 लिंक कॉपी</button>' +
-                        (canDelete ? '<button type="button" class="btn btn-sm btn-danger" data-del-id="' + esc(c.id) + '">🗑️ हटाएं</button>' : '') +
-                    '</div>' +
+                    '<div class="circ-meta">📅 ' + esc(c.date) + (c.size ? ' • 📦 ' + esc(formatSize(c.size)) : '') + (isImg ? ' • 🖼️ सुरक्षित फ़ोटो' : ' • ☁️ GitHub Permanent Link') + '</div>' +
+                    '<div class="circ-actions">' + actionsHtml + '</div>' +
                 '</div>' +
             '</div>';
         }).join('');
@@ -820,16 +916,19 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
         btn.disabled = true;
         prog.textContent = '⏳ 1/3 PDF पढ़ी जा रही है...';
 
+        var isImageFile = /^image\//i.test(file.type) || /\.(jpe?g|png|webp|gif)$/i.test(file.name);
+        var showInSlide = isImageFile && $('up-slideshow') ? $('up-slideshow').checked : false;
+
         try {
             var b64 = await fileToBase64(file);
             var cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-            if (!/\.pdf$/i.test(cleanName)) cleanName += '.pdf';
+            if (!isImageFile && !/\.pdf$/i.test(cleanName)) cleanName += '.pdf';
             var uniqueName = Date.now() + '_' + cleanName;
             var filePath = FOLDER_PATH + '/' + uniqueName;
 
-            prog.textContent = '⏳ 2/3 GitHub पर PDF अपलोड हो रही है...';
+            prog.textContent = isImageFile ? '⏳ 2/3 GitHub पर फ़ोटो अपलोड हो रही है...' : '⏳ 2/3 GitHub पर PDF अपलोड हो रही है...';
             var putPdf = await ghApi(cfg, filePath, 'PUT', {
-                message: 'Add circular PDF: ' + title,
+                message: 'Add ' + (isImageFile ? 'photo' : 'circular PDF') + ': ' + title,
                 content: b64,
                 branch: cfg.branch
             });
@@ -850,6 +949,8 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
                 id: String(Date.now()),
                 title: title,
                 cat: cat,
+                fileType: isImageFile ? 'image' : 'pdf',
+                showInSlideshow: showInSlide,
                 date: dt,
                 orderNo: orderNo,
                 fileName: uniqueName,
@@ -874,6 +975,7 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
             renderList();
             $('upload-form').reset();
             $('up-date').value = new Date().toISOString().slice(0, 10);
+            if ($('up-slideshow-wrap')) $('up-slideshow-wrap').style.display = 'none';
             prog.textContent = '✅ सफलतापूर्वक अपलोड व लाइव हो गया!';
             showToast('🚀 Circular PDF GitHub पर लाइव हो गई!');
         } catch (err) {
@@ -946,7 +1048,31 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
         renderList();
     });
 
+    $('up-file').onchange = function () {
+        var f = this.files && this.files[0];
+        var isImg = f && (/^image\//i.test(f.type) || /\.(jpe?g|png|webp|gif)$/i.test(f.name));
+        if ($('up-slideshow-wrap')) $('up-slideshow-wrap').style.display = isImg ? 'block' : 'none';
+        if (isImg && $('up-slideshow')) $('up-slideshow').checked = true;
+    };
+
     $('circular-list').addEventListener('click', function (e) {
+        var imgBtn = e.target.closest('[data-view-img]');
+        if (imgBtn) {
+            var iUrl = imgBtn.getAttribute('data-view-img');
+            var iDl = imgBtn.getAttribute('data-dl-img');
+            var iTitle = imgBtn.getAttribute('data-view-title');
+            $('img-modal-title').textContent = '🖼️ ' + iTitle;
+            $('img-modal-src').src = iUrl;
+            if (isLoggedIn) {
+                $('img-modal-dl').href = iDl;
+                $('img-modal-dl').style.display = 'inline-flex';
+            } else {
+                $('img-modal-dl').removeAttribute('href');
+                $('img-modal-dl').style.display = 'none';
+            }
+            $('modal-img').classList.add('open');
+            return;
+        }
         var vBtn = e.target.closest('[data-view-pdf]');
         if (vBtn) {
             var pdfUrl = vBtn.getAttribute('data-view-pdf');
@@ -975,6 +1101,23 @@ body:not(.admin-logged-in) .admin-only { display: none !important; }
         $('modal-pdf').classList.remove('open');
         $('pdf-iframe').src = '';
     };
+    $('btn-close-img').onclick = function () {
+        $('modal-img').classList.remove('open');
+        $('img-modal-src').src = '';
+    };
+    /* बिना लॉगिन के फ़ोटो पर Right-Click / Long-Press / Drag से सेव रोकें */
+    ['circular-list', 'modal-img'].forEach(function (cid) {
+        var el = $(cid);
+        if (!el) return;
+        el.addEventListener('contextmenu', function (ev) {
+            if (!isLoggedIn && (ev.target.tagName === 'IMG' || ev.target.closest('.img-shield-wrap'))) {
+                ev.preventDefault();
+            }
+        });
+        el.addEventListener('dragstart', function (ev) {
+            if (!isLoggedIn && ev.target.tagName === 'IMG') ev.preventDefault();
+        });
+    });
 
     /* Firebase Auth (index.html के समान लॉगिन सिस्टम) */
     function updateAuthUI(user) {

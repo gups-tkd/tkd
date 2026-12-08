@@ -2020,6 +2020,13 @@ body:not(.admin-logged-in) .pv-img-shield::after {
     z-index: 2;
     background: transparent;
 }
+body:not(.admin-logged-in) .home-slide-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: transparent;
+}
 
 /* ===== PDF एवं Google Drive डाउनलोड सेक्शन ===== */
 .pdf-box {
@@ -6217,13 +6224,36 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     }
 
     /* ===== 7. गैलरी, वीडियो, संपर्क, पोर्टल, योजनाएं ===== */
+    function isGithubImgItem(g) {
+        return !!(g && (g.fileType === 'image' || /\.(jpe?g|png|webp|gif)$/i.test(String(g.fileName || g.filePath || ''))));
+    }
+
+    function getSlideshowPhotos() {
+        var ghPhotos = (githubOrdersCache || []).filter(function (g) {
+            return isGithubImgItem(g) && g.showInSlideshow !== false;
+        }).map(function (g, idx) {
+            return {
+                id: 'gh_slide_' + (g.id || idx),
+                title: g.title || g.fileName || 'विद्यालय गतिविधि',
+                cat: g.cat || 'स्लाइडशो फ़ोटो',
+                date: g.date || '',
+                src: g.cdnUrl || g.rawUrl || '',
+                source: 'github'
+            };
+        }).filter(function (p) { return !!p.src; });
+        var galPhotos = (state.gallery || []).map(function (p) {
+            return Object.assign({ source: 'gallery' }, p);
+        });
+        return ghPhotos.concat(galPhotos);
+    }
+
     function renderHomeSlideshow() {
         var root = $('home-slideshow-root');
         if (!root) return;
         if (homeSlideTimer) { clearInterval(homeSlideTimer); homeSlideTimer = null; }
-        var photos = state.gallery || [];
+        var photos = getSlideshowPhotos();
         if (!photos.length) {
-            root.innerHTML = '<div class="slide-empty">अभी गैलरी में कोई फ़ोटो अपलोड नहीं है। <strong>गैलरी</strong> टैब में फ़ोटो जोड़ें, वे यहाँ होम पेज स्लाइडशो पर स्वतः चलेंगी।</div>';
+            root.innerHTML = '<div class="slide-empty">अभी स्लाइडशो में कोई फ़ोटो अपलोड नहीं है। <strong>गैलरी</strong> या <strong>Circulars</strong> में फ़ोटो जोड़ें, वे यहाँ होम पेज स्लाइडशो पर स्वतः चलेंगी।</div>';
             return;
         }
         homeSlideIdx = ((homeSlideIdx % photos.length) + photos.length) % photos.length;
@@ -6252,7 +6282,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             stageEl.style.cursor = 'pointer';
             stageEl.onclick = function (ev) {
                 if (ev.target.closest('.slide-nav-btn')) return;
-                openPhotoLightbox({ type: 'gallery', idx: homeSlideIdx }, cur.title, cur.cat + ' • ' + cur.date, cur.src);
+                openPhotoLightbox({ type: 'slideshow', idx: homeSlideIdx, source: cur.source || 'gallery' }, cur.title, cur.cat + ' • ' + cur.date, cur.src);
             };
         }
         if ($('btn-home-slide-prev')) {
@@ -6277,8 +6307,9 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         /* 1 मिनट (60,000 मिलीसेकंड) बाद स्वतः अगली फ़ोटो बदलें */
         if (photos.length > 1) {
             homeSlideTimer = setInterval(function () {
-                if (!state.gallery || state.gallery.length < 2) return;
-                homeSlideIdx = (homeSlideIdx + 1) % state.gallery.length;
+                var allP = getSlideshowPhotos();
+                if (!allP || allP.length < 2) return;
+                homeSlideIdx = (homeSlideIdx + 1) % allP.length;
                 renderHomeSlideshow();
             }, 60000);
         }
@@ -6447,11 +6478,12 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             $('pv-download').style.display = 'none';
         }
         var editable = isAdmin && (ctx.type === 'student' || ctx.type === 'staff');
-        var isGal = ctx.type === 'gallery' && state.gallery.length > 1;
+        var isGal = (ctx.type === 'gallery' && state.gallery.length > 1) || (ctx.type === 'slideshow' && getSlideshowPhotos().length > 1);
+        var canRem = isAdmin && ctx.source !== 'github' && ctx.type !== 'protected_img';
         $('pv-change-wrap').style.display = editable ? 'inline-flex' : 'none';
         $('pv-prev-btn').style.display = isGal ? 'inline-flex' : 'none';
         $('pv-next-btn').style.display = isGal ? 'inline-flex' : 'none';
-        $('pv-remove-btn').style.display = isAdmin ? 'inline-flex' : 'none';
+        $('pv-remove-btn').style.display = canRem ? 'inline-flex' : 'none';
         openModal('modal-photo-pv');
     }
 
@@ -6918,6 +6950,8 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         var nowTs = Date.now();
         var combined = [];
         (githubOrdersCache || []).forEach(function (g, idx) {
+            var isImg = isGithubImgItem(g);
+            if (isImg && g.cat === 'स्लाइडशो फ़ोटो') return;
             var dp = parseOrderDateParts(g.date || g.uploadedAt);
             var isRecent = (nowTs - dp.ts) <= (15 * 24 * 60 * 60 * 1000) || idx < 3;
             var dlUrl = g.rawUrl || g.cdnUrl || '#';
@@ -6925,6 +6959,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             combined.push({
                 id: 'gh_' + (g.id || idx),
                 source: 'github',
+                isImg: isImg,
                 title: (g.cat ? '[' + g.cat + '] ' : '') + (g.title || g.fileName || 'आदेश / परिपत्र'),
                 day: dp.day,
                 mon: dp.mon,
@@ -6994,10 +7029,15 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                     '<span class="order-date-mon">' + esc(it.mon) + '</span>' +
                 '</div>' +
                 '<div class="order-body">' +
-                    '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-title-link" title="सीधे डाउनलोड करने के लिए क्लिक करें">' + esc(it.title) + '</a>' +
+                    (it.isImg
+                        ? '<a href="#" class="order-title-link" data-open-protected-img="' + esc(it.viewUrl) + '" data-img-title="' + esc(it.title) + '" data-img-date="' + esc(it.dateStr) + '">🖼️ ' + esc(it.title) + '</a>'
+                        : '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-title-link" title="सीधे डाउनलोड करने के लिए क्लिक करें">' + esc(it.title) + '</a>') +
                     '<div class="order-meta-row">' +
                         '<span>Date: ' + esc(it.dateStr) + '</span>' +
-                        '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-dl-chip">⬇️ डाउनलोड</a>' +
+                        (it.isImg
+                            ? '<a href="#" class="order-dl-chip" data-open-protected-img="' + esc(it.viewUrl) + '" data-img-title="' + esc(it.title) + '" data-img-date="' + esc(it.dateStr) + '">👁️ देखें</a>' +
+                              '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-dl-chip admin-only">⬇️ डाउनलोड</a>'
+                            : '<a href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" class="order-dl-chip">⬇️ डाउनलोड</a>') +
                         adminBtns +
                     '</div>' +
                 '</div>' +
@@ -7031,6 +7071,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                     statusEl.textContent = '🟢 GitHub लाइव (' + githubOrdersCache.length + ')';
                 }
                 renderOrdersWidget();
+                renderHomeSlideshow();
             })
             .catch(function () {
                 var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '/contents/circulars?ref=' + encodeURIComponent(ghCfg.branch);
@@ -7042,12 +7083,14 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                     .then(function (files) {
                         if (!Array.isArray(files)) return;
                         githubOrdersCache = files
-                            .filter(function (f) { return f.type === 'file' && /\.pdf$/i.test(f.name); })
+                            .filter(function (f) { return f.type === 'file' && /\.(pdf|jpe?g|png|webp|gif)$/i.test(f.name); })
                             .map(function (f) {
                                 return {
                                     id: f.sha,
                                     title: f.name.replace(/^\d+_/, '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' '),
-                                    cat: 'आदेश',
+                                    cat: /\.(jpe?g|png|webp|gif)$/i.test(f.name) ? 'स्लाइडशो फ़ोटो' : 'आदेश',
+                                    fileType: /\.(jpe?g|png|webp|gif)$/i.test(f.name) ? 'image' : 'pdf',
+                                    showInSlideshow: /\.(jpe?g|png|webp|gif)$/i.test(f.name),
                                     date: new Date().toISOString().slice(0, 10),
                                     fileName: f.name,
                                     cdnUrl: 'https://cdn.jsdelivr.net/gh/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '@' + encodeURIComponent(ghCfg.branch) + '/' + f.path,
@@ -7059,6 +7102,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                             statusEl.textContent = '🟢 GitHub लाइव (' + githubOrdersCache.length + ')';
                         }
                         renderOrdersWidget();
+                        renderHomeSlideshow();
                     })
                     .catch(function () {});
             });
@@ -7978,6 +8022,17 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         }
         if ($('orders-list')) {
             $('orders-list').addEventListener('click', function (e) {
+            var pImg = e.target.closest('[data-open-protected-img]');
+            if (pImg) {
+                e.preventDefault();
+                openPhotoLightbox(
+                    { type: 'protected_img', source: 'github' },
+                    pImg.getAttribute('data-img-title') || 'फ़ोटो',
+                    'दिनांक: ' + (pImg.getAttribute('data-img-date') || ''),
+                    pImg.getAttribute('data-open-protected-img')
+                );
+                return;
+            }
                 var ed = e.target.getAttribute('data-edit-ord');
                 var dl = e.target.getAttribute('data-del-ord');
                 if (ed) {
@@ -8944,12 +8999,28 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
         /* फ़ोटो लाइटबॉक्स */
         $('pv-prev-btn').onclick = function () {
-            if (!pvContext || pvContext.type !== 'gallery') return;
+            if (!pvContext) return;
+            if (pvContext.type === 'slideshow') {
+                var arr = getSlideshowPhotos();
+                if (!arr.length) return;
+                var sIdx = (pvContext.idx - 1 + arr.length) % arr.length;
+                openPhotoLightbox({ type: 'slideshow', idx: sIdx, source: arr[sIdx].source }, arr[sIdx].title, arr[sIdx].cat + ' • ' + arr[sIdx].date, arr[sIdx].src);
+                return;
+            }
+            if (pvContext.type !== 'gallery') return;
             var idx = (pvContext.idx - 1 + state.gallery.length) % state.gallery.length;
             openPhotoLightbox({ type: 'gallery', idx: idx }, state.gallery[idx].title, state.gallery[idx].cat + ' • ' + state.gallery[idx].date, state.gallery[idx].src);
         };
         $('pv-next-btn').onclick = function () {
-            if (!pvContext || pvContext.type !== 'gallery') return;
+            if (!pvContext) return;
+            if (pvContext.type === 'slideshow') {
+                var arr2 = getSlideshowPhotos();
+                if (!arr2.length) return;
+                var sIdx2 = (pvContext.idx + 1) % arr2.length;
+                openPhotoLightbox({ type: 'slideshow', idx: sIdx2, source: arr2[sIdx2].source }, arr2[sIdx2].title, arr2[sIdx2].cat + ' • ' + arr2[sIdx2].date, arr2[sIdx2].src);
+                return;
+            }
+            if (pvContext.type !== 'gallery') return;
             var idx = (pvContext.idx + 1) % state.gallery.length;
             openPhotoLightbox({ type: 'gallery', idx: idx }, state.gallery[idx].title, state.gallery[idx].cat + ' • ' + state.gallery[idx].date, state.gallery[idx].src);
         };
