@@ -300,6 +300,18 @@ footer {
     background: var(--navy-dark); color: #cbd5e1; text-align: center;
     padding: 18px 14px; border-top: 3px solid var(--saffron); font-size: 12.5px;
 }
+
+/* Admin Login Protection */
+body:not(.admin-logged-in) .admin-only { display: none !important; }
+.nav-links a#btn-teacher-login { background: var(--saffron); color: #fff; font-weight: 700; cursor: pointer; }
+.nav-links a#btn-teacher-login.logged-in { background: var(--success); color: #fff; }
+.login-modal-box {
+    background: var(--card); color: var(--text);
+    width: 100%; max-width: 420px;
+    border-radius: 14px; padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.form-err { color: var(--danger); font-size: 13px; font-weight: 700; margin-bottom: 10px; min-height: 18px; }
 </style>
 </head>
 <body>
@@ -333,6 +345,7 @@ footer {
             <a href="incometax.html">🧾 आयकर</a>
             <a href="pl-order.html">📝 PL आदेश</a>
             <a href="mdm-calculator.html">🍛 MDM</a>
+            <a href="#login" id="btn-teacher-login">🔐 शिक्षक लॉगिन</a>
         </nav>
     </div>
 </header>
@@ -347,12 +360,12 @@ footer {
         </div>
         <div class="btn-group">
             <button type="button" id="btn-refresh" class="btn btn-ghost">🔄 रिफ्रेश करें</button>
-            <button type="button" id="btn-toggle-admin" class="btn btn-saffron">⬆️ नया Circular / Order अपलोड करें</button>
+            <button type="button" id="btn-toggle-admin" class="btn btn-saffron admin-only">⬆️ नया Circular / Order अपलोड करें</button>
         </div>
     </div>
 
     <!-- Admin Upload Panel (GitHub Storage) -->
-    <section class="panel admin-panel" id="admin-panel">
+    <section class="panel admin-panel admin-only" id="admin-panel">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid var(--border-soft);">
             <h2 style="margin:0;font-size:17px;color:var(--navy);">☁️ GitHub पर नई PDF अपलोड करें (स्थायी लिंक)</h2>
             <div class="btn-group">
@@ -474,6 +487,34 @@ footer {
     </div>
 </div>
 
+<!-- Teacher / Admin Login Modal -->
+<div class="modal" id="modal-login">
+    <div class="login-modal-box">
+        <div class="modal-head">
+            <h3>🔐 शिक्षक / एडमिन लॉगिन</h3>
+            <button type="button" id="btn-close-login" class="btn btn-sm btn-outline">✖</button>
+        </div>
+        <p style="font-size:12.8px;color:var(--text-muted);margin:0 0 10px;">
+            नया Circular / Order अपलोड या डिलीट करने के लिए अपने विद्यालय एडमिन ईमेल व पासवर्ड से लॉगिन करें।
+        </p>
+        <div class="form-err" id="err-login"></div>
+        <form id="login-form">
+            <div class="field" style="margin-bottom:10px;">
+                <label>ईमेल आईडी (Email) *</label>
+                <input type="email" id="login-email" class="input" required placeholder="gupsthinglonkidhani@gmail.com">
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+                <label>पासवर्ड (Password) *</label>
+                <input type="password" id="login-pass" class="input" required placeholder="••••••••">
+            </div>
+            <div class="btn-group" style="justify-content:flex-end;">
+                <button type="button" id="btn-cancel-login" class="btn btn-outline">रद्द करें</button>
+                <button type="submit" id="btn-do-login" class="btn btn-saffron">🔓 लॉगिन करें</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <footer>
     <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
@@ -482,6 +523,8 @@ footer {
 
 <div id="toast" class="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 (function () {
     'use strict';
@@ -501,6 +544,8 @@ footer {
 
     var circulars = [];
     var activeCat = '';
+    var isLoggedIn = false;
+    var fbAuth = null;
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -611,7 +656,7 @@ footer {
                 '<div style="text-align:center;padding:30px 16px;color:var(--text-muted);">' +
                 '<div style="font-size:38px;margin-bottom:8px;">☁️</div>' +
                 '<strong>GitHub क्लाउड स्टोरेज अभी कनेक्ट नहीं है।</strong><br>' +
-                '<span style="font-size:13px;">ऊपर दिए गए <b>"⬆️ नया Circular / Order अपलोड करें"</b> बटन पर क्लिक करके अपना GitHub Username और Public Repo Name सेट करें।</span>' +
+                '<span style="font-size:13px;">शिक्षक लॉगिन करने के बाद नया Circular / Order अपलोड किया जा सकता है।</span>' +
                 '</div>';
             return;
         }
@@ -688,7 +733,7 @@ footer {
         }
 
         var nowTs = Date.now();
-        var canDelete = !!cfg.token;
+        var canDelete = isLoggedIn && !!cfg.token;
 
         $('circular-list').innerHTML = filtered.map(function (c) {
             var dp = parseDateParts(c.date);
@@ -748,6 +793,10 @@ footer {
     /* Upload PDF + Update circulars/index.json on GitHub */
     $('upload-form').onsubmit = async function (e) {
         e.preventDefault();
+        if (!isLoggedIn) {
+            showToast('⚠️ बिना शिक्षक लॉगिन के Circular अपलोड नहीं किया जा सकता।');
+            return;
+        }
         var cfg = getConfig();
         if (!cfg.owner || !cfg.repo || !cfg.token) {
             showToast('⚠️ पहले ऊपर GitHub Username, Repo Name और Token सेव करें।');
@@ -837,6 +886,10 @@ footer {
 
     /* Delete Circular from index.json */
     async function deleteCircular(id) {
+        if (!isLoggedIn) {
+            showToast('⚠️ बिना शिक्षक लॉगिन के Circular हटाया नहीं जा सकता।');
+            return;
+        }
         var cfg = getConfig();
         if (!cfg.token) { showToast('⚠️ हटाने के लिए GitHub Token आवश्यक है।'); return; }
         if (!confirm('क्या आप वाकई इस Circular को सूची से हटाना चाहते हैं?')) return;
@@ -921,6 +974,83 @@ footer {
     $('btn-close-pdf').onclick = function () {
         $('modal-pdf').classList.remove('open');
         $('pdf-iframe').src = '';
+    };
+
+    /* Firebase Auth (index.html के समान लॉगिन सिस्टम) */
+    function updateAuthUI(user) {
+        isLoggedIn = !!user;
+        document.body.classList.toggle('admin-logged-in', isLoggedIn);
+        var btn = $('btn-teacher-login');
+        if (btn) {
+            if (isLoggedIn) {
+                btn.textContent = '🔓 लॉगआउट (' + (user.email ? user.email.split('@')[0] : 'Admin') + ')';
+                btn.classList.add('logged-in');
+            } else {
+                btn.textContent = '🔐 शिक्षक लॉगिन';
+                btn.classList.remove('logged-in');
+                $('admin-panel').classList.remove('open');
+            }
+        }
+        renderList();
+    }
+
+    try {
+        if (window.firebase) {
+            var firebaseConfig = {
+                apiKey: "AIzaSyA5Mn41dFu9GHb7MUhVNbIuSBjfemrddUs",
+                authDomain: "gups-thinglon-ki-dhani-6f41e.firebaseapp.com",
+                projectId: "gups-thinglon-ki-dhani-6f41e",
+                storageBucket: "gups-thinglon-ki-dhani-6f41e.firebasestorage.app",
+                messagingSenderId: "1028820395437",
+                appId: "1:1028820395437:web:b0d57c275454da2ef0ed24"
+            };
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            fbAuth = firebase.auth();
+            fbAuth.onAuthStateChanged(function (user) {
+                updateAuthUI(user);
+            });
+        }
+    } catch (e) {}
+
+    $('btn-teacher-login').onclick = function (e) {
+        e.preventDefault();
+        if (isLoggedIn) {
+            if (confirm('क्या आप लॉगआउट करना चाहते हैं?')) {
+                if (fbAuth) fbAuth.signOut();
+                updateAuthUI(null);
+                showToast('🔒 आप सफलतापूर्वक लॉगआउट हो गए हैं।');
+            }
+            return;
+        }
+        $('err-login').textContent = '';
+        $('login-form').reset();
+        $('modal-login').classList.add('open');
+    };
+    $('btn-close-login').onclick = function () { $('modal-login').classList.remove('open'); };
+    $('btn-cancel-login').onclick = function () { $('modal-login').classList.remove('open'); };
+
+    $('login-form').onsubmit = function (e) {
+        e.preventDefault();
+        if (!fbAuth) {
+            $('err-login').textContent = '⚠️ Firebase लॉगिन लोड नहीं हुआ। इंटरनेट जांचें।';
+            return;
+        }
+        var em = $('login-email').value.trim();
+        var pw = $('login-pass').value;
+        var btn = $('btn-do-login');
+        btn.disabled = true;
+        $('err-login').textContent = '⏳ लॉगिन हो रहा है...';
+        fbAuth.signInWithEmailAndPassword(em, pw)
+            .then(function (cred) {
+                $('modal-login').classList.remove('open');
+                showToast('✅ शिक्षक लॉगिन सफल! अब आप Circular अपलोड कर सकते हैं।');
+            })
+            .catch(function (err) {
+                $('err-login').textContent = '❌ ईमेल या पासवर्ड गलत है।';
+            })
+            .finally(function () {
+                btn.disabled = false;
+            });
     };
 
     /* Init */
