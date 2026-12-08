@@ -2664,6 +2664,8 @@ body.dark #mdm-calc .mdm-summary-box {
 #mdm-calc .mdm-att-tbl tr.sun-row td { background: #fef2f2; color: #b91c1c; }
 #mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #fffbeb; color: #b45309; }
 body.dark #mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #2d210a; color: #fcd34d; }
+#mdm-calc .mdm-att-tbl tr.hol-mid-row td { background: #eff6ff; color: #1d4ed8; }
+body.dark #mdm-calc .mdm-att-tbl tr.hol-mid-row td { background: #0f213d; color: #93c5fd; }
 #mdm-calc .mdm-att-tbl tr.kb-mdm-row td { background: #f0fdf4; color: #166534; }
 body.dark #mdm-calc .mdm-att-tbl tr.kb-mdm-row td { background: #0f291e; color: #86efac; }
 #mdm-calc .mdm-att-tbl tr.kb-donor-row td { background: #fff7ed; color: #9a3412; }
@@ -4008,8 +4010,9 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             var v68 = (!isHol && rec.c68 !== '' && rec.c68 !== undefined) ? rec.c68 : '';
             var tot = (Number(v15) || 0) + (Number(v68) || 0);
             var rowCls = rec.status === 'sun' ? 'sun-row'
+                : (rec.status === 'mid' ? 'hol-mid-row'
                 : (isKrishna ? (kbSrc === 'donor' ? 'kb-donor-row' : 'kb-mdm-row')
-                : (isHol ? 'hol-gaz-row' : ''));
+                : (isHol ? 'hol-gaz-row' : '')));
             var holInput = (isHol && rec.status !== 'sun')
                 ? '<br><input type="text" class="input mdm-hol-name" data-mdm-d="' + d + '" placeholder="अवकाश नाम (वैकल्पिक)" value="' + escM(rec.holName || '') + '" style="width:136px;padding:2px 5px;font-size:11px;margin-top:3px;">'
                 : '';
@@ -4054,6 +4057,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     '<option value="krishna"' + (rec.status==='krishna'?' selected':'') + '>🙏 कृष्ण भोग</option>' +
                     '<option value="sun"' + (rec.status==='sun'?' selected':'') + '>🔴 रविवार अवकाश</option>' +
                     '<option value="gaz"' + (rec.status==='gaz'?' selected':'') + '>🟠 राजपत्रित अवकाश</option>' +
+                    '<option value="mid"' + (rec.status==='mid'?' selected':'') + '>🔵 मध्यावधि अवकाश</option>' +
                     '<option value="vac"' + (rec.status==='vac'?' selected':'') + '>🟡 शीत/ग्रीष्म अवकाश</option>' +
                     '<option value="loc"' + (rec.status==='loc'?' selected':'') + '>🟣 स्थानीय/अन्य अवकाश</option>' +
                 '</select>' + holInput + '</td>' +
@@ -4201,7 +4205,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(!el || !el.classList || !el.classList.contains('mdm-att-in')) return;
         var d = el.getAttribute('data-mdm-d');
         var grp = el.getAttribute('data-mdm-g');
-        if(!dailyData[d]) dailyData[d] = { c15: '', c68: '' };
+        if(!dailyData[d]) dailyData[d] = { status: 'work', holName: '', c15: '', c68: '' };
+        if(!dailyData[d].status) dailyData[d].status = 'work';
         if(grp === '15') dailyData[d].c15 = el.value === '' ? '' : Math.max(0, parseInt(el.value, 10) || 0);
         else dailyData[d].c68 = el.value === '' ? '' : Math.max(0, parseInt(el.value, 10) || 0);
         var tot = (Number(dailyData[d].c15) || 0) + (Number(dailyData[d].c68) || 0);
@@ -5101,7 +5106,9 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     window.mdmGetDailyData = function(){ return dailyData; };
     window.mdmSetDailyData = function(obj){
         dailyData = (obj && typeof obj === 'object') ? obj : {};
-        if(dailyOpen) buildDailyTable();
+        var ae = document.activeElement;
+        var isEditingAtt = ae && ae.classList && ae.classList.contains('mdm-att-in');
+        if(dailyOpen && !isEditingAtt) buildDailyTable();
         if(Object.keys(dailyData).length) syncFromDailyInputs();
     };
     window.mdmSyncStockToGrain = function(){
@@ -5588,7 +5595,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
     };
 
-    window.loadMyData = function(code, showPopup){
+    window.loadMyData = function(code, showPopup, onlyAnnual){
         var url = '';
         try { url = localStorage.getItem('MDM_CLOUD_URL') || ''; } catch(e){}
         if(!url && ge('cloudURL')) url = ge('cloudURL').value.trim();
@@ -5607,6 +5614,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 }
                 window._mdmCloudMonths = window._mdmCloudMonths || {};
                 res.data.forEach(function(d){ window._mdmCloudMonths[sessVal + '_' + Number(d.month)] = d; });
+                if(onlyAnnual) return;
                 var curMonth = ge('month') ? +ge('month').value : 0;
                 var cur = res.data.find(function(d){ return Number(d.month) === curMonth; });
                 if(cur){
@@ -5728,7 +5736,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 if(ge('authMsg')) ge('authMsg').innerText = (isAuto ? '☁️ Auto Cloud Save हो गया (' + nowT + ')' : '✅ Cloud में Save हो गया! (' + nowT + ')');
                 if(ge('mdm-save-badge')) ge('mdm-save-badge').innerText = '☁️ Cloud Auto-Saved ✓ ' + nowT;
                 if(!isAuto) alert('✅ Cloud में Save हो गया! वार्षिक डाटा भी Update हो गया।');
-                loadMyData(u.mdmCode);
+                loadMyData(u.mdmCode, false, true);
             } else {
                 if(ge('authMsg')) ge('authMsg').innerText = res.message || 'Save असफल';
                 if(!isAuto) alert(res.message || 'Save असफल');
@@ -5847,7 +5855,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     var UC_HOL_LABELS = {
         sun: 'रविवार अवकाश',
         gaz: 'राजपत्रित अवकाश',
-        vac: 'मध्यावधि / शीतकालीन / ग्रीष्मावकाश',
+        mid: 'मध्यावधि अवकाश',
+        vac: 'शीतकालीन / ग्रीष्मावकाश',
         loc: 'स्थानीय / अन्य अवकाश'
     };
 
