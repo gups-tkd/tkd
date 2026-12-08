@@ -3107,8 +3107,8 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                 </div>
                 <div class="orders-list" id="orders-list"></div>
                 <div class="orders-foot">
-                    <a id="orders-drive-folder-link" href="https://drive.google.com/drive/folders/1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU" target="_blank" rel="noopener" style="font-size:10.8px;font-weight:700;color:var(--navy-mid);">📂 सभी Drive फ़ाइलें देखें ↗</a>
-                    <a href="#downloads" style="font-size:10.8px;font-weight:700;color:var(--saffron-dark);">डाउनलोड केंद्र →</a>
+                    <a href="circular.html" style="font-size:10.8px;font-weight:800;color:var(--navy-mid);">📢 सभी Circulars देखें ↗</a>
+                    <a id="orders-drive-folder-link" href="https://drive.google.com/drive/folders/1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU" target="_blank" rel="noopener" style="font-size:10.8px;font-weight:700;color:var(--saffron-dark);">📂 Drive फ़ाइलें ↗</a>
                 </div>
             </div>
         </aside>
@@ -6863,6 +6863,8 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     /* ===== 8B. Order,Circular,Notification & Latest News (Google Drive लाइव + सीधा डाउनलोड) ===== */
     var driveOrdersCache = [];
     var driveOrdersFetchedFor = '';
+    var githubOrdersCache = [];
+    var githubOrdersLoaded = false;
     var ENG_MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
     function extractDriveFileId(url) {
@@ -6915,6 +6917,24 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
         var nowTs = Date.now();
         var combined = [];
+        (githubOrdersCache || []).forEach(function (g, idx) {
+            var dp = parseOrderDateParts(g.date || g.uploadedAt);
+            var isRecent = (nowTs - dp.ts) <= (15 * 24 * 60 * 60 * 1000) || idx < 3;
+            var dlUrl = g.rawUrl || g.cdnUrl || '#';
+            var vUrl = g.cdnUrl || g.rawUrl || '#';
+            combined.push({
+                id: 'gh_' + (g.id || idx),
+                source: 'github',
+                title: (g.cat ? '[' + g.cat + '] ' : '') + (g.title || g.fileName || 'आदेश / परिपत्र'),
+                day: dp.day,
+                mon: dp.mon,
+                dateStr: dp.formatted,
+                ts: dp.ts,
+                downloadUrl: dlUrl,
+                viewUrl: vUrl,
+                isNew: isRecent
+            });
+        });
         (driveOrdersCache || []).forEach(function (f, idx) {
             var dp = parseOrderDateParts(f.updated || f.date);
             var isRecent = (nowTs - dp.ts) <= (15 * 24 * 60 * 60 * 1000) || idx < 3;
@@ -6985,13 +7005,73 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         }).join('');
     }
 
+    function fetchGithubCircularOrders(force) {
+        if (!force && githubOrdersLoaded && githubOrdersCache.length) {
+            renderOrdersWidget();
+            return;
+        }
+        var ghCfg = { owner: 'gups-tkd', repo: 'tkd', branch: 'main' };
+        try {
+            var sv = JSON.parse(localStorage.getItem('gups_gh_circular_cfg_v1') || '{}') || {};
+            if (sv.owner) ghCfg.owner = sv.owner;
+            if (sv.repo) ghCfg.repo = sv.repo;
+            if (sv.branch) ghCfg.branch = sv.branch;
+        } catch (e) {}
+        var statusEl = $('orders-sync-status');
+        var rawIdxUrl = 'https://raw.githubusercontent.com/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '/' + encodeURIComponent(ghCfg.branch) + '/circulars/index.json?t=' + Date.now();
+        fetch(rawIdxUrl, { cache: 'no-store' })
+            .then(function (r) {
+                if (!r.ok) throw new Error('no-index');
+                return r.json();
+            })
+            .then(function (data) {
+                githubOrdersCache = Array.isArray(data) ? data : [];
+                githubOrdersLoaded = true;
+                if (statusEl && githubOrdersCache.length) {
+                    statusEl.textContent = '🟢 GitHub लाइव (' + githubOrdersCache.length + ')';
+                }
+                renderOrdersWidget();
+            })
+            .catch(function () {
+                var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '/contents/circulars?ref=' + encodeURIComponent(ghCfg.branch);
+                fetch(apiUrl)
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('empty');
+                        return r.json();
+                    })
+                    .then(function (files) {
+                        if (!Array.isArray(files)) return;
+                        githubOrdersCache = files
+                            .filter(function (f) { return f.type === 'file' && /\.pdf$/i.test(f.name); })
+                            .map(function (f) {
+                                return {
+                                    id: f.sha,
+                                    title: f.name.replace(/^\d+_/, '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' '),
+                                    cat: 'आदेश',
+                                    date: new Date().toISOString().slice(0, 10),
+                                    fileName: f.name,
+                                    cdnUrl: 'https://cdn.jsdelivr.net/gh/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '@' + encodeURIComponent(ghCfg.branch) + '/' + f.path,
+                                    rawUrl: 'https://raw.githubusercontent.com/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '/' + encodeURIComponent(ghCfg.branch) + '/' + f.path
+                                };
+                            });
+                        githubOrdersLoaded = true;
+                        if (statusEl && githubOrdersCache.length) {
+                            statusEl.textContent = '🟢 GitHub लाइव (' + githubOrdersCache.length + ')';
+                        }
+                        renderOrdersWidget();
+                    })
+                    .catch(function () {});
+            });
+    }
+
     function fetchDriveOrders(force) {
+        fetchGithubCircularOrders(force);
         var cfg = state.ordersConfig || {};
         var scriptUrl = String(cfg.scriptUrl || '').trim();
         var folderId = String(cfg.folderId || '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU').trim();
         var statusEl = $('orders-sync-status');
         if (!scriptUrl) {
-            if (statusEl) statusEl.textContent = '📁 नवीनतम आदेश व सूचनाएँ';
+            if (statusEl && !githubOrdersCache.length) statusEl.textContent = '📁 नवीनतम आदेश व सूचनाएँ';
             renderOrdersWidget();
             return;
         }
