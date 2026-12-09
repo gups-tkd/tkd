@@ -3210,6 +3210,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div class="btn-group">
                         <span class="badge" style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:4px 8px;font-size:11px;">☁️ Auto Cloud Save: चालू ✓</span><button type="button" class="btn btn-sm blue" onclick="cloudSave(false)">☁️ इस माह का डाटा Cloud Save करो</button>
                         <button type="button" class="btn btn-sm btn-outline" onclick="loadMyData(document.getElementById('uiCode').innerText, true)">🔄 Cloud से लाएं</button>
+                        <button type="button" class="btn btn-sm btn-success" onclick="mdmExportBackup()">💾 बैकअप डाउनलोड</button>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="mdmImportBackup()">📂 बैकअप रिस्टोर</button>
                         <button type="button" class="btn btn-sm btn-danger" onclick="doLogout()">Logout</button>
                     </div>
                 </div>
@@ -4195,7 +4197,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     function getMdmUserScope(){
         try {
             var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
-            if(u && u.code) return String(u.code).trim().toUpperCase();
+            var c = u && (u.mdmCode || u.code);
+            if(c) return String(c).trim().toUpperCase();
         } catch(e){}
         return 'GUEST';
     }
@@ -5373,6 +5376,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             var fyPrev = window.mdmCalcFyPrevRec();
             var carry = window.mdmCalcPrevMonthCarry();
             var raw = localStorage.getItem(getMonthDataKey());
+            if(!raw){
+                var sKey = g('session') ? g('session').value : '2026-27';
+                var mKey = g('month') ? g('month').value : '11';
+                raw = localStorage.getItem('MDM_MONTH_DATA_GUEST_' + sKey + '_' + mKey);
+            }
             if(raw){
                 mdmApplyUcFields(JSON.parse(raw));
                 var d = JSON.parse(raw);
@@ -5451,6 +5459,13 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 if(Array.isArray(d.cooks)) ucCooksData = d.cooks;
                 dailyData = d.dailyData || {};
             } else {
+                var sCur = g('session') ? g('session').value : '2026-27';
+                var mCur = g('month') ? Number(g('month').value) : 11;
+                var cloudCur = (window._mdmCloudMonths || {})[sCur + '_' + mCur];
+                if(cloudCur && typeof window.mdmApplyCloudMonth === 'function'){
+                    window.mdmApplyCloudMonth(cloudCur);
+                    return;
+                }
                 dailyData = {};
                 if(g('mdmWheatPrevRec')) g('mdmWheatPrevRec').value = fyPrev.wheat;
                 if(g('mdmRicePrevRec')) g('mdmRicePrevRec').value = fyPrev.rice;
@@ -6037,6 +6052,82 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
     };
 
+    window.mdmExportBackup = function(){
+        try {
+            var out = {};
+            for(var i = 0; i < localStorage.length; i++){
+                var k = localStorage.key(i);
+                if(k && (k.indexOf('MDM_') === 0 || k.indexOf('mdm_') === 0 || k.indexOf('gups_mdm_') === 0)){
+                    out[k] = localStorage.getItem(k);
+                }
+            }
+            var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'MDM_Full_Backup_' + new Date().toISOString().slice(0,10) + '.json';
+            a.click();
+        } catch(e){ alert('❌ बैकअप त्रुटि: ' + e); }
+    };
+
+    window.mdmImportBackup = function(){
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = '.json,application/json';
+        inp.onchange = function(){
+            var file = inp.files && inp.files[0];
+            if(!file) return;
+            var r = new FileReader();
+            r.onload = function(){
+                try {
+                    var obj = JSON.parse(r.result);
+                    var cnt = 0;
+                    Object.keys(obj).forEach(function(k){
+                        if(k.indexOf('MDM_') === 0 || k.indexOf('mdm_') === 0 || k.indexOf('gups_mdm_') === 0){
+                            localStorage.setItem(k, obj[k]);
+                            cnt++;
+                        }
+                    });
+                    alert('✅ ' + cnt + ' रिकॉर्ड सफलतापूर्वक रिस्टोर हो गए! पेज रिफ्रेश हो रहा है।');
+                    location.reload();
+                } catch(e){ alert('❌ गलत बैकअप फाइल: ' + e); }
+            };
+            r.readAsText(file);
+        };
+        inp.click();
+    };
+
+    window.mdmApplyCloudMonth = function(cur){
+        if(!cur) return;
+        var og = +(cur.openGehu || 0), rg = +(cur.recvGehu || 0);
+        var oc = +(cur.openChawal || 0), rc = +(cur.recvChawal || 0);
+        if(ge('openGehu')) ge('openGehu').value = og;
+        if(ge('recvGehu')) ge('recvGehu').value = rg;
+        if(ge('openChawal')) ge('openChawal').value = oc;
+        if(ge('recvChawal')) ge('recvChawal').value = rc;
+        if(ge('mdmWheatOpen15')) ge('mdmWheatOpen15').value = +(og * 0.5).toFixed(3);
+        if(ge('mdmWheatOpen68')) ge('mdmWheatOpen68').value = +(og - +(og * 0.5).toFixed(3)).toFixed(3);
+        if(ge('mdmWheatRec15')) ge('mdmWheatRec15').value = +(rg * 0.5).toFixed(3);
+        if(ge('mdmWheatRec68')) ge('mdmWheatRec68').value = +(rg - +(rg * 0.5).toFixed(3)).toFixed(3);
+        if(ge('mdmRiceOpen15')) ge('mdmRiceOpen15').value = +(oc * 0.5).toFixed(3);
+        if(ge('mdmRiceOpen68')) ge('mdmRiceOpen68').value = +(oc - +(oc * 0.5).toFixed(3)).toFixed(3);
+        if(ge('mdmRiceRec15')) ge('mdmRiceRec15').value = +(rc * 0.5).toFixed(3);
+        if(ge('mdmRiceRec68')) ge('mdmRiceRec68').value = +(rc - +(rc * 0.5).toFixed(3)).toFixed(3);
+        if(ge('mdmWheatCurRec')) ge('mdmWheatCurRec').value = rg;
+        if(ge('mdmRiceCurRec')) ge('mdmRiceCurRec').value = rc;
+        if(typeof window.mdmAutoFillFyPrev === 'function') window.mdmAutoFillFyPrev(false);
+        if(ge('openMilk')) ge('openMilk').value = Math.max(0, +(cur.openMilk || 0));
+        if(ge('recvMilk')) ge('recvMilk').value = Math.max(0, +(cur.recvMilk || 0));
+        if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = cur.openMoney || 0;
+        if(ge('mdmMoneyRec')) ge('mdmMoneyRec').value = cur.recvMoney || 0;
+        if(cur.days !== undefined && ge('mdmWorkDays')) ge('mdmWorkDays').value = cur.days || 0;
+        if(cur.a15 !== undefined && ge('mdmDirect15')){ ge('mdmDirect15').value = cur.a15; if(ge('t1')) ge('t1').innerText = cur.a15; }
+        if(cur.a68 !== undefined && ge('mdmDirect68')){ ge('mdmDirect68').value = cur.a68; if(ge('t5')) ge('t5').innerText = cur.a68; }
+        if(cur.attendance && typeof window.mdmSetDailyData === 'function'){
+            try { window.mdmSetDailyData(JSON.parse(cur.attendance || '{}')); } catch(e){}
+        }
+        if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
+    };
+
     window.loadMyData = function(code, showPopup, onlyAnnual){
         var url = '';
         try { url = localStorage.getItem('MDM_CLOUD_URL') || ''; } catch(e){}
@@ -6060,33 +6151,24 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 var curMonth = ge('month') ? +ge('month').value : 0;
                 var cur = res.data.find(function(d){ return Number(d.month) === curMonth; });
                 if(cur){
-                    if(ge('openGehu')) ge('openGehu').value = cur.openGehu || 0;
-                    if(ge('recvGehu')) ge('recvGehu').value = cur.recvGehu || 0;
-                    if(ge('openChawal')) ge('openChawal').value = cur.openChawal || 0;
-                    if(ge('recvChawal')) ge('recvChawal').value = cur.recvChawal || 0;
-                    if(ge('mdmWheatCurRec')) ge('mdmWheatCurRec').value = cur.recvGehu || 0;
-                    if(ge('mdmRiceCurRec')) ge('mdmRiceCurRec').value = cur.recvChawal || 0;
-                    if(typeof window.mdmAutoFillFyPrev === 'function') window.mdmAutoFillFyPrev(false);
-                    if(ge('openMilk')) ge('openMilk').value = cur.openMilk || 0;
-                    if(ge('recvMilk')) ge('recvMilk').value = cur.recvMilk || 0;
-                    if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = cur.openMoney || 0;
-                    if(cur.a15 !== undefined && ge('mdmDirect15')){ ge('mdmDirect15').value = cur.a15; if(ge('t1')) ge('t1').innerText = cur.a15; }
-                    if(cur.a68 !== undefined && ge('mdmDirect68')){ ge('mdmDirect68').value = cur.a68; if(ge('t5')) ge('t5').innerText = cur.a68; }
-                    if(cur.attendance && typeof window.mdmSetDailyData === 'function'){
-                        try { window.mdmSetDailyData(JSON.parse(cur.attendance || '{}')); } catch(e){}
-                    }
-                    if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
-                    if(ge('authMsg')) ge('authMsg').innerText = '✅ ' + (cur.monthName || '') + ' का डाटा Cloud से सिंक हो गया!';
-                    if(showPopup) alert('✅ ' + (cur.monthName || '') + ' का पुराना डाटा Cloud से आ गया!');
+                    window.mdmApplyCloudMonth(cur);
+                    if(ge('authMsg')) ge('authMsg').innerText = '✅ ' + (cur.monthName || '') + ' सहित कुल ' + res.data.length + ' माह का डाटा Cloud से सिंक हो गया!';
+                    if(showPopup) alert('✅ ' + (cur.monthName || '') + ' सहित कुल ' + res.data.length + ' माह का डाटा Cloud से आ गया!');
                 } else {
                     var prev = res.data[res.data.length - 1];
-                    if(ge('openGehu')) ge('openGehu').value = prev.closeGehu || 0;
-                    if(ge('openChawal')) ge('openChawal').value = prev.closeChawal || 0;
-                    if(ge('openMilk')) ge('openMilk').value = prev.closeMilk || 0;
+                    var og = +(prev.closeGehu || 0), oc = +(prev.closeChawal || 0);
+                    if(ge('openGehu')) ge('openGehu').value = og;
+                    if(ge('openChawal')) ge('openChawal').value = oc;
+                    if(ge('mdmWheatOpen15')) ge('mdmWheatOpen15').value = +(og * 0.5).toFixed(3);
+                    if(ge('mdmWheatOpen68')) ge('mdmWheatOpen68').value = +(og - +(og * 0.5).toFixed(3)).toFixed(3);
+                    if(ge('mdmRiceOpen15')) ge('mdmRiceOpen15').value = +(oc * 0.5).toFixed(3);
+                    if(ge('mdmRiceOpen68')) ge('mdmRiceOpen68').value = +(oc - +(oc * 0.5).toFixed(3)).toFixed(3);
+                    if(ge('openMilk')) ge('openMilk').value = Math.max(0, +(prev.closeMilk || 0));
                     if(ge('mdmMoneyOpen')) ge('mdmMoneyOpen').value = prev.closeMoney || 0;
                     if(typeof window.mdmAutoFillFyPrev === 'function') window.mdmAutoFillFyPrev(false);
                     if(typeof window.mdmSyncStockToGrain === 'function') window.mdmSyncStockToGrain();
-                    if(showPopup) alert('✅ नया महीना - पिछले महीने (' + (prev.monthName || '') + ') का शेष Auto आ गया!\nगेहूं: ' + (prev.closeGehu || 0) + ' Kg');
+                    if(ge('authMsg')) ge('authMsg').innerText = '✅ Cloud से ' + res.data.length + ' माह का डाटा लोड हो गया (महीना बदलकर देखें)।';
+                    if(showPopup) alert('✅ नया महीना - पिछले महीने (' + (prev.monthName || '') + ') का शेष Auto आ गया!\nगेहूं: ' + og + ' Kg');
                 }
                 if(typeof window.calcCC === 'function') window.calcCC();
             } else if(ge('annualBox')){
@@ -6191,10 +6273,14 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
     window.addEventListener('load', function(){
         try {
-            var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
-            if(u) showUser(u);
             var cu = localStorage.getItem('MDM_CLOUD_URL');
             if(cu && ge('cloudURL')) ge('cloudURL').value = cu;
+            var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
+            if(u){
+                showUser(u);
+                var uCode = u.mdmCode || u.code;
+                if(uCode && cu) setTimeout(function(){ window.loadMyData(uCode, false, false); }, 350);
+            }
         } catch(e){}
     });
 })();
