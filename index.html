@@ -2990,6 +2990,41 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 10px;
 }
+
+/* ===== लाइव निष्क्रियता रिमाइंडर वॉच (Floating Watch) ===== */
+.idle-float-watch {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 350;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--saffron);
+    box-shadow: 0 10px 28px rgba(9, 26, 58, 0.38);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.idle-float-watch.show {
+    display: flex;
+    animation: fadeInTab 0.25s ease;
+}
+.idle-float-watch.danger {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+    border-color: #fde047;
+}
+.idle-float-time {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fde047;
+    font-variant-numeric: tabular-nums;
+    min-width: 56px;
+    text-align: center;
+}
 </style>
 </head>
 <body>
@@ -3797,6 +3832,14 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
 <div id="print-root"></div>
 <div id="toast" class="toast"></div>
+<div id="idle-floating-watch" class="idle-float-watch no-print admin-only" role="status" aria-live="polite">
+    <span style="font-size:20px;">⏱️</span>
+    <div>
+        <div style="font-size:11px;color:#cbd5e1;line-height:1.2;">कोई कार्य नहीं — ऑटो-लॉगआउट</div>
+        <div id="idle-float-time" class="idle-float-time">15:00</div>
+    </div>
+    <button type="button" id="btn-idle-float-reset" class="btn btn-sm btn-saffron" style="min-height:28px;padding:4px 9px;font-size:11.5px;">जारी रखें</button>
+</div>
 
 <!-- ==================== मॉडल्स ==================== -->
 
@@ -9417,9 +9460,11 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         }
 
 
-        /* ===== 15 मिनट निष्क्रियता पर ऑटो-लॉगआउट एवं रिमाइंडर टाइमर ===== */
+        /* ===== 15 मिनट निष्क्रियता पर ऑटो-लॉगआउट, लाइव रिमाइंडर वॉच एवं सिस्टम बंद होने पर ऑटो-लॉगआउट ===== */
         var IDLE_LIMIT_SEC = 15 * 60;
         var IDLE_WARN_SEC = 60;
+        var IDLE_FLOAT_SHOW_AFTER_SEC = 5;
+        var SESSION_FLAG_KEY = 'gups_active_login_session_v1';
         var idleLastActivity = Date.now();
         var idleTimerInt = null;
         var idleWarnShown = false;
@@ -9430,9 +9475,48 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
         }
 
+        function setLoginSessionFlag(active) {
+            try {
+                if (active) window.sessionStorage.setItem(SESSION_FLAG_KEY, '1');
+                else window.sessionStorage.removeItem(SESSION_FLAG_KEY);
+            } catch (e) {}
+        }
+
+        function hasLoginSessionFlag() {
+            try { return window.sessionStorage.getItem(SESSION_FLAG_KEY) === '1'; } catch (e) { return true; }
+        }
+
+        function updateIdleWatchUI(rem, elapsed) {
+            var txt = formatIdleMMSS(rem);
+            var p = $('idle-logout-pill');
+            if (p) {
+                p.textContent = '⏱️ ' + txt;
+                if (rem <= IDLE_WARN_SEC) {
+                    p.style.background = '#dc2626';
+                    p.style.color = '#ffffff';
+                } else {
+                    p.style.background = '';
+                    p.style.color = '';
+                }
+            }
+            var fw = $('idle-floating-watch');
+            var ft = $('idle-float-time');
+            if (ft) ft.textContent = txt;
+            if (fw) {
+                if (elapsed >= IDLE_FLOAT_SHOW_AFTER_SEC) {
+                    fw.classList.add('show');
+                } else {
+                    fw.classList.remove('show');
+                }
+                if (rem <= IDLE_WARN_SEC) fw.classList.add('danger');
+                else fw.classList.remove('danger');
+            }
+        }
+
         function performAutoLogout(reasonMsg) {
             stopIdleTimer();
             closeModal('modal-idle-warn');
+            setLoginSessionFlag(false);
             localStaffSession = null;
             if (fbAuth && currentTeacher) {
                 fbAuth.signOut().then(function () {
@@ -9448,6 +9532,25 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             }
         }
 
+        function checkIdleTick() {
+            if (!document.body.classList.contains('admin-logged-in')) {
+                stopIdleTimer();
+                return;
+            }
+            var elapsed = Math.floor((Date.now() - idleLastActivity) / 1000);
+            var rem = Math.max(0, IDLE_LIMIT_SEC - elapsed);
+            updateIdleWatchUI(rem, elapsed);
+            if (rem <= IDLE_WARN_SEC && rem > 0) {
+                if ($('idle-warn-sec')) $('idle-warn-sec').textContent = rem;
+                if (!idleWarnShown) {
+                    idleWarnShown = true;
+                    openModal('modal-idle-warn');
+                }
+            } else if (rem === 0) {
+                performAutoLogout('⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।');
+            }
+        }
+
         function resetIdleTimer() {
             if (!document.body.classList.contains('admin-logged-in')) return;
             idleLastActivity = Date.now();
@@ -9455,52 +9558,16 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                 idleWarnShown = false;
                 closeModal('modal-idle-warn');
             }
-            var pill = $('idle-logout-pill');
-            if (pill) {
-                pill.textContent = '⏱️ ' + formatIdleMMSS(IDLE_LIMIT_SEC);
-                pill.style.background = '';
-                pill.style.color = '';
-            }
+            updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
         }
 
         function startIdleTimer() {
             stopIdleTimer();
+            setLoginSessionFlag(true);
             idleLastActivity = Date.now();
             idleWarnShown = false;
-            var pill = $('idle-logout-pill');
-            if (pill) {
-                pill.textContent = '⏱️ ' + formatIdleMMSS(IDLE_LIMIT_SEC);
-                pill.style.background = '';
-                pill.style.color = '';
-            }
-            idleTimerInt = setInterval(function () {
-                if (!document.body.classList.contains('admin-logged-in')) {
-                    stopIdleTimer();
-                    return;
-                }
-                var elapsed = Math.floor((Date.now() - idleLastActivity) / 1000);
-                var rem = Math.max(0, IDLE_LIMIT_SEC - elapsed);
-                var p = $('idle-logout-pill');
-                if (p) {
-                    p.textContent = '⏱️ ' + formatIdleMMSS(rem);
-                    if (rem <= IDLE_WARN_SEC) {
-                        p.style.background = '#dc2626';
-                        p.style.color = '#ffffff';
-                    } else {
-                        p.style.background = '';
-                        p.style.color = '';
-                    }
-                }
-                if (rem <= IDLE_WARN_SEC && rem > 0) {
-                    if ($('idle-warn-sec')) $('idle-warn-sec').textContent = rem;
-                    if (!idleWarnShown) {
-                        idleWarnShown = true;
-                        openModal('modal-idle-warn');
-                    }
-                } else if (rem === 0) {
-                    performAutoLogout('⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।');
-                }
-            }, 1000);
+            updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
+            idleTimerInt = setInterval(checkIdleTick, 1000);
         }
 
         function stopIdleTimer() {
@@ -9510,6 +9577,11 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             }
             idleWarnShown = false;
             closeModal('modal-idle-warn');
+            var fw = $('idle-floating-watch');
+            if (fw) {
+                fw.classList.remove('show');
+                fw.classList.remove('danger');
+            }
         }
 
         var lastActThrottle = 0;
@@ -9517,19 +9589,36 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             if (!document.body.classList.contains('admin-logged-in')) return;
             if (idleWarnShown) return; /* रिमाइंडर खुलने पर बटन से पुष्टि करें */
             var now = Date.now();
-            if (now - lastActThrottle > 1000) {
+            if (now - lastActThrottle > 800) {
                 lastActThrottle = now;
                 idleLastActivity = now;
+                updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
             }
         }
-        ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function (evName) {
+        ['mousedown', 'keydown', 'scroll', 'touchstart', 'click', 'input'].forEach(function (evName) {
             window.addEventListener(evName, onUserActivity, { passive: true });
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && document.body.classList.contains('admin-logged-in')) {
+                checkIdleTick();
+            }
+        });
+        window.addEventListener('focus', function () {
+            if (document.body.classList.contains('admin-logged-in')) {
+                checkIdleTick();
+            }
         });
 
         if ($('btn-idle-stay')) {
             $('btn-idle-stay').onclick = function () {
                 resetIdleTimer();
                 showToast('✅ लॉगिन सत्र अगले 15 मिनट के लिए बढ़ा दिया गया है।');
+            };
+        }
+        if ($('btn-idle-float-reset')) {
+            $('btn-idle-float-reset').onclick = function () {
+                resetIdleTimer();
+                showToast('✅ टाइमर 15:00 पर रीसेट हो गया।');
             };
         }
         if ($('btn-idle-logout-now')) {
@@ -9543,6 +9632,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                 e.preventDefault();
                 $('nav-links').classList.remove('open');
                 if (currentTeacher || localStaffSession) {
+                    setLoginSessionFlag(false);
                     localStaffSession = null;
                     if (fbAuth && currentTeacher) {
                         fbAuth.signOut().then(function () {
@@ -9651,7 +9741,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                 if (fbAuth && matchedStaff.loginId && matchedStaff.loginId.indexOf('@') !== -1) {
                     var btn0 = $('btn-do-admin-login');
                     btn0.disabled = true; btn0.textContent = '⏳ लॉगिन हो रहा है...';
-                    fbAuth.signInWithEmailAndPassword(matchedStaff.loginId, pass).then(function () {
+                    setLoginSessionFlag(true); fbAuth.signInWithEmailAndPassword(matchedStaff.loginId, pass).then(function () {
                         closeModal('modal-admin-login');
                         $('adm-pass').value = '';
                         showToast('✅ स्वागत है ' + matchedStaff.name + '! लॉगिन सफल।');
@@ -9682,7 +9772,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             if (!fbAuth) { setErr('err-admin-login', '⚠️ Firebase Auth प्रारंभ नहीं हो पाया। कृपया इंटरनेट या Firebase सेटिंग जांचें।'); return; }
             var btn = $('btn-do-admin-login');
             btn.disabled = true; btn.textContent = '⏳ लॉगिन हो रहा है...';
-            fbAuth.signInWithEmailAndPassword(loginEmail, pass).then(function () {
+            setLoginSessionFlag(true); fbAuth.signInWithEmailAndPassword(loginEmail, pass).then(function () {
                 closeModal('modal-admin-login');
                 $('adm-pass').value = '';
                 showToast('✅ शिक्षक लॉगिन सफल! अब आप डेटा जोड़ व संपादित कर सकते हैं।');
@@ -9719,6 +9809,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
             fbDb = firebase.firestore();
             fbAuth = firebase.auth();
+            try { fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
 
             /* Firestore रीयल-टाइम सिंक (collection: school_portal, doc: main_data) */
             fbDb.collection('school_portal').doc('main_data').onSnapshot(function (docSnap) {
@@ -9784,6 +9875,11 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
             /* शिक्षक Auth स्टेट लिसनर */
             fbAuth.onAuthStateChanged(function (user) {
+                if (user && !hasLoginSessionFlag()) {
+                    /* सिस्टम या ब्राउज़र बंद होने के बाद पुराना लॉगिन सत्र स्वतः समाप्त करें */
+                    fbAuth.signOut().catch(function () {});
+                    return;
+                }
                 currentTeacher = user || null;
                 var navAuth = $('nav-teacher-login');
                 if (currentTeacher) {
