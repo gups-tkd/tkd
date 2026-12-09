@@ -3777,22 +3777,6 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
     </div>
 
-    <div class="mdm-card" style="border:2px solid #0f2b5b;">
-        <div class="mdm-card-hd" style="background:linear-gradient(90deg,#0f2b5b,#1d4ed8);">
-            <span>📄 6. मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र (New-MDM-Monthly-UC • A4 Size 2-Page Auto-Fill)</span>
-            <div class="btn-group no-print">
-                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderUC()">🔄 Auto-Fill रिफ्रेश</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">⬇️ A4 PDF डाउनलोड</button>
-                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintUC()">🖨️ A4 प्रिंट करें</button>
-            </div>
-        </div>
-        <div class="mdm-card-bd">
-            <div class="mdm-uc-stage">
-                <div id="mdm-uc-root"></div>
-            </div>
-        </div>
-    </div>
-
     <!-- ===== 6B. बाल गोपाल दुग्ध एवं चीनी मासिक सूचना प्रपत्र (CBEO फॉर्मेट • A4 Auto-Fill) ===== -->
     <div class="mdm-card no-print" id="mdm-milk-cbeo-card" style="border:2px solid #0284c7;">
         <div class="mdm-card-hd" style="background:linear-gradient(90deg,#0369a1 0%,#0284c7 100%);">
@@ -3873,6 +3857,22 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div id="bgStockCapAlert" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b;font-size:12.5px;line-height:1.5;"></div>
             <div class="mdm-uc-stage">
                 <div id="mdm-milk-cbeo-root"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdm-card" style="border:2px solid #0f2b5b;">
+        <div class="mdm-card-hd" style="background:linear-gradient(90deg,#0f2b5b,#1d4ed8);">
+            <span>📄 6. मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र (New-MDM-Monthly-UC • A4 Size 2-Page Auto-Fill)</span>
+            <div class="btn-group no-print">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderUC()">🔄 Auto-Fill रिफ्रेश</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">⬇️ A4 PDF डाउनलोड</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintUC()">🖨️ A4 प्रिंट करें</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="mdm-uc-stage">
+                <div id="mdm-uc-root"></div>
             </div>
         </div>
     </div>
