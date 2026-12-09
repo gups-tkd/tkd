@@ -3419,7 +3419,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
     <div class="mdm-card no-print">
         <div class="mdm-card-hd green">
-            <span>🌾 4. खाद्यान्न (गेहूँ / चावल), बैंक राशि एवं दूध पाउडर स्टॉक विवरण</span>
+            <span>🌾 4. खाद्यान्न (गेहूँ / चावल) एवं बैंक राशि स्टॉक विवरण</span>
             <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px;font-size:11px;padding:2px 8px;" onclick="mdmAutoFillPrevCarry(true)">🔄 गत माह से सभी शेष Auto लाएँ</button>
         </div>
         <div class="mdm-card-bd">
@@ -3606,28 +3606,6 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <div>
                         <label>अंतिम शेष राशि (माह अंत में ₹)</label>
                         <input id="mdmMoneyClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
-                    </div>
-                </div>
-            </div>
-
-            <div style="padding:8px 10px;background:var(--card);border:1px solid var(--border);border-left:4px solid #7c3aed;border-radius:10px;margin-bottom:12px;">
-                <div style="font-size:12px;font-weight:800;color:#6d28d9;margin-bottom:6px;">🥛 दूध पाउडर स्टॉक विवरण — मासिक हिसाब (किग्रा में • 1–5: 15g | 6–8: 20g)</div>
-                <div class="row4" style="margin-bottom:0;">
-                    <div>
-                        <label>दूध पाउडर पिछला शेष (गत माह अंत शेष)</label>
-                        <input id="openMilk" class="input" type="number" step="0.001" value="10" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह प्राप्त दूध पाउडर (Kg)</label>
-                        <input id="recvMilk" class="input" type="number" step="0.001" value="5" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह व्यय दूध पाउडर (Auto Kg)</label>
-                        <input id="mdmMilkUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
-                    </div>
-                    <div>
-                        <label>अंतिम शेष दूध पाउडर (माह अंत में)</label>
-                        <input id="mdmMilkClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
                     </div>
                 </div>
             </div>
@@ -3823,8 +3801,30 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             </div>
         </div>
         <div class="mdm-card-bd">
+            <div style="padding:8px 10px;background:var(--card);border:1px solid var(--border);border-left:4px solid #7c3aed;border-radius:10px;margin-bottom:12px;">
+                <div style="font-size:12px;font-weight:800;color:#6d28d9;margin-bottom:6px;">🥛 दूध पाउडर स्टॉक विवरण — मासिक हिसाब (किग्रा में • 1–5: 15g | 6–8: 20g)</div>
+                <div class="row4" style="margin-bottom:0;">
+                    <div>
+                        <label>दूध पाउडर पिछला शेष (गत माह अंत शेष)</label>
+                        <input id="openMilk" class="input" type="number" min="0" step="0.001" value="10" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>सप्लायर से प्राप्त दूध पाउडर (Kg)</label>
+                        <input id="recvMilk" class="input" type="number" min="0" step="0.001" value="5" oninput="mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>इस माह व्यय दूध पाउडर (Auto Kg)</label>
+                        <input id="mdmMilkUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
+                    </div>
+                    <div>
+                        <label>अंतिम शेष दूध पाउडर (माह अंत में)</label>
+                        <input id="mdmMilkClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                    </div>
+                </div>
+            </div>
+
             <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
-                <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;">⚙️ अतिरिक्त विवरण (विद्यालय, नामांकन, दुग्ध स्टॉक व लाभान्वित संख्या ऊपर से स्वतः Auto-Fill हो जाएगी)</div>
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;">⚙️ अतिरिक्त विवरण (विद्यालय, नामांकन व लाभान्वित संख्या ऊपर से तथा दुग्ध स्टॉक यहाँ से स्वतः Auto-Fill होगा)</div>
                 <div class="row4">
                     <div><label>क्रमांक (No.)</label><input id="bgOrderNo" class="input" placeholder="उदा. 039" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
                     <div><label>सूचना दिनांक</label><input id="bgReportDate" class="input" placeholder="उदा. 30-11-2026" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
@@ -4727,10 +4727,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(g('openChawal')) g('openChawal').value = rOpen.toFixed(3);
         if(g('recvChawal')) g('recvChawal').value = rRec.toFixed(3);
 
-        var milkOpen = +(g('openMilk') && g('openMilk').value) || 0;
-        var milkRec  = +(g('recvMilk') && g('recvMilk').value) || 0;
-        var milkClose = +(milkOpen + milkRec - milkUsed).toFixed(3);
-        if(g('mdmMilkUsed')) g('mdmMilkUsed').value = milkUsed.toFixed(3);
+        var milkOpen = Math.max(0, +(g('openMilk') && g('openMilk').value) || 0);
+        var milkRec  = Math.max(0, +(g('recvMilk') && g('recvMilk').value) || 0);
+        var milkAvail = milkOpen + milkRec;
+        var milkUsedCap = Math.min(milkAvail, milkUsed);
+        var milkClose = Math.max(0, +(milkAvail - milkUsedCap).toFixed(3));
+        if(g('mdmMilkUsed')) g('mdmMilkUsed').value = milkUsedCap.toFixed(3);
         if(g('mdmMilkClose')) g('mdmMilkClose').value = milkClose.toFixed(3);
 
         var ccGrand = +(g('ccGrand') && g('ccGrand').innerText) || 0;
@@ -5287,7 +5289,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     if(md.wClose !== undefined) res.wOpen = +(Number(md.wClose) || 0).toFixed(3);
                     if(md.rClose !== undefined) res.rOpen = +(Number(md.rClose) || 0).toFixed(3);
                     if(md.mClose !== undefined) res.mOpen = +(Number(md.mClose) || 0).toFixed(2);
-                    if(md.milkClose !== undefined) res.milkOpen = +(Number(md.milkClose) || 0).toFixed(3);
+                    if(md.milkClose !== undefined) res.milkOpen = Math.max(0, +(Number(md.milkClose) || 0).toFixed(3));
                     var wu = Number(md.wUsed) || 0, ru = Number(md.rUsed) || 0;
                     res.prevExpW += wu; res.prevExpR += ru;
                     res.prevExpW15 += Number(md.wUsed15) || (wu * 0.45);
@@ -5303,7 +5305,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     if(cd.closeGehu !== undefined) res.wOpen = +(Number(cd.closeGehu) || 0).toFixed(3);
                     if(cd.closeChawal !== undefined) res.rOpen = +(Number(cd.closeChawal) || 0).toFixed(3);
                     if(cd.closeMoney !== undefined) res.mOpen = +(Number(cd.closeMoney) || 0).toFixed(2);
-                    if(cd.closeMilk !== undefined) res.milkOpen = +(Number(cd.closeMilk) || 0).toFixed(3);
+                    if(cd.closeMilk !== undefined) res.milkOpen = Math.max(0, +(Number(cd.closeMilk) || 0).toFixed(3));
                     var cwu = Number(cd.expGehu) || 0, cru = Number(cd.expChawal) || 0;
                     res.prevExpW += cwu; res.prevExpR += cru;
                     res.prevExpW15 += cwu * 0.45; res.prevExpW68 += cwu * 0.55;
@@ -6694,8 +6696,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var enrTot = enr15 + enr68;
 
         /* दुग्ध स्टॉक (Auto) */
-        var openM = num('openMilk');
-        var recvM = num('recvMilk');
+        var openM = Math.max(0, num('openMilk'));
+        var recvM = Math.max(0, num('recvMilk'));
         var otherRec = num('bgOtherRec');
         var otherGiven = num('bgOtherGiven');
         var totalAvailM = Math.max(0, openM + recvM + otherRec - otherGiven);
@@ -6745,6 +6747,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var usedM68 = (ben68 * gM68) / 1000;
         var usedMTot = usedM15 + usedM68;
         var closeM = Math.max(0, +(totalAvailM - usedMTot).toFixed(3));
+        if(ge('mdmMilkUsed')) ge('mdmMilkUsed').value = usedMTot.toFixed(3);
+        if(ge('mdmMilkClose')) ge('mdmMilkClose').value = closeM.toFixed(3);
 
         var capAlertEl = ge('bgStockCapAlert');
         if(capAlertEl){
