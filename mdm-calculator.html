@@ -3320,26 +3320,6 @@ input[type="number"] {
 
             <div class="row3">
                 <div>
-                    <label>📅 ये Rate किस महीने से लागू है?</label>
-                    <select id="ccMonth" class="select">
-                        <option value="0">जनवरी</option><option value="1">फरवरी</option><option value="2">मार्च</option>
-                        <option value="3" selected>अप्रैल</option><option value="4">मई</option><option value="5">जून</option>
-                        <option value="6">जुलाई</option><option value="7">अगस्त</option><option value="8">सितंबर</option>
-                        <option value="9">अक्टूबर</option><option value="10">नवंबर</option><option value="11">दिसंबर</option>
-                    </select>
-                </div>
-                <div>
-                    <label>📅 सत्र (Auto)</label>
-                    <input id="ccSession" class="input" value="2026-27" readonly style="background:var(--card);font-weight:800;">
-                </div>
-                <div>
-                    <label>🕒 लागू तिथि</label>
-                    <input id="ccDate" class="input" type="date" value="2026-04-01">
-                </div>
-            </div>
-
-            <div class="row">
-                <div>
                     <label>🍲 कक्षा 1 से 5 - Conversion Cost (₹ / छात्र / दिन)</label>
                     <input id="ccRate15" class="input" type="number" step="0.01" value="6.78" oninput="calcCC()">
                     <p style="font-size:11px;color:var(--text-muted);margin:3px 0 0;">डिफ़ॉल्ट दर (1–5): ₹6.78 | नया आदेश आए तो यहाँ बदल दो</p>
@@ -3348,6 +3328,11 @@ input[type="number"] {
                     <label>🍲 कक्षा 6 से 8 - Conversion Cost (₹ / छात्र / दिन)</label>
                     <input id="ccRate68" class="input" type="number" step="0.01" value="10.17" oninput="calcCC()">
                     <p style="font-size:11px;color:var(--text-muted);margin:3px 0 0;">डिफ़ॉल्ट दर (6–8): ₹10.17 | नया आदेश आए तो यहाँ बदल दो</p>
+                </div>
+                <div>
+                    <label>🕒 लागू तिथि (Rate Effective Date)</label>
+                    <input id="ccDate" class="input" type="date" value="2026-04-01">
+                    <p style="font-size:11px;color:var(--text-muted);margin:3px 0 0;">ऊपर चुने गए माह व सत्र के लिए लागू</p>
                 </div>
             </div>
 
