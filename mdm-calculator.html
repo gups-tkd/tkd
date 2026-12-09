@@ -3219,7 +3219,7 @@ input[type="number"] {
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
                     <div><b>✅ Login है:</b> <span id="uiName"></span> | MDM: <b id="uiCode"></b> | मोबाइल: <span id="uiMobile"></span></div>
                     <div class="btn-group">
-                        <span class="badge" style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:4px 8px;font-size:11px;">☁️ Auto-Sync बंद (Manual Cloud Save)</span><button type="button" class="btn btn-sm blue" onclick="cloudSave(false)">☁️ इस माह का डाटा Cloud Save करो</button>
+                        <button type="button" class="btn btn-sm blue" onclick="cloudSave(false)">☁️ इस माह का डाटा Cloud Save करो</button>
                         <button type="button" class="btn btn-sm btn-outline" onclick="loadMyData(document.getElementById('uiCode').innerText, true)">🔄 Cloud से लाएं</button>
                         <button type="button" class="btn btn-sm btn-success" onclick="mdmExportBackup()">💾 बैकअप डाउनलोड</button>
                         <button type="button" class="btn btn-sm btn-outline" onclick="mdmImportBackup()">📂 बैकअप रिस्टोर</button>
@@ -3948,7 +3948,7 @@ input[type="number"] {
         <div class="mdm-card-hd teal">
             <span>📄 8. PM POSHAN — School Annual Data Capture Format (MDM-Annual-Format-1 • A4 2-Page Live Preview)</span>
             <div class="btn-group no-print">
-                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderADCF()">🔄 Auto-Sync</button>
+                
                 <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadADCFPdf()">⬇️ ADCF A4 PDF</button>
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintADCF()">🖨️ ADCF A4 प्रिंट (BEEO Office)</button>
             </div>
