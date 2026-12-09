@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=1280">
 <title>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,15 +38,13 @@ body.dark {
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
+    min-width: 1220px;
     margin: 0;
     font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
     overflow-x: hidden;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; }
@@ -115,8 +113,8 @@ img { max-width: 100%; height: auto; }
     color: #fff; border-radius: 10px; padding: 8px 12px;
     font-size: 15px; font-weight: 700; cursor: pointer;
 }
-.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: 100%; }
-.nav-links a#nav-teacher-login { margin-left: auto; background: var(--saffron); color: #fff; font-weight: 700; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; width: 100%; }
+.nav-links a#nav-teacher-login { margin-left: 0; background: var(--saffron); color: #fff; font-weight: 700; }
 .nav-links a#nav-teacher-login.logged-in { background: var(--success); color: #fff; }
 .nav-links a {
     padding: 7px 10px; border-radius: 9px; font-size: 13px; font-weight: 600;
@@ -426,7 +424,7 @@ body.dark .bday-name { color: #fde68a; }
 }
 
 /* ===== सिंगल-टैब सेक्शन सिस्टम (डिफ़ॉल्ट रूप से केवल #home सक्रिय) ===== */
-.container { max-width: 1420px; width: 100%; margin: 0 auto; padding: 18px 14px 48px; flex: 1; }
+.container { max-width: 1420px; width: 100%; margin: 0 auto; padding: 16px 14px 20px; }
 .tab-section { display: none; }
 .tab-section.active { display: block; animation: fadeInTab 0.22s ease; }
 @keyframes fadeInTab {
@@ -448,11 +446,17 @@ body.dark .bday-name { color: #fde68a; }
     display: grid;
     grid-template-columns: 270px minmax(0, 1fr) 270px;
     gap: 16px;
-    align-items: start;
+    align-items: stretch;
 }
 .orders-sidebar, .news-sidebar {
-    position: sticky;
-    top: 76px;
+    display: flex;
+    flex-direction: column;
+    position: static;
+}
+.orders-sidebar .orders-card-box, .news-sidebar .orders-card-box {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 .orders-pill-head {
     background: linear-gradient(180deg, #3b89cc 0%, #2b74b8 100%);
@@ -499,7 +503,8 @@ body.dark .bday-name { color: #fde68a; }
     font-size: 10.5px;
 }
 .orders-list {
-    max-height: 540px;
+    flex: 1;
+    max-height: 760px;
     overflow-y: auto;
     padding: 6px;
     display: flex;
@@ -795,16 +800,7 @@ body.dark .news-wa-link { color: #4ade80; }
     text-align: center;
     animation: newsLiveBlink 1.1s infinite;
 }
-@media (max-width: 1180px) {
-    .home-layout { grid-template-columns: 260px minmax(0, 1fr); }
-    .news-sidebar { grid-column: 1 / -1; position: static; }
-    .news-sidebar .orders-list { max-height: 360px; }
-}
-@media (max-width: 860px) {
-    .home-layout { grid-template-columns: 1fr; }
-    .orders-sidebar, .news-sidebar { position: static; }
-    .orders-list { max-height: 360px; }
-}
+/* 3-column desktop layout preserved on all screens */
 
 /* ===== हीरो बैनर एवं त्वरित एक्सेस कार्ड्स ===== */
 .hero {
@@ -882,7 +878,7 @@ body.dark .quick-card-title { color: #fbbf24; }
 .quick-card-sub { font-size: 12.5px; color: var(--text-muted); }
 
 /* ===== होम पेज गैलरी स्लाइडशो ===== */
-.home-slideshow-panel { padding: 16px 18px; margin-bottom: 20px; }
+.home-slideshow-panel { padding: 16px 18px; margin-bottom: 0; }
 .home-slide-stage {
     position: relative;
     width: 100%;
@@ -1962,17 +1958,7 @@ footer {
     .admit-print-page:last-child { page-break-after: auto; break-after: auto; }
 }
 
-/* ===== मोबाइल रिस्पॉन्सिव ===== */
-@media (max-width: 1060px) {
-    .menu-toggle { display: inline-flex; }
-    .nav-links {
-        display: none; position: absolute; top: 100%; left: 0; right: 0;
-        background: var(--navy-dark); flex-direction: column; align-items: stretch;
-        padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.15);
-    }
-    .nav-links.open { display: flex; }
-    #nav-teacher-login { margin-left: 0 !important; text-align: center; }
-}
+/* मोबाइल व डेस्कटॉप दोनों पर सभी टैब ऊपर ही दिखाई देंगे */
 
 /* ===== एडमिन मोड सुरक्षा (बिना शिक्षक लॉगिन के एडिट/डिलीट छिपे रहेंगे) ===== */
 body:not(.admin-logged-in) .admin-only { display: none !important; }
@@ -2724,14 +2710,7 @@ body.dark #mdm-calc .mdm-att-tbl tr.sun-row td { background: #2c1518; color: #fc
     top: calc(var(--nav-h, 112px) + 12px) !important;
     z-index: 10;
 }
-@media (max-width: 1060px) {
-    .nav-links.open {
-        max-height: 78vh;
-        overflow-y: auto;
-        z-index: 250;
-        box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-    }
-}
+
 
 
 /* ===== MDM Signup / Login - Master Sheet स्टाइल ===== */
@@ -3026,6 +3005,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         </div>
         <div class="top-actions">
             <span id="cloud-sync-badge" class="sync-pill">☁️ लोकल / क्लाउड तैयार</span>
+            <span id="idle-logout-pill" class="sync-pill admin-only" title="15 मिनट निष्क्रिय रहने पर ऑटो-लॉगआउट">⏱️ 15:00</span>
             <button type="button" id="btn-change-pass" class="btn btn-sm btn-ghost super-admin-only">🔑 पासवर्ड बदलें</button>
             <button type="button" id="btn-theme" class="btn btn-sm btn-ghost">🌙 डार्क मोड</button>
             <button type="button" id="btn-backup" class="btn btn-sm btn-ghost admin-only">💾 डेटा बैकअप</button>
@@ -3122,16 +3102,14 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
         <!-- दायाँ कॉलम: मुख्य हीरो, स्लाइडशो एवं त्वरित एक्सेस कार्ड्स -->
         <div class="home-main-col" style="min-width:0;">
-    <div class="hero">
-        <div class="hero-badge">🇮🇳 राजस्थान सरकार • प्रारंभिक शिक्षा विभाग • UDISE+: 08151408901 • NIC-SD: 467416</div>
-        <h2 id="hero-title">राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</h2>
-        <p class="hero-sub" id="hero-sub">गुणवत्तापूर्ण शिक्षा, संस्कार एवं सर्वांगीण विकास के लिए समर्पित • ग्राम ठींगलों की ढाणी, रावनियाना, ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान) • स्थापना: 1965</p>
+    <div class="hero" style="text-align:center;">
+        <h2 id="hero-title" style="text-align:center;">राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</h2>
+        <p class="hero-sub" id="hero-sub" style="margin:0 auto 16px;text-align:center;">ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान) • गुणवत्तापूर्ण शिक्षा एवं सर्वांगीण विकास हेतु समर्पित</p>
         <div class="stats-grid">
             <div class="stat-card"><div class="stat-num" id="st-sanction">7</div><div class="stat-lbl">स्वीकृत पद</div></div>
             <div class="stat-card"><div class="stat-num" id="st-working">6</div><div class="stat-lbl">कार्यरत स्टाफ</div></div>
             <div class="stat-card"><div class="stat-num" id="st-students">47</div><div class="stat-lbl">कुल विद्यार्थी</div></div>
             <div class="stat-card"><div class="stat-num">1–8</div><div class="stat-lbl">कक्षाएं</div></div>
-            <div class="stat-card"><div class="stat-num" id="st-schemes">14</div><div class="stat-lbl">संचालित योजनाएं</div></div>
         </div>
         <div class="quote-box">
             <div>
@@ -4513,6 +4491,22 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     </div>
 </div>
 
+<!-- ऑटो-लॉगआउट रिमाइंडर मॉडल (15 मिनट निष्क्रियता) -->
+<div class="modal" id="modal-idle-warn">
+    <div class="modal-box narrow" style="text-align:center;">
+        <div class="modal-head"><h3>⚠️ ऑटो-लॉगआउट रिमाइंडर</h3><button type="button" class="modal-close" data-close="modal-idle-warn">×</button></div>
+        <div style="font-size:38px;margin-bottom:6px;">⏱️</div>
+        <p style="font-size:14.5px;margin:0 0 10px;line-height:1.5;">
+            वेबसाइट पर पिछले 14 मिनट से कोई गतिविधि नहीं हुई है।<br>
+            सुरक्षा के लिए <strong id="idle-warn-sec" style="color:var(--danger);font-size:18px;">60</strong> सेकंड में ऑटो-लॉगआउट हो जाएगा।
+        </p>
+        <div class="modal-foot" style="justify-content:center;">
+            <button type="button" id="btn-idle-stay" class="btn btn-saffron">✅ जारी रखें (Stay Logged In)</button>
+            <button type="button" id="btn-idle-logout-now" class="btn btn-danger">🔒 अभी लॉगआउट करें</button>
+        </div>
+    </div>
+</div>
+
 <!-- कस्टम कन्फ़र्मेशन मॉडल -->
 <div class="modal" id="modal-confirm">
     <div class="modal-box narrow">
@@ -5100,7 +5094,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         var working = state.staff.filter(function (s) { return !/^(vacont|vacant|रिक्त)$/i.test(String(s.name || '').trim()); }).length;
         $('st-working').textContent = working;
         $('st-students').textContent = state.students.length;
-        $('st-schemes').textContent = state.schemes.length;
+        if ($('st-schemes')) $('st-schemes').textContent = state.schemes.length;
     }
 
     function parseDobDayMonth(dobStr) {
@@ -5264,25 +5258,12 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             var label = b.kind === 'staff' ? 'आदरणीय ' + b.name + ' जी' : 'प्रिय विद्यार्थी ' + b.name + ' (' + b.sub.split(' • ')[0] + ')';
             return '<span><span class="notice-item-date">🎂 जन्मदिन शुभकामना</span>' + esc(label) + ' को जन्मदिन की हार्दिक शुभकामनाएँ! 🎉</span>';
         });
-        var navParts = [];
         var navChars = 0;
-        var standaloneTools = [
-            ['circular.html', '📢 Circulars & Orders'],
-            ['incometax.html', '🧾 आयकर गणना'],
-            ['pl-order.html', '📝 PL आदेश मेकर'],
-            ['arrear.html', '💰 एरियर मेकर'],
-            ['question-paper.html', '📄 प्रश्न पत्र मेकर'],
-            ['mdm-calculator.html', '🍛 MDM कैलकुलेटर']
-        ];
-        standaloneTools.forEach(function (t) {
-            navChars += t[1].length + 4;
-            navParts.push('<a href="' + esc(t[0]) + '" class="notice-nav-chip">' + esc(t[1]) + '</a>');
-        });
         var noticeParts = list.map(function (n) {
             var dtTag = n.date ? '<span class="notice-item-date">' + esc(n.date) + '</span>' : '';
             return '<span>' + dtTag + esc(n.text) + '</span>';
         });
-        var parts = navParts.concat(bdayParts, noticeParts);
+        var parts = bdayParts.concat(noticeParts);
         if (!parts.length) {
             track.innerHTML = '<span>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना में आपका स्वागत है।</span>';
             track.style.animationDuration = '22s';
@@ -5328,7 +5309,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         if ($('nav-school-name')) $('nav-school-name').textContent = sc.name;
         if ($('nav-school-loc')) $('nav-school-loc').textContent = 'ब्लॉक ' + sc.block + ', जिला ' + sc.district;
         $('hero-title').textContent = sc.name;
-        $('hero-sub').textContent = 'गुणवत्तापूर्ण शिक्षा, संस्कार एवं सर्वांगीण विकास के लिए समर्पित • ग्राम ' + sc.village + ', ब्लॉक ' + sc.block + ', जिला ' + sc.district + ' • स्थापना: ' + sc.est;
+        $('hero-sub').textContent = 'ब्लॉक ' + sc.block + ', जिला ' + sc.district + ' • गुणवत्तापूर्ण शिक्षा एवं सर्वांगीण विकास हेतु समर्पित';
         $('cnt-addr').textContent = 'ग्राम ' + sc.village + ', ब्लॉक ' + sc.block + ', जिला ' + sc.district;
         $('cnt-hm').textContent = sc.hm;
         $('cnt-phone').textContent = sc.phone;
@@ -9404,6 +9385,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                     navAuth.title = (isSuperAdmin() ? 'एडमिन मोड' : 'स्टाफ मोड') + ' (' + (displayName || 'Admin') + ') — लॉगआउट करने के लिए क्लिक करें';
                     navAuth.classList.add('logged-in');
                 }
+                startIdleTimer();
             } else {
                 document.body.classList.remove('admin-logged-in');
                 document.body.classList.remove('super-admin-logged-in');
@@ -9414,6 +9396,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                 }
                 var stuTab = document.querySelector('#res-mode-tabs [data-rmode="student"]');
                 if (stuTab) stuTab.click();
+                stopIdleTimer();
             }
             verifiedAdmitStuId = null;
             renderBirthdays();
@@ -9431,6 +9414,128 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                 var spParts = String(s.staffProfileId || '').toLowerCase().split('/').map(function (x) { return x.trim(); });
                 return (lid && lid === q) || (emp && emp === q) || (mob && mob === q) || spParts.indexOf(q) !== -1;
             });
+        }
+
+
+        /* ===== 15 मिनट निष्क्रियता पर ऑटो-लॉगआउट एवं रिमाइंडर टाइमर ===== */
+        var IDLE_LIMIT_SEC = 15 * 60;
+        var IDLE_WARN_SEC = 60;
+        var idleLastActivity = Date.now();
+        var idleTimerInt = null;
+        var idleWarnShown = false;
+
+        function formatIdleMMSS(sec) {
+            var m = Math.floor(sec / 60);
+            var s = sec % 60;
+            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function performAutoLogout(reasonMsg) {
+            stopIdleTimer();
+            closeModal('modal-idle-warn');
+            localStaffSession = null;
+            if (fbAuth && currentTeacher) {
+                fbAuth.signOut().then(function () {
+                    setAdminSessionUI('', false);
+                    showToast(reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।', 5000);
+                }).catch(function () {
+                    setAdminSessionUI('', false);
+                    showToast(reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।', 5000);
+                });
+            } else {
+                setAdminSessionUI('', false);
+                showToast(reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।', 5000);
+            }
+        }
+
+        function resetIdleTimer() {
+            if (!document.body.classList.contains('admin-logged-in')) return;
+            idleLastActivity = Date.now();
+            if (idleWarnShown) {
+                idleWarnShown = false;
+                closeModal('modal-idle-warn');
+            }
+            var pill = $('idle-logout-pill');
+            if (pill) {
+                pill.textContent = '⏱️ ' + formatIdleMMSS(IDLE_LIMIT_SEC);
+                pill.style.background = '';
+                pill.style.color = '';
+            }
+        }
+
+        function startIdleTimer() {
+            stopIdleTimer();
+            idleLastActivity = Date.now();
+            idleWarnShown = false;
+            var pill = $('idle-logout-pill');
+            if (pill) {
+                pill.textContent = '⏱️ ' + formatIdleMMSS(IDLE_LIMIT_SEC);
+                pill.style.background = '';
+                pill.style.color = '';
+            }
+            idleTimerInt = setInterval(function () {
+                if (!document.body.classList.contains('admin-logged-in')) {
+                    stopIdleTimer();
+                    return;
+                }
+                var elapsed = Math.floor((Date.now() - idleLastActivity) / 1000);
+                var rem = Math.max(0, IDLE_LIMIT_SEC - elapsed);
+                var p = $('idle-logout-pill');
+                if (p) {
+                    p.textContent = '⏱️ ' + formatIdleMMSS(rem);
+                    if (rem <= IDLE_WARN_SEC) {
+                        p.style.background = '#dc2626';
+                        p.style.color = '#ffffff';
+                    } else {
+                        p.style.background = '';
+                        p.style.color = '';
+                    }
+                }
+                if (rem <= IDLE_WARN_SEC && rem > 0) {
+                    if ($('idle-warn-sec')) $('idle-warn-sec').textContent = rem;
+                    if (!idleWarnShown) {
+                        idleWarnShown = true;
+                        openModal('modal-idle-warn');
+                    }
+                } else if (rem === 0) {
+                    performAutoLogout('⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।');
+                }
+            }, 1000);
+        }
+
+        function stopIdleTimer() {
+            if (idleTimerInt) {
+                clearInterval(idleTimerInt);
+                idleTimerInt = null;
+            }
+            idleWarnShown = false;
+            closeModal('modal-idle-warn');
+        }
+
+        var lastActThrottle = 0;
+        function onUserActivity() {
+            if (!document.body.classList.contains('admin-logged-in')) return;
+            if (idleWarnShown) return; /* रिमाइंडर खुलने पर बटन से पुष्टि करें */
+            var now = Date.now();
+            if (now - lastActThrottle > 1000) {
+                lastActThrottle = now;
+                idleLastActivity = now;
+            }
+        }
+        ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function (evName) {
+            window.addEventListener(evName, onUserActivity, { passive: true });
+        });
+
+        if ($('btn-idle-stay')) {
+            $('btn-idle-stay').onclick = function () {
+                resetIdleTimer();
+                showToast('✅ लॉगिन सत्र अगले 15 मिनट के लिए बढ़ा दिया गया है।');
+            };
+        }
+        if ($('btn-idle-logout-now')) {
+            $('btn-idle-logout-now').onclick = function () {
+                performAutoLogout('🔒 लॉगआउट हो गया (केवल व्यू मोड सक्रिय)।');
+            };
         }
 
         if ($('nav-teacher-login')) {
@@ -9695,6 +9800,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                         if (!snap.exists) saveState();
                     }).catch(function () {});
                     migrateLegacyGalleryIfNeeded();
+                    startIdleTimer();
                 } else if (!localStaffSession) {
                     document.body.classList.remove('admin-logged-in');
                     document.body.classList.remove('super-admin-logged-in');
@@ -9703,6 +9809,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
                         navAuth.title = 'शिक्षक लॉगिन करें';
                         navAuth.classList.remove('logged-in');
                     }
+                    stopIdleTimer();
                     var stuTab = document.querySelector('#res-mode-tabs [data-rmode="student"]');
                     if (stuTab) stuTab.click();
                 }
@@ -9774,5 +9881,22 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
 
 
+
+<script>
+(function () {
+    if (location.protocol === 'content:' || location.protocol === 'file:') {
+        var LIVE_BASE = 'https://gups-tkd.github.io/tkd/';
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var href = a.getAttribute('href') || '';
+            if (/^[a-z0-9_-]+\.html(\?.*|#.*)?$/i.test(href)) {
+                e.preventDefault();
+                window.location.href = LIVE_BASE + href;
+            }
+        });
+    }
+})();
+</script>
 </body>
 </html>
