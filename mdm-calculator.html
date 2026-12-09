@@ -3435,7 +3435,6 @@ input[type="number"] {
             <input id="mdmRiceRec" type="hidden" value="0">
             <input id="mdmRiceUsed" type="hidden" value="0">
             <input id="mdmRiceClose" type="hidden" value="0">
-            <input id="mdmAdjNote" type="hidden" value="">
 
             <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #d97706;border-radius:10px;margin-bottom:10px;">
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
@@ -3547,6 +3546,35 @@ input[type="number"] {
                         <label>5. राशन डीलर से लिया/दिया <span style="color:#2563eb;font-size:10px;">(+ / - ऑटो / मेन्युअल)</span></label>
                         <input id="mdmR68Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
+                </div>
+            </div>
+            <div id="mdmGrainShortageAlert" style="display:none;padding:10px 12px;background:#fef2f2;border:1.5px solid #dc2626;border-left:5px solid #dc2626;border-radius:10px;margin-bottom:10px;color:#7f1d1d;font-size:12.5px;line-height:1.55;"></div>
+            <div id="mdmGrainAdjBox" style="padding:10px 12px;background:var(--card);border:1.5px solid var(--border);border-left:4px solid #dc2626;border-radius:10px;margin-bottom:10px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#b91c1c;">⚖️ बीच माह में खाद्यान्न कमी समायोजन / पूर्ति बॉक्स (+ / - Kg)</div>
+                    <span id="mdmAdjStatusBadge" class="badge badge-saffron" style="font-size:11px;">समायोजन शून्य</span>
+                </div>
+                <div class="row4" style="margin-bottom:8px;">
+                    <div>
+                        <label>🌾 गेहूँ समायोजन (कक्षा 1–5) (+ / - Kg)</label>
+                        <input id="mdmWheatAdj15" class="input" type="number" step="0.001" value="0" placeholder="जैसे: +10 या -5" oninput="mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>🌾 गेहूँ समायोजन (कक्षा 6–8) (+ / - Kg)</label>
+                        <input id="mdmWheatAdj68" class="input" type="number" step="0.001" value="0" placeholder="जैसे: -10 या +5" oninput="mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>🍚 चावल समायोजन (कक्षा 1–5) (+ / - Kg)</label>
+                        <input id="mdmRiceAdj15" class="input" type="number" step="0.001" value="0" placeholder="जैसे: +5 या -2" oninput="mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>🍚 चावल समायोजन (कक्षा 6–8) (+ / - Kg)</label>
+                        <input id="mdmRiceAdj68" class="input" type="number" step="0.001" value="0" placeholder="जैसे: -5 या +2" oninput="mdmCalcGrainMoney()">
+                    </div>
+                </div>
+                <div>
+                    <label>📝 समायोजन की सूचना (दिनांक व कारण मैन्युअल टाइप करें)</label>
+                    <input id="mdmAdjNote" class="input" type="text" value="" placeholder="जैसे: दिनांक 18/12/2026 को कक्षा 6–8 में कमी होने पर 1–5 से 10 Kg समायोजित किया गया..." oninput="mdmCalcGrainMoney()">
                 </div>
             </div>
             <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #16a34a;border-radius:10px;margin-bottom:0;">
@@ -4497,29 +4525,80 @@ input[type="number"] {
 
         var prevCarry = (typeof window.mdmCalcPrevMonthCarry === 'function') ? window.mdmCalcPrevMonthCarry() : { prevExpW15:0, prevExpW68:0, prevExpR15:0, prevExpR68:0 };
 
-        function calcOne(prefix, curUsed, prevExp){
+        function calcOne(prefix, curUsed, prevExp, adjVal){
             var apr1 = +(g('mdm' + prefix + 'Apr1') && g('mdm' + prefix + 'Apr1').value) || 0;
             var prev = +(g('mdm' + prefix + 'PrevRec') && g('mdm' + prefix + 'PrevRec').value) || 0;
             var cur  = +(g('mdm' + prefix + 'CurRec') && g('mdm' + prefix + 'CurRec').value) || 0;
             var oth  = +(g('mdm' + prefix + 'Other') && g('mdm' + prefix + 'Other').value) || 0;
             var dlr  = +(g('mdm' + prefix + 'Dealer') && g('mdm' + prefix + 'Dealer').value) || 0;
-            var avail = +(apr1 + prev + cur + oth + dlr).toFixed(3);
+            var adj  = +(adjVal) || 0;
+            var avail = +(apr1 + prev + cur + oth + dlr + adj).toFixed(3);
             var close = +(avail - (prevExp + curUsed)).toFixed(3);
             if(g('mdm' + prefix + 'UsedLbl')) g('mdm' + prefix + 'UsedLbl').innerText = curUsed.toFixed(3);
             if(g('mdm' + prefix + 'CloseLbl')){
-                g('mdm' + prefix + 'CloseLbl').innerText = close.toFixed(3);
-                g('mdm' + prefix + 'CloseLbl').style.color = close < 0 ? '#dc2626' : '#15803d';
+                var clEl = g('mdm' + prefix + 'CloseLbl');
+                clEl.innerText = close.toFixed(3);
+                if(close < 0){
+                    clEl.style.color = '#ffffff';
+                    clEl.style.background = '#dc2626';
+                    clEl.style.padding = '1px 6px';
+                    clEl.style.borderRadius = '6px';
+                } else {
+                    clEl.style.color = '#15803d';
+                    clEl.style.background = 'transparent';
+                    clEl.style.padding = '0';
+                }
             }
-            return { apr1: apr1, prev: prev, cur: cur, oth: oth, dlr: dlr, avail: avail, close: close };
+            return { apr1: apr1, prev: prev, cur: cur, oth: oth, dlr: dlr, adj: adj, avail: avail, close: close };
         }
 
-        var cW15 = calcOne('W15', wUsed15, prevCarry.prevExpW15 || 0);
-        var cW68 = calcOne('W68', wUsed68, prevCarry.prevExpW68 || 0);
-        var cR15 = calcOne('R15', rUsed15, prevCarry.prevExpR15 || 0);
-        var cR68 = calcOne('R68', rUsed68, prevCarry.prevExpR68 || 0);
+        var wAdj15 = +(g('mdmWheatAdj15') && g('mdmWheatAdj15').value) || 0;
+        var wAdj68 = +(g('mdmWheatAdj68') && g('mdmWheatAdj68').value) || 0;
+        var rAdj15 = +(g('mdmRiceAdj15') && g('mdmRiceAdj15').value) || 0;
+        var rAdj68 = +(g('mdmRiceAdj68') && g('mdmRiceAdj68').value) || 0;
+
+        var cW15 = calcOne('W15', wUsed15, prevCarry.prevExpW15 || 0, wAdj15);
+        var cW68 = calcOne('W68', wUsed68, prevCarry.prevExpW68 || 0, wAdj68);
+        var cR15 = calcOne('R15', rUsed15, prevCarry.prevExpR15 || 0, rAdj15);
+        var cR68 = calcOne('R68', rUsed68, prevCarry.prevExpR68 || 0, rAdj68);
+
+        var shortItems = [];
+        if(cW15.close < 0) shortItems.push('गेहूँ (कक्षा 1–5): ' + cW15.close.toFixed(3) + ' Kg');
+        if(cW68.close < 0) shortItems.push('गेहूँ (कक्षा 6–8): ' + cW68.close.toFixed(3) + ' Kg');
+        if(cR15.close < 0) shortItems.push('चावल (कक्षा 1–5): ' + cR15.close.toFixed(3) + ' Kg');
+        if(cR68.close < 0) shortItems.push('चावल (कक्षा 6–8): ' + cR68.close.toFixed(3) + ' Kg');
+
+        var alertBox = g('mdmGrainShortageAlert');
+        if(alertBox){
+            if(shortItems.length){
+                alertBox.style.display = 'block';
+                alertBox.innerHTML = '🚨 <b>चेतावनी (खाद्यान्न कमी):</b> निम्न कक्षा/मद में अंतिम शेष माइनस में जा रहा है — <b>' + shortItems.join(' | ') + '</b>। नीचे समायोजन (+ / - Kg) बॉक्स में मात्रा डालकर पूर्ति करें व समायोजन की सूचना दर्ज करें।';
+            } else {
+                alertBox.style.display = 'none';
+                alertBox.innerHTML = '';
+            }
+        }
+
+        var adjBadge = g('mdmAdjStatusBadge');
+        if(adjBadge){
+            var adjParts = [];
+            if(wAdj15) adjParts.push('गेहूँ 1–5: ' + (wAdj15 > 0 ? '+' : '') + wAdj15.toFixed(3) + ' Kg');
+            if(wAdj68) adjParts.push('गेहूँ 6–8: ' + (wAdj68 > 0 ? '+' : '') + wAdj68.toFixed(3) + ' Kg');
+            if(rAdj15) adjParts.push('चावल 1–5: ' + (rAdj15 > 0 ? '+' : '') + rAdj15.toFixed(3) + ' Kg');
+            if(rAdj68) adjParts.push('चावल 6–8: ' + (rAdj68 > 0 ? '+' : '') + rAdj68.toFixed(3) + ' Kg');
+            if(adjParts.length){
+                adjBadge.textContent = adjParts.join(' | ');
+                adjBadge.style.background = '#dcfce7';
+                adjBadge.style.color = '#14532d';
+            } else {
+                adjBadge.textContent = 'समायोजन शून्य';
+                adjBadge.style.background = '#ffedd5';
+                adjBadge.style.color = '#9a3412';
+            }
+        }
 
         var wOpen = +(cW15.apr1 + cW68.apr1 + cW15.prev + cW68.prev - (prevCarry.prevExpW15||0) - (prevCarry.prevExpW68||0)).toFixed(3);
-        var wRec  = +(cW15.cur + cW68.cur + cW15.oth + cW68.oth + cW15.dlr + cW68.dlr).toFixed(3);
+        var wRec  = +(cW15.cur + cW68.cur + cW15.oth + cW68.oth + cW15.dlr + cW68.dlr + wAdj15 + wAdj68).toFixed(3);
         var wClose = +(cW15.close + cW68.close).toFixed(3);
         if(g('mdmWheatOpen')) g('mdmWheatOpen').value = wOpen.toFixed(3);
         if(g('mdmWheatRec')) g('mdmWheatRec').value = wRec.toFixed(3);
@@ -4527,7 +4606,7 @@ input[type="number"] {
         if(g('mdmWheatClose')) g('mdmWheatClose').value = wClose.toFixed(3);
 
         var rOpen = +(cR15.apr1 + cR68.apr1 + cR15.prev + cR68.prev - (prevCarry.prevExpR15||0) - (prevCarry.prevExpR68||0)).toFixed(3);
-        var rRec  = +(cR15.cur + cR68.cur + cR15.oth + cR68.oth + cR15.dlr + cR68.dlr).toFixed(3);
+        var rRec  = +(cR15.cur + cR68.cur + cR15.oth + cR68.oth + cR15.dlr + cR68.dlr + rAdj15 + rAdj68).toFixed(3);
         var rClose = +(cR15.close + cR68.close).toFixed(3);
         if(g('mdmRiceOpen')) g('mdmRiceOpen').value = rOpen.toFixed(3);
         if(g('mdmRiceRec')) g('mdmRiceRec').value = rRec.toFixed(3);
@@ -4640,8 +4719,8 @@ input[type="number"] {
         var wR68 = +(g('mdmWheatRec68') && g('mdmWheatRec68').value) || 0;
         var wA15 = +(g('mdmWheatAdj15') && g('mdmWheatAdj15').value) || 0;
         var wA68 = +(g('mdmWheatAdj68') && g('mdmWheatAdj68').value) || 0;
-        var wU15 = +(g('mdmWheatUsed15') && g('mdmWheatUsed15').value) || 0;
-        var wU68 = +(g('mdmWheatUsed68') && g('mdmWheatUsed68').value) || 0;
+        var wU15 = (typeof window.mdmGetCurrentUsage === 'function') ? window.mdmGetCurrentUsage().w15 : (+(g('mdmWheatUsed15') && g('mdmWheatUsed15').value) || 0);
+        var wU68 = (typeof window.mdmGetCurrentUsage === 'function') ? window.mdmGetCurrentUsage().w68 : (+(g('mdmWheatUsed68') && g('mdmWheatUsed68').value) || 0);
         var wC15 = +(wO15 + wR15 + wA15 - wU15).toFixed(3);
         var wC68 = +(wO68 + wR68 + wA68 - wU68).toFixed(3);
         if(g('printWOpen15')) g('printWOpen15').innerText = wO15.toFixed(3);
@@ -4718,6 +4797,7 @@ input[type="number"] {
         if(g('printMOpen')) g('printMOpen').innerText = '₹' + mOpen.toFixed(2);
         if(g('printMRec')) g('printMRec').innerText = '₹' + mRec.toFixed(2);
         if(g('printMClose')) g('printMClose').innerText = 'व्यय: ₹' + finalExp.toFixed(2) + ' | शेष: ₹' + mClose.toFixed(2);
+        if(typeof window.mdmRenderUC === 'function') window.mdmRenderUC();
     };
 
     var ucCooksData = [];
@@ -6441,12 +6521,17 @@ input[type="number"] {
         var totPrevExp = pEW15 + pER15 + pEW68 + pER68;
         var totEW15 = pEW15 + sumW15, totER15 = pER15 + sumR15, totEW68 = pEW68 + sumW68, totER68 = pER68 + sumR68;
 
-        var tW15 = og15 + sPrev.w15 + rg15 + sOth.w15 + sDlr.w15, clW15 = tW15 - totEW15;
-        var tR15 = oc15 + sPrev.r15 + rc15 + sOth.r15 + sDlr.r15, clR15 = tR15 - totER15;
-        var tW68 = og68 + sPrev.w68 + rg68 + sOth.w68 + sDlr.w68, clW68 = tW68 - totEW68;
-        var tR68 = oc68 + sPrev.r68 + rc68 + sOth.r68 + sDlr.r68, clR68 = tR68 - totER68;
+        var wAdj15 = num('mdmWheatAdj15'), wAdj68 = num('mdmWheatAdj68');
+        var rAdj15 = num('mdmRiceAdj15'), rAdj68 = num('mdmRiceAdj68');
+        var rg15Eff = rg15 + wAdj15, rg68Eff = rg68 + wAdj68;
+        var rc15Eff = rc15 + rAdj15, rc68Eff = rc68 + rAdj68;
+
+        var tW15 = og15 + sPrev.w15 + rg15Eff + sOth.w15 + sDlr.w15, clW15 = tW15 - totEW15;
+        var tR15 = oc15 + sPrev.r15 + rc15Eff + sOth.r15 + sDlr.r15, clR15 = tR15 - totER15;
+        var tW68 = og68 + sPrev.w68 + rg68Eff + sOth.w68 + sDlr.w68, clW68 = tW68 - totEW68;
+        var tR68 = oc68 + sPrev.r68 + rc68Eff + sOth.r68 + sDlr.r68, clR68 = tR68 - totER68;
         var totOpen = og15 + oc15 + og68 + oc68, totPrevRec = sPrev.w15 + sPrev.r15 + sPrev.w68 + sPrev.r68;
-        var totRecv = rg15 + rc15 + rg68 + rc68, totOth = sOth.w15 + sOth.r15 + sOth.w68 + sOth.r68;
+        var totRecv = rg15Eff + rc15Eff + rg68Eff + rc68Eff, totOth = sOth.w15 + sOth.r15 + sOth.w68 + sOth.r68;
         var totDlr = sDlr.w15 + sDlr.r15 + sDlr.w68 + sDlr.r68;
         var totAvail = tW15 + tR15 + tW68 + tR68, totExp = sumW15 + sumR15 + sumW68 + sumR68, totAllExp = totPrevExp + totExp, totClose = totAvail - totAllExp;
 
@@ -6521,10 +6606,10 @@ input[type="number"] {
                 '<table>' +
                     '<tr><th colspan="2">कक्षा</th><th>01.04.' + escH(sessY1) + ' को शेष</th><th>सरकार से 01.04.' + escH(sessY1) + ' से गत माह तक प्राप्त</th><th>सरकार से माह के दौरान प्राप्त</th><th>अन्य स्त्रोत से प्राप्त</th><th>राशन डीलर से उधार लिया व दिया (+ व - में दर्शायें)</th><th>कुल कॉलम संख्या (2+3+4+5+6) का योग</th><th>01.04 से गत माह तक व्यय</th><th>माह के दौरान व्यय</th><th>कुल कॉलम संख्या (8+9) का योग</th><th>माह के अंत में शेष (7-10)</th></tr>' +
                     '<tr class="uc-colnum"><td colspan="2">1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>' +
-                    '<tr><td><b>1 से 5</b></td><td>गेहूं</td><td>' + og15.toFixed(3) + '</td><td>' + sPrev.w15.toFixed(3) + '</td><td>' + rg15.toFixed(3) + '</td><td>' + sOth.w15.toFixed(3) + '</td><td>' + fmtSign(sDlr.w15) + '</td><td><b>' + tW15.toFixed(3) + '</b></td><td>' + pEW15.toFixed(3) + '</td><td><b>' + sumW15.toFixed(3) + '</b></td><td>' + totEW15.toFixed(3) + '</td><td><b>' + clW15.toFixed(3) + '</b></td></tr>' +
-                    '<tr><td><b>1 से 5</b></td><td>चावल</td><td>' + oc15.toFixed(3) + '</td><td>' + sPrev.r15.toFixed(3) + '</td><td>' + rc15.toFixed(3) + '</td><td>' + sOth.r15.toFixed(3) + '</td><td>' + fmtSign(sDlr.r15) + '</td><td><b>' + tR15.toFixed(3) + '</b></td><td>' + pER15.toFixed(3) + '</td><td><b>' + sumR15.toFixed(3) + '</b></td><td>' + totER15.toFixed(3) + '</td><td><b>' + clR15.toFixed(3) + '</b></td></tr>' +
-                    '<tr><td><b>6 से 8</b></td><td>गेहूं</td><td>' + og68.toFixed(3) + '</td><td>' + sPrev.w68.toFixed(3) + '</td><td>' + rg68.toFixed(3) + '</td><td>' + sOth.w68.toFixed(3) + '</td><td>' + fmtSign(sDlr.w68) + '</td><td><b>' + tW68.toFixed(3) + '</b></td><td>' + pEW68.toFixed(3) + '</td><td><b>' + sumW68.toFixed(3) + '</b></td><td>' + totEW68.toFixed(3) + '</td><td><b>' + clW68.toFixed(3) + '</b></td></tr>' +
-                    '<tr><td><b>6 से 8</b></td><td>चावल</td><td>' + oc68.toFixed(3) + '</td><td>' + sPrev.r68.toFixed(3) + '</td><td>' + rc68.toFixed(3) + '</td><td>' + sOth.r68.toFixed(3) + '</td><td>' + fmtSign(sDlr.r68) + '</td><td><b>' + tR68.toFixed(3) + '</b></td><td>' + pER68.toFixed(3) + '</td><td><b>' + sumR68.toFixed(3) + '</b></td><td>' + totER68.toFixed(3) + '</td><td><b>' + clR68.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>1 से 5</b></td><td>गेहूं</td><td>' + og15.toFixed(3) + '</td><td>' + sPrev.w15.toFixed(3) + '</td><td>' + rg15Eff.toFixed(3) + '</td><td>' + sOth.w15.toFixed(3) + '</td><td>' + fmtSign(sDlr.w15) + '</td><td><b>' + tW15.toFixed(3) + '</b></td><td>' + pEW15.toFixed(3) + '</td><td><b>' + sumW15.toFixed(3) + '</b></td><td>' + totEW15.toFixed(3) + '</td><td style="' + (clW15 < 0 ? 'background:#fee2e2 !important;color:#b91c1c !important;' : '') + '"><b>' + clW15.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>1 से 5</b></td><td>चावल</td><td>' + oc15.toFixed(3) + '</td><td>' + sPrev.r15.toFixed(3) + '</td><td>' + rc15Eff.toFixed(3) + '</td><td>' + sOth.r15.toFixed(3) + '</td><td>' + fmtSign(sDlr.r15) + '</td><td><b>' + tR15.toFixed(3) + '</b></td><td>' + pER15.toFixed(3) + '</td><td><b>' + sumR15.toFixed(3) + '</b></td><td>' + totER15.toFixed(3) + '</td><td style="' + (clR15 < 0 ? 'background:#fee2e2 !important;color:#b91c1c !important;' : '') + '"><b>' + clR15.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>6 से 8</b></td><td>गेहूं</td><td>' + og68.toFixed(3) + '</td><td>' + sPrev.w68.toFixed(3) + '</td><td>' + rg68Eff.toFixed(3) + '</td><td>' + sOth.w68.toFixed(3) + '</td><td>' + fmtSign(sDlr.w68) + '</td><td><b>' + tW68.toFixed(3) + '</b></td><td>' + pEW68.toFixed(3) + '</td><td><b>' + sumW68.toFixed(3) + '</b></td><td>' + totEW68.toFixed(3) + '</td><td style="' + (clW68 < 0 ? 'background:#fee2e2 !important;color:#b91c1c !important;' : '') + '"><b>' + clW68.toFixed(3) + '</b></td></tr>' +
+                    '<tr><td><b>6 से 8</b></td><td>चावल</td><td>' + oc68.toFixed(3) + '</td><td>' + sPrev.r68.toFixed(3) + '</td><td>' + rc68Eff.toFixed(3) + '</td><td>' + sOth.r68.toFixed(3) + '</td><td>' + fmtSign(sDlr.r68) + '</td><td><b>' + tR68.toFixed(3) + '</b></td><td>' + pER68.toFixed(3) + '</td><td><b>' + sumR68.toFixed(3) + '</b></td><td>' + totER68.toFixed(3) + '</td><td style="' + (clR68 < 0 ? 'background:#fee2e2 !important;color:#b91c1c !important;' : '') + '"><b>' + clR68.toFixed(3) + '</b></td></tr>' +
                     '<tr style="font-weight:800;"><td colspan="2"><b>योग</b></td><td><b>' + totOpen.toFixed(3) + '</b></td><td><b>' + totPrevRec.toFixed(3) + '</b></td><td><b>' + totRecv.toFixed(3) + '</b></td><td><b>' + totOth.toFixed(3) + '</b></td><td><b>' + fmtSign(totDlr) + '</b></td><td><b>' + totAvail.toFixed(3) + '</b></td><td><b>' + totPrevExp.toFixed(3) + '</b></td><td><b>' + totExp.toFixed(3) + '</b></td><td><b>' + totAllExp.toFixed(3) + '</b></td><td><b>' + totClose.toFixed(3) + '</b></td></tr>' +
                 '</table>' +
 
