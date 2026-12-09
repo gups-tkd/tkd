@@ -3219,7 +3219,7 @@ input[type="number"] {
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
                     <div><b>✅ Login है:</b> <span id="uiName"></span> | MDM: <b id="uiCode"></b> | मोबाइल: <span id="uiMobile"></span></div>
                     <div class="btn-group">
-                        <span class="badge" style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:4px 8px;font-size:11px;">☁️ Auto Cloud Save: चालू ✓</span><button type="button" class="btn btn-sm blue" onclick="cloudSave(false)">☁️ इस माह का डाटा Cloud Save करो</button>
+                        <span class="badge" style="background:#dcfce7;color:#14532d;border:1px solid #86efac;padding:4px 8px;font-size:11px;">☁️ Auto-Sync बंद (Manual Cloud Save)</span><button type="button" class="btn btn-sm blue" onclick="cloudSave(false)">☁️ इस माह का डाटा Cloud Save करो</button>
                         <button type="button" class="btn btn-sm btn-outline" onclick="loadMyData(document.getElementById('uiCode').innerText, true)">🔄 Cloud से लाएं</button>
                         <button type="button" class="btn btn-sm btn-success" onclick="mdmExportBackup()">💾 बैकअप डाउनलोड</button>
                         <button type="button" class="btn btn-sm btn-outline" onclick="mdmImportBackup()">📂 बैकअप रिस्टोर</button>
@@ -3256,7 +3256,7 @@ input[type="number"] {
     <div class="mdm-card no-print">
         <div class="mdm-card-hd">
             <span>🏫 1. विद्यालय, सत्र, माह विवरण एवं Conversion Cost (कुक मानदेय सहित)</span>
-            <span id="mdm-save-badge" class="badge badge-saffron">ऑटो-सेव चालू ✓</span>
+            <span id="mdm-save-badge" class="badge badge-saffron">लोकल सेव ✓ (Manual Cloud)</span>
         </div>
         <div class="mdm-card-bd">
             <div class="row4">
@@ -6178,20 +6178,9 @@ input[type="number"] {
         });
     };
 
-    var mdmAutoCloudTimer = null;
     window.mdmScheduleAutoCloudSave = function(){
-        var u = null, url = '';
-        try {
-            u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
-            url = localStorage.getItem('MDM_CLOUD_URL') || '';
-        } catch(e){}
-        if(!url && ge('cloudURL')) url = ge('cloudURL').value.trim();
-        if(!u || !url) return;
-        clearTimeout(mdmAutoCloudTimer);
-        if(ge('mdm-save-badge')) ge('mdm-save-badge').innerText = '⏳ Cloud Auto-Save हो रहा है...';
-        mdmAutoCloudTimer = setTimeout(function(){
-            window.cloudSave(true);
-        }, 2500);
+        /* ऑटो-सिंक बंद: केवल बटन दबाने पर ही Cloud Save होगा ताकि पहले से सही भरा डाटा खराब न हो */
+        if(ge('mdm-save-badge')) ge('mdm-save-badge').innerText = 'लोकल सेव ✓ (Manual Cloud Save)';
     };
 
     window.cloudSave = function(isAuto){
@@ -6277,8 +6266,6 @@ input[type="number"] {
             var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
             if(u){
                 showUser(u);
-                var uCode = u.mdmCode || u.code;
-                if(uCode && cu) setTimeout(function(){ window.loadMyData(uCode, false, false); }, 350);
             }
         } catch(e){}
     });
