@@ -3419,178 +3419,143 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         </div>
     </div>
 
-    <div class="mdm-card no-print">
+        <div class="mdm-card no-print">
         <div class="mdm-card-hd green">
-            <span>🌾 4. खाद्यान्न (गेहूँ / चावल) एवं बैंक राशि स्टॉक विवरण</span>
-            <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px;font-size:11px;padding:2px 8px;" onclick="mdmAutoFillPrevCarry(true)">🔄 गत माह से सभी शेष Auto लाएँ</button>
+            <span>🌾 4. खाद्यान्न (गेहूँ / चावल — कक्षा 1–5 व 6–8 अलग-अलग) एवं बैंक राशि स्टॉक विवरण</span>
+            <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px;font-size:11px;padding:2px 8px;" onclick="mdmAutoFillFyPrev(true)">🔄 1 अप्रैल से गत माह तक Auto योग</button>
         </div>
         <div class="mdm-card-bd">
-            <input id="mdmGrainOpen" type="hidden" value="150">
-            <input id="mdmGrainRec" type="hidden" value="100">
+            <input id="mdmGrainOpen" type="hidden" value="0">
+            <input id="mdmGrainRec" type="hidden" value="0">
             <input id="mdmGrainUsed" type="hidden" value="0">
             <input id="mdmGrainClose" type="hidden" value="0">
-            <input id="openGehu" type="hidden" value="100">
-            <input id="recvGehu" type="hidden" value="50">
-            <input id="openChawal" type="hidden" value="50">
-            <input id="recvChawal" type="hidden" value="50">
+            <input id="openGehu" type="hidden" value="0">
+            <input id="recvGehu" type="hidden" value="0">
+            <input id="openChawal" type="hidden" value="0">
+            <input id="recvChawal" type="hidden" value="0">
+            <input id="mdmWheatOpen" type="hidden" value="0">
+            <input id="mdmWheatRec" type="hidden" value="0">
+            <input id="mdmWheatUsed" type="hidden" value="0">
+            <input id="mdmWheatClose" type="hidden" value="0">
+            <input id="mdmRiceOpen" type="hidden" value="0">
+            <input id="mdmRiceRec" type="hidden" value="0">
+            <input id="mdmRiceUsed" type="hidden" value="0">
+            <input id="mdmRiceClose" type="hidden" value="0">
+            <input id="mdmAdjNote" type="hidden" value="">
 
             <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #d97706;border-radius:10px;margin-bottom:10px;">
-                <div style="font-size:12.5px;font-weight:800;color:#b45309;margin-bottom:8px;">🌾 गेहूँ (Wheat) — कक्षावार (1–5 व 6–8 अलग-अलग) मासिक स्टॉक हिसाब (किग्रा में)</div>
-                <div style="font-size:11.5px;font-weight:800;color:#92400e;margin-bottom:4px;">👦 कक्षा 1 से 5 (गेहूँ)</div>
-                <div class="row4" style="margin-bottom:8px;">
-                    <div>
-                        <label>प्रारंभिक शेष (1–5)</label>
-                        <input id="mdmWheatOpen15" class="input" type="number" step="0.001" value="50" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह प्राप्त (1–5)</label>
-                        <input id="mdmWheatRec15" class="input" type="number" step="0.001" value="25" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह व्यय (1–5 Auto)</label>
-                        <input id="mdmWheatUsed15" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
-                    </div>
-                    <div>
-                        <label>अंतिम शेष (1–5 Auto)</label>
-                        <input id="mdmWheatClose15" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
-                    </div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#b45309;">🌾 गेहूँ — कक्षा 1 से 5 (किग्रा में)</div>
+                    <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">इस माह व्यय: <b id="mdmW15UsedLbl" style="color:#b45309;">0.000</b> Kg &nbsp;|&nbsp; माह अंत शेष: <b id="mdmW15CloseLbl" style="color:#15803d;">0.000</b> Kg</div>
                 </div>
-                <div style="font-size:11.5px;font-weight:800;color:#92400e;margin-bottom:4px;">🧑‍🎓 कक्षा 6 से 8 (गेहूँ)</div>
-                <div class="row4" style="margin-bottom:8px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
                     <div>
-                        <label>प्रारंभिक शेष (6–8)</label>
-                        <input id="mdmWheatOpen68" class="input" type="number" step="0.001" value="50" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                        <label>1. 01.04.<span class="mdm-fy-yr">2026</span> को शेष <span style="color:#15803d;font-size:10px;">(एक बार एन्ट्री)</span></label>
+                        <input id="mdmW15Apr1" class="input" type="number" step="0.001" value="0" oninput="mdmSaveFyOpen(); mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>इस माह प्राप्त (6–8)</label>
-                        <input id="mdmWheatRec68" class="input" type="number" step="0.001" value="25" oninput="mdmCalcGrainMoney()">
+                        <label>2. सरकार से 1 अप्रैल से गत माह तक <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmW15PrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>इस माह व्यय (6–8 Auto)</label>
-                        <input id="mdmWheatUsed68" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
+                        <label>3. सरकार से इस माह के दौरान <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
+                        <input id="mdmW15CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>अंतिम शेष (6–8 Auto)</label>
-                        <input id="mdmWheatClose68" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmW15Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
-                </div>
-                <div style="padding-top:6px;border-top:1px dashed var(--border);">
-                    <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:4px;">📊 कुल गेहूँ योग (कक्षा 1–8 Auto)</div>
-                    <div class="row4" style="margin-bottom:0;">
-                        <div>
-                            <label>कुल प्रारंभिक शेष</label>
-                            <input id="mdmWheatOpen" class="input" type="number" step="0.001" value="100" readonly style="background:var(--bg);font-weight:700;">
-                        </div>
-                        <div>
-                            <label>कुल प्राप्त गेहूँ</label>
-                            <input id="mdmWheatRec" class="input" type="number" step="0.001" value="50" readonly style="background:var(--bg);font-weight:700;">
-                        </div>
-                        <div>
-                            <label>कुल व्यय गेहूँ</label>
-                            <input id="mdmWheatUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
-                            <div id="mdmWheatPrevExpHint" style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">सत्र में गत माह तक व्यय: 0.000 kg</div>
-                        </div>
-                        <div>
-                            <label>कुल अंतिम शेष गेहूँ</label>
-                            <input id="mdmWheatClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
-                        </div>
+                    <div>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
+                        <input id="mdmW15Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="mdmCalcGrainMoney()">
                     </div>
                 </div>
             </div>
-
+            <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #f59e0b;border-radius:10px;margin-bottom:10px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#92400e;">🌾 गेहूँ — कक्षा 6 से 8 (किग्रा में)</div>
+                    <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">इस माह व्यय: <b id="mdmW68UsedLbl" style="color:#b45309;">0.000</b> Kg &nbsp;|&nbsp; माह अंत शेष: <b id="mdmW68CloseLbl" style="color:#15803d;">0.000</b> Kg</div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+                    <div>
+                        <label>1. 01.04.<span class="mdm-fy-yr">2026</span> को शेष <span style="color:#15803d;font-size:10px;">(एक बार एन्ट्री)</span></label>
+                        <input id="mdmW68Apr1" class="input" type="number" step="0.001" value="0" oninput="mdmSaveFyOpen(); mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>2. सरकार से 1 अप्रैल से गत माह तक <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmW68PrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>3. सरकार से इस माह के दौरान <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
+                        <input id="mdmW68CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmW68Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
+                        <input id="mdmW68Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="mdmCalcGrainMoney()">
+                    </div>
+                </div>
+            </div>
             <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #2563eb;border-radius:10px;margin-bottom:10px;">
-                <div style="font-size:12.5px;font-weight:800;color:#1d4ed8;margin-bottom:8px;">🍚 चावल (Rice) — कक्षावार (1–5 व 6–8 अलग-अलग) मासिक स्टॉक हिसाब (किग्रा में)</div>
-                <div style="font-size:11.5px;font-weight:800;color:#1e40af;margin-bottom:4px;">👦 कक्षा 1 से 5 (चावल)</div>
-                <div class="row4" style="margin-bottom:8px;">
-                    <div>
-                        <label>प्रारंभिक शेष (1–5)</label>
-                        <input id="mdmRiceOpen15" class="input" type="number" step="0.001" value="25" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह प्राप्त (1–5)</label>
-                        <input id="mdmRiceRec15" class="input" type="number" step="0.001" value="25" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह व्यय (1–5 Auto)</label>
-                        <input id="mdmRiceUsed15" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
-                    </div>
-                    <div>
-                        <label>अंतिम शेष (1–5 Auto)</label>
-                        <input id="mdmRiceClose15" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
-                    </div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#1d4ed8;">🍚 चावल — कक्षा 1 से 5 (किग्रा में)</div>
+                    <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">इस माह व्यय: <b id="mdmR15UsedLbl" style="color:#b45309;">0.000</b> Kg &nbsp;|&nbsp; माह अंत शेष: <b id="mdmR15CloseLbl" style="color:#15803d;">0.000</b> Kg</div>
                 </div>
-                <div style="font-size:11.5px;font-weight:800;color:#1e40af;margin-bottom:4px;">🧑‍🎓 कक्षा 6 से 8 (चावल)</div>
-                <div class="row4" style="margin-bottom:8px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
                     <div>
-                        <label>प्रारंभिक शेष (6–8)</label>
-                        <input id="mdmRiceOpen68" class="input" type="number" step="0.001" value="25" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                        <label>1. 01.04.<span class="mdm-fy-yr">2026</span> को शेष <span style="color:#15803d;font-size:10px;">(एक बार एन्ट्री)</span></label>
+                        <input id="mdmR15Apr1" class="input" type="number" step="0.001" value="0" oninput="mdmSaveFyOpen(); mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>इस माह प्राप्त (6–8)</label>
-                        <input id="mdmRiceRec68" class="input" type="number" step="0.001" value="25" oninput="mdmCalcGrainMoney()">
+                        <label>2. सरकार से 1 अप्रैल से गत माह तक <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmR15PrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>इस माह व्यय (6–8 Auto)</label>
-                        <input id="mdmRiceUsed68" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
+                        <label>3. सरकार से इस माह के दौरान <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
+                        <input id="mdmR15CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>अंतिम शेष (6–8 Auto)</label>
-                        <input id="mdmRiceClose68" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmR15Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
-                </div>
-                <div style="padding-top:6px;border-top:1px dashed var(--border);">
-                    <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:4px;">📊 कुल चावल योग (कक्षा 1–8 Auto)</div>
-                    <div class="row4" style="margin-bottom:0;">
-                        <div>
-                            <label>कुल प्रारंभिक शेष</label>
-                            <input id="mdmRiceOpen" class="input" type="number" step="0.001" value="50" readonly style="background:var(--bg);font-weight:700;">
-                        </div>
-                        <div>
-                            <label>कुल प्राप्त चावल</label>
-                            <input id="mdmRiceRec" class="input" type="number" step="0.001" value="50" readonly style="background:var(--bg);font-weight:700;">
-                        </div>
-                        <div>
-                            <label>कुल व्यय चावल</label>
-                            <input id="mdmRiceUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
-                            <div id="mdmRicePrevExpHint" style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">सत्र में गत माह तक व्यय: 0.000 kg</div>
-                        </div>
-                        <div>
-                            <label>कुल अंतिम शेष चावल</label>
-                            <input id="mdmRiceClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
-                        </div>
+                    <div>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
+                        <input id="mdmR15Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="mdmCalcGrainMoney()">
                     </div>
                 </div>
             </div>
-
-            <div style="padding:10px 12px;background:var(--card);border:1.5px solid #dc2626;border-left:5px solid #dc2626;border-radius:10px;margin-bottom:10px;">
-                <div style="font-size:12.5px;font-weight:800;color:#b91c1c;margin-bottom:6px;">🔄 बीच माह में खाद्यान्न कमी समायोजन / पूर्ति (1–5 ↔ 6–8 / उधार / जनसहयोग)</div>
-                <div id="mdmAdjAlert" style="display:none;padding:6px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;font-size:12px;font-weight:700;margin-bottom:8px;"></div>
-                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">यदि बीच माह में कक्षा 1–5 या 6–8 में गेहूँ/चावल कम पड़ जाए, तो नीचे मात्रा (<b>+</b> पूर्ति के लिए, <b>-</b> देने के लिए) और समायोजन की सूचना मैन्युअल टाइप करें:</div>
-                <div class="row4" style="margin-bottom:8px;">
-                    <div>
-                        <label>गेहूँ समायोजन 1–5 (+ / - Kg)</label>
-                        <input id="mdmWheatAdj15" class="input" type="number" step="0.001" value="0" placeholder="उदा. +10 या -5" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>गेहूँ समायोजन 6–8 (+ / - Kg)</label>
-                        <input id="mdmWheatAdj68" class="input" type="number" step="0.001" value="0" placeholder="उदा. -10 या +5" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>चावल समायोजन 1–5 (+ / - Kg)</label>
-                        <input id="mdmRiceAdj15" class="input" type="number" step="0.001" value="0" placeholder="उदा. +5 या -5" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>चावल समायोजन 6–8 (+ / - Kg)</label>
-                        <input id="mdmRiceAdj68" class="input" type="number" step="0.001" value="0" placeholder="उदा. -5 या +5" oninput="mdmCalcGrainMoney()">
-                    </div>
+            <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #3b82f6;border-radius:10px;margin-bottom:10px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#1e40af;">🍚 चावल — कक्षा 6 से 8 (किग्रा में)</div>
+                    <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">इस माह व्यय: <b id="mdmR68UsedLbl" style="color:#b45309;">0.000</b> Kg &nbsp;|&nbsp; माह अंत शेष: <b id="mdmR68CloseLbl" style="color:#15803d;">0.000</b> Kg</div>
                 </div>
-                <div>
-                    <label>📝 समायोजन की सूचना (दिनांक व कारण मैन्युअल टाइप करें — प्रिंट व UC में दिखेगी)</label>
-                    <input id="mdmAdjNote" class="input" type="text" placeholder="उदा. दिनांक 18/12/2026 को कक्षा 1-5 में गेहूँ कम पड़ने पर कक्षा 6-8 से 10.000 किग्रा समायोजित कर पूर्ति की गई।" oninput="mdmCalcGrainMoney()">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+                    <div>
+                        <label>1. 01.04.<span class="mdm-fy-yr">2026</span> को शेष <span style="color:#15803d;font-size:10px;">(एक बार एन्ट्री)</span></label>
+                        <input id="mdmR68Apr1" class="input" type="number" step="0.001" value="0" oninput="mdmSaveFyOpen(); mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>2. सरकार से 1 अप्रैल से गत माह तक <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmR68PrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>3. सरकार से इस माह के दौरान <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
+                        <input id="mdmR68CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <input id="mdmR68Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
+                    </div>
+                    <div>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
+                        <input id="mdmR68Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="mdmCalcGrainMoney()">
+                    </div>
                 </div>
             </div>
-
-            <div style="padding:8px 10px;background:var(--card);border:1px solid var(--border);border-left:4px solid #16a34a;border-radius:10px;margin-bottom:10px;">
+            <div style="padding:10px 12px;background:var(--card);border:1px solid var(--border);border-left:4px solid #16a34a;border-radius:10px;margin-bottom:0;">
                 <div style="font-size:12px;font-weight:800;color:#15803d;margin-bottom:6px;">💰 बैंक राशि — मासिक हिसाब (₹ में)</div>
                 <div class="row4" style="margin-bottom:0;">
                     <div>
@@ -3611,128 +3576,10 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     </div>
                 </div>
             </div>
-
-            <div style="margin:6px 0 2px;padding:10px 12px;background:var(--card);border:1.5px solid #16a34a;border-left:4px solid #16a34a;border-radius:10px;">
-                <div style="font-size:12.5px;font-weight:800;color:#15803d;margin-bottom:8px;">📋 खाद्यान्न स्टॉक विस्तृत विवरण — गेहूँ व चावल अलग-अलग (UC तालिका-2 में Auto-Sync • किग्रा में)</div>
-
-                <div style="padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-left:3px solid #d97706;border-radius:8px;margin-bottom:8px;">
-                    <div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:6px;">🌾 गेहूँ (Wheat) — मात्रा किलोग्राम में</div>
-                    <div class="row3">
-                        <div>
-                            <label>01.04.<span class="mdm-fy-yr">2026</span> को शेष <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span></label>
-                            <input id="mdmWheatApr1" class="input" type="number" step="0.001" value="100" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
-                        </div>
-                        <div>
-                            <label>सरकार से 01.04.<span class="mdm-fy-yr">2026</span> से गत माह तक प्राप्त <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span> <a href="javascript:void(0)" onclick="mdmAutoFillFyPrev(true)" style="font-size:10px;color:#2563eb;text-decoration:underline;margin-left:4px;">🔄 Auto योग</a></label>
-                            <input id="mdmWheatPrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
-                        </div>
-                        <div>
-                            <label>सरकार से माह के दौरान प्राप्त <span style="color:#b45309;font-size:10px;">(मेनुअल)</span></label>
-                            <input id="mdmWheatCurRec" class="input" type="number" step="0.001" value="50" oninput="mdmSyncWRTotals()">
-                        </div>
-                    </div>
-                    <div class="row" style="margin-bottom:0;">
-                        <div>
-                            <label>अन्य स्त्रोत (जनसहयोग) से प्राप्त <span style="color:#b45309;font-size:10px;">(मेनुअल)</span></label>
-                            <input id="mdmWheatOtherRec" class="input" type="number" step="0.001" value="0" oninput="mdmSyncWRTotals()">
-                        </div>
-                        <div>
-                            <label>राशन डीलर से उधार लिया व दिया (+ व - में दर्शायें) <span style="color:#b45309;font-size:10px;">(मेनुअल)</span></label>
-                            <input id="mdmWheatDealer" class="input" type="number" step="0.001" value="0" placeholder="उदा. +25 या -10" oninput="mdmSyncWRTotals()">
-                        </div>
-                    </div>
-                </div>
-
-                <div style="padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-left:3px solid #2563eb;border-radius:8px;">
-                    <div style="font-size:12px;font-weight:800;color:#1d4ed8;margin-bottom:6px;">🍚 चावल (Rice) — मात्रा किलोग्राम में</div>
-                    <div class="row3">
-                        <div>
-                            <label>01.04.<span class="mdm-fy-yr">2026</span> को शेष <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span></label>
-                            <input id="mdmRiceApr1" class="input" type="number" step="0.001" value="50" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
-                        </div>
-                        <div>
-                            <label>सरकार से 01.04.<span class="mdm-fy-yr">2026</span> से गत माह तक प्राप्त <span style="color:#15803d;font-size:10px;">(ऑटो / मेनुअल)</span> <a href="javascript:void(0)" onclick="mdmAutoFillFyPrev(true)" style="font-size:10px;color:#2563eb;text-decoration:underline;margin-left:4px;">🔄 Auto योग</a></label>
-                            <input id="mdmRicePrevRec" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmSyncWRTotals()">
-                        </div>
-                        <div>
-                            <label>सरकार से माह के दौरान प्राप्त <span style="color:#b45309;font-size:10px;">(मेनुअल)</span></label>
-                            <input id="mdmRiceCurRec" class="input" type="number" step="0.001" value="50" oninput="mdmSyncWRTotals()">
-                        </div>
-                    </div>
-                    <div class="row" style="margin-bottom:0;">
-                        <div>
-                            <label>अन्य स्त्रोत (जनसहयोग) से प्राप्त <span style="color:#b45309;font-size:10px;">(मेनुअल)</span></label>
-                            <input id="mdmRiceOtherRec" class="input" type="number" step="0.001" value="0" oninput="mdmSyncWRTotals()">
-                        </div>
-                        <div>
-                            <label>राशन डीलर से उधार लिया व दिया (+ व - में दर्शायें) <span style="color:#b45309;font-size:10px;">(मेनुअल)</span></label>
-                            <input id="mdmRiceDealer" class="input" type="number" step="0.001" value="0" placeholder="उदा. +15 या -5" oninput="mdmSyncWRTotals()">
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
-    <div class="mdm-card">
-        <div class="mdm-card-hd">
-            <span>🖨️ 5. मासिक MDM रिपोर्ट प्रीव्यू (Print / PDF Ready)</span>
-            <div class="btn-group no-print">
-                <button type="button" class="btn btn-sm btn-success" onclick="mdmDownloadExcel()">📊 Excel</button>
-                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrint()">🖨️ प्रिंट करें</button>
-            </div>
-        </div>
-        <div class="mdm-card-bd">
-            <div id="mdm-print-sheet" class="mdm-print-preview">
-                <div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:8px;margin-bottom:10px;">
-                    <div style="font-size:12px;font-weight:700;color:#ea580c;">राजस्थान सरकार — प्रधानमंत्री पोषण शक्ति निर्माण (PM POSHAN / MDM)</div>
-                    <div id="printMdmSchool" style="font-size:16px;font-weight:800;color:#0f2b5b;margin:2px 0;">विद्यालय का नाम</div>
-                    <div id="printMdmMeta" style="font-size:12px;font-weight:700;color:#334155;">UDISE+: — • सत्र: 2026-27 • माह: दिसंबर</div>
-                </div>
-
-                <table>
-                    <tr><th colspan="6" style="background:#0f2b5b;">मासिक लाभान्वित एवं खाद्यान्न विवरण (1–5: 100 ग्राम | 6–8: 150 ग्राम)</th></tr>
-                    <tr><th>कक्षा वर्ग</th><th>नामांकन</th><th>कार्यदिवस</th><th>कुल लाभान्वित छात्र-दिन</th><th>खाद्यान्न दर</th><th>कुल खाद्यान्न व्यय (किग्रा)</th></tr>
-                    <tr><td>कक्षा 1 से 5</td><td id="printEnr15">23</td><td id="printWD15">24</td><td id="printDays15">0</td><td>100 ग्राम</td><td id="printGrain15">0.000</td></tr>
-                    <tr><td>कक्षा 6 से 8</td><td id="printEnr68">24</td><td id="printWD68">24</td><td id="printDays68">0</td><td>150 ग्राम</td><td id="printGrain68">0.000</td></tr>
-                    <tr style="font-weight:800;background:#f1f5f9;"><td>योग (1 से 8)</td><td id="printEnrTot">47</td><td id="printWDTot">24</td><td id="printDaysTot">0</td><td>—</td><td id="printGrainTot">0.000</td></tr>
-                </table>
-
-                <table style="margin-top:12px;">
-                    <tr><th colspan="4" style="background:#ea580c;">वित्तीय विवरण - Conversion Cost (माह अनुसार Rate)</th></tr>
-                    <tr><th>कक्षा</th><th>कुल छात्र-दिन</th><th>Rate (₹/छात्र/दिन)</th><th>कुल राशि</th></tr>
-                    <tr><td>1 से 5</td><td id="printCCDays15">-</td><td id="printCCRate15">-</td><td id="printCC15">-</td></tr>
-                    <tr><td>6 से 8</td><td id="printCCDays68">-</td><td id="printCCRate68">-</td><td id="printCC68">-</td></tr>
-                    <tr><td colspan="3" style="text-align:right;font-weight:800;">कुल Conversion Cost</td><td id="printCCGrand" style="font-weight:800;">-</td></tr>
-                    <tr><td colspan="3" style="text-align:right;font-weight:700;">कुक-कम-हेल्पर मानदेय (<span id="printCookInfo">1 × ₹2467</span>)</td><td id="printCookAmt" style="font-weight:700;">₹0.00</td></tr>
-                    <tr style="background:#f0fdf4;"><td colspan="3" style="text-align:right;font-weight:800;color:#14532d;">कुल मासिक व्यय (Conversion Cost + कुक मानदेय)</td><td id="printFinalExp" style="font-weight:800;color:#14532d;">₹0.00</td></tr>
-                </table>
-
-                <table style="margin-top:12px;">
-                    <tr><th colspan="4" style="background:#15803d;">खाद्यान्न (गेहूँ / चावल), दूध पाउडर एवं राशि शेष सारांश (Opening / Received / Used / Closing)</th></tr>
-                    <tr><th>विवरण</th><th>पिछला शेष</th><th>इस माह प्राप्त</th><th>व्यय / अंतिम शेष</th></tr>
-                    <tr><td><b>गेहूँ — कक्षा 1 से 5 (किग्रा)</b></td><td id="printWOpen15">0.000</td><td id="printWRec15">0.000</td><td id="printWClose15">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>गेहूँ — कक्षा 6 से 8 (किग्रा)</b></td><td id="printWOpen68">0.000</td><td id="printWRec68">0.000</td><td id="printWClose68">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>कुल गेहूँ (1–8)</b></td><td id="printWOpen">0.000</td><td id="printWRec">0.000</td><td id="printWClose">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>चावल — कक्षा 1 से 5 (किग्रा)</b></td><td id="printROpen15">0.000</td><td id="printRRec15">0.000</td><td id="printRClose15">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>चावल — कक्षा 6 से 8 (किग्रा)</b></td><td id="printROpen68">0.000</td><td id="printRRec68">0.000</td><td id="printRClose68">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>कुल चावल (1–8)</b></td><td id="printROpen">0.000</td><td id="printRRec">0.000</td><td id="printRClose">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>कुल खाद्यान्न (किग्रा)</b></td><td id="printGOpen">0.000</td><td id="printGRec">0.000</td><td id="printGClose">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>दूध पाउडर (किग्रा)</b></td><td id="printMilkOpen">0.000</td><td id="printMilkRec">0.000</td><td id="printMilkClose">व्यय: 0.000 | शेष: 0.000</td></tr>
-                    <tr><td><b>राशि (₹)</b></td><td id="printMOpen">₹0.00</td><td id="printMRec">₹0.00</td><td id="printMClose">व्यय: ₹0.00 | शेष: ₹0.00</td></tr>
-                </table>
-
-                <div id="printAdjSection" style="margin-top:10px;"></div>
-                <div id="printKbSection" style="margin-top:12px;"></div>
-                <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12.5px;font-weight:800;">
-                    <div>हस्ताक्षर MDM प्रभारी</div>
-                    <div>हस्ताक्षर संस्था प्रधान (मय मोहर)</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="mdm-card no-print">
+<div class="mdm-card no-print">
         <div class="mdm-card-hd" style="background:linear-gradient(90deg,#1e3a8a,#2563eb);">
             <span>🏛️ 4B. मासिक उपयोगिता प्रमाण पत्र (UC) अतिरिक्त विवरण — बैंक, दूध, कुक एवं निरीक्षण</span>
             <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleUcExtra()">📂 विवरण खोलें / बंद करें</button>
@@ -3787,69 +3634,58 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             </div>
         </div>
         <div class="mdm-card-bd">
-            <div style="padding:8px 10px;background:var(--card);border:1px solid var(--border);border-left:4px solid #7c3aed;border-radius:10px;margin-bottom:12px;">
-                <div style="font-size:12px;font-weight:800;color:#6d28d9;margin-bottom:6px;">🥛 दूध पाउडर स्टॉक विवरण — मासिक हिसाब (किग्रा में • 1–5: 15g | 6–8: 20g)</div>
-                <div class="row4" style="margin-bottom:0;">
-                    <div>
-                        <label>दूध पाउडर पिछला शेष (गत माह अंत शेष)</label>
-                        <input id="openMilk" class="input" type="number" min="0" step="0.001" value="10" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>सप्लायर से प्राप्त दूध पाउडर (Kg)</label>
-                        <input id="recvMilk" class="input" type="number" min="0" step="0.001" value="5" oninput="mdmCalcGrainMoney()">
-                    </div>
-                    <div>
-                        <label>इस माह व्यय दूध पाउडर (Auto Kg)</label>
-                        <input id="mdmMilkUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;">
-                    </div>
-                    <div>
-                        <label>अंतिम शेष दूध पाउडर (माह अंत में)</label>
-                        <input id="mdmMilkClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;">
-                    </div>
-                </div>
-            </div>
-
-            <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
-                <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;">⚙️ अतिरिक्त विवरण (विद्यालय, नामांकन व लाभान्वित संख्या ऊपर से तथा दुग्ध स्टॉक यहाँ से स्वतः Auto-Fill होगा)</div>
-                <div class="row4">
+            <div style="background:var(--card);border:1.5px solid var(--border);border-left:4px solid #0284c7;border-radius:10px;padding:12px;margin-bottom:12px;">
+                <div class="row3" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--border);">
+                    <div><label>ब्लॉक का नाम (CBEO कार्यालय हेतु)</label><input id="bgBlockOverride" class="input" placeholder="अपना ब्लॉक लिखें (जैसे: पीपाड़ शहर)" oninput="mdmSyncBgBlock(this.value); mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
                     <div><label>क्रमांक (No.)</label><input id="bgOrderNo" class="input" placeholder="उदा. 039" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
                     <div><label>सूचना दिनांक</label><input id="bgReportDate" class="input" placeholder="उदा. 30-11-2026" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
-                    <div><label>सप्लायर चालान क्रमांक / दिनांक</label><input id="bgChallan" class="input" placeholder="NILL" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
-                    <div><label>ब्लॉक का नाम (CBEO कार्यालय हेतु)</label><input id="bgBlockOverride" class="input" placeholder="अपना ब्लॉक लिखें (जैसे: पीपाड़ शहर / बिलाड़ा...)" oninput="mdmSyncBgBlock(this.value); mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
                 </div>
-                <div class="row4">
-                    <div><label>अन्य विद्यालय से प्राप्त दुग्ध किग्रा. (+)</label><input id="bgOtherRec" type="number" step="0.001" class="input" value="0" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
-                    <div><label>अन्य विद्यालय को दिया दुग्ध किग्रा. (-)</label><input id="bgOtherGiven" type="number" step="0.001" class="input" value="0" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
-                    <div><label>दुग्ध दर ग्राम/छात्र (1–5 / 6–8)</label>
-                        <div style="display:flex;gap:4px;">
-                            <input id="bgMilkG15" type="number" step="0.1" class="input" value="15" title="कक्षा 1-5 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
-                            <input id="bgMilkG68" type="number" step="0.1" class="input" value="20" title="कक्षा 6-8 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
-                        </div>
-                    </div>
-                    <div><label>चीनी दर ग्राम/छात्र (1–5 / 6–8)</label>
-                        <div style="display:flex;gap:4px;">
-                            <input id="bgSugarG15" type="number" step="0.1" class="input" value="8.4" title="कक्षा 1-5 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
-                            <input id="bgSugarG68" type="number" step="0.1" class="input" value="10.2" title="कक्षा 6-8 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
-                        </div>
-                    </div>
+
+                <div class="row3" style="margin-bottom:10px;">
+                    <div><label>1. दूध पाउडर पिछला शेष (गत माह अन्तिम शेष Kg)</label><input id="openMilk" class="input" type="number" min="0" step="0.001" value="10" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()"></div>
+                    <div><label>2. सप्लायर से प्राप्त दूध पाउडर (Kg)</label><input id="recvMilk" class="input" type="number" min="0" step="0.001" value="5" oninput="mdmCalcGrainMoney()"></div>
+                    <div><label>3. सप्लायर चालान क्रमांक / दिनांक</label><input id="bgChallan" class="input" placeholder="NILL" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
                 </div>
-                <div class="row3">
-                    <div><label>अन्य देय व्यय 1 (विवरण / राशि)</label>
+
+                <div class="row4" style="margin-bottom:10px;">
+                    <div><label>4. अन्य विद्यालय से प्राप्त (+Kg)</label><input id="bgOtherRec" type="number" step="0.001" class="input" value="0" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>5. अन्य विद्यालय को दिया (-Kg)</label><input id="bgOtherGiven" type="number" step="0.001" class="input" value="0" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>इस माह व्यय दूध (Auto Kg)</label><input id="mdmMilkUsed" class="input" type="text" readonly style="background:#fef3c7;color:#92400e;font-weight:800;"></div>
+                    <div><label>अंतिम शेष दूध (Auto Kg)</label><input id="mdmMilkClose" class="input" type="text" readonly style="background:#dcfce7;color:#14532d;font-weight:800;"></div>
+                </div>
+
+                <div class="row3" style="margin-bottom:10px;">
+                    <div><label>6. अन्य देय व्यय 1 (विवरण | राशि)</label>
                         <div style="display:flex;gap:4px;">
                             <input id="bgExp1Name" class="input" placeholder="विवरण" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
                             <input id="bgExp1Amt" class="input" style="max-width:95px;" placeholder="राशि" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
                         </div>
                     </div>
-                    <div><label>अन्य देय व्यय 2 (विवरण / राशि)</label>
+                    <div><label>अन्य देय व्यय 2 (विवरण | राशि)</label>
                         <div style="display:flex;gap:4px;">
                             <input id="bgExp2Name" class="input" placeholder="विवरण" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
                             <input id="bgExp2Amt" class="input" style="max-width:95px;" placeholder="राशि" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
                         </div>
                     </div>
-                    <div><label>अन्य देय व्यय 3 (विवरण / राशि)</label>
+                    <div><label>अन्य देय व्यय 3 (विवरण | राशि)</label>
                         <div style="display:flex;gap:4px;">
                             <input id="bgExp3Name" class="input" placeholder="विवरण" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
                             <input id="bgExp3Amt" class="input" style="max-width:95px;" placeholder="राशि" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:0;">
+                    <div><label>दूध दर ग्राम/छात्र — 1 से 5 (15) | 6 से 8 (20)</label>
+                        <div style="display:flex;gap:6px;">
+                            <input id="bgMilkG15" type="number" step="0.1" class="input" value="15" title="कक्षा 1-5 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgMilkG68" type="number" step="0.1" class="input" value="20" title="कक्षा 6-8 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                    <div><label>चीनी दर ग्राम/छात्र — 1 से 5 (8.4) | 6 से 8 (10.2)</label>
+                        <div style="display:flex;gap:6px;">
+                            <input id="bgSugarG15" type="number" step="0.1" class="input" value="8.4" title="कक्षा 1-5 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgSugarG68" type="number" step="0.1" class="input" value="10.2" title="कक्षा 6-8 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
                         </div>
                     </div>
                 </div>
@@ -4621,6 +4457,34 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         mdmCalcGrainMoney();
     };
 
+    function getFyOpenKey(){
+        var s = g('session') ? g('session').value : '2026-27';
+        return 'MDM_FY_OPEN_' + getMdmUserScope() + '_' + s;
+    }
+    window.mdmSaveFyOpen = function(){
+        try {
+            var obj = {
+                W15: g('mdmW15Apr1') ? g('mdmW15Apr1').value : 0,
+                W68: g('mdmW68Apr1') ? g('mdmW68Apr1').value : 0,
+                R15: g('mdmR15Apr1') ? g('mdmR15Apr1').value : 0,
+                R68: g('mdmR68Apr1') ? g('mdmR68Apr1').value : 0
+            };
+            localStorage.setItem(getFyOpenKey(), JSON.stringify(obj));
+        } catch(e){}
+    };
+    window.mdmLoadFyOpen = function(){
+        try {
+            var raw = localStorage.getItem(getFyOpenKey());
+            if(!raw) return false;
+            var obj = JSON.parse(raw);
+            if(g('mdmW15Apr1') && obj.W15 !== undefined) g('mdmW15Apr1').value = obj.W15;
+            if(g('mdmW68Apr1') && obj.W68 !== undefined) g('mdmW68Apr1').value = obj.W68;
+            if(g('mdmR15Apr1') && obj.R15 !== undefined) g('mdmR15Apr1').value = obj.R15;
+            if(g('mdmR68Apr1') && obj.R68 !== undefined) g('mdmR68Apr1').value = obj.R68;
+            return true;
+        } catch(e){ return false; }
+    };
+
     window.mdmCalcGrainMoney = function(){
         var days15 = +(g('t1') && g('t1').innerText) || 0;
         var days68 = +(g('t5') && g('t5').innerText) || 0;
@@ -4629,102 +4493,57 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(g('ucUtsav15') && (kb.c15 > 0 || !g('ucUtsav15').dataset.manual)) g('ucUtsav15').value = kb.c15;
         if(g('ucUtsav68') && (kb.c68 > 0 || !g('ucUtsav68').dataset.manual)) g('ucUtsav68').value = kb.c68;
         var usage = window.mdmGetCurrentUsage();
-        var wUsed = usage.wTot, rUsed = usage.rTot, gTot = usage.gTot, milkUsed = usage.milkTot;
+        var wUsed15 = usage.w15 || 0, wUsed68 = usage.w68 || 0, wUsed = usage.wTot || 0;
+        var rUsed15 = usage.r15 || 0, rUsed68 = usage.r68 || 0, rUsed = usage.rTot || 0;
+        var gTot = usage.gTot || 0, milkUsed = usage.milkTot || 0;
         renderKbRegisters();
 
         var fyStartYr = ((g('session') && g('session').value) || '2026-27').split('-')[0] || '2026';
         document.querySelectorAll('.mdm-fy-yr').forEach(function(el){ el.innerText = fyStartYr; });
 
-        var wOpen15 = +(g('mdmWheatOpen15') && g('mdmWheatOpen15').value) || 0;
-        var wOpen68 = +(g('mdmWheatOpen68') && g('mdmWheatOpen68').value) || 0;
-        var wRec15  = +(g('mdmWheatRec15') && g('mdmWheatRec15').value) || 0;
-        var wRec68  = +(g('mdmWheatRec68') && g('mdmWheatRec68').value) || 0;
-        var wAdj15  = +(g('mdmWheatAdj15') && g('mdmWheatAdj15').value) || 0;
-        var wAdj68  = +(g('mdmWheatAdj68') && g('mdmWheatAdj68').value) || 0;
-        var wUsed15 = usage.w15 || 0, wUsed68 = usage.w68 || 0;
-        var wClose15 = +(wOpen15 + wRec15 + wAdj15 - wUsed15).toFixed(3);
-        var wClose68 = +(wOpen68 + wRec68 + wAdj68 - wUsed68).toFixed(3);
+        var prevCarry = (typeof window.mdmCalcPrevMonthCarry === 'function') ? window.mdmCalcPrevMonthCarry() : { prevExpW15:0, prevExpW68:0, prevExpR15:0, prevExpR68:0 };
 
-        if(g('mdmWheatUsed15')) g('mdmWheatUsed15').value = wUsed15.toFixed(3);
-        if(g('mdmWheatUsed68')) g('mdmWheatUsed68').value = wUsed68.toFixed(3);
-        if(g('mdmWheatClose15')){
-            g('mdmWheatClose15').value = wClose15.toFixed(3);
-            g('mdmWheatClose15').style.background = wClose15 < 0 ? '#fee2e2' : '#dcfce7';
-            g('mdmWheatClose15').style.color = wClose15 < 0 ? '#b91c1c' : '#14532d';
-        }
-        if(g('mdmWheatClose68')){
-            g('mdmWheatClose68').value = wClose68.toFixed(3);
-            g('mdmWheatClose68').style.background = wClose68 < 0 ? '#fee2e2' : '#dcfce7';
-            g('mdmWheatClose68').style.color = wClose68 < 0 ? '#b91c1c' : '#14532d';
+        function calcOne(prefix, curUsed, prevExp){
+            var apr1 = +(g('mdm' + prefix + 'Apr1') && g('mdm' + prefix + 'Apr1').value) || 0;
+            var prev = +(g('mdm' + prefix + 'PrevRec') && g('mdm' + prefix + 'PrevRec').value) || 0;
+            var cur  = +(g('mdm' + prefix + 'CurRec') && g('mdm' + prefix + 'CurRec').value) || 0;
+            var oth  = +(g('mdm' + prefix + 'Other') && g('mdm' + prefix + 'Other').value) || 0;
+            var dlr  = +(g('mdm' + prefix + 'Dealer') && g('mdm' + prefix + 'Dealer').value) || 0;
+            var avail = +(apr1 + prev + cur + oth + dlr).toFixed(3);
+            var close = +(avail - (prevExp + curUsed)).toFixed(3);
+            if(g('mdm' + prefix + 'UsedLbl')) g('mdm' + prefix + 'UsedLbl').innerText = curUsed.toFixed(3);
+            if(g('mdm' + prefix + 'CloseLbl')){
+                g('mdm' + prefix + 'CloseLbl').innerText = close.toFixed(3);
+                g('mdm' + prefix + 'CloseLbl').style.color = close < 0 ? '#dc2626' : '#15803d';
+            }
+            return { apr1: apr1, prev: prev, cur: cur, oth: oth, dlr: dlr, avail: avail, close: close };
         }
 
-        var wOpen = +(wOpen15 + wOpen68).toFixed(3);
-        var wRec  = +(wRec15 + wRec68).toFixed(3);
-        var wClose = +(wClose15 + wClose68).toFixed(3);
+        var cW15 = calcOne('W15', wUsed15, prevCarry.prevExpW15 || 0);
+        var cW68 = calcOne('W68', wUsed68, prevCarry.prevExpW68 || 0);
+        var cR15 = calcOne('R15', rUsed15, prevCarry.prevExpR15 || 0);
+        var cR68 = calcOne('R68', rUsed68, prevCarry.prevExpR68 || 0);
+
+        var wOpen = +(cW15.apr1 + cW68.apr1 + cW15.prev + cW68.prev - (prevCarry.prevExpW15||0) - (prevCarry.prevExpW68||0)).toFixed(3);
+        var wRec  = +(cW15.cur + cW68.cur + cW15.oth + cW68.oth + cW15.dlr + cW68.dlr).toFixed(3);
+        var wClose = +(cW15.close + cW68.close).toFixed(3);
         if(g('mdmWheatOpen')) g('mdmWheatOpen').value = wOpen.toFixed(3);
         if(g('mdmWheatRec')) g('mdmWheatRec').value = wRec.toFixed(3);
-        if(g('mdmWheatCurRec')) g('mdmWheatCurRec').value = wRec.toFixed(3);
         if(g('mdmWheatUsed')) g('mdmWheatUsed').value = wUsed.toFixed(3);
         if(g('mdmWheatClose')) g('mdmWheatClose').value = wClose.toFixed(3);
 
-        var rOpen15 = +(g('mdmRiceOpen15') && g('mdmRiceOpen15').value) || 0;
-        var rOpen68 = +(g('mdmRiceOpen68') && g('mdmRiceOpen68').value) || 0;
-        var rRec15  = +(g('mdmRiceRec15') && g('mdmRiceRec15').value) || 0;
-        var rRec68  = +(g('mdmRiceRec68') && g('mdmRiceRec68').value) || 0;
-        var rAdj15  = +(g('mdmRiceAdj15') && g('mdmRiceAdj15').value) || 0;
-        var rAdj68  = +(g('mdmRiceAdj68') && g('mdmRiceAdj68').value) || 0;
-        var rUsed15 = usage.r15 || 0, rUsed68 = usage.r68 || 0;
-        var rClose15 = +(rOpen15 + rRec15 + rAdj15 - rUsed15).toFixed(3);
-        var rClose68 = +(rOpen68 + rRec68 + rAdj68 - rUsed68).toFixed(3);
-
-        if(g('mdmRiceUsed15')) g('mdmRiceUsed15').value = rUsed15.toFixed(3);
-        if(g('mdmRiceUsed68')) g('mdmRiceUsed68').value = rUsed68.toFixed(3);
-        if(g('mdmRiceClose15')){
-            g('mdmRiceClose15').value = rClose15.toFixed(3);
-            g('mdmRiceClose15').style.background = rClose15 < 0 ? '#fee2e2' : '#dcfce7';
-            g('mdmRiceClose15').style.color = rClose15 < 0 ? '#b91c1c' : '#14532d';
-        }
-        if(g('mdmRiceClose68')){
-            g('mdmRiceClose68').value = rClose68.toFixed(3);
-            g('mdmRiceClose68').style.background = rClose68 < 0 ? '#fee2e2' : '#dcfce7';
-            g('mdmRiceClose68').style.color = rClose68 < 0 ? '#b91c1c' : '#14532d';
-        }
-
-        var rOpen = +(rOpen15 + rOpen68).toFixed(3);
-        var rRec  = +(rRec15 + rRec68).toFixed(3);
-        var rClose = +(rClose15 + rClose68).toFixed(3);
+        var rOpen = +(cR15.apr1 + cR68.apr1 + cR15.prev + cR68.prev - (prevCarry.prevExpR15||0) - (prevCarry.prevExpR68||0)).toFixed(3);
+        var rRec  = +(cR15.cur + cR68.cur + cR15.oth + cR68.oth + cR15.dlr + cR68.dlr).toFixed(3);
+        var rClose = +(cR15.close + cR68.close).toFixed(3);
         if(g('mdmRiceOpen')) g('mdmRiceOpen').value = rOpen.toFixed(3);
         if(g('mdmRiceRec')) g('mdmRiceRec').value = rRec.toFixed(3);
-        if(g('mdmRiceCurRec')) g('mdmRiceCurRec').value = rRec.toFixed(3);
         if(g('mdmRiceUsed')) g('mdmRiceUsed').value = rUsed.toFixed(3);
         if(g('mdmRiceClose')) g('mdmRiceClose').value = rClose.toFixed(3);
 
-        var alertBox = g('mdmAdjAlert');
-        if(alertBox){
-            var warns = [];
-            if(wClose15 < 0) warns.push('कक्षा 1–5 में गेहूँ ' + Math.abs(wClose15).toFixed(3) + ' किग्रा कम है');
-            if(wClose68 < 0) warns.push('कक्षा 6–8 में गेहूँ ' + Math.abs(wClose68).toFixed(3) + ' किग्रा कम है');
-            if(rClose15 < 0) warns.push('कक्षा 1–5 में चावल ' + Math.abs(rClose15).toFixed(3) + ' किग्रा कम है');
-            if(rClose68 < 0) warns.push('कक्षा 6–8 में चावल ' + Math.abs(rClose68).toFixed(3) + ' किग्रा कम है');
-            if(warns.length){
-                alertBox.style.display = 'block';
-                alertBox.innerHTML = '⚠️ <b>खाद्यान्न कमी चेतावनी:</b> ' + warns.join(' | ') + ' — कृपया नीचे समायोजन मात्रा (+ / -) और सूचना दर्ज कर पूर्ति करें।';
-            } else {
-                alertBox.style.display = 'none';
-            }
-        }
-
-        var prevCarry = (typeof window.mdmCalcPrevMonthCarry === 'function') ? window.mdmCalcPrevMonthCarry() : { prevExpW: 0, prevExpR: 0 };
-        if(g('mdmWheatPrevExpHint')) g('mdmWheatPrevExpHint').innerText = 'सत्र में गत माह तक व्यय: ' + prevCarry.prevExpW.toFixed(3) + ' kg';
-        if(g('mdmRicePrevExpHint')) g('mdmRicePrevExpHint').innerText = 'सत्र में गत माह तक व्यय: ' + prevCarry.prevExpR.toFixed(3) + ' kg';
-
-        var gOpen = +(wOpen + rOpen).toFixed(3);
-        var gRec  = +(wRec + rRec).toFixed(3);
-        var gClose = +(wClose + rClose).toFixed(3);
-        if(g('mdmGrainOpen')) g('mdmGrainOpen').value = gOpen.toFixed(3);
-        if(g('mdmGrainRec')) g('mdmGrainRec').value = gRec.toFixed(3);
+        if(g('mdmGrainOpen')) g('mdmGrainOpen').value = (wOpen + rOpen).toFixed(3);
+        if(g('mdmGrainRec')) g('mdmGrainRec').value = (wRec + rRec).toFixed(3);
         if(g('mdmGrainUsed')) g('mdmGrainUsed').value = gTot.toFixed(3);
-        if(g('mdmGrainClose')) g('mdmGrainClose').value = gClose.toFixed(3);
+        if(g('mdmGrainClose')) g('mdmGrainClose').value = (wClose + rClose).toFixed(3);
         if(g('openGehu')) g('openGehu').value = wOpen.toFixed(3);
         if(g('recvGehu')) g('recvGehu').value = wRec.toFixed(3);
         if(g('openChawal')) g('openChawal').value = rOpen.toFixed(3);
@@ -5137,6 +4956,34 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 cookRate: g('cookRate') ? g('cookRate').value : 0,
                 gOpen: g('mdmGrainOpen') ? g('mdmGrainOpen').value : 0,
                 gRec: g('mdmGrainRec') ? g('mdmGrainRec').value : 0,
+                W15_Apr1: g('mdmW15Apr1') ? g('mdmW15Apr1').value : 0,
+                W15_PrevRec: g('mdmW15PrevRec') ? g('mdmW15PrevRec').value : 0,
+                W15_PrevManual: !!(g('mdmW15PrevRec') && g('mdmW15PrevRec').dataset.manual === '1'),
+                W15_CurRec: g('mdmW15CurRec') ? g('mdmW15CurRec').value : 0,
+                W15_Other: g('mdmW15Other') ? g('mdmW15Other').value : 0,
+                W15_OtherManual: !!(g('mdmW15Other') && g('mdmW15Other').dataset.manual === '1'),
+                W15_Dealer: g('mdmW15Dealer') ? g('mdmW15Dealer').value : 0,
+                W68_Apr1: g('mdmW68Apr1') ? g('mdmW68Apr1').value : 0,
+                W68_PrevRec: g('mdmW68PrevRec') ? g('mdmW68PrevRec').value : 0,
+                W68_PrevManual: !!(g('mdmW68PrevRec') && g('mdmW68PrevRec').dataset.manual === '1'),
+                W68_CurRec: g('mdmW68CurRec') ? g('mdmW68CurRec').value : 0,
+                W68_Other: g('mdmW68Other') ? g('mdmW68Other').value : 0,
+                W68_OtherManual: !!(g('mdmW68Other') && g('mdmW68Other').dataset.manual === '1'),
+                W68_Dealer: g('mdmW68Dealer') ? g('mdmW68Dealer').value : 0,
+                R15_Apr1: g('mdmR15Apr1') ? g('mdmR15Apr1').value : 0,
+                R15_PrevRec: g('mdmR15PrevRec') ? g('mdmR15PrevRec').value : 0,
+                R15_PrevManual: !!(g('mdmR15PrevRec') && g('mdmR15PrevRec').dataset.manual === '1'),
+                R15_CurRec: g('mdmR15CurRec') ? g('mdmR15CurRec').value : 0,
+                R15_Other: g('mdmR15Other') ? g('mdmR15Other').value : 0,
+                R15_OtherManual: !!(g('mdmR15Other') && g('mdmR15Other').dataset.manual === '1'),
+                R15_Dealer: g('mdmR15Dealer') ? g('mdmR15Dealer').value : 0,
+                R68_Apr1: g('mdmR68Apr1') ? g('mdmR68Apr1').value : 0,
+                R68_PrevRec: g('mdmR68PrevRec') ? g('mdmR68PrevRec').value : 0,
+                R68_PrevManual: !!(g('mdmR68PrevRec') && g('mdmR68PrevRec').dataset.manual === '1'),
+                R68_CurRec: g('mdmR68CurRec') ? g('mdmR68CurRec').value : 0,
+                R68_Other: g('mdmR68Other') ? g('mdmR68Other').value : 0,
+                R68_OtherManual: !!(g('mdmR68Other') && g('mdmR68Other').dataset.manual === '1'),
+                R68_Dealer: g('mdmR68Dealer') ? g('mdmR68Dealer').value : 0,
                 wOpen15: g('mdmWheatOpen15') ? g('mdmWheatOpen15').value : 0,
                 wOpen68: g('mdmWheatOpen68') ? g('mdmWheatOpen68').value : 0,
                 wRec15: g('mdmWheatRec15') ? g('mdmWheatRec15').value : 0,
@@ -5243,9 +5090,9 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var s = sess || (g('session') ? g('session').value : '2026-27');
         var m = (curM !== undefined && curM !== null) ? Number(curM) : (g('month') ? Number(g('month').value) : 11);
         var pos = FY_MONTH_ORDER.indexOf(m);
-        if(pos <= 0) return { wheat: 0, rice: 0 };
+        var out = { W15: 0, W68: 0, R15: 0, R68: 0, O_W15: 0, O_W68: 0, O_R15: 0, O_R68: 0 };
+        if(pos <= 0) return out;
         var scope = getMdmUserScope();
-        var wSum = 0, rSum = 0;
         var cloudMap = window._mdmCloudMonths || {};
         for(var i = 0; i < pos; i++){
             var pm = FY_MONTH_ORDER[i];
@@ -5254,22 +5101,28 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 var rawM = localStorage.getItem('MDM_MONTH_DATA_' + scope + '_' + s + '_' + pm);
                 if(rawM){
                     var md = JSON.parse(rawM);
-                    if(md.wCurRec !== undefined || md.rCurRec !== undefined){
-                        wSum += Number(md.wCurRec) || 0;
-                        rSum += Number(md.rCurRec) || 0;
-                        foundLocal = true;
-                    }
+                    out.W15 += Number(md.W15_CurRec) || 0;
+                    out.W68 += Number(md.W68_CurRec) || 0;
+                    out.R15 += Number(md.R15_CurRec) || 0;
+                    out.R68 += Number(md.R68_CurRec) || 0;
+                    out.O_W15 += Number(md.W15_Other) || 0;
+                    out.O_W68 += Number(md.W68_Other) || 0;
+                    out.O_R15 += Number(md.R15_Other) || 0;
+                    out.O_R68 += Number(md.R68_Other) || 0;
+                    foundLocal = true;
                 }
             } catch(e){}
             if(!foundLocal){
                 var cd = cloudMap[s + '_' + pm];
                 if(cd){
-                    wSum += Number(cd.recvGehu) || 0;
-                    rSum += Number(cd.recvChawal) || 0;
+                    var gw = Number(cd.recvGehu) || 0, gr = Number(cd.recvChawal) || 0;
+                    out.W15 += +(gw * 0.5).toFixed(3); out.W68 += +(gw - +(gw * 0.5).toFixed(3)).toFixed(3);
+                    out.R15 += +(gr * 0.5).toFixed(3); out.R68 += +(gr - +(gr * 0.5).toFixed(3)).toFixed(3);
                 }
             }
         }
-        return { wheat: +wSum.toFixed(3), rice: +rSum.toFixed(3) };
+        ['W15','W68','R15','R68','O_W15','O_W68','O_R15','O_R68'].forEach(function(k){ out[k] = +out[k].toFixed(3); });
+        return out;
     };
 
     window.mdmCalcPrevMonthCarry = function(sess, curM){
@@ -5354,16 +5207,19 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
     window.mdmAutoFillFyPrev = function(force){
         var prev = window.mdmCalcFyPrevRec();
-        var wp = g('mdmWheatPrevRec'), rp = g('mdmRicePrevRec');
-        if(wp && (force || wp.dataset.manual !== '1')){
-            if(force) wp.dataset.manual = '';
-            wp.value = prev.wheat;
-        }
-        if(rp && (force || rp.dataset.manual !== '1')){
-            if(force) rp.dataset.manual = '';
-            rp.value = prev.rice;
-        }
-        if(force && typeof window.mdmSyncWRTotals === 'function') window.mdmSyncWRTotals();
+        ['W15','W68','R15','R68'].forEach(function(p){
+            var el = g('mdm' + p + 'PrevRec');
+            if(el && (force || el.dataset.manual !== '1')){
+                if(force) el.dataset.manual = '';
+                el.value = prev[p];
+            }
+            var oEl = g('mdm' + p + 'Other');
+            if(oEl && (force || oEl.dataset.manual !== '1')){
+                if(force) oEl.dataset.manual = '';
+                oEl.value = prev['O_' + p] || 0;
+            }
+        });
+        if(force) mdmCalcGrainMoney();
     };
 
     function mdmLoadMonthData(){
@@ -5372,6 +5228,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             if(defRaw){ mdmApplyUcFields(JSON.parse(defRaw)); }
             ['mdmWheatPrevRec','mdmRicePrevRec','mdmWheatOpen','mdmRiceOpen','mdmMoneyOpen','openMilk'].forEach(function(id){
                 if(g(id)) g(id).dataset.manual = '';
+            });
+            window.mdmLoadFyOpen();
+            ['W15','W68','R15','R68'].forEach(function(p){
+                if(g('mdm'+p+'PrevRec')) g('mdm'+p+'PrevRec').dataset.manual = '';
+                if(g('mdm'+p+'Other')) g('mdm'+p+'Other').dataset.manual = '';
             });
             var fyPrev = window.mdmCalcFyPrevRec();
             var carry = window.mdmCalcPrevMonthCarry();
@@ -5393,6 +5254,21 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 if(d.d68 !== undefined){ g('mdmDirect68').value = d.d68; g('t5').innerText = d.d68; }
                 if(d.cookN !== undefined) g('cookN').value = d.cookN;
                 if(d.cookRate !== undefined) g('cookRate').value = d.cookRate;
+                ['W15','W68','R15','R68'].forEach(function(p){
+                    if(d[p+'_Apr1'] !== undefined && g('mdm'+p+'Apr1') && (!g('mdm'+p+'Apr1').value || Number(g('mdm'+p+'Apr1').value) === 0)) g('mdm'+p+'Apr1').value = d[p+'_Apr1'];
+                    var pEl = g('mdm'+p+'PrevRec');
+                    if(pEl){
+                        if(d[p+'_PrevManual'] && d[p+'_PrevRec'] !== undefined){ pEl.value = d[p+'_PrevRec']; pEl.dataset.manual = '1'; }
+                        else { pEl.value = fyPrev[p] || 0; }
+                    }
+                    if(g('mdm'+p+'CurRec')) g('mdm'+p+'CurRec').value = d[p+'_CurRec'] !== undefined ? d[p+'_CurRec'] : 0;
+                    var oEl = g('mdm'+p+'Other');
+                    if(oEl){
+                        if(d[p+'_OtherManual'] && d[p+'_Other'] !== undefined){ oEl.value = d[p+'_Other']; oEl.dataset.manual = '1'; }
+                        else { oEl.value = fyPrev['O_'+p] || 0; }
+                    }
+                    if(g('mdm'+p+'Dealer')) g('mdm'+p+'Dealer').value = d[p+'_Dealer'] !== undefined ? d[p+'_Dealer'] : 0;
+                });
                 if(d.wApr1 !== undefined && g('mdmWheatApr1')) g('mdmWheatApr1').value = d.wApr1;
                 if(d.rApr1 !== undefined && g('mdmRiceApr1')) g('mdmRiceApr1').value = d.rApr1;
                 if(g('mdmWheatPrevRec')){
@@ -5467,6 +5343,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     return;
                 }
                 dailyData = {};
+                ['W15','W68','R15','R68'].forEach(function(p){
+                    if(g('mdm'+p+'PrevRec')) g('mdm'+p+'PrevRec').value = fyPrev[p] || 0;
+                    if(g('mdm'+p+'CurRec')) g('mdm'+p+'CurRec').value = 0;
+                    if(g('mdm'+p+'Other')) g('mdm'+p+'Other').value = fyPrev['O_'+p] || 0;
+                    if(g('mdm'+p+'Dealer')) g('mdm'+p+'Dealer').value = 0;
+                });
                 if(g('mdmWheatPrevRec')) g('mdmWheatPrevRec').value = fyPrev.wheat;
                 if(g('mdmRicePrevRec')) g('mdmRicePrevRec').value = fyPrev.rice;
                 if(g('mdmWheatCurRec')) g('mdmWheatCurRec').value = 0;
@@ -5522,7 +5404,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     };
 
     window.mdmPrint = function(){
-        var sheet = g('mdm-print-sheet');
+        var sheet = g('mdm-print-sheet') || g('mdm-uc-root');
         var pr = g('print-root');
         if(!sheet || !pr) return;
         pr.innerHTML = '<div style="padding:10px;">' + sheet.innerHTML + '</div>';
@@ -6507,45 +6389,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var mAmt15 = sumM15 * mR15, mAmt68 = sumM68 * mR68;
         var col17 = mAmt15 + mAmt68, col18 = col10 + col17;
 
-        var totG15 = sumW15 + sumR15, totG68 = sumW68 + sumR68;
-        var gShare15 = (totG15 + totG68) > 0 ? (totG15 / (totG15 + totG68)) : 0.45;
-        var enrShare15 = (enr15 + enr68) > 0 ? (enr15 / (enr15 + enr68)) : gShare15;
-        var wApr1 = num('mdmWheatApr1'), wPrev = num('mdmWheatPrevRec'), wCur = num('mdmWheatCurRec'), wOth = num('mdmWheatOtherRec'), wDlr = num('mdmWheatDealer');
-        var rApr1 = num('mdmRiceApr1'),  rPrev = num('mdmRicePrevRec'),  rCur = num('mdmRiceCurRec'),  rOth = num('mdmRiceOtherRec'),  rDlr = num('mdmRiceDealer');
-        var wShare15 = (sumW15 + sumW68) > 0 ? (sumW15 / (sumW15 + sumW68)) : enrShare15;
-        var rShare15 = (sumR15 + sumR68) > 0 ? (sumR15 / (sumR15 + sumR68)) : enrShare15;
-        function splitWR(wVal, rVal){
-            var w15 = +(wVal * wShare15).toFixed(3), w68 = +(wVal - w15).toFixed(3);
-            var r15 = +(rVal * rShare15).toFixed(3), r68 = +(rVal - r15).toFixed(3);
-            return { w15: w15, r15: r15, w68: w68, r68: r68 };
-        }
-        function splitKgByEnr(val){
-            if(!val) return { c15: 0, c68: 0 };
-            var sign = val < 0 ? -1 : 1;
-            var absV = Math.abs(val);
-            var v15 = Math.round(absV * enrShare15);
-            if(v15 > absV) v15 = Math.floor(absV);
-            var v68 = +(absV - v15).toFixed(3);
-            return { c15: +(sign * v15).toFixed(3), c68: +(sign * v68).toFixed(3) };
-        }
-        function splitWRKg(wVal, rVal){
-            var sw = splitKgByEnr(wVal), sr = splitKgByEnr(rVal);
-            return { w15: sw.c15, r15: sr.c15, w68: sw.c68, r68: sr.c68 };
-        }
         function fmtSign(v){ return (v > 0 ? '+' : '') + v.toFixed(3); }
-        var sApr = splitWR(wApr1, rApr1), sPrev = splitWRKg(wPrev, rPrev), sCur = splitWRKg(wCur, rCur), sOth = splitWRKg(wOth, rOth), sDlr = splitWRKg(wDlr, rDlr);
-        var og15 = ge('mdmWheatOpen15') ? num('mdmWheatOpen15') : sApr.w15;
-        var og68 = ge('mdmWheatOpen68') ? num('mdmWheatOpen68') : sApr.w68;
-        var oc15 = ge('mdmRiceOpen15') ? num('mdmRiceOpen15') : sApr.r15;
-        var oc68 = ge('mdmRiceOpen68') ? num('mdmRiceOpen68') : sApr.r68;
-        var rg15 = ge('mdmWheatRec15') ? num('mdmWheatRec15') : sCur.w15;
-        var rg68 = ge('mdmWheatRec68') ? num('mdmWheatRec68') : sCur.w68;
-        var rc15 = ge('mdmRiceRec15') ? num('mdmRiceRec15') : sCur.r15;
-        var rc68 = ge('mdmRiceRec68') ? num('mdmRiceRec68') : sCur.r68;
-        sDlr.w15 = +(sDlr.w15 + num('mdmWheatAdj15')).toFixed(3);
-        sDlr.w68 = +(sDlr.w68 + num('mdmWheatAdj68')).toFixed(3);
-        sDlr.r15 = +(sDlr.r15 + num('mdmRiceAdj15')).toFixed(3);
-        sDlr.r68 = +(sDlr.r68 + num('mdmRiceAdj68')).toFixed(3);
+        var og15 = num('mdmW15Apr1'), og68 = num('mdmW68Apr1'), oc15 = num('mdmR15Apr1'), oc68 = num('mdmR68Apr1');
+        var sPrev = { w15: num('mdmW15PrevRec'), w68: num('mdmW68PrevRec'), r15: num('mdmR15PrevRec'), r68: num('mdmR68PrevRec') };
+        var rg15 = num('mdmW15CurRec'), rg68 = num('mdmW68CurRec'), rc15 = num('mdmR15CurRec'), rc68 = num('mdmR68CurRec');
+        var sOth = { w15: num('mdmW15Other'), w68: num('mdmW68Other'), r15: num('mdmR15Other'), r68: num('mdmR68Other') };
+        var sDlr = { w15: num('mdmW15Dealer'), w68: num('mdmW68Dealer'), r15: num('mdmR15Dealer'), r68: num('mdmR68Dealer') };
 
         var pCarry = (typeof window.mdmCalcPrevMonthCarry === 'function') ? window.mdmCalcPrevMonthCarry(sess, mIdx) : { prevExpW15: 0, prevExpW68: 0, prevExpR15: 0, prevExpR68: 0 };
         var pEW15 = pCarry.prevExpW15 || 0, pEW68 = pCarry.prevExpW68 || 0;
