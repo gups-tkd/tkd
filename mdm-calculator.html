@@ -3086,6 +3086,17 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         color: #000 !important;
     }
 }
+
+/* ===== सभी Number Input से Spin Button हटाना ===== */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
 </style>
 </head>
 <body>
@@ -3244,7 +3255,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
     <div class="mdm-card no-print">
         <div class="mdm-card-hd">
-            <span>🏫 1. विद्यालय, सत्र एवं माह विवरण</span>
+            <span>🏫 1. विद्यालय, सत्र, माह विवरण एवं Conversion Cost (कुक मानदेय सहित)</span>
             <span id="mdm-save-badge" class="badge badge-saffron">ऑटो-सेव चालू ✓</span>
         </div>
         <div class="mdm-card-bd">
@@ -3299,59 +3310,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <input type="number" id="mdmWorkDays" class="input" value="24" min="0" max="31" oninput="mdmSaveMonthData(); mdmUpdatePrint()">
                 </div>
             </div>
-        </div>
-    </div>
-
-    <div class="mdm-card no-print">
-        <div class="mdm-card-hd teal">
-            <span>📋 2. लाभान्वित छात्र-दिन (Direct Total या दैनिक उपस्थिति शीट)</span>
-            <div class="btn-group">
-                <button type="button" id="mdm-btn-toggle-daily" class="btn btn-sm btn-ghost" onclick="mdmToggleDailySheet()">📅 दैनिक शीट (1–31 तारीख) खोलें / बंद करें</button>
-            </div>
-        </div>
-        <div class="mdm-card-bd">
-            <div class="row3">
-                <div>
-                    <label>👦 कक्षा 1 से 5 — कुल लाभान्वित छात्र-दिन</label>
-                    <input type="number" id="mdmDirect15" class="input" value="480" min="0" oninput="mdmOnDirectInput()">
-                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">सक्रिय योग (t1): <strong id="t1">480</strong> छात्र-दिन</div>
+        
+            <div style="margin-top:14px;padding-top:12px;border-top:2px dashed #ea580c;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                    <div style="font-size:13.5px;font-weight:800;color:#c2410c;">💰 Conversion Cost एवं कुक मानदेय — हर महीने / हर साल बदल सकते हो</div>
+                    <span class="badge" style="background:#ffedd5;color:#9a3412;border:1px solid #fdba74;">माह अनुसार Rate Save</span>
                 </div>
-                <div>
-                    <label>🧑‍🎓 कक्षा 6 से 8 — कुल लाभान्वित छात्र-दिन</label>
-                    <input type="number" id="mdmDirect68" class="input" value="504" min="0" oninput="mdmOnDirectInput()">
-                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">सक्रिय योग (t5): <strong id="t5">504</strong> छात्र-दिन</div>
-                </div>
-                <div>
-                    <label>⚡ दैनिक शीट में औसत त्वरित भरें</label>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                        <input type="number" id="mdmAvg15" class="input" placeholder="1-5 औसत" value="20" min="0" style="padding:7px;flex:1 1 70px;min-width:0;">
-                        <input type="number" id="mdmAvg68" class="input" placeholder="6-8 औसत" value="21" min="0" style="padding:7px;flex:1 1 70px;min-width:0;">
-                        <button type="button" class="btn btn-sm btn-saffron" onclick="mdmQuickFillDaily()" style="white-space:nowrap;flex-shrink:0;">⚡ भरें</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="mdm-daily-wrap" style="display:none;margin-top:10px;max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:10px;">
-                <table class="mdm-att-tbl">
-                    <thead>
-                        <tr>
-                            <th>दिनांक</th><th>वार</th><th>स्थिति / अवकाश चयन</th><th>मेन्यू / कृष्ण भोग प्रकार</th>
-                            <th>कक्षा 1–5 लाभान्वित</th><th>कक्षा 6–8 लाभान्वित</th><th>कुल (1–8)</th><th>Remark (विशेष टिप्पणी)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="mdm-daily-tbody"></tbody>
-                </table>
-            </div>
-            <div id="mdm-kb-registers" style="display:none;margin-top:12px;"></div>
-        </div>
-    </div>
-
-    <div class="mdm-card no-print" style="border:2px solid #ea580c;">
-        <div class="mdm-card-hd orange">
-            <span>💰 3. Conversion Cost — हर महीने / हर साल बदल सकते हो</span>
-            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">माह अनुसार Rate Save</span>
-        </div>
-        <div class="mdm-card-bd">
             <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">सामान्य तौर पर अप्रैल में बदलता है, पर कभी भी बदल सकते हो। ये Rate सिर्फ इसी महीने के लिए लगेगा, पिछले महीने का हिसाब नहीं बदलेगा।</p>
 
             <div class="row3">
@@ -3416,12 +3380,57 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-outline" onclick="showCCHistory()">📜 पुराने Rates की History देखो</button>
             </div>
             <div id="ccHistory" style="font-size:12px;margin-top:10px;background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--border);display:none;"></div>
+                    </div>
+</div>
+    </div>
+
+    <div class="mdm-card no-print">
+        <div class="mdm-card-hd teal">
+            <span>📋 2. लाभान्वित छात्र-दिन (Direct Total या दैनिक उपस्थिति शीट)</span>
+            <div class="btn-group">
+                <button type="button" id="mdm-btn-toggle-daily" class="btn btn-sm btn-ghost" onclick="mdmToggleDailySheet()">📅 दैनिक शीट (1–31 तारीख) खोलें / बंद करें</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div class="row3">
+                <div>
+                    <label>👦 कक्षा 1 से 5 — कुल लाभान्वित छात्र-दिन</label>
+                    <input type="number" id="mdmDirect15" class="input" value="480" min="0" oninput="mdmOnDirectInput()">
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">सक्रिय योग (t1): <strong id="t1">480</strong> छात्र-दिन</div>
+                </div>
+                <div>
+                    <label>🧑‍🎓 कक्षा 6 से 8 — कुल लाभान्वित छात्र-दिन</label>
+                    <input type="number" id="mdmDirect68" class="input" value="504" min="0" oninput="mdmOnDirectInput()">
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">सक्रिय योग (t5): <strong id="t5">504</strong> छात्र-दिन</div>
+                </div>
+                <div>
+                    <label>⚡ दैनिक शीट में औसत त्वरित भरें</label>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                        <input type="number" id="mdmAvg15" class="input" placeholder="1-5 औसत" value="20" min="0" style="padding:7px;flex:1 1 70px;min-width:0;">
+                        <input type="number" id="mdmAvg68" class="input" placeholder="6-8 औसत" value="21" min="0" style="padding:7px;flex:1 1 70px;min-width:0;">
+                        <button type="button" class="btn btn-sm btn-saffron" onclick="mdmQuickFillDaily()" style="white-space:nowrap;flex-shrink:0;">⚡ भरें</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mdm-daily-wrap" style="display:none;margin-top:10px;max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:10px;">
+                <table class="mdm-att-tbl">
+                    <thead>
+                        <tr>
+                            <th>दिनांक</th><th>वार</th><th>स्थिति / अवकाश चयन</th><th>मेन्यू / कृष्ण भोग प्रकार</th>
+                            <th>कक्षा 1–5 लाभान्वित</th><th>कक्षा 6–8 लाभान्वित</th><th>कुल (1–8)</th><th>Remark (विशेष टिप्पणी)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mdm-daily-tbody"></tbody>
+                </table>
+            </div>
+            <div id="mdm-kb-registers" style="display:none;margin-top:12px;"></div>
         </div>
     </div>
 
-        <div class="mdm-card no-print">
+    <div class="mdm-card no-print">
         <div class="mdm-card-hd green">
-            <span>🌾 4. खाद्यान्न (गेहूँ / चावल — कक्षा 1–5 व 6–8 अलग-अलग) एवं बैंक राशि स्टॉक विवरण</span>
+            <span>🌾 3. खाद्यान्न (गेहूँ / चावल — कक्षा 1–5 व 6–8 अलग-अलग) एवं बैंक राशि स्टॉक विवरण</span>
             <button type="button" class="btn btn-sm btn-ghost" style="min-height:26px;font-size:11px;padding:2px 8px;" onclick="mdmAutoFillFyPrev(true)">🔄 1 अप्रैल से गत माह तक Auto योग</button>
         </div>
         <div class="mdm-card-bd">
@@ -3581,7 +3590,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
 <div class="mdm-card no-print">
         <div class="mdm-card-hd" style="background:linear-gradient(90deg,#1e3a8a,#2563eb);">
-            <span>🏛️ 4B. मासिक उपयोगिता प्रमाण पत्र (UC) अतिरिक्त विवरण — बैंक, दूध, कुक एवं निरीक्षण</span>
+            <span>🏛️ 4. मासिक उपयोगिता प्रमाण पत्र (UC) अतिरिक्त विवरण — बैंक, दूध, कुक एवं निरीक्षण</span>
             <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleUcExtra()">📂 विवरण खोलें / बंद करें</button>
         </div>
         <div class="mdm-card-bd" id="mdm-uc-extra-bd">
@@ -3627,7 +3636,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     <!-- ===== 6B. बाल गोपाल दुग्ध एवं चीनी मासिक सूचना प्रपत्र (CBEO फॉर्मेट • A4 Auto-Fill) ===== -->
     <div class="mdm-card no-print" id="mdm-milk-cbeo-card" style="border:2px solid #0284c7;">
         <div class="mdm-card-hd" style="background:linear-gradient(90deg,#0369a1 0%,#0284c7 100%);">
-            <span>🥛 6B. बाल गोपाल दुग्ध एवं चीनी मासिक सूचना प्रपत्र (CBEO फॉर्मेट • Auto-Fill A4)</span>
+            <span>🥛 5. बाल गोपाल दुग्ध एवं चीनी मासिक सूचना प्रपत्र (CBEO फॉर्मेट • Auto-Fill A4)</span>
             <div class="btn-group">
                 <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderMilkReport()">🔄 Auto-Fill रिफ्रेश</button>
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintMilkReport()">🖨️ A4 प्रिंट / PDF</button>
@@ -3716,7 +3725,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     <!-- ===== 7. MDM-Annual-Format-1 (PM POSHAN School Annual Data Capture Format - ADCF) ===== -->
     <div class="mdm-card no-print" id="mdm-adcf-card" style="border:2px solid #0f766e;">
         <div class="mdm-card-hd teal">
-            <span>📋 7A. MDM-Annual-Format-1 (ADCF) विवरण प्रविष्टि — 12 माह (अप्रैल–मार्च) ऑटो-सिंक</span>
+            <span>📋 7. MDM-Annual-Format-1 (ADCF) विवरण प्रविष्टि — 12 माह (अप्रैल–मार्च) ऑटो-सिंक</span>
             <div class="btn-group">
                 <button type="button" class="btn btn-sm btn-ghost" onclick="mdmToggleAdcfForm()">📂 फ़ॉर्म खोलें / बंद करें</button>
                 <button type="button" class="btn btn-sm btn-saffron" onclick="mdmRenderADCF()">🔄 Auto-Sync रिफ्रेश</button>
@@ -3924,7 +3933,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
     <div class="mdm-card" id="mdm-adcf-preview-card" style="border:2px solid #0f766e;">
         <div class="mdm-card-hd teal">
-            <span>📄 7B. PM POSHAN — School Annual Data Capture Format (MDM-Annual-Format-1 • A4 2-Page Live Preview)</span>
+            <span>📄 8. PM POSHAN — School Annual Data Capture Format (MDM-Annual-Format-1 • A4 2-Page Live Preview)</span>
             <div class="btn-group no-print">
                 <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderADCF()">🔄 Auto-Sync</button>
                 <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadADCFPdf()">⬇️ ADCF A4 PDF</button>
@@ -6864,6 +6873,25 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
     window.addEventListener('load', function(){
         setTimeout(window.mdmRenderUC, 180);
+    });
+})();
+</script>
+<script>
+(function(){
+    document.addEventListener('wheel', function(e){
+        var ae = document.activeElement;
+        if (ae && ae.tagName === 'INPUT' && ae.type === 'number') {
+            ae.blur();
+        }
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'number') {
+            e.target.blur();
+        }
+    }, { passive: true });
+    document.addEventListener('keydown', function(e){
+        var el = e.target;
+        if (el && el.tagName === 'INPUT' && el.type === 'number' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            e.preventDefault();
+        }
     });
 })();
 </script>
