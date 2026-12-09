@@ -2968,6 +2968,124 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     border-radius: 0;
     box-shadow: none;
 }
+
+/* ===== CBEO दुग्ध एवं चीनी मासिक सूचना प्रपत्र (A4 Portrait Auto-Fill) ===== */
+.bg-cbeo-page {
+    background: #ffffff;
+    color: #000000;
+    width: 794px;
+    min-height: 1080px;
+    margin: 0 auto;
+    padding: 34px 44px 36px;
+    border: 1.5px solid #000000;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.75;
+    box-sizing: border-box;
+    text-align: left;
+}
+.bg-cbeo-page .bg-no {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.bg-cbeo-page .bg-title {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 2px 0 14px;
+    color: #000;
+    letter-spacing: 0.3px;
+}
+.bg-cbeo-page .bg-row-2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+.bg-cbeo-page .bg-row-2 > div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex: 1;
+}
+.bg-cbeo-page .bg-dots {
+    flex: 1;
+    border-bottom: 1.5px dotted #000;
+    padding: 0 6px 1px;
+    font-weight: 700;
+    color: #0f172a;
+    min-width: 70px;
+    text-align: center;
+}
+.bg-cbeo-page .bg-dots.l { text-align: left; }
+.bg-cbeo-page .bg-sec-h {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin: 12px 0 6px;
+    color: #000;
+}
+.bg-cbeo-page .bg-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 5px 0;
+    font-weight: 700;
+}
+.bg-cbeo-page table.bg-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px;
+    font-size: 14px;
+    background: #fff;
+    color: #000;
+}
+.bg-cbeo-page table.bg-tbl th, .bg-cbeo-page table.bg-tbl td {
+    border: 1.5px solid #000;
+    padding: 6px 8px;
+    text-align: center;
+    color: #000;
+    background: #fff;
+    font-weight: 700;
+}
+.bg-cbeo-page table.bg-tbl th {
+    background: #f8fafc !important;
+    font-weight: 800;
+}
+.bg-cbeo-page .bg-other-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 6px 0;
+    font-weight: 700;
+}
+.bg-cbeo-page .bg-sign-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 72px;
+    font-size: 15px;
+    font-weight: 800;
+}
+@media print {
+    #print-root .bg-cbeo-page {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 8mm 10mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        font-size: 13.5px !important;
+        line-height: 1.65 !important;
+    }
+    #print-root .bg-cbeo-page table.bg-tbl th, #print-root .bg-cbeo-page table.bg-tbl td {
+        border: 1.2px solid #000 !important;
+        padding: 5px 6px !important;
+        color: #000 !important;
+    }
+}
 </style>
 </head>
 <body>
@@ -3019,6 +3137,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <button type="button" class="btn btn-sm btn-success" onclick="mdmDownloadExcel()">📊 Excel</button>
                 <button type="button" class="btn btn-sm btn-danger" onclick="mdmDownloadUCPdf()">📄 UC A4 PDF</button>
                 <button type="button" class="btn btn-sm btn-navy" onclick="mdmPrintUC()">🖨️ UC A4 प्रिंट</button>
+                <button type="button" class="btn btn-sm btn-saffron" style="background:#0284c7;" onclick="mdmOpenCard('mdm-milk-cbeo-card'); document.getElementById('mdm-milk-cbeo-card').scrollIntoView({behavior:'smooth'})">🥛 दुग्ध/चीनी प्रपत्र</button>
                 <button type="button" class="btn btn-sm btn-saffron" style="background:#0f766e;" onclick="mdmOpenCard('mdm-adcf-card'); mdmOpenCard('mdm-adcf-preview-card'); document.getElementById('mdm-adcf-card').scrollIntoView({behavior:'smooth'})">📋 Annual Format-1</button>
                 <button type="button" class="btn btn-sm btn-success" style="background:#16a34a;" onclick="mdmShareWhatsApp()">💬 WhatsApp</button>
             </div>
@@ -3690,6 +3809,67 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         <div class="mdm-card-bd">
             <div class="mdm-uc-stage">
                 <div id="mdm-uc-root"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 6B. बाल गोपाल दुग्ध एवं चीनी मासिक सूचना प्रपत्र (CBEO फॉर्मेट • A4 Auto-Fill) ===== -->
+    <div class="mdm-card no-print" id="mdm-milk-cbeo-card" style="border:2px solid #0284c7;">
+        <div class="mdm-card-hd" style="background:linear-gradient(90deg,#0369a1 0%,#0284c7 100%);">
+            <span>🥛 6B. बाल गोपाल दुग्ध एवं चीनी मासिक सूचना प्रपत्र (CBEO फॉर्मेट • Auto-Fill A4)</span>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="mdmRenderMilkReport()">🔄 Auto-Fill रिफ्रेश</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="mdmPrintMilkReport()">🖨️ A4 प्रिंट / PDF</button>
+            </div>
+        </div>
+        <div class="mdm-card-bd">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;">⚙️ अतिरिक्त विवरण (विद्यालय, नामांकन, दुग्ध स्टॉक व लाभान्वित संख्या ऊपर से स्वतः Auto-Fill हो जाएगी)</div>
+                <div class="row4">
+                    <div><label>क्रमांक (No.)</label><input id="bgOrderNo" class="input" placeholder="उदा. 039" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>सूचना दिनांक</label><input id="bgReportDate" class="input" placeholder="उदा. 30-11-2026" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>सप्लायर चालान क्रमांक / दिनांक</label><input id="bgChallan" class="input" placeholder="NILL" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>ब्लॉक का नाम (CBEO कार्यालय हेतु)</label><input id="bgBlockOverride" class="input" placeholder="अपना ब्लॉक लिखें (जैसे: पीपाड़ शहर / बिलाड़ा...)" oninput="mdmSyncBgBlock(this.value); mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                </div>
+                <div class="row4">
+                    <div><label>अन्य विद्यालय से प्राप्त दुग्ध किग्रा. (+)</label><input id="bgOtherRec" type="number" step="0.001" class="input" value="0" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>अन्य विद्यालय को दिया दुग्ध किग्रा. (-)</label><input id="bgOtherGiven" type="number" step="0.001" class="input" value="0" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()"></div>
+                    <div><label>दुग्ध दर ग्राम/छात्र (1–5 / 6–8)</label>
+                        <div style="display:flex;gap:4px;">
+                            <input id="bgMilkG15" type="number" step="0.1" class="input" value="15" title="कक्षा 1-5 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgMilkG68" type="number" step="0.1" class="input" value="20" title="कक्षा 6-8 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                    <div><label>चीनी दर ग्राम/छात्र (1–5 / 6–8)</label>
+                        <div style="display:flex;gap:4px;">
+                            <input id="bgSugarG15" type="number" step="0.1" class="input" value="8.4" title="कक्षा 1-5 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgSugarG68" type="number" step="0.1" class="input" value="10.2" title="कक्षा 6-8 ग्राम" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                </div>
+                <div class="row3">
+                    <div><label>अन्य देय व्यय 1 (विवरण / राशि)</label>
+                        <div style="display:flex;gap:4px;">
+                            <input id="bgExp1Name" class="input" placeholder="विवरण" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgExp1Amt" class="input" style="max-width:95px;" placeholder="राशि" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                    <div><label>अन्य देय व्यय 2 (विवरण / राशि)</label>
+                        <div style="display:flex;gap:4px;">
+                            <input id="bgExp2Name" class="input" placeholder="विवरण" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgExp2Amt" class="input" style="max-width:95px;" placeholder="राशि" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                    <div><label>अन्य देय व्यय 3 (विवरण / राशि)</label>
+                        <div style="display:flex;gap:4px;">
+                            <input id="bgExp3Name" class="input" placeholder="विवरण" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                            <input id="bgExp3Amt" class="input" style="max-width:95px;" placeholder="राशि" oninput="mdmSaveMilkExtra(); mdmRenderMilkReport()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mdm-uc-stage">
+                <div id="mdm-milk-cbeo-root"></div>
             </div>
         </div>
     </div>
@@ -5633,6 +5813,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         '</div>';
 
         root.innerHTML = page1 + page2;
+        if(typeof window.mdmRenderMilkReport === 'function') window.mdmRenderMilkReport();
     };
 
     window.mdmPrintADCF = function(){
@@ -6413,6 +6594,206 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             '</div>';
 
         root.innerHTML = page1 + page2;
+        if(typeof window.mdmRenderMilkReport === 'function') window.mdmRenderMilkReport();
+    };
+
+    var BG_EXTRA_KEY_PREFIX = 'gups_mdm_bg_cbeo_v1_';
+    function getBgExtraKey(){
+        var sess = val('session', '2026-27');
+        var mo = val('month', '0');
+        return BG_EXTRA_KEY_PREFIX + sess + '_' + mo;
+    }
+    var bgLastLoadedKey = '';
+
+    window.mdmSyncBgBlock = function(v){
+        try { localStorage.setItem('gups_mdm_bg_default_block_v1', String(v || '').trim()); } catch(e){}
+        var ucB = ge('ucBlock');
+        if(ucB && v !== undefined){
+            ucB.value = v;
+            if(typeof window.mdmSaveMonthData === 'function') window.mdmSaveMonthData();
+        }
+    };
+
+    window.mdmLoadMilkExtra = function(){
+        var k = getBgExtraKey();
+        if(bgLastLoadedKey === k) return;
+        bgLastLoadedKey = k;
+        var saved = null;
+        var defBlock = '';
+        try {
+            saved = JSON.parse(localStorage.getItem(k) || 'null');
+            defBlock = localStorage.getItem('gups_mdm_bg_default_block_v1') || '';
+            if(!defBlock){
+                var u = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
+                if(u && u.block) defBlock = u.block;
+            }
+        } catch(e){}
+        var map = {
+            bgOrderNo: '', bgReportDate: '', bgChallan: 'NILL', bgBlockOverride: defBlock,
+            bgOtherRec: '0', bgOtherGiven: '0',
+            bgMilkG15: '15', bgMilkG68: '20', bgSugarG15: '8.4', bgSugarG68: '10.2',
+            bgExp1Name: '', bgExp1Amt: '', bgExp2Name: '', bgExp2Amt: '', bgExp3Name: '', bgExp3Amt: ''
+        };
+        Object.keys(map).forEach(function(id){
+            var el = ge(id);
+            if(!el) return;
+            el.value = (saved && saved[id] !== undefined && saved[id] !== '') ? saved[id] : map[id];
+        });
+    };
+
+    window.mdmSaveMilkExtra = function(){
+        var k = getBgExtraKey();
+        bgLastLoadedKey = k;
+        var data = {};
+        ['bgOrderNo','bgReportDate','bgChallan','bgBlockOverride','bgOtherRec','bgOtherGiven',
+         'bgMilkG15','bgMilkG68','bgSugarG15','bgSugarG68',
+         'bgExp1Name','bgExp1Amt','bgExp2Name','bgExp2Amt','bgExp3Name','bgExp3Amt'].forEach(function(id){
+            var el = ge(id);
+            if(el) data[id] = el.value;
+        });
+        try {
+            localStorage.setItem(k, JSON.stringify(data));
+            if(data.bgBlockOverride !== undefined) localStorage.setItem('gups_mdm_bg_default_block_v1', String(data.bgBlockOverride).trim());
+        } catch(e){}
+    };
+
+    window.mdmRenderMilkReport = function(){
+        var root = ge('mdm-milk-cbeo-root');
+        if(!root) return;
+        window.mdmLoadMilkExtra();
+
+        var schoolName = val('mdmSchool', '');
+        var gpName = val('ucGP', '');
+        var userBlock = '';
+        try {
+            var uObj = JSON.parse(localStorage.getItem('MDM_USER') || 'null');
+            if(uObj && uObj.block) userBlock = String(uObj.block).trim();
+        } catch(e){}
+        var blockName = val('bgBlockOverride', '') || val('ucBlock', '') || userBlock;
+
+        var mSel = ge('month');
+        var mText = mSel ? mSel.options[mSel.selectedIndex].text : '';
+        var mIdx = parseInt(val('month', '0'), 10);
+        var sess = val('session', '2026-27');
+        var sp = sess.split('-');
+        var y1 = parseInt(sp[0], 10) || new Date().getFullYear();
+        var calYear = (mIdx >= 3) ? y1 : (y1 + 1);
+        var monthLabel = mText + ' ' + calYear;
+
+        /* सूचना दिनांक डिफ़ॉल्ट: चयनित माह की अंतिम तारीख */
+        var lastDay = new Date(calYear, mIdx + 1, 0).getDate();
+        var defDate = String(lastDay).padStart(2, '0') + '-' + String(mIdx + 1).padStart(2, '0') + '-' + calYear;
+        var repDate = val('bgReportDate', '').trim() || defDate;
+        var orderNo = val('bgOrderNo', '').trim();
+        var topNoLine = 'No.- ' + (orderNo ? (orderNo + ' / ' + repDate) : ('.......... / ' + repDate));
+
+        /* नामांकन (Auto) */
+        var enr15 = num('mdmEnr15');
+        var enr68 = num('mdmEnr68');
+        var enrTot = enr15 + enr68;
+
+        /* दुग्ध स्टॉक (Auto) */
+        var openM = num('openMilk');
+        var recvM = num('recvMilk');
+        var otherRec = num('bgOtherRec');
+        var otherGiven = num('bgOtherGiven');
+        var totalAvailM = Math.max(0, openM + recvM + otherRec - otherGiven);
+        var challan = val('bgChallan', '').trim() || 'NILL';
+
+        /* लाभान्वित विद्यार्थी संख्या (Auto from t1 / t5) */
+        var ben15 = parseInt((ge('t1') && ge('t1').textContent) || '0', 10) || num('mdmDirect15');
+        var ben68 = parseInt((ge('t5') && ge('t5').textContent) || '0', 10) || num('mdmDirect68');
+
+        /* दुग्ध व्यय (15 ग्राम 1-5, 20 ग्राम 6-8) */
+        var gM15 = num('bgMilkG15') || 15;
+        var gM68 = num('bgMilkG68') || 20;
+        var usedM15 = (ben15 * gM15) / 1000;
+        var usedM68 = (ben68 * gM68) / 1000;
+        var usedMTot = usedM15 + usedM68;
+        var closeM = Math.max(0, totalAvailM - usedMTot);
+
+        /* चीनी मात्रा (8.4 ग्राम 1-5, 10.2 ग्राम 6-8) */
+        var gS15 = num('bgSugarG15') || 8.4;
+        var gS68 = num('bgSugarG68') || 10.2;
+        var sug15 = (ben15 * gS15) / 1000;
+        var sug68 = (ben68 * gS68) / 1000;
+        var sugTot = sug15 + sug68;
+
+        function fmtKg(v, showNill){
+            if(showNill && (!v || Math.abs(v) < 0.0005)) return 'NILL';
+            return Number(v || 0).toFixed(3) + ' Kg';
+        }
+        function escH(s){
+            return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        var e1n = val('bgExp1Name','').trim(), e1a = val('bgExp1Amt','').trim();
+        var e2n = val('bgExp2Name','').trim(), e2a = val('bgExp2Amt','').trim();
+        var e3n = val('bgExp3Name','').trim(), e3a = val('bgExp3Amt','').trim();
+
+        root.innerHTML =
+            '<div class="bg-cbeo-page">' +
+                '<div class="bg-no">' + escH(topNoLine) + '</div>' +
+                '<div class="bg-title">कार्यालय मुख्य ब्लॉक शिक्षा अधिकारी ' + (blockName ? escH(blockName) : '<span style="display:inline-block;min-width:190px;border-bottom:2px dotted #000;">&nbsp;</span>') + '</div>' +
+
+                '<div class="bg-row-2">' +
+                    '<div style="flex:1.45;"><span>विद्यालय / मदरसा का नाम</span><span class="bg-dots l">' + escH(schoolName) + '</span></div>' +
+                    '<div style="flex:0.85;"><span>पंचायत का नाम</span><span class="bg-dots">' + escH(gpName) + '</span></div>' +
+                '</div>' +
+                '<div class="bg-row-2">' +
+                    '<div><span>माह का नाम</span><span class="bg-dots">' + escH(monthLabel) + '</span></div>' +
+                    '<div><span>सूचना दिनांक</span><span class="bg-dots">' + escH(repDate) + '</span></div>' +
+                '</div>' +
+
+                '<div class="bg-sec-h">विद्यालय का कुल नामांकन</div>' +
+                '<table class="bg-tbl">' +
+                    '<thead><tr><th>कक्षा 01 से 05</th><th>कक्षा 06 से 08</th><th>योग कक्षा (1-8)</th></tr></thead>' +
+                    '<tbody><tr><td>' + enr15 + '</td><td>' + enr68 + '</td><td>' + enrTot + '</td></tr></tbody>' +
+                '</table>' +
+
+                '<div class="bg-line"><span>माह के प्रारम्भ में शेष दुग्ध की मात्रा किग्रा. मे</span><span class="bg-dots">' + fmtKg(openM, false) + '</span></div>' +
+                '<div class="bg-line"><span>सप्लायर से माह मे प्राप्त दुग्ध की मात्रा किग्रा. मे</span><span class="bg-dots">' + fmtKg(recvM, true) + '</span></div>' +
+                '<div class="bg-line"><span>सप्लायर चालान क्रमांक / दिनांक</span><span class="bg-dots">' + escH(challan) + '</span></div>' +
+                '<div class="bg-line"><span>व्यवस्थार्थ अन्य विद्यालय से प्राप्त किग्रा. मे.(+)</span><span class="bg-dots">' + fmtKg(otherRec, true) + '</span></div>' +
+                '<div class="bg-line"><span>व्यवस्थार्थ अन्य विद्यालय को दिया किग्रा. मे.(-)</span><span class="bg-dots">' + fmtKg(otherGiven, true) + '</span></div>' +
+                '<div class="bg-line"><span>योग शेष. किग्रा. मे</span><span class="bg-dots">' + fmtKg(totalAvailM, false) + '</span></div>' +
+
+                '<div class="bg-sec-h" style="margin-top:14px;">इस माह मे लाभान्वित विवरण</div>' +
+                '<div class="bg-line"><span>कक्षा 01 से 05 तक के लाभान्वित विद्यार्थी संख्या</span><span class="bg-dots">' + ben15 + '</span></div>' +
+                '<div class="bg-line"><span>कक्षा 06 से 08 तक के लाभान्वित विद्यार्थी संख्या</span><span class="bg-dots">' + ben68 + '</span></div>' +
+
+                '<div class="bg-sec-h">इस माह मे कुल व्यय दुग्ध की मात्रा (किलो ग्राम मे)</div>' +
+                '<table class="bg-tbl">' +
+                    '<thead><tr><th>कक्षा 01 से 05 तक</th><th>कक्षा 06 से 08 तक</th><th>योग कक्षा (1-8)</th></tr></thead>' +
+                    '<tbody><tr><td>' + fmtKg(usedM15, false) + '</td><td>' + fmtKg(usedM68, false) + '</td><td>' + fmtKg(usedMTot, false) + '</td></tr></tbody>' +
+                '</table>' +
+
+                '<div class="bg-line"><span>शेष दुग्ध की मात्रा (किलो ग्राम मे)</span><span class="bg-dots">' + fmtKg(closeM, false) + '</span></div>' +
+
+                '<div class="bg-sec-h">चीनी की मात्रा विद्यार्थी के लिए (किलो ग्राम मे)</div>' +
+                '<table class="bg-tbl">' +
+                    '<thead><tr><th>कक्षा 01 से 05 तक</th><th>कक्षा 06 से 08 तक</th><th>योग कक्षा (1-8)</th></tr></thead>' +
+                    '<tbody><tr><td>' + fmtKg(sug15, false) + '</td><td>' + fmtKg(sug68, false) + '</td><td>' + fmtKg(sugTot, false) + '</td></tr></tbody>' +
+                '</table>' +
+
+                '<div class="bg-other-row"><span>अन्य देय व्यय 1</span><span class="bg-dots l" style="flex:1.4;">' + escH(e1n) + '</span><span>राशि</span><span class="bg-dots" style="flex:0.7;">' + escH(e1a) + '</span></div>' +
+                '<div class="bg-other-row"><span>अन्य देय व्यय 2</span><span class="bg-dots l" style="flex:1.4;">' + escH(e2n) + '</span><span>राशि</span><span class="bg-dots" style="flex:0.7;">' + escH(e2a) + '</span></div>' +
+                '<div class="bg-other-row"><span>अन्य देय व्यय 3</span><span class="bg-dots l" style="flex:1.4;">' + escH(e3n) + '</span><span>राशि</span><span class="bg-dots" style="flex:0.7;">' + escH(e3a) + '</span></div>' +
+
+                '<div class="bg-sign-row">' +
+                    '<div>हस्ताक्षर मिड डे मील प्रभारी</div>' +
+                    '<div>संस्थाप्रधान के हस्ताक्षर</div>' +
+                '</div>' +
+            '</div>';
+    };
+
+    window.mdmPrintMilkReport = function(){
+        window.mdmRenderMilkReport();
+        var root = ge('mdm-milk-cbeo-root');
+        var pr = ge('print-root');
+        if(!root || !pr) return;
+        pr.innerHTML = root.innerHTML;
+        window.print();
     };
 
     window.mdmPrintUC = function(){
