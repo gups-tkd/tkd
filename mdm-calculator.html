@@ -3868,6 +3868,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     </div>
                 </div>
             </div>
+            <div id="bgStockCapAlert" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b;font-size:12.5px;line-height:1.5;"></div>
             <div class="mdm-uc-stage">
                 <div id="mdm-milk-cbeo-root"></div>
             </div>
@@ -6701,18 +6702,61 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var challan = val('bgChallan', '').trim() || 'NILL';
 
         /* लाभान्वित विद्यार्थी संख्या (Auto from t1 / t5) */
-        var ben15 = parseInt((ge('t1') && ge('t1').textContent) || '0', 10) || num('mdmDirect15');
-        var ben68 = parseInt((ge('t5') && ge('t5').textContent) || '0', 10) || num('mdmDirect68');
+        var rawBen15 = parseInt((ge('t1') && ge('t1').textContent) || '0', 10) || num('mdmDirect15');
+        var rawBen68 = parseInt((ge('t5') && ge('t5').textContent) || '0', 10) || num('mdmDirect68');
 
-        /* दुग्ध व्यय (15 ग्राम 1-5, 20 ग्राम 6-8) */
+        /* दुग्ध व्यय (15 ग्राम 1-5, 20 ग्राम 6-8) — स्टॉक सीमा नियम (उपलब्ध स्टॉक से अधिक व्यय नहीं) */
         var gM15 = num('bgMilkG15') || 15;
         var gM68 = num('bgMilkG68') || 20;
+        var rawUsedM15 = (rawBen15 * gM15) / 1000;
+        var rawUsedM68 = (rawBen68 * gM68) / 1000;
+        var rawUsedMTot = rawUsedM15 + rawUsedM68;
+
+        var ben15 = rawBen15;
+        var ben68 = rawBen68;
+        var stockCapped = false;
+
+        if(totalAvailM <= 0.0001){
+            ben15 = 0;
+            ben68 = 0;
+            if(rawBen15 > 0 || rawBen68 > 0) stockCapped = true;
+        } else if(rawUsedMTot > totalAvailM + 0.00001){
+            stockCapped = true;
+            var ratio = totalAvailM / rawUsedMTot;
+            ben15 = Math.floor(rawBen15 * ratio);
+            ben68 = Math.floor(rawBen68 * ratio);
+            var availGrams = Math.floor(totalAvailM * 1000 + 1e-6);
+            var usedGrams = ben15 * gM15 + ben68 * gM68;
+            var remGrams = availGrams - usedGrams;
+            while(remGrams >= Math.min(gM15, gM68) - 1e-6){
+                if(ben15 < rawBen15 && remGrams >= gM15 - 1e-6){
+                    ben15++;
+                    remGrams -= gM15;
+                } else if(ben68 < rawBen68 && remGrams >= gM68 - 1e-6){
+                    ben68++;
+                    remGrams -= gM68;
+                } else {
+                    break;
+                }
+            }
+        }
+
         var usedM15 = (ben15 * gM15) / 1000;
         var usedM68 = (ben68 * gM68) / 1000;
         var usedMTot = usedM15 + usedM68;
-        var closeM = Math.max(0, totalAvailM - usedMTot);
+        var closeM = Math.max(0, +(totalAvailM - usedMTot).toFixed(3));
 
-        /* चीनी मात्रा (8.4 ग्राम 1-5, 10.2 ग्राम 6-8) */
+        var capAlertEl = ge('bgStockCapAlert');
+        if(capAlertEl){
+            if(stockCapped){
+                capAlertEl.style.display = 'block';
+                capAlertEl.innerHTML = '⚠️ <b>दुग्ध स्टॉक सीमा लागू:</b> कुल छात्र-दिन (' + rawBen15 + ' + ' + rawBen68 + ') के अनुसार ' + rawUsedMTot.toFixed(3) + ' Kg दुग्ध आवश्यक था, लेकिन उपलब्ध स्टॉक केवल <b>' + totalAvailM.toFixed(3) + ' Kg</b> है। इसलिए स्टॉक के अनुसार ही लाभान्वित विद्यार्थी (1–5: <b>' + ben15 + '</b>, 6–8: <b>' + ben68 + '</b>) एवं व्यय (<b>' + usedMTot.toFixed(3) + ' Kg</b>) दर्शाए गए हैं।';
+            } else {
+                capAlertEl.style.display = 'none';
+            }
+        }
+
+        /* चीनी मात्रा (8.4 ग्राम 1-5, 10.2 ग्राम 6-8) — दुग्ध से लाभान्वित छात्रों के अनुसार */
         var gS15 = num('bgSugarG15') || 8.4;
         var gS68 = num('bgSugarG68') || 10.2;
         var sug15 = (ben15 * gS15) / 1000;
