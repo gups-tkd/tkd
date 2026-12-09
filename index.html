@@ -4535,7 +4535,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 </div>
 
 <!-- ऑटो-लॉगआउट रिमाइंडर मॉडल (15 मिनट निष्क्रियता) -->
-<div class="modal" id="modal-idle-warn">
+<div class="modal" id="modal-idle-warn" style="z-index:9999;">
     <div class="modal-box narrow" style="text-align:center;">
         <div class="modal-head"><h3>⚠️ ऑटो-लॉगआउट रिमाइंडर</h3><button type="button" class="modal-close" data-close="modal-idle-warn">×</button></div>
         <div style="font-size:38px;margin-bottom:6px;">⏱️</div>
@@ -9465,25 +9465,45 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         var IDLE_WARN_SEC = 60;
         var IDLE_FLOAT_SHOW_AFTER_SEC = 5;
         var SESSION_FLAG_KEY = 'gups_active_login_session_v1';
+        var IDLE_LAST_ACT_KEY = 'gups_idle_last_act_v1';
         var idleLastActivity = Date.now();
-        var idleTimerInt = null;
         var idleWarnShown = false;
 
         function formatIdleMMSS(sec) {
-            var m = Math.floor(sec / 60);
-            var s = sec % 60;
+            var sVal = Math.max(0, Math.floor(sec));
+            var m = Math.floor(sVal / 60);
+            var s = sVal % 60;
             return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
         }
 
         function setLoginSessionFlag(active) {
             try {
-                if (active) window.sessionStorage.setItem(SESSION_FLAG_KEY, '1');
-                else window.sessionStorage.removeItem(SESSION_FLAG_KEY);
+                if (active) {
+                    window.sessionStorage.setItem(SESSION_FLAG_KEY, '1');
+                } else {
+                    window.sessionStorage.removeItem(SESSION_FLAG_KEY);
+                    window.sessionStorage.removeItem(IDLE_LAST_ACT_KEY);
+                }
             } catch (e) {}
         }
 
         function hasLoginSessionFlag() {
             try { return window.sessionStorage.getItem(SESSION_FLAG_KEY) === '1'; } catch (e) { return true; }
+        }
+
+        function saveIdleTimestamp(ts) {
+            idleLastActivity = ts;
+            try { window.sessionStorage.setItem(IDLE_LAST_ACT_KEY, String(ts)); } catch (e) {}
+        }
+
+        function readIdleTimestamp() {
+            try {
+                var saved = Number(window.sessionStorage.getItem(IDLE_LAST_ACT_KEY));
+                if (saved && saved > 0 && saved <= Date.now()) {
+                    idleLastActivity = saved;
+                }
+            } catch (e) {}
+            return idleLastActivity;
         }
 
         function updateIdleWatchUI(rem, elapsed) {
@@ -9514,46 +9534,49 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         }
 
         function performAutoLogout(reasonMsg) {
+            var msg = reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।';
             stopIdleTimer();
-            closeModal('modal-idle-warn');
             setLoginSessionFlag(false);
             localStaffSession = null;
-            if (fbAuth && currentTeacher) {
-                fbAuth.signOut().then(function () {
-                    setAdminSessionUI('', false);
-                    showToast(reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।', 5000);
-                }).catch(function () {
-                    setAdminSessionUI('', false);
-                    showToast(reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।', 5000);
-                });
-            } else {
-                setAdminSessionUI('', false);
-                showToast(reasonMsg || '⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।', 5000);
+            var hadFbUser = !!(fbAuth && (currentTeacher || fbAuth.currentUser));
+            currentTeacher = null;
+            /* तुरंत UI को लॉगआउट मोड में लाएं ताकि नेटवर्क धीमा होने पर भी लॉगआउट न रुके */
+            setAdminSessionUI('', false);
+            showToast(msg, 6000);
+            if (hadFbUser && fbAuth) {
+                try { fbAuth.signOut().catch(function () {}); } catch (e) {}
             }
         }
 
         function checkIdleTick() {
             if (!document.body.classList.contains('admin-logged-in')) {
-                stopIdleTimer();
+                var fw0 = $('idle-floating-watch');
+                if (fw0) { fw0.classList.remove('show'); fw0.classList.remove('danger'); }
                 return;
             }
-            var elapsed = Math.floor((Date.now() - idleLastActivity) / 1000);
+            var lastTs = readIdleTimestamp();
+            var elapsed = Math.floor((Date.now() - lastTs) / 1000);
             var rem = Math.max(0, IDLE_LIMIT_SEC - elapsed);
             updateIdleWatchUI(rem, elapsed);
-            if (rem <= IDLE_WARN_SEC && rem > 0) {
+            if (rem <= 0) {
+                performAutoLogout('⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।');
+                return;
+            }
+            if (rem <= IDLE_WARN_SEC) {
                 if ($('idle-warn-sec')) $('idle-warn-sec').textContent = rem;
                 if (!idleWarnShown) {
                     idleWarnShown = true;
                     openModal('modal-idle-warn');
                 }
-            } else if (rem === 0) {
-                performAutoLogout('⏱️ 15 मिनट तक कोई कार्य न होने के कारण ऑटो-लॉगआउट हो गया।');
+            } else if (idleWarnShown) {
+                idleWarnShown = false;
+                closeModal('modal-idle-warn');
             }
         }
 
         function resetIdleTimer() {
             if (!document.body.classList.contains('admin-logged-in')) return;
-            idleLastActivity = Date.now();
+            saveIdleTimestamp(Date.now());
             if (idleWarnShown) {
                 idleWarnShown = false;
                 closeModal('modal-idle-warn');
@@ -9562,19 +9585,14 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         }
 
         function startIdleTimer() {
-            stopIdleTimer();
             setLoginSessionFlag(true);
-            idleLastActivity = Date.now();
             idleWarnShown = false;
+            closeModal('modal-idle-warn');
+            saveIdleTimestamp(Date.now());
             updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
-            idleTimerInt = setInterval(checkIdleTick, 1000);
         }
 
         function stopIdleTimer() {
-            if (idleTimerInt) {
-                clearInterval(idleTimerInt);
-                idleTimerInt = null;
-            }
             idleWarnShown = false;
             closeModal('modal-idle-warn');
             var fw = $('idle-floating-watch');
@@ -9584,14 +9602,17 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             }
         }
 
+        /* हर 1 सेकंड स्वतः चलने वाला ग्लोबल टाइमर — लॉगिन रहते ही अपने आप काउंटडाउन करेगा */
+        setInterval(checkIdleTick, 1000);
+
         var lastActThrottle = 0;
         function onUserActivity() {
             if (!document.body.classList.contains('admin-logged-in')) return;
-            if (idleWarnShown) return; /* रिमाइंडर खुलने पर बटन से पुष्टि करें */
+            if (idleWarnShown) return; /* अंतिम 60 सेकंड में रिमाइंडर बटन से पुष्टि करें */
             var now = Date.now();
             if (now - lastActThrottle > 800) {
                 lastActThrottle = now;
-                idleLastActivity = now;
+                saveIdleTimestamp(now);
                 updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
             }
         }
