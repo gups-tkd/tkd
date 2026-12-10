@@ -5653,16 +5653,7 @@ input[type="number"] {
         var mSel = g('month');
         var mName = mSel ? mSel.options[mSel.selectedIndex].text : 'MDM';
         var sess = g('session') ? g('session').value : '2026-27';
-        var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:5px;text-align:center;}</style></head><body>' + sheet.innerHTML + '<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function(err) {
-      console.warn('SW registration failed:', err);
-    });
-  });
-}
-</script>
-</body></html>';
+        var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:5px;text-align:center;}</style></head><body>' + sheet.innerHTML + '</body></html>';
         var blob = new Blob([docHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -7081,6 +7072,15 @@ if ('serviceWorker' in navigator) {
         }
     });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(err) {
+      console.warn('SW registration failed:', err);
+    });
+  });
+}
 </script>
 </body>
 </html>
