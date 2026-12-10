@@ -1,0 +1,19 @@
+{
+  "name": "MDM Calculator - PM POSHAN",
+  "short_name": "MDM Calculator",
+  "description": "PM POSHAN (Mid-Day Meal) Monthly Calculator, UC & Stock Register",
+  "start_url": "./mdm_app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f2b5b",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
