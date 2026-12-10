@@ -2987,7 +2987,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 body.dark .feedback-head h3 { color: #fbbf24; }
 .feedback-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -3068,7 +3068,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
             <a href="#results">परीक्षा और परिणाम</a>
             <a href="#gallery">गैलरी</a>
             <a href="#downloads">डाउनलोड</a>
-            <a href="#contact">संपर्क</a>
+            
             <a href="#portals">विभागीय पोर्टल</a>
             <a href="#schemes">योजनाएं</a>
             <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
@@ -3528,41 +3528,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 </section>
 
 <!-- ===== 8. संपर्क करें ===== -->
-<section class="tab-section panel" id="contact">
-    <div class="sec-head">
-        <div>
-            <h2 class="sec-title">📞 संपर्क एवं अभिभावक संदेश केंद्र</h2>
-            <div class="sec-sub">विद्यालय का पता, संस्था प्रधान संपर्क एवं WhatsApp सूचना केंद्र</div>
-        </div>
-        <button type="button" id="btn-cnt-broadcast" class="btn btn-success admin-only">📢 WhatsApp सूचना भेजें</button>
-    </div>
-    <div class="contact-grid">
-        <div class="info-grid" style="align-content:start;">
-            <div class="info-card"><div class="info-lbl">विद्यालय का पता</div><div class="info-val" id="cnt-addr">ग्राम ठींगलों की ढाणी, रावनियाना, ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)</div></div>
-            <div class="info-card"><div class="info-lbl">संस्था प्रधान</div><div class="info-val" id="cnt-hm">भारमल खदाव (वरिष्ठ अध्यापक)</div></div>
-            <div class="info-card"><div class="info-lbl">मोबाइल नंबर</div><div class="info-val" id="cnt-phone">9828188214</div></div>
-            <div class="info-card"><div class="info-lbl">आधिकारिक ईमेल</div><div class="info-val" id="cnt-email">gupsthinglonkidhani@gmail.com</div></div>
-        </div>
-        <form id="contact-form" style="background:var(--bg);padding:16px;border-radius:12px;border:1px solid var(--border-soft);">
-            <h3 style="margin:0 0 10px;font-size:16px;">✉️ अभिभावक / आगंतुक संदेश भेजें</h3>
-            <div class="form-grid">
-                <div class="field"><label>आपका नाम *</label><input type="text" id="cf-name" class="input" required placeholder="अपना नाम लिखें"></div>
-                <div class="field"><label>मोबाइल नंबर *</label><input type="tel" id="cf-phone" class="input" required placeholder="10 अंकों का मोबाइल नंबर"></div>
-                <div class="field full"><label>संदेश / सुझाव *</label><textarea id="cf-msg" class="textarea" rows="3" required placeholder="अपना संदेश यहाँ लिखें..."></textarea></div>
-            </div>
-            <button type="submit" class="btn btn-saffron" style="margin-top:12px;">📨 संदेश भेजें</button>
-        </form>
-    </div>
-    <div id="contacts-admin-wrap" class="admin-only" style="margin-top:18px;">
-        <h3 style="margin:0 0 10px;font-size:15.5px;">📥 प्राप्त संदेश (केवल शिक्षकों के लिए)</h3>
-        <div class="table-wrap">
-            <table>
-                <thead><tr><th>क्र.सं.</th><th>दिनांक</th><th>नाम</th><th>मोबाइल</th><th>संदेश</th><th>Delete</th></tr></thead>
-                <tbody id="contacts-tbody"></tbody>
-            </table>
-        </div>
-    </div>
-</section>
+
 
 <!-- ===== 9. विभागीय पोर्टल (12 आधिकारिक पोर्टल) ===== -->
 <section class="tab-section panel" id="portals">
@@ -3780,43 +3746,64 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 </main>
 
 <!-- ===== सुझाव / समस्या सेक्शन (वेबसाइट के निचले हिस्से में) ===== -->
-<section class="feedback-strip no-print" id="feedback-box" aria-label="सुझाव एवं समस्या">
+<section class="feedback-strip no-print" id="feedback-box" aria-label="संपर्क, सुझाव एवं समस्या">
     <div class="feedback-card">
         <div class="feedback-head">
             <div>
-                <h3>💬 सुझाव / समस्या (Feedback &amp; Problem)</h3>
-                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">वेबसाइट या किसी टूल के संबंध में अपने सुझाव या समस्या यहाँ साझा करें</div>
+                <h3>📞 संपर्क एवं सुझाव / समस्या केंद्र (Contact, Feedback &amp; Problem)</h3>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">विद्यालय संपर्क विवरण, अभिभावक संदेश तथा वेबसाइट/टूल संबंधी सुझाव या समस्या यहाँ साझा करें</div>
             </div>
-            <span class="badge badge-saffron">आपकी राय महत्वपूर्ण है</span>
+            <div class="btn-group">
+                <button type="button" id="btn-cnt-broadcast" class="btn btn-sm btn-success admin-only">📢 WhatsApp सूचना भेजें</button>
+                <span class="badge badge-saffron">आपकी राय महत्वपूर्ण है</span>
+            </div>
         </div>
-        <form id="footer-feedback-form">
-            <div class="feedback-grid">
-                <div class="field">
-                    <label for="fb-type">प्रकार चुनें *</label>
-                    <select id="fb-type" class="select">
-                        <option value="सुझाव">💡 सुझाव (Suggestion)</option>
-                        <option value="समस्या">⚠️ समस्या (Problem)</option>
-                        <option value="टूल सहायता">🔧 टूल संबंधी सहायता</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="fb-name">आपका नाम *</label>
-                    <input type="text" id="fb-name" class="input" required placeholder="अपना नाम लिखें">
-                </div>
-                <div class="field">
-                    <label for="fb-phone">मोबाइल नंबर (वैकल्पिक)</label>
-                    <input type="tel" id="fb-phone" class="input" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
-                </div>
-                <div class="field full">
-                    <label for="fb-msg">सुझाव या समस्या का विवरण *</label>
-                    <textarea id="fb-msg" class="textarea" rows="2" required placeholder="अपना सुझाव या समस्या विस्तार से लिखें..."></textarea>
-                </div>
+        <div class="contact-grid" style="margin-top:10px;">
+            <div class="info-grid" style="align-content:start;">
+                <div class="info-card"><div class="info-lbl">विद्यालय का पता</div><div class="info-val" id="cnt-addr">ग्राम ठींगलों की ढाणी, रावनियाना, ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)</div></div>
+                <div class="info-card"><div class="info-lbl">संस्था प्रधान</div><div class="info-val" id="cnt-hm">भारमल खदाव (वरिष्ठ अध्यापक)</div></div>
+                <div class="info-card"><div class="info-lbl">मोबाइल नंबर</div><div class="info-val" id="cnt-phone">9828188214</div></div>
+                <div class="info-card"><div class="info-lbl">आधिकारिक ईमेल</div><div class="info-val" id="cnt-email">gupsthinglonkidhani@gmail.com</div></div>
             </div>
-            <div class="btn-group" style="margin-top:12px;">
-                <button type="submit" class="btn btn-saffron">📨 सुझाव / समस्या भेजें</button>
-                <button type="button" id="btn-fb-wa" class="btn btn-success">💬 WhatsApp पर सीधे भेजें</button>
+            <form id="footer-feedback-form" style="background:var(--bg);padding:16px;border-radius:12px;border:1px solid var(--border-soft);">
+                <div class="feedback-grid">
+                    <div class="field">
+                        <label for="fb-type">प्रकार चुनें *</label>
+                        <select id="fb-type" class="select">
+                            <option value="सुझाव">💡 सुझाव (Suggestion)</option>
+                            <option value="समस्या">⚠️ समस्या (Problem)</option>
+                            <option value="संदेश">✉️ अभिभावक / आगंतुक संदेश</option>
+                            <option value="टूल सहायता">🔧 टूल संबंधी सहायता</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fb-name">आपका नाम *</label>
+                        <input type="text" id="fb-name" class="input" required placeholder="अपना नाम लिखें">
+                    </div>
+                    <div class="field">
+                        <label for="fb-phone">मोबाइल नंबर (वैकल्पिक)</label>
+                        <input type="tel" id="fb-phone" class="input" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+                    </div>
+                    <div class="field full">
+                        <label for="fb-msg">संदेश / सुझाव या समस्या का विवरण *</label>
+                        <textarea id="fb-msg" class="textarea" rows="3" required placeholder="अपना संदेश, सुझाव या समस्या विस्तार से लिखें..."></textarea>
+                    </div>
+                </div>
+                <div class="btn-group" style="margin-top:12px;">
+                    <button type="submit" class="btn btn-saffron">📨 संदेश / सुझाव भेजें</button>
+                    
+                </div>
+            </form>
+        </div>
+        <div id="contacts-admin-wrap" class="admin-only" style="margin-top:16px;">
+            <h3 style="margin:0 0 10px;font-size:15.5px;">📥 प्राप्त संदेश व सुझाव (केवल शिक्षकों के लिए)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>क्र.सं.</th><th>दिनांक</th><th>नाम</th><th>मोबाइल</th><th>संदेश</th><th>Delete</th></tr></thead>
+                    <tbody id="contacts-tbody"></tbody>
+                </table>
             </div>
-        </form>
+        </div>
     </div>
 </section>
 
@@ -9291,7 +9278,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         };
 
         /* संपर्क फ़ॉर्म */
-        $('contact-form').onsubmit = function (e) {
+        if ($('contact-form')) $('contact-form').onsubmit = function (e) {
             e.preventDefault();
             var name = $('cf-name').value.trim(), phone = $('cf-phone').value.trim(), msg = $('cf-msg').value.trim();
             if (!name || !phone || !msg) return;
