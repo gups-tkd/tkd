@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mdm-app-v3';
+const CACHE_NAME = 'mdm-app-v4';
 const ASSETS = [
   './',
   './mdm_app.html',
