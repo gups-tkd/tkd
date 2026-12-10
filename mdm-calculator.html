@@ -3345,7 +3345,7 @@ input[type="number"] {
                 <div>
                     <label>💵 मानदेय दर (₹ / कुक / माह)</label>
                     <input id="cookRate" class="input" type="number" min="0" value="2467" oninput="calcCC()">
-                    <p style="font-size:10.8px;color:var(--text-muted);margin:3px 0 0;">जन–अप्रैल, जु–सित, नव–दिस: पूरा | मई व अक्टूबर: आधा (50%) | जून या MDM नहीं बनने पर: ₹0</p>
+                    <p style="font-size:10.8px;color:var(--text-muted);margin:3px 0 0;">मई: आधा (Round Down) | मध्यावधि माह (अक्टू./नव.): आधा (Round Up) | जून या MDM नहीं बनने पर: ₹0</p>
                 </div>
                 <div>
                     <label>🧾 कुल Conversion Cost (Auto ₹)</label>
@@ -5091,7 +5091,26 @@ input[type="number"] {
         if(typeof window.calcCC === 'function') window.calcCC();
     };
 
-    window.mdmGetCookMandey = function(cookN, cookRate, mIdx, totalStudentDays, workDays){
+    window.mdmMonthHasMidVacation = function(mIdx, sess, dDataObj){
+        var m = Number(mIdx);
+        if(m !== 9 && m !== 10) return false;
+        var s = sess || (g('session') ? g('session').value : '2026-27');
+        var yr = getSessionYearForMonth(s, m);
+        var daysInMonth = new Date(yr, m + 1, 0).getDate();
+        var srcData = dDataObj;
+        if(!srcData && g('month') && Number(g('month').value) === m){
+            srcData = dailyData;
+        }
+        srcData = srcData || {};
+        for(var d = 1; d <= daysInMonth; d++){
+            var rec = srcData[d] || srcData[String(d)];
+            var st = (rec && rec.status) ? rec.status : (typeof window.mdmGetShiviraVacation === 'function' ? window.mdmGetShiviraVacation(yr, m, d) : '');
+            if(st === 'mid') return true;
+        }
+        return false;
+    };
+
+    window.mdmGetCookMandey = function(cookN, cookRate, mIdx, totalStudentDays, workDays, dDataObj, sess){
         var n = Math.max(0, Number(cookN) || 0);
         var r = Math.max(0, Number(cookRate) || 0);
         var m = Number(mIdx);
@@ -5100,11 +5119,15 @@ input[type="number"] {
         if(stDays <= 0 || wd <= 0){
             return { factor: 0, effRate: 0, total: 0, note: 'MDM नहीं बना (₹0)' };
         }
-        var factor = 1, note = 'पूरा मानदेय (100%)';
-        if(m === 5){ factor = 0; note = 'जून अवकाश (₹0)'; }
-        else if(m === 4 || m === 9){ factor = 0.5; note = (m === 4 ? 'मई आधा मानदेय (50%)' : 'अक्टूबर आधा मानदेय (50%)'); }
-        var effRate = +(r * factor).toFixed(2);
-        var total = Math.round(n * r * factor);
+        var factor = 1, effRate = r, note = 'पूरा मानदेय (100%)';
+        if(m === 5){
+            factor = 0; effRate = 0; note = 'जून अवकाश (₹0)';
+        } else if(m === 4){
+            factor = 0.5; effRate = Math.floor(r / 2); note = 'मई आधा मानदेय (Round Down)';
+        } else if((m === 9 || m === 10) && window.mdmMonthHasMidVacation(m, sess, dDataObj)){
+            factor = 0.5; effRate = Math.ceil(r / 2); note = (m === 9 ? 'अक्टूबर मध्यावधि आधा मानदेय (Round Up)' : 'नवम्बर मध्यावधि आधा मानदेय (Round Up)');
+        }
+        var total = Math.round(n * effRate);
         return { factor: factor, effRate: effRate, total: total, note: note };
     };
 
@@ -5857,7 +5880,7 @@ input[type="number"] {
                     if(cRaw){ var cp = JSON.parse(cRaw); if(cp.r15) r15 = +cp.r15; if(cp.r68) r68 = +cp.r68; }
                 } catch(e){}
                 var cc = d15 * r15 + d68 * r68;
-                var cook = window.mdmGetCookMandey(p.cookN || 0, p.cookRate || 0, mIdx, d15 + d68, wd).total;
+                var cook = window.mdmGetCookMandey(p.cookN || 0, p.cookRate || 0, mIdx, d15 + d68, wd, p.dailyData || {}, sess).total;
                 tot.wd += wd; tot.d15 += d15; tot.d68 += d68; tot.wheat += wU; tot.rice += rU; tot.cc += cc; tot.cook += cook;
                 rows.push({ m: mNames[mIdx], wd: wd, d15: d15, d68: d68, wheat: wU, rice: rU, cc: cc, cook: cook, has: true });
             } else {
