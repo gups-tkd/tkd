@@ -4041,6 +4041,113 @@ input[type="number"] {
     'use strict';
     var DAYS_HI = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
     var MENU_HI = ['अवकाश','रोटी-सब्जी','दाल-चावल','दाल-रोटी','खिचड़ी','दाल-रोटी','रोटी-सब्जी'];
+    var RAJ_FIXED_HOLIDAYS = {
+        '01-26': 'गणतंत्र दिवस',
+        '04-14': 'डॉ. अम्बेडकर जयंती',
+        '08-15': 'स्वतंत्रता दिवस',
+        '10-02': 'महात्मा गांधी जयंती',
+        '12-25': 'क्रिसमस डे'
+    };
+    var RAJ_GAZETTED_HOLIDAYS = {
+        '2025-01-06': 'गुरु गोविन्द सिंह जयंती',
+        '2025-01-26': 'गणतंत्र दिवस',
+        '2025-02-04': 'देवनारायण जयंती',
+        '2025-02-26': 'महाशिवरात्रि',
+        '2025-03-13': 'होलिका दहन',
+        '2025-03-14': 'धुलण्डी (होली)',
+        '2025-03-30': 'चेटीचण्ड',
+        '2025-03-31': 'ईदुलफितर',
+        '2025-04-06': 'रामनवमी',
+        '2025-04-10': 'महावीर जयंती',
+        '2025-04-11': 'महात्मा ज्योतिबा फुले जयंती',
+        '2025-04-14': 'डॉ. अम्बेडकर जयंती',
+        '2025-04-18': 'गुड फ्राइडे',
+        '2025-04-29': 'परशुराम जयंती',
+        '2025-05-29': 'महाराणा प्रताप जयंती',
+        '2025-06-07': 'ईदुलजुहा (बकरीद)',
+        '2025-07-06': 'मोहर्रम',
+        '2025-08-09': 'रक्षाबंधन / विश्व आदिवासी दिवस',
+        '2025-08-15': 'स्वतंत्रता दिवस',
+        '2025-08-16': 'श्रीकृष्ण जन्माष्टमी',
+        '2025-09-02': 'रामदेव जयंती / तेजा दशमी',
+        '2025-09-05': 'बारावफात (ईद-ए-मिलाद)',
+        '2025-09-22': 'नवरात्रा स्थापना',
+        '2025-09-30': 'दुर्गाष्टमी',
+        '2025-10-02': 'गांधी जयंती / विजयदशमी (दशहरा)',
+        '2025-10-20': 'दीपावली',
+        '2025-10-22': 'गोवर्धन पूजा',
+        '2025-10-23': 'भाई दूज',
+        '2025-11-05': 'गुरु नानक जयंती',
+        '2025-12-25': 'क्रिसमस डे',
+        '2025-12-27': 'गुरु गोविन्द सिंह जयंती',
+        '2026-01-25': 'देवनारायण जयंती',
+        '2026-01-26': 'गणतंत्र दिवस',
+        '2026-02-15': 'महाशिवरात्रि',
+        '2026-03-02': 'होलिका दहन',
+        '2026-03-03': 'धुलण्डी (होली)',
+        '2026-03-20': 'चेटीचण्ड',
+        '2026-03-21': 'ईदुलफितर',
+        '2026-03-26': 'रामनवमी',
+        '2026-03-31': 'महावीर जयंती',
+        '2026-04-03': 'गुड फ्राइडे',
+        '2026-04-11': 'महात्मा ज्योतिबा फुले जयंती',
+        '2026-04-14': 'डॉ. अम्बेडकर जयंती',
+        '2026-04-19': 'परशुराम जयंती',
+        '2026-05-18': 'महाराणा प्रताप जयंती',
+        '2026-05-27': 'ईदुलजुहा (बकरीद)',
+        '2026-06-26': 'मोहर्रम',
+        '2026-08-09': 'विश्व आदिवासी दिवस',
+        '2026-08-15': 'स्वतंत्रता दिवस',
+        '2026-08-26': 'बारावफात (ईद-ए-मिलाद)',
+        '2026-08-28': 'रक्षाबंधन',
+        '2026-09-04': 'श्रीकृष्ण जन्माष्टमी',
+        '2026-09-21': 'रामदेव जयंती / तेजा दशमी',
+        '2026-10-02': 'महात्मा गांधी जयंती',
+        '2026-10-11': 'नवरात्रा स्थापना',
+        '2026-10-19': 'दुर्गाष्टमी',
+        '2026-10-20': 'विजयदशमी (दशहरा)',
+        '2026-11-08': 'दीपावली',
+        '2026-11-09': 'गोवर्धन पूजा',
+        '2026-11-11': 'भाई दूज',
+        '2026-11-24': 'गुरु नानक जयंती',
+        '2026-12-25': 'क्रिसमस डे',
+        '2027-01-14': 'गुरु गोविन्द सिंह जयंती',
+        '2027-01-26': 'गणतंत्र दिवस',
+        '2027-02-13': 'देवनारायण जयंती',
+        '2027-03-06': 'महाशिवरात्रि',
+        '2027-03-10': 'ईदुलफितर',
+        '2027-03-21': 'होलिका दहन',
+        '2027-03-22': 'धुलण्डी (होली)',
+        '2027-03-26': 'गुड फ्राइडे',
+        '2027-04-08': 'चेटीचण्ड',
+        '2027-04-11': 'महात्मा ज्योतिबा फुले जयंती',
+        '2027-04-14': 'डॉ. अम्बेडकर जयंती',
+        '2027-04-15': 'रामनवमी',
+        '2027-04-19': 'महावीर जयंती',
+        '2027-05-08': 'परशुराम जयंती',
+        '2027-05-17': 'ईदुलजुहा (बकरीद)',
+        '2027-06-06': 'महाराणा प्रताप जयंती',
+        '2027-06-16': 'मोहर्रम',
+        '2027-08-09': 'विश्व आदिवासी दिवस',
+        '2027-08-15': 'स्वतंत्रता दिवस / बारावफात',
+        '2027-08-17': 'रक्षाबंधन',
+        '2027-08-25': 'श्रीकृष्ण जन्माष्टमी',
+        '2027-09-10': 'रामदेव जयंती / तेजा दशमी',
+        '2027-09-30': 'नवरात्रा स्थापना',
+        '2027-10-02': 'महात्मा गांधी जयंती',
+        '2027-10-08': 'दुर्गाष्टमी',
+        '2027-10-09': 'विजयदशमी (दशहरा)',
+        '2027-10-29': 'दीपावली',
+        '2027-10-30': 'गोवर्धन पूजा',
+        '2027-10-31': 'भाई दूज',
+        '2027-11-14': 'गुरु नानक जयंती',
+        '2027-12-25': 'क्रिसमस डे'
+    };
+    window.mdmGetRajHoliday = function(yr, mIdx, d){
+        var mm = String(Number(mIdx) + 1).padStart(2, '0');
+        var dd = String(Number(d)).padStart(2, '0');
+        return RAJ_GAZETTED_HOLIDAYS[yr + '-' + mm + '-' + dd] || RAJ_FIXED_HOLIDAYS[mm + '-' + dd] || '';
+    };
     var dailyOpen = false;
     var dailyData = {};
 
@@ -4158,8 +4265,11 @@ input[type="number"] {
             var dt = new Date(yr, mIdx, d);
             var dow = dt.getDay();
             var isSun = (dow === 0);
-            var rec = dailyData[d] || { status: isSun ? 'sun' : 'work', holName: '', c15: '', c68: '', kbSource: 'mdm', kbWheat: '', kbRice: '', kbMilk: '', kbDonor: '', kbBenef: '', remark: '' };
-            if(!rec.status) rec.status = isSun ? 'sun' : 'work';
+            var rajHol = window.mdmGetRajHoliday(yr, mIdx, d);
+            var defStatus = isSun ? 'sun' : (rajHol ? 'gaz' : 'work');
+            var rec = dailyData[d] || { status: defStatus, holName: (!isSun && rajHol) ? rajHol : '', c15: '', c68: '', kbSource: 'mdm', kbWheat: '', kbRice: '', kbMilk: '', kbDonor: '', kbBenef: '', remark: '' };
+            if(!rec.status) rec.status = defStatus;
+            if(rec.status === 'gaz' && !rec.holName && rajHol) rec.holName = rajHol;
             var isKrishna = (rec.status === 'krishna');
             var isHol = (rec.status !== 'work' && !isKrishna);
             var kbSrc = rec.kbSource || 'mdm';
@@ -4308,15 +4418,16 @@ input[type="number"] {
         var wd = 0, sum15 = 0, sum68 = 0;
         for(var d = 1; d <= daysInMonth; d++){
             var dow = new Date(yr, mIdx, d).getDay();
+            var rajHol = window.mdmGetRajHoliday(yr, mIdx, d);
             var prev = dailyData[d];
-            var st = (prev && prev.status) ? prev.status : (dow === 0 ? 'sun' : 'work');
+            var st = (prev && prev.status) ? prev.status : (dow === 0 ? 'sun' : (rajHol ? 'gaz' : 'work'));
             if(st === 'work'){
                 dailyData[d] = { status: 'work', holName: '', c15: avg15, c68: avg68 };
                 wd++;
                 sum15 += avg15;
                 sum68 += avg68;
             } else {
-                dailyData[d] = { status: st, holName: (prev && prev.holName) || '', c15: '', c68: '' };
+                dailyData[d] = { status: st, holName: (prev && prev.holName) || (st === 'gaz' ? rajHol : ''), c15: '', c68: '' };
             }
         }
         g('mdmWorkDays').value = wd;
@@ -4414,7 +4525,8 @@ input[type="number"] {
             for(var d = 1; d <= daysInMonth; d++){
                 var rec = dailyData[d] || {};
                 var dow = new Date(yr, mIdx, d).getDay();
-                var st = rec.status || (dow === 0 ? 'sun' : 'work');
+                var rajHol = window.mdmGetRajHoliday(yr, mIdx, d);
+                var st = rec.status || (dow === 0 ? 'sun' : (rajHol ? 'gaz' : 'work'));
                 if(st !== 'work' && st !== 'krishna') continue;
                 var c15 = Number(rec.c15) || 0, c68 = Number(rec.c68) || 0;
                 if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor'){
@@ -6414,11 +6526,13 @@ input[type="number"] {
             var ds = String(d).padStart(2, '0');
             if(d <= daysInMonth){
                 var dow = new Date(yr, mIdx, d).getDay();
+                var rajHol = (typeof window.mdmGetRajHoliday === 'function') ? window.mdmGetRajHoliday(yr, mIdx, d) : '';
                 var rec = dData[d] || {};
-                var st = rec.status || (dow === 0 ? 'sun' : 'work');
+                var st = rec.status || (dow === 0 ? 'sun' : (rajHol ? 'gaz' : 'work'));
                 if(st !== 'work' && st !== 'krishna'){
                     var hLbl = UC_HOL_LABELS[st] || 'अवकाश';
-                    if(rec.holName) hLbl += ' — ' + rec.holName;
+                    var hName = rec.holName || (st === 'gaz' ? rajHol : '');
+                    if(hName) hLbl += ' — ' + hName;
                     dailyRowsHtml += '<tr class="uc-hol-row"><td>' + ds + '</td><td>' + ds + '</td><td colspan="8" class="hol-cell">' + escH(hLbl) + '</td></tr>';
                 } else if(st === 'krishna' && (rec.kbSource || 'mdm') === 'donor'){
                     var dc15 = Number(rec.c15) || 0, dc68 = Number(rec.c68) || 0;
