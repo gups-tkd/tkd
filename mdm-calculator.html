@@ -3073,18 +3073,32 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     #print-root .bg-cbeo-page {
         width: 100% !important;
         min-height: auto !important;
+        max-height: 270mm !important;
+        overflow: hidden !important;
         margin: 0 !important;
-        padding: 8mm 10mm !important;
+        padding: 3mm 5mm !important;
         border: none !important;
         box-shadow: none !important;
-        font-size: 13.5px !important;
-        line-height: 1.65 !important;
+        font-size: 12px !important;
+        line-height: 1.42 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
     }
+    #print-root .bg-cbeo-page .bg-no { font-size: 11.5px !important; margin-bottom: 2px !important; }
+    #print-root .bg-cbeo-page .bg-title { font-size: 18px !important; margin: 0 0 8px !important; }
+    #print-root .bg-cbeo-page .bg-row-2 { margin-bottom: 3px !important; }
+    #print-root .bg-cbeo-page .bg-sec-h { font-size: 13px !important; margin: 7px 0 3px !important; }
+    #print-root .bg-cbeo-page .bg-line { margin: 2.5px 0 !important; }
+    #print-root .bg-cbeo-page .bg-other-row { margin: 3px 0 !important; }
+    #print-root .bg-cbeo-page table.bg-tbl { margin: 3px 0 6px !important; font-size: 12px !important; }
     #print-root .bg-cbeo-page table.bg-tbl th, #print-root .bg-cbeo-page table.bg-tbl td {
         border: 1.2px solid #000 !important;
-        padding: 5px 6px !important;
+        padding: 3.5px 5px !important;
         color: #000 !important;
     }
+    #print-root .bg-cbeo-page .bg-sign-row { margin-top: 32px !important; font-size: 13px !important; }
 }
 
 /* ===== सभी Number Input से Spin Button हटाना ===== */
@@ -3485,11 +3499,11 @@ input[type="number"] {
                         <input id="mdmW15CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
                         <input id="mdmW15Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>5. राशन डीलर से लिया/दिया <span style="color:#2563eb;font-size:10px;">(+ / - ऑटो / मेन्युअल)</span></label>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
                         <input id="mdmW15Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                 </div>
@@ -3513,11 +3527,11 @@ input[type="number"] {
                         <input id="mdmW68CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
                         <input id="mdmW68Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>5. राशन डीलर से लिया/दिया <span style="color:#2563eb;font-size:10px;">(+ / - ऑटो / मेन्युअल)</span></label>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
                         <input id="mdmW68Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                 </div>
@@ -3541,11 +3555,11 @@ input[type="number"] {
                         <input id="mdmR15CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
                         <input id="mdmR15Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>5. राशन डीलर से लिया/दिया <span style="color:#2563eb;font-size:10px;">(+ / - ऑटो / मेन्युअल)</span></label>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
                         <input id="mdmR15Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                 </div>
@@ -3569,11 +3583,11 @@ input[type="number"] {
                         <input id="mdmR68CurRec" class="input" type="number" step="0.001" value="0" oninput="mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#2563eb;font-size:10px;">(ऑटो / मेन्युअल)</span></label>
+                        <label>4. अन्य स्त्रोत से प्राप्त <span style="color:#b45309;font-size:10px;">(मेन्युअल)</span></label>
                         <input id="mdmR68Other" class="input" type="number" step="0.001" value="0" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                     <div>
-                        <label>5. राशन डीलर से लिया/दिया <span style="color:#2563eb;font-size:10px;">(+ / - ऑटो / मेन्युअल)</span></label>
+                        <label>5. राशन डीलर से लिया/दिया <span style="color:#b45309;font-size:10px;">(+ / - मेन्युअल)</span></label>
                         <input id="mdmR68Dealer" class="input" type="number" step="0.001" value="0" placeholder="+ लिया / - दिया" oninput="this.dataset.manual='1'; mdmCalcGrainMoney()">
                     </div>
                 </div>
@@ -5546,16 +5560,6 @@ input[type="number"] {
                 if(force) el.dataset.manual = '';
                 el.value = prev[p];
             }
-            var oEl = g('mdm' + p + 'Other');
-            if(oEl && (force || oEl.dataset.manual !== '1')){
-                if(force) oEl.dataset.manual = '';
-                oEl.value = prev['O_' + p] || 0;
-            }
-            var dEl = g('mdm' + p + 'Dealer');
-            if(dEl && (force || dEl.dataset.manual !== '1')){
-                if(force) dEl.dataset.manual = '';
-                dEl.value = prev['D_' + p] || 0;
-            }
         });
         if(force) mdmCalcGrainMoney();
     };
@@ -5602,15 +5606,9 @@ input[type="number"] {
                     }
                     if(g('mdm'+p+'CurRec')) g('mdm'+p+'CurRec').value = d[p+'_CurRec'] !== undefined ? d[p+'_CurRec'] : 0;
                     var oEl = g('mdm'+p+'Other');
-                    if(oEl){
-                        if(d[p+'_OtherManual'] && d[p+'_Other'] !== undefined){ oEl.value = d[p+'_Other']; oEl.dataset.manual = '1'; }
-                        else { oEl.value = fyPrev['O_'+p] || 0; }
-                    }
+                    if(oEl){ oEl.value = (d[p+'_Other'] !== undefined) ? d[p+'_Other'] : 0; }
                     var dEl = g('mdm'+p+'Dealer');
-                    if(dEl){
-                        if(d[p+'_DealerManual'] && d[p+'_Dealer'] !== undefined){ dEl.value = d[p+'_Dealer']; dEl.dataset.manual = '1'; }
-                        else { dEl.value = fyPrev['D_'+p] || 0; }
-                    }
+                    if(dEl){ dEl.value = (d[p+'_Dealer'] !== undefined) ? d[p+'_Dealer'] : 0; }
                 });
                 if(d.wApr1 !== undefined && g('mdmWheatApr1')) g('mdmWheatApr1').value = d.wApr1;
                 if(d.rApr1 !== undefined && g('mdmRiceApr1')) g('mdmRiceApr1').value = d.rApr1;
@@ -5689,8 +5687,8 @@ input[type="number"] {
                 ['W15','W68','R15','R68'].forEach(function(p){
                     if(g('mdm'+p+'PrevRec')) g('mdm'+p+'PrevRec').value = fyPrev[p] || 0;
                     if(g('mdm'+p+'CurRec')) g('mdm'+p+'CurRec').value = 0;
-                    if(g('mdm'+p+'Other')) g('mdm'+p+'Other').value = fyPrev['O_'+p] || 0;
-                    if(g('mdm'+p+'Dealer')) g('mdm'+p+'Dealer').value = fyPrev['D_'+p] || 0;
+                    if(g('mdm'+p+'Other')) g('mdm'+p+'Other').value = 0;
+                    if(g('mdm'+p+'Dealer')) g('mdm'+p+'Dealer').value = 0;
                 });
                 if(g('mdmWheatPrevRec')) g('mdmWheatPrevRec').value = fyPrev.wheat;
                 if(g('mdmRicePrevRec')) g('mdmRicePrevRec').value = fyPrev.rice;
@@ -6076,20 +6074,24 @@ input[type="number"] {
     };
 
     window.mdmDownloadADCFPdf = function(){
-        mdmRenderADCF();
         var root = g('mdm-adcf-root');
         if(!root) return;
+        var card = root.closest('.mdm-card');
+        if(card && typeof window.mdmOpenCard === 'function') window.mdmOpenCard(card);
+        mdmRenderADCF();
         var sess = g('session') ? g('session').value : '2026-27';
         var fname = 'MDM_Annual_Format_1_ADCF_' + sess + '.pdf';
         if(typeof html2pdf !== 'undefined'){
-            html2pdf().set({
-                margin: [5, 5, 5, 5],
-                filename: fname,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['css', 'legacy'] }
-            }).from(root).save();
+            setTimeout(function(){
+                html2pdf().set({
+                    margin: [5, 5, 5, 5],
+                    filename: fname,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 820 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'] }
+                }).from(root).save();
+            }, 180);
         } else {
             mdmPrintADCF();
         }
@@ -7138,15 +7140,19 @@ input[type="number"] {
         var mName = mSel ? mSel.options[mSel.selectedIndex].text : 'MDM';
         var sess = val('session', '2026-27');
         if(typeof window.html2pdf === 'function'){
-            var opt = {
-                margin: [5, 5, 5, 5],
-                filename: 'MDM_Monthly_UC_' + mName + '_' + sess + '.pdf',
-                image: { type: 'jpeg', quality: 0.96 },
-                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['css', 'legacy'] }
-            };
-            window.html2pdf().set(opt).from(root).save();
+            var ucCard = root.closest('.mdm-card');
+            if(ucCard && typeof window.mdmOpenCard === 'function') window.mdmOpenCard(ucCard);
+            setTimeout(function(){
+                var opt = {
+                    margin: [5, 5, 5, 5],
+                    filename: 'MDM_Monthly_UC_' + mName + '_' + sess + '.pdf',
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 820 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'] }
+                };
+                window.html2pdf().set(opt).from(root).save();
+            }, 180);
         } else {
             window.mdmPrintUC();
         }
