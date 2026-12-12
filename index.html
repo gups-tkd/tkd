@@ -441,6 +441,26 @@ body.dark .bday-name { color: #fde68a; }
 }
 
 
+.home-private-note {
+    background: linear-gradient(90deg, #eff6ff 0%, #fdf2f8 100%);
+    border: 1.5px solid #f472b6;
+    border-left: 5px solid #1d4ed8;
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.08);
+}
+body.dark .home-private-note {
+    background: linear-gradient(90deg, #172554 0%, #3b0764 100%);
+    border-color: #ec4899;
+    border-left-color: #60a5fa;
+    color: #f8fafc;
+}
+
 /* ===== होम पेज 3-कॉलम लेआउट (Left: Orders, Center: Main Content, Right: Bhaskar & Patrika News) ===== */
 .home-layout {
     display: grid;
@@ -3079,19 +3099,18 @@ body.dark .feedback-head h3 { color: #fbbf24; }
         </a>
         <button type="button" id="btn-menu-toggle" class="menu-toggle">☰ मेनू</button>
         <nav class="nav-links" id="nav-links">
-            <a href="#home" class="active">मुख्य पृष्ठ</a>
-            <a href="#school">विद्यालय विवरण</a>
-            <a href="#staff">स्टाफ</a>
-            <a href="#students">विद्यार्थी</a>
-            <a href="#timetable">समय सारणी</a>
-            <a href="#results">परीक्षा और परिणाम</a>
-            <a href="#gallery">गैलरी</a>
-            <a href="#downloads">डाउनलोड</a>
-            
-            <a href="#portals">विभागीय पोर्टल</a>
-            <a href="#schemes">योजनाएं</a>
+            <a href="#home" class="active">🏠 मुख्य पृष्ठ</a>
+            <a href="#school">🏫 विद्यालय विवरण</a>
+            <a href="#staff">👩‍🏫 स्टाफ</a>
+            <a href="#students">👨‍🎓 विद्यार्थी</a>
+            <a href="#timetable">🕒 समय सारणी</a>
+            <a href="#results">🏆 परीक्षा और परिणाम</a>
+            <a href="#gallery">🖼️ गैलरी</a>
+            <a href="#downloads">📥 डाउनलोड</a>
+            <a href="#portals">🌐 विभागीय पोर्टल</a>
+            <a href="#schemes">📋 योजनाएं</a>
             <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
-            <a href="#block-directory">ब्लॉक कार्मिक</a>
+            <a href="#block-directory">🏛️ ब्लॉक कार्मिक</a>
             <a href="incometax.html">🧾 आयकर गणना</a>
             <a href="pl-order.html">📝 PL आदेश मेकर</a>
             <a href="arrear.html">💰 एरियर मेकर</a>
@@ -3132,6 +3151,10 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 <section id="home" class="tab-section active">
     <!-- आज के जन्मदिन शुभकामना संदेश (स्वतः प्रदर्शित) -->
     <div id="birthday-banner" class="bday-banner no-print"></div>
+
+    <div class="home-private-note no-print">
+        ℹ️ <strong>सूचना:</strong> यह विद्यालय की निजी वेबसाइट है। इस पर दी गई सूचनाएं विद्यार्थियों, अभिभावकों एवं कर्मचारियों की सहायता हेतु हैं।
+    </div>
 
     <div class="home-layout">
         <!-- बायाँ कॉलम: Order,Circular,Notification & Latest News (Google Drive लाइव डाउनलोड) -->
