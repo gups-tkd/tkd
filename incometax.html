@@ -2241,6 +2241,14 @@ body.dark #income-tax .itx-card h3 { color: #fbbf24; }
     padding: 14px;
     border: 1.5px solid #334155;
     border-radius: 10px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+}
+#income-tax .f124-page {
+    min-width: 620px;
 }
 #income-tax .f124-wrap h4 {
     margin: 0 0 4px;
@@ -2960,6 +2968,10 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 #income-tax .itx-acc-hd.blue { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%); }
 #income-tax .itx-acc-hd.orange { background: linear-gradient(90deg, #c2410c 0%, #ea580c 100%); }
 #income-tax .itx-acc-hd.purple { background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%); }
+#income-tax .itx-acc-bd {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
 #income-tax .itx-acc-bd > .itx-card {
     margin-bottom: 0;
     border: none !important;
@@ -3069,6 +3081,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div><label>PAN</label><input id="pan" value="" placeholder="PAN नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
             <div><label>TAN</label><input id="tanNo" value="" placeholder="DDO TAN नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
             <div><label>Office Name &amp; DDO Code</label><input id="officeName" value="" placeholder="कार्यालय का नाम व DDO कोड लिखें" oninput="saveItxLocal(); calc()"></div>
+            <div><label>Name of DDO (आहरण वितरण अधिकारी का नाम)</label><input id="ddoName" value="" placeholder="DDO का नाम / पद लिखें (वैकल्पिक)" oninput="saveItxLocal(); calc()"></div>
+            <div><label>Place (स्थान — Form 124 हेतु)</label><input id="empPlace" value="" placeholder="स्थान लिखें (खाली रखने पर Office Name से Auto)" oninput="saveItxLocal(); calc()"></div>
             <div><label>Mobile No.</label><input id="empMob" value="" placeholder="मोबाइल नंबर लिखें" oninput="saveItxLocal(); calc()"></div>
             <div><label>मार्च का मूल वेतन ₹ (Basic Pay)</label><input type="number" id="basicMar" value="0" placeholder="मार्च का मूल वेतन ₹" oninput="saveItxLocal(); onManualInput()"></div>
             <div><label>वेतन वृद्धि माह (Increment Month)</label><select id="incMonth" onchange="onManualInput()"><option value="7">July</option><option value="1">January</option></select></div>
@@ -3241,7 +3255,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         <div class="ga55-sign-bar">
             <div>Signature of Employee<br>(<span id="dSignName"></span>)</div>
             <div style="color:var(--text-muted);font-size:11px;" id="daInfo"></div>
-            <div style="text-align:right;">Signature of DDO<br>(प्रधानाचार्य / आहरण वितरण अधिकारी)</div>
+            <div style="text-align:right;">Signature of DDO<br>(<span id="dDdoName">प्रधानाचार्य / आहरण वितरण अधिकारी</span>)</div>
         </div>
     </div>
 
@@ -3395,7 +3409,7 @@ function resetToAutoCalc(){
   if(ps) ps.innerText = '🧹 PDF डेटा और मास्टर डेटा के सभी बॉक्स साफ (Blank) कर दिए गए हैं।';
   let sl = document.getElementById('srcLabel');
   if(sl) sl.innerText = 'Source: AUTO CALC';
-  ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','empMob',
+  ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','ddoName','empPlace','empMob',
    'basicMar','gpf2004','si','rghs','lic','gis','bonusAmt','tdsM'].forEach(function(id){
     let el = document.getElementById(id);
     if(el) el.value = '';
@@ -3406,7 +3420,7 @@ function resetToAutoCalc(){
 }
 
 var ITX_LS_KEY = 'ITX_PRIVATE_USER_DATA_V1';
-var ITX_FIELDS = ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','empMob','basicMar','incMonth','hraRate','gpf2004','si','rghs','lic','gis','bonusAmt','tdsM','plYes','otherInc','houseInc','relief89','extraTDS','d80c','d80d','hraExempt','d24b'];
+var ITX_FIELDS = ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','ddoName','empPlace','empMob','basicMar','incMonth','hraRate','gpf2004','si','rghs','lic','gis','bonusAmt','tdsM','plYes','otherInc','houseInc','relief89','extraTDS','d80c','d80d','hraExempt','d24b'];
 function saveItxLocal(){
   try {
     var obj = {};
@@ -3430,7 +3444,7 @@ function loadItxLocal(){
 }
 function clearItxLocal(){
   try { localStorage.removeItem(ITX_LS_KEY); } catch(e){}
-  ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','empMob'].forEach(function(id){
+  ['empName','empDesig','empId','gpfNo','accNo','pan','tanNo','officeName','ddoName','empPlace','empMob'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.value = '';
   });
@@ -3779,6 +3793,7 @@ function calc(){
   document.getElementById('dPan').innerText = document.getElementById('pan').value;
   document.getElementById('dTan').innerText = document.getElementById('tanNo').value;
   document.getElementById('dOffice').innerText = document.getElementById('officeName').value;
+  if(document.getElementById('dDdoName')) document.getElementById('dDdoName').innerText = (document.getElementById('ddoName') && document.getElementById('ddoName').value.trim()) || 'प्रधानाचार्य / आहरण वितरण अधिकारी';
   document.getElementById('dMob').innerText = document.getElementById('empMob').value;
 
   // Tax Computation (As per Income-tax Act, 2025 — Amended by Finance Act, 2026)
@@ -3871,6 +3886,18 @@ function renderForm124(ctx){
   let empDesig = (document.getElementById('empDesig').value || 'Teacher').trim();
   let pan = (document.getElementById('pan').value || '').trim().toUpperCase();
   let office = (document.getElementById('officeName').value || '').trim();
+  let manualPlace = (document.getElementById('empPlace') ? document.getElementById('empPlace').value : '').trim();
+  let placeName = manualPlace || (function(offStr){
+    let s = String(offStr || '').replace(/\(?\s*DDO\s*(?:Code)?\s*[:\-]?\s*\d*\s*\)?/gi, '').trim();
+    s = s.replace(/[\(\)\[\]]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!s) return '....................';
+    let parts = s.split(/[,|\/]+/).map(x => x.trim()).filter(Boolean);
+    if(parts.length > 1) return parts[parts.length - 1];
+    let dashParts = s.split(/\s+[-–]\s+/).map(x => x.trim()).filter(Boolean);
+    if(dashParts.length > 1) return dashParts[dashParts.length - 1];
+    let words = s.split(/\s+/).filter(Boolean);
+    return words.length > 2 ? words.slice(-2).join(' ') : s;
+  })(office);
   let isNew = ctx.chosen.name.indexOf('NEW') !== -1;
   let regimeLabel = isNew ? 'New' : 'Old';
   let opt115 = isNew ? 'YES' : 'NO';
@@ -3976,7 +4003,7 @@ function renderForm124(ctx){
         <div>I, <b>${empNameTitle}</b> do hereby certify that the information given above is complete and correct.</div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;flex-wrap:wrap;gap:12px;">
           <div style="line-height:1.7;">
-            Place : Jodhpur<br>
+            Place : ${placeName}<br>
             Date : ${todayStr}<br>
             Designation : ${empDesig}
           </div>
