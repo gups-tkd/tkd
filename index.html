@@ -3064,6 +3064,32 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     min-width: 56px;
     text-align: center;
 }
+
+/* ===== विज़िटर एवं लाइव ऑनलाइन काउंटर बार ===== */
+.site-stats-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px auto 6px;
+    padding: 7px 16px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+.site-stats-bar strong {
+    color: #fde047;
+    font-weight: 800;
+}
+.site-stats-bar .stat-sep {
+    opacity: 0.55;
+    margin: 0 2px;
+}
+
 </style>
 </head>
 <body>
@@ -3854,6 +3880,14 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.85;font-size:12px;">विद्यालय डिजिटल सूचना पोर्टल • सत्र <span id="ft-year">2026</span></span>
     <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by Fakarudeen • 📞 <a href="tel:8005755299" style="color:#fde047;text-decoration:underline;">8005755299</a></div>
+    <div id="site-stats-bar" class="site-stats-bar no-print">
+        <span class="admin-only">🟢 Online: <strong id="stat-online">1</strong> <span class="stat-sep">|</span></span>
+        <span>Today: <strong id="stat-today">0</strong></span>
+        <span class="stat-sep">|</span>
+        <span>Visitors: <strong id="stat-visitors">0</strong></span>
+        <span class="stat-sep">|</span>
+        <span>Total Views: <strong id="stat-views">0</strong></span>
+    </div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
         <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
     </div>
@@ -9972,7 +10006,159 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     renderAll();
     loadLocalGalleryPhotos();
     loadUploadedVideos();
+    
+    /* ===== 15. विज़िटर, टुडे, टोटल व्यूज़ व एडमिन-ओनली ऑनलाइन काउंटर (रिफ्रेश पर नहीं बढ़ेगा) ===== */
+    function initSiteStatsCounter() {
+        var LS_STATS = 'gups_tkd_site_stats_v1';
+        var LS_VISITOR = 'gups_tkd_unique_visitor_v1';
+        var LS_TODAY_DATE = 'gups_tkd_today_counted_date_v1';
+        var SS_VIEW_COUNTED = 'gups_tkd_session_view_counted_v1';
+        var SS_TAB_ID = 'gups_tkd_tab_sid_v1';
+
+        function getTodayKey() {
+            var d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function isPageReload() {
+            try {
+                var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+                if (navEntries && navEntries.length && navEntries[0].type === 'reload') return true;
+                if (performance.navigation && performance.navigation.type === 1) return true;
+            } catch (e) {}
+            return false;
+        }
+
+        function renderStatsUI(s) {
+            if ($('stat-online') && s.online !== undefined) $('stat-online').textContent = Math.max(1, Number(s.online) || 1);
+            if ($('stat-today')) $('stat-today').textContent = Number(s.today) || 0;
+            if ($('stat-visitors')) $('stat-visitors').textContent = Number(s.visitors) || 0;
+            if ($('stat-views')) $('stat-views').textContent = Number(s.totalViews) || 0;
+        }
+
+        var todayKey = getTodayKey();
+        var reloadFlag = isPageReload();
+        var alreadySessionCounted = false;
+        try { alreadySessionCounted = sessionStorage.getItem(SS_VIEW_COUNTED) === '1'; } catch (e) {}
+
+        var shouldIncView = !alreadySessionCounted && !reloadFlag;
+        var shouldIncVisitor = false;
+        var shouldIncToday = false;
+
+        try {
+            if (!localStorage.getItem(LS_VISITOR)) {
+                shouldIncVisitor = true;
+                localStorage.setItem(LS_VISITOR, '1');
+            }
+            if (localStorage.getItem(LS_TODAY_DATE) !== todayKey) {
+                shouldIncToday = true;
+                localStorage.setItem(LS_TODAY_DATE, todayKey);
+            }
+            if (shouldIncView) {
+                sessionStorage.setItem(SS_VIEW_COUNTED, '1');
+            }
+        } catch (e) {}
+
+        /* लोकल स्टोरेज फॉलबैक अपडेट */
+        var localStats = { todayDate: todayKey, today: 0, visitors: 0, totalViews: 0, online: 1 };
+        try {
+            var raw = localStorage.getItem(LS_STATS);
+            if (raw) {
+                var p = JSON.parse(raw);
+                if (p && typeof p === 'object') {
+                    localStats.totalViews = Number(p.totalViews) || 0;
+                    localStats.visitors = Number(p.visitors) || 0;
+                    localStats.today = (p.todayDate === todayKey) ? (Number(p.today) || 0) : 0;
+                }
+            }
+        } catch (e) {}
+
+        if (shouldIncView) localStats.totalViews += 1;
+        if (shouldIncVisitor) localStats.visitors += 1;
+        if (shouldIncToday) localStats.today += 1;
+        localStats.todayDate = todayKey;
+
+        try { localStorage.setItem(LS_STATS, JSON.stringify(localStats)); } catch (e) {}
+        renderStatsUI(localStats);
+
+        /* Firestore क्लाउड सिंक (यदि उपलब्ध हो) */
+        if (!fbDb) return;
+        var statsRef = fbDb.collection('school_portal').doc('site_stats');
+        var presenceRef = fbDb.collection('school_portal').doc('online_presence');
+
+        var tabId = '';
+        try {
+            tabId = sessionStorage.getItem(SS_TAB_ID) || ('t_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
+            sessionStorage.setItem(SS_TAB_ID, tabId);
+        } catch (e) {
+            tabId = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        }
+
+        if (shouldIncView || shouldIncVisitor || shouldIncToday) {
+            fbDb.runTransaction(function (tx) {
+                return tx.get(statsRef).then(function (snap) {
+                    var cur = snap.exists ? (snap.data() || {}) : {};
+                    var nextViews = (Number(cur.totalViews) || 0) + (shouldIncView ? 1 : 0);
+                    var nextVisitors = (Number(cur.visitors) || 0) + (shouldIncVisitor ? 1 : 0);
+                    var curToday = (cur.todayDate === todayKey) ? (Number(cur.today) || 0) : 0;
+                    var nextToday = curToday + (shouldIncToday ? 1 : 0);
+                    tx.set(statsRef, {
+                        todayDate: todayKey,
+                        today: nextToday,
+                        visitors: nextVisitors,
+                        totalViews: nextViews,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                });
+            }).catch(function () {});
+        }
+
+        statsRef.onSnapshot(function (snap) {
+            if (!snap.exists) return;
+            var d = snap.data() || {};
+            var synced = {
+                todayDate: todayKey,
+                today: (d.todayDate === todayKey) ? (Number(d.today) || 0) : 0,
+                visitors: Number(d.visitors) || 0,
+                totalViews: Number(d.totalViews) || 0,
+                online: Number($('stat-online') ? $('stat-online').textContent : 1) || 1
+            };
+            try { localStorage.setItem(LS_STATS, JSON.stringify(synced)); } catch (e) {}
+            renderStatsUI(synced);
+        }, function () {});
+
+        /* ऑनलाइन उपस्थिति (हार्टबीट — केवल एडमिन को दिखेगा) */
+        function pingPresence() {
+            var obj = {};
+            obj[tabId] = Date.now();
+            presenceRef.set(obj, { merge: true }).catch(function () {});
+        }
+        pingPresence();
+        setInterval(pingPresence, 45000);
+
+        window.addEventListener('beforeunload', function () {
+            try {
+                var rem = {};
+                rem[tabId] = firebase.firestore.FieldValue.delete();
+                presenceRef.update(rem).catch(function () {});
+            } catch (e) {}
+        });
+
+        presenceRef.onSnapshot(function (snap) {
+            if (!snap.exists) return;
+            var data = snap.data() || {};
+            var now = Date.now();
+            var activeCount = 0;
+            Object.keys(data).forEach(function (k) {
+                var ts = Number(data[k]) || 0;
+                if (now - ts <= 120000) activeCount++;
+            });
+            if ($('stat-online')) $('stat-online').textContent = Math.max(1, activeCount);
+        }, function () {});
+    }
+
     initFirebaseSafely();
+    initSiteStatsCounter();
 })();
 </script>
 
