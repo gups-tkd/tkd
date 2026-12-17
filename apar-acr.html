@@ -267,7 +267,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
     <!-- फॉर्म प्रविष्टि टैब्स -->
     <div class="card no-print">
         <div class="tabs-bar" id="form-tabs">
-            <button type="button" class="tab-btn active" data-tab="t-part1">1️⃣ भाग-I: कार्मिक विवरण, KRA व परिणाम</button>
+            <button type="button" class="tab-btn active" data-tab="t-part1">1️⃣ भाग-I: कार्मिक विवरण, कार्य व परिणाम</button>
             <button type="button" class="tab-btn" data-tab="t-part2">2️⃣ भाग-II: प्रतिवेदक मूल्यांकन</button>
             <button type="button" class="tab-btn" data-tab="t-part34">3️⃣ भाग-III व IV: समीक्षक व स्वीकारकर्ता</button>
             <button type="button" class="tab-btn" data-tab="t-ipr">4️⃣ पृष्ठ-4: स्थावर सम्पत्ति (IPR)</button>
@@ -376,14 +376,16 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
                 </div>
             </div>
 
-            <h4 style="margin:16px 0 6px;color:var(--primary);">6. मुख्य पारिणामिक कार्य (KRA — Key Result Areas)</h4>
+            <div id="office-blank-note" style="margin-top:14px;padding:8px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:9px;font-size:12.5px;font-weight:700;color:#9a3412;">ℹ️ कार्यालय स्तर ऑफलाइन APAR प्रारूप में बिंदु 6 (मुख्य पारिणामिक कार्य) व बिंदु 7 (परीक्षा परिणाम) प्रिंट में स्वतः रिक्त रहेंगे।</div>
+            <div id="sec-6-7-wrap">
+            <h4 style="margin:16px 0 6px;color:var(--primary);">6. मुख्य पारिणामिक कार्य</h4>
             <div class="tbl-wrap">
                 <table class="edit-tbl">
-                    <thead><tr><th style="width:45px;">क्र.सं.</th><th>पारिणामिक कार्य (KRA)</th><th>निर्धारित लक्ष्य (Targets)</th><th>वास्तविक उपलब्धियां (Actual)</th><th style="width:60px;">हटाएं</th></tr></thead>
+                    <thead><tr><th style="width:45px;">क्र.सं.</th><th>पारिणामिक कार्य</th><th>निर्धारित लक्ष्य</th><th>वास्तविक उपलब्धियां</th><th style="width:60px;">हटाएं</th></tr></thead>
                     <tbody id="kra-tbody"></tbody>
                 </table>
             </div>
-            <div style="margin-top:8px;"><button type="button" id="btn-add-kra" class="btn btn-blue btn-sm">➕ नई KRA पंक्ति जोड़ें</button></div>
+            <div style="margin-top:8px;"><button type="button" id="btn-add-kra" class="btn btn-blue btn-sm">➕ नई पंक्ति जोड़ें</button></div>
 
             <h4 style="margin:16px 0 6px;color:var(--primary);">7. परीक्षा परिणाम (कक्षावार जोड़ें)</h4>
             <div class="grid-4" style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
@@ -409,6 +411,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
                 </table>
             </div>
 
+            </div>
             <div class="grid-2" style="margin-top:14px;">
                 <div class="full">
                     <label>8. विशेष उल्लेखनीय कार्य (अधिकतम 150 शब्द) — <span id="wc-badge" style="color:#16a34a;">0 / 150 शब्द</span></label>
@@ -535,7 +538,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
     <!-- लाइव A4 प्रीव्यू -->
     <div class="card" style="padding:12px;">
         <div class="card-title no-print">
-            <span>👁️ लाइव आधिकारिक A4 प्रीव्यू (पृष्ठ 1 से 4)</span>
+            <span>👁️ A4 प्रीव्यू (पृष्ठ 1 से 4)</span>
             <div class="btn-row">
                 <button type="button" class="btn btn-blue btn-sm" onclick="window.print()">🖨️ प्रिंट / PDF सेव करें</button>
             </div>
@@ -691,6 +694,9 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
     }
 
     function renderPreview() {
+        var isOff = (state.fmt === 'office');
+        if ($('office-blank-note')) $('office-blank-note').style.display = isOff ? 'block' : 'none';
+        if ($('sec-6-7-wrap')) $('sec-6-7-wrap').style.display = isOff ? 'none' : 'block';
         var dobW = dobToHindiWords($('f-dob').value);
         $('f-dob-words').textContent = dobW;
         updateWordCount();
@@ -716,13 +722,18 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
 
         /* PAGE 1: PART-I */
         if ($('chk-p1').checked) {
-            var kraRows = state.kra.map(function (r, i) {
-                return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + esc(r.k) + '</td><td>' + esc(r.t) + '</td><td>' + esc(r.a) + '</td></tr>';
-            }).join('');
-            var resRows = state.results.length ? state.results.map(function (r) {
-                var pct = r.app > 0 ? ((r.pass * 100) / r.app).toFixed(1) + '%' : '-';
-                return '<tr><td>' + esc(r.cls) + '</td><td>' + esc(r.sub) + '</td><td style="text-align:center;">' + r.app + '</td><td style="text-align:center;">' + r.pass + '</td><td style="text-align:center;">' + r.s60 + '</td><td style="text-align:center;">' + pct + '</td></tr>';
-            }).join('') : '<tr><td colspan="6" style="text-align:center;">—</td></tr>';
+            var isOfficeFmt = (state.fmt === 'office');
+            var kraRows = isOfficeFmt
+                ? '<tr><td style="text-align:center;height:24px;">1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td style="text-align:center;height:24px;">2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'
+                : (state.kra.length ? state.kra.map(function (r, i) {
+                    return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + esc(r.k) + '</td><td>' + esc(r.t) + '</td><td>' + esc(r.a) + '</td></tr>';
+                }).join('') : '<tr><td colspan="4" style="text-align:center;">&nbsp;</td></tr>');
+            var resRows = isOfficeFmt
+                ? '<tr><td style="height:24px;">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'
+                : (state.results.length ? state.results.map(function (r) {
+                    var pct = r.app > 0 ? ((r.pass * 100) / r.app).toFixed(1) + '%' : '-';
+                    return '<tr><td>' + esc(r.cls) + '</td><td>' + esc(r.sub) + '</td><td style="text-align:center;">' + r.app + '</td><td style="text-align:center;">' + r.pass + '</td><td style="text-align:center;">' + r.s60 + '</td><td style="text-align:center;">' + pct + '</td></tr>';
+                }).join('') : '<tr><td colspan="6" style="text-align:center;">&nbsp;</td></tr>');
 
             html += '<div class="a4-page">' +
                 topMeta +
@@ -737,7 +748,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
                     '<tr><td><strong>4. समयाधीन अवधि के दौरान पदस्थापन स्थान</strong></td><td>' + esc($('f-place').value) + '</td></tr>' +
                     '<tr><td><strong>5. अवकाश / प्रशिक्षण अवधि</strong></td><td>से: ' + esc($('f-leave-from').value) + ' &nbsp;|&nbsp; तक: ' + esc($('f-leave-to').value) + '</td></tr>' +
                 '</table>' +
-                '<p style="margin:6px 0 2px;font-weight:800;">6. मुख्य पारिणामिक कार्य (Key Result Areas):</p>' +
+                '<p style="margin:6px 0 2px;font-weight:800;">6. मुख्य पारिणामिक कार्य:</p>' +
                 '<table><thead><tr><th style="width:40px;">क्र.सं.</th><th>पारिणामिक कार्य</th><th>निर्धारित लक्ष्य</th><th>वास्तविक उपलब्धियां</th></tr></thead><tbody>' + kraRows + '</tbody></table>' +
                 '<p style="margin:6px 0 2px;font-weight:800;">7. परीक्षा परिणाम:</p>' +
                 '<table><thead><tr><th>कक्षा</th><th>विषय</th><th>प्रविष्ट</th><th>उत्तीर्ण</th><th>60%+</th><th>उत्तीर्ण %</th></tr></thead><tbody>' + resRows + '</tbody></table>' +
