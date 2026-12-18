@@ -3356,6 +3356,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             <div class="sec-sub">आधिकारिक कोड, लोकेशन एवं आधारभूत जानकारी</div>
         </div>
         <div class="btn-group">
+            <button type="button" id="btn-edit-hm-sch" class="btn btn-navy admin-only">✏️ संस्था प्रधान व मोबाइल बदलें</button>
             <button type="button" id="btn-edit-school" class="btn btn-saffron admin-only">✏️ विवरण संपादित करें</button>
             <button type="button" id="btn-print-school" class="btn btn-navy">🖨️ विवरण प्रिंट करें</button>
         </div>
@@ -3909,6 +3910,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">विद्यालय संपर्क विवरण, अभिभावक संदेश तथा वेबसाइट/टूल संबंधी सुझाव या समस्या यहाँ साझा करें</div>
             </div>
             <div class="btn-group">
+                <button type="button" id="btn-edit-hm-cnt" class="btn btn-sm btn-navy admin-only">✏️ संस्था प्रधान व मोबाइल बदलें</button>
                 <button type="button" id="btn-cnt-broadcast" class="btn btn-sm btn-success admin-only">📢 WhatsApp सूचना भेजें</button>
                 <span class="badge badge-saffron">आपकी राय महत्वपूर्ण है</span>
             </div>
@@ -4012,6 +4014,29 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         <div class="modal-foot">
             <button type="button" class="btn btn-outline" data-close="modal-school">रद्द करें</button>
             <button type="button" id="btn-save-school" class="btn btn-saffron">💾 सहेजें</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- संस्था प्रधान व मोबाइल नंबर बदलें (एडमिन लेवल) -->
+<div class="modal" id="modal-hm-edit">
+    <div class="modal-box narrow">
+        <div class="modal-head"><h3>✏️ संस्था प्रधान व मोबाइल नंबर बदलें</h3><button type="button" class="modal-close" data-close="modal-hm-edit">×</button></div>
+        <div class="form-err" id="err-hm-edit"></div>
+        <div class="form-grid">
+            <div class="field full">
+                <label>संस्था प्रधान का नाम व पद *</label>
+                <input type="text" id="ed-hm-name" class="input" placeholder="उदा. भारमल खदाव (वरिष्ठ अध्यापक)">
+            </div>
+            <div class="field full">
+                <label>मोबाइल नंबर (10 अंक) *</label>
+                <input type="tel" id="ed-hm-phone" class="input" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close="modal-hm-edit">रद्द करें</button>
+            <button type="button" id="btn-save-hm" class="btn btn-saffron">💾 अपडेट करें</button>
         </div>
     </div>
 </div>
@@ -8476,6 +8501,45 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 closeModal('modal-orders-config');
                 fetchDriveOrders(true);
                 showToast('✅ Google Drive ऑटो-सिंक सेटिंग सहेजी गई!');
+            };
+        }
+
+        /* संस्था प्रधान व मोबाइल नंबर बदलें (एडमिन लेवल) */
+        function openHmEditModal() {
+            setErr('err-hm-edit', '');
+            $('ed-hm-name').value = state.school.hm || '';
+            $('ed-hm-phone').value = state.school.phone || '';
+            openModal('modal-hm-edit');
+            setTimeout(function () { if ($('ed-hm-name')) $('ed-hm-name').focus(); }, 80);
+        }
+        if ($('btn-edit-hm-cnt')) $('btn-edit-hm-cnt').onclick = openHmEditModal;
+        if ($('btn-edit-hm-sch')) $('btn-edit-hm-sch').onclick = openHmEditModal;
+        if ($('ed-hm-phone')) {
+            $('ed-hm-phone').oninput = function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 10);
+                setErr('err-hm-edit', '');
+            };
+        }
+        if ($('btn-save-hm')) {
+            $('btn-save-hm').onclick = function () {
+                var hmName = ($('ed-hm-name').value || '').trim();
+                var hmPhone = ($('ed-hm-phone').value || '').replace(/\D/g, '').slice(0, 10);
+                if (!hmName) {
+                    setErr('err-hm-edit', '⚠️ कृपया संस्था प्रधान का नाम दर्ज करें।');
+                    $('ed-hm-name').focus();
+                    return;
+                }
+                if (hmPhone.length !== 10) {
+                    setErr('err-hm-edit', '⚠️ कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।');
+                    $('ed-hm-phone').focus();
+                    return;
+                }
+                state.school.hm = hmName;
+                state.school.phone = hmPhone;
+                saveState();
+                renderSchool();
+                closeModal('modal-hm-edit');
+                showToast('✅ संस्था प्रधान का नाम व मोबाइल नंबर अपडेट हो गया!');
             };
         }
 
