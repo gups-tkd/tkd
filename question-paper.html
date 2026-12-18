@@ -3007,12 +3007,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     <div class="qp-hero no-print">
         <div class="qp-hero-top">
             <div>
-                <span style="display:inline-block;background:rgba(249,115,22,0.24);border:1px solid rgba(249,115,22,0.65);color:#fed7aa;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">राजस्थान बोर्ड (RBSE / NCERT) • कक्षा 6, 7 व 8 • हिन्दी माध्यम • 10 रैंडम पेपर सेट</span>
+                <span style="display:inline-block;background:rgba(249,115,22,0.24);border:1px solid rgba(249,115,22,0.65);color:#fed7aa;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">राजस्थान बोर्ड (RBSE / NCERT) • कक्षा 6, 7 व 8 • हिन्दी माध्यम • ऑटो रैंडम प्रश्न चयन</span>
                 <h2>📄 स्कूल एग्जाम प्रश्न पत्र जनरेटर (Random Exam Paper Maker - <span id="qp-hero-session">2026-27</span>)</h2>
                 <div class="qp-hero-sub">अर्द्धवार्षिक (50 अंक) एवं वार्षिक परीक्षा (कक्षा 6-7: 70 अंक, कक्षा 8: 80 अंक) • RBSE 4-खंड ब्लूप्रिंट • A4 PDF, PNG, Print व उत्तर कुंजी</div>
             </div>
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-saffron" onclick="qpShuffleAll()">🎲 नया रैंडम सेट</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="qpShuffleAll()">🎲 नए रैंडम प्रश्न</button>
                 <button type="button" class="btn btn-sm btn-success" onclick="qpToggleAnswerKey()">🔑 उत्तर कुंजी (Answer Key)</button>
                 <button type="button" class="btn btn-sm btn-danger" onclick="qpDownloadPDF('portrait')">⬇️ A4 PDF</button>
                 <button type="button" class="btn btn-sm btn-navy" style="background:#15803d;" onclick="qpDownloadAnswerKeyPDF()">⬇️ उत्तर कुंजी PDF</button>
@@ -3038,9 +3038,9 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <span>कक्षा 6, 7 व 8 • सभी 6 विषय</span>
         </div>
         <div class="qp-kpi" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);">
-            <small>रैंडम सेट संख्या</small>
-            <strong id="qp-kpi-set">सेट #1 / 10</strong>
-            <span>प्रत्येक कक्षा हेतु 10 अलग सेट</span>
+            <small>रैंडम प्रश्न बैंक</small>
+            <strong id="qp-kpi-set">अर्द्धवार्षिक प्रश्न बैंक</strong>
+            <span id="qp-kpi-set-sub">ऑटो रैंडम प्रश्न चयन सक्रिय</span>
         </div>
     </div>
 
@@ -3068,7 +3068,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 </div>
                 <div class="qp-field">
                     <label>3. परीक्षा का प्रकार एवं पूर्णांक (RBSE नियमानुसार)</label>
-                    <select id="qp-exam-type" class="select" onchange="qpRender()">
+                    <select id="qp-exam-type" class="select" onchange="qpOnExamOrSubChange()">
                         <option id="qp-opt-hy50" value="hy50" selected>1. अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक — संस्कृत, सामाजिक विज्ञान, विज्ञान)</option>
                         <option id="qp-opt-hy35" value="hy35">2. अर्द्धवार्षिक परीक्षा - 2026-27 (पूर्णांक: 35 अंक — हिन्दी, अंग्रेजी, गणित)</option>
                         <option id="qp-opt-yr50" value="yr50">3. वार्षिक परीक्षा - 2026-27 (पूर्णांक: 50 अंक — कक्षा 6 व 7 हिन्दी, अंग्रेजी, गणित)</option>
@@ -3086,7 +3086,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 </div>
                 <div class="qp-field">
                     <label>5. विषय चुनें (Select Subject)</label>
-                    <select id="qp-subject" class="select" onchange="qpRender()">
+                    <select id="qp-subject" class="select" onchange="qpOnExamOrSubChange()">
                         <option value="hindi" selected>हिन्दी (Hindi)</option>
                         <option value="english">अंग्रेजी (English)</option>
                         <option value="math">गणित (Mathematics)</option>
@@ -3096,18 +3096,13 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     </select>
                 </div>
                 <div class="qp-field">
-                    <label>6. रैंडम पेपर सेट चुनें (10 अलग-अलग सेट)</label>
-                    <div class="qp-set-grid" id="qp-set-grid">
-                        <button type="button" class="qp-set-btn active" data-qpset="1" onclick="qpSetNum(1)">सेट 1</button>
-                        <button type="button" class="qp-set-btn" data-qpset="2" onclick="qpSetNum(2)">सेट 2</button>
-                        <button type="button" class="qp-set-btn" data-qpset="3" onclick="qpSetNum(3)">सेट 3</button>
-                        <button type="button" class="qp-set-btn" data-qpset="4" onclick="qpSetNum(4)">सेट 4</button>
-                        <button type="button" class="qp-set-btn" data-qpset="5" onclick="qpSetNum(5)">सेट 5</button>
-                        <button type="button" class="qp-set-btn" data-qpset="6" onclick="qpSetNum(6)">सेट 6</button>
-                        <button type="button" class="qp-set-btn" data-qpset="7" onclick="qpSetNum(7)">सेट 7</button>
-                        <button type="button" class="qp-set-btn" data-qpset="8" onclick="qpSetNum(8)">सेट 8</button>
-                        <button type="button" class="qp-set-btn" data-qpset="9" onclick="qpSetNum(9)">सेट 9</button>
-                        <button type="button" class="qp-set-btn" data-qpset="10" onclick="qpSetNum(10)">सेट 10</button>
+                    <label>6. रैंडम प्रश्न बदलें (खंडवार या संपूर्ण पेपर)</label>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;" id="qp-bank-mode-note">📌 अर्द्धवार्षिक प्रश्न बैंक से ऑटो रैंडम प्रश्न चयनित</div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+                        <button type="button" class="qp-set-btn" onclick="qpShuffleSection('mcq')" title="खंड-अ के प्रश्न बदलें">🎲 खंड अ</button>
+                        <button type="button" class="qp-set-btn" onclick="qpShuffleSection('vsa')" title="खंड-ब के प्रश्न बदलें">🎲 खंड ब</button>
+                        <button type="button" class="qp-set-btn" onclick="qpShuffleSection('sa')" title="खंड-स के प्रश्न बदलें">🎲 खंड स</button>
+                        <button type="button" class="qp-set-btn" onclick="qpShuffleSection('la')" title="खंड-द के प्रश्न बदलें">🎲 खंड द</button>
                     </div>
                 </div>
                 <div class="qp-field">
@@ -3115,7 +3110,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     <input type="text" id="qp-time" class="input" value="2 घंटे 30 मिनट" oninput="qpRender()">
                 </div>
 
-                <button type="button" class="btn btn-danger" style="width:100%;font-size:14px;" onclick="qpShuffleAll()">🎲 नया रैंडम पेपर जनरेट करें (Shuffle All)</button>
+                <button type="button" class="btn btn-danger" style="width:100%;font-size:14px;" onclick="qpShuffleAll()">🎲 सभी प्रश्न रैंडम बदलें (New Random Questions)</button>
 
                 <div class="qp-field">
                     <label>8. प्रीव्यू मोड (प्रश्न पत्र / उत्तर कुंजी)</label>
@@ -3139,7 +3134,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         <!-- दायाँ कॉलम: लाइव पेपर प्रीव्यू -->
         <div class="qp-preview-col">
             <div class="qp-pv-bar no-print">
-                <span id="qp-pv-title" style="font-size:13px;font-weight:800;">📄 कक्षा 6 - हिन्दी (अर्द्धवार्षिक परीक्षा - 2026-27) • सेट #1</span>
+                <span id="qp-pv-title" style="font-size:13px;font-weight:800;">📄 कक्षा 6 - हिन्दी (अर्द्धवार्षिक परीक्षा - 2026-27) • रैंडम प्रश्न</span>
                 <div class="btn-group">
                     <button type="button" class="btn btn-sm btn-saffron" onclick="qpShuffleAll()">🎲 रैंडम</button>
                     <button type="button" class="btn btn-sm btn-success" onclick="qpToggleAnswerKey()">🔑 उत्तर कुंजी</button>
@@ -3159,7 +3154,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.8;font-size:12px;">© <span id="ft-year">2026</span> सर्वाधिकार सुरक्षित • राजस्थान सरकार शिक्षा विभाग</span>
-    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir •
+    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
         <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
     </div>
@@ -3304,8 +3299,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     }
 
     var qpCls = '6';
-    var qpSet = 1;
-    var qpSalt = 0;
+    var qpSeeds = {
+        mcq: Math.floor(Math.random() * 1000000),
+        vsa: Math.floor(Math.random() * 1000000),
+        sa:  Math.floor(Math.random() * 1000000),
+        la:  Math.floor(Math.random() * 1000000)
+    };
     var qpLayout = 'portrait';
     var qpViewMode = 'paper'; /* 'paper' | 'key' | 'both' */
 
@@ -3349,14 +3348,18 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var vsaAnsList = (VSA_ANS[qpCls] && VSA_ANS[qpCls][subKey]) || [];
         var subKeys = ['hindi','english','math','science','sst','sanskrit'];
         var subIdx = Math.max(0, subKeys.indexOf(subKey));
-        var examIdx = bp.totalMarks;
-        var seed = (Number(qpCls) * 10007) + (subIdx * 1009) + (examIdx * 97) + (qpSet * 313) + (qpSalt * 7919);
-        var rng = mulberry32(seed);
+        var examTagSeed = bp.isHalfYearly ? 101 : 997;
+        var baseSeed = (Number(qpCls) * 10007) + (subIdx * 1009) + (bp.totalMarks * 97) + examTagSeed;
+        var rngMcq = mulberry32(baseSeed + (qpSeeds.mcq * 7919));
+        var rngVsa = mulberry32(baseSeed + (qpSeeds.vsa * 6271));
+        var rngSa  = mulberry32(baseSeed + (qpSeeds.sa  * 4999));
+        var rngLa  = mulberry32(baseSeed + (qpSeeds.la  * 3571));
+        var rng = rngMcq;
 
-        var mcqs = pickIndexedPool(bank.mcq, bp.isHalfYearly, bp.mcqCount, rng).slice(0, bp.mcqCount);
-        var vsas = pickIndexedPool(bank.vsa, bp.isHalfYearly, bp.vsaCount, rng).slice(0, bp.vsaCount);
-        var sas  = pickIndexedPool(bank.sa,  bp.isHalfYearly, bp.saCount,  rng).slice(0, bp.saCount);
-        var las  = pickIndexedPool(bank.la,  bp.isHalfYearly, bp.laCount * 2, rng);
+        var mcqs = pickIndexedPool(bank.mcq, bp.isHalfYearly, bp.mcqCount, rngMcq).slice(0, bp.mcqCount);
+        var vsas = pickIndexedPool(bank.vsa, bp.isHalfYearly, bp.vsaCount, rngVsa).slice(0, bp.vsaCount);
+        var sas  = pickIndexedPool(bank.sa,  bp.isHalfYearly, bp.saCount,  rngSa).slice(0, bp.saCount);
+        var las  = pickIndexedPool(bank.la,  bp.isHalfYearly, bp.laCount * 2, rngLa);
 
         var isEng = (subKey === 'english');
         var qNum = 1;
@@ -3444,7 +3447,6 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     '<span>विषय: ' + escQ(QP_SUB_NAMES[subKey] || subKey) + '</span>' +
                     '<span>पूर्णांक: ' + bp.totalMarks + ' अंक</span>' +
                     '<span>समय: ' + escQ(timeStr) + '</span>' +
-                    '<span>सेट: #' + qpSet + '</span>' +
                 '</div>' +
             '</div>' +
             '<div class="qp-sheet-student-row">' +
@@ -3498,14 +3500,13 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     '<span>' + escQ(bp.examTitle) + '</span>' +
                     '<span>कक्षा: ' + escQ(qpCls) + '</span>' +
                     '<span>विषय: ' + escQ(QP_SUB_NAMES[subKey] || subKey) + '</span>' +
-                    '<span>सेट: #' + qpSet + '</span>' +
                     '<span>पूर्णांक: ' + bp.totalMarks + ' अंक</span>' +
                 '</div>' +
             '</div>' +
             '<div class="qp-sec-bar" style="background:#dcfce7;border-color:#15803d;color:#14532d;">खंड - अ : बहुविकल्पीय प्रश्न उत्तर कुंजी (MCQ Answer Key)</div>' + akMcqHtml +
             '<div class="qp-sec-bar" style="background:#dcfce7;border-color:#15803d;color:#14532d;">खंड - ब : रिक्त स्थान / अति लघुत्तरात्मक उत्तर कुंजी (VSA Answer Key)</div>' + akVsaHtml +
             '<div class="qp-sec-bar" style="background:#dcfce7;border-color:#15803d;color:#14532d;">खंड - स व द : विषयनिष्ठ मूल्यांकन बिंदु (Marking Scheme)</div>' + akSubjHtml +
-            '<div class="qp-sheet-foot" style="color:#14532d;">केवल परीक्षक / शिक्षक मूल्यांकन उपयोग हेतु • सेट #' + qpSet + '</div>' +
+            '<div class="qp-sheet-foot" style="color:#14532d;">केवल परीक्षक / शिक्षक मूल्यांकन उपयोग हेतु • रैंडम प्रश्न पत्र</div>' +
         '</div>';
 
         return { paperHtml: paperHtml, keyHtml: keyHtml };
@@ -3537,8 +3538,10 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(g('qp-kpi-clssub')) g('qp-kpi-clssub').textContent = 'कक्षा ' + qpCls + ' • ' + subLabel;
         if(g('qp-kpi-exam'))   g('qp-kpi-exam').textContent   = bp.examTitle;
         if(g('qp-kpi-marks'))  g('qp-kpi-marks').textContent  = bp.totalMarks + ' अंक | ' + timeStr;
-        if(g('qp-kpi-set'))    g('qp-kpi-set').textContent    = 'सेट #' + qpSet + ' / 10';
-        if(g('qp-pv-title'))   g('qp-pv-title').textContent   = '📄 कक्षा ' + qpCls + ' - ' + subLabel + ' (' + bp.examTitle + ' • ' + modeLabel + ') • सेट #' + qpSet;
+        var bankModeLbl = bp.isHalfYearly ? 'अर्द्धवार्षिक प्रश्न बैंक' : 'वार्षिक प्रश्न बैंक';
+        if(g('qp-kpi-set'))    g('qp-kpi-set').textContent    = bankModeLbl;
+        if(g('qp-bank-mode-note')) g('qp-bank-mode-note').textContent = '📌 ' + bankModeLbl + ' से ऑटो रैंडम प्रश्न चयनित';
+        if(g('qp-pv-title'))   g('qp-pv-title').textContent   = '📄 कक्षा ' + qpCls + ' - ' + subLabel + ' (' + bp.examTitle + ' • ' + modeLabel + ')';
 
         var res = buildPaperAndKey(subKey, bp, schoolName, timeStr, udise, nic);
         if(qpViewMode === 'key'){
@@ -3577,24 +3580,31 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             if(qpCls === '8' && (exSel.value === 'yr70' || exSel.value === 'yr50')) exSel.value = 'yr80';
             else if((qpCls === '6' || qpCls === '7') && exSel.value === 'yr80') exSel.value = isCbaSub ? 'yr50' : 'yr70';
         }
+        qpRandomizeSeeds();
         qpRender();
     };
 
-    window.qpSetNum = function(n){
-        qpSet = Number(n) || 1;
-        qpSalt = 0;
-        document.querySelectorAll('#qp-set-grid .qp-set-btn').forEach(function(b){
-            b.classList.toggle('active', Number(b.getAttribute('data-qpset')) === qpSet);
-        });
+    function qpRandomizeSeeds(){
+        qpSeeds.mcq = Math.floor(Math.random() * 1000000);
+        qpSeeds.vsa = Math.floor(Math.random() * 1000000);
+        qpSeeds.sa  = Math.floor(Math.random() * 1000000);
+        qpSeeds.la  = Math.floor(Math.random() * 1000000);
+    }
+
+    window.qpOnExamOrSubChange = function(){
+        qpRandomizeSeeds();
         qpRender();
+    };
+
+    window.qpShuffleSection = function(sec){
+        if(qpSeeds.hasOwnProperty(sec)){
+            qpSeeds[sec] = Math.floor(Math.random() * 1000000);
+            qpRender();
+        }
     };
 
     window.qpShuffleAll = function(){
-        qpSet = (qpSet % 10) + 1;
-        qpSalt = Math.floor(Math.random() * 100000);
-        document.querySelectorAll('#qp-set-grid .qp-set-btn').forEach(function(b){
-            b.classList.toggle('active', Number(b.getAttribute('data-qpset')) === qpSet);
-        });
+        qpRandomizeSeeds();
         qpRender();
     };
 
@@ -3761,7 +3771,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var activeMode = modeOverride || qpViewMode;
         var is2Up = (activeMode === 'paper' && (layoutOverride || qpLayout) === '2up');
         var suffix = activeMode === 'key' ? '_AnswerKey' : (activeMode === 'both' ? '_Paper_and_Key' : (is2Up ? '_2Up_Landscape' : '_A4_Portrait'));
-        var fname = 'RBSE_' + bp.session + '_Class' + qpCls + '_' + subKey + '_' + examKey + '_Set' + qpSet + suffix + '.pdf';
+        var fname = 'RBSE_' + bp.session + '_Class' + qpCls + '_' + subKey + '_' + examKey + '_Random' + suffix + '.pdf';
 
         if(typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF){
             qpPrint(is2Up ? '2up' : 'portrait');
@@ -3881,7 +3891,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 windowWidth: (is2Up ? 1160 : 800)
             });
             var a = document.createElement('a');
-            a.download = 'RBSE_' + qpGetSession() + '_Class' + qpCls + '_' + subKey + '_Set' + qpSet + '_' + qpViewMode + '.png';
+            a.download = 'RBSE_' + qpGetSession() + '_Class' + qpCls + '_' + subKey + '_Random_' + qpViewMode + '.png';
             a.href = canvas.toDataURL('image/png');
             a.click();
             qpNotify('✅ PNG इमेज डाउनलोड हो गई!', 3000);
@@ -3897,7 +3907,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var schoolName = (g('qp-school') && g('qp-school').value.trim()) || 'विद्यालय';
         var txt = '📄 *' + schoolName + '*\n' +
             bp.examTitle + '\n' +
-            'कक्षा: ' + qpCls + ' | विषय: ' + (QP_SUB_NAMES[subKey] || subKey) + ' | पूर्णांक: ' + bp.totalMarks + ' अंक | सेट #' + qpSet + '\n' +
+            'कक्षा: ' + qpCls + ' | विषय: ' + (QP_SUB_NAMES[subKey] || subKey) + ' | पूर्णांक: ' + bp.totalMarks + ' अंक | रैंडम प्रश्न पत्र\n' +
             'राजस्थान बोर्ड (RBSE) प्रश्न पत्र एवं उत्तर कुंजी पोर्टल पर तैयार की गई।';
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     };
