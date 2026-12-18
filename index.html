@@ -10,20 +10,20 @@
 <style>
 /* ===== डिज़ाइन टोकन (रॉयल ब्लू एवं पिंक थीम) ===== */
 :root {
-    --navy: #1d4ed8;
-    --navy-mid: #4338ca;
-    --navy-dark: #1e1b4b;
-    --saffron: #ec4899;
-    --saffron-dark: #db2777;
-    --bg: #f5f3ff;
+    --navy: #0f2b5b;
+    --navy-mid: #163a70;
+    --navy-dark: #091a3a;
+    --saffron: #ff6b00;
+    --saffron-dark: #ea580c;
+    --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
     --text-muted: #475569;
     --border: #cbd5e1;
-    --border-soft: #e0e7ff;
+    --border-soft: #dce4f2;
     --success: #16a34a;
-    --danger: #e11d48;
-    --shadow: 0 4px 18px rgba(29, 78, 216, 0.10);
+    --danger: #dc2626;
+    --shadow: 0 4px 18px rgba(15, 43, 91, 0.10);
     --radius: 14px;
 }
 body.dark {
@@ -82,7 +82,7 @@ img { max-width: 100%; height: auto; }
     position: sticky;
     top: 0;
     z-index: 100;
-    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     box-shadow: 0 4px 16px rgba(9, 26, 58, 0.28);
 }
@@ -99,7 +99,7 @@ img { max-width: 100%; height: auto; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
 .brand-logo {
     width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(135deg, #ec4899, #3b82f6);
+    background: linear-gradient(135deg, #ff6b00, #163a70);
     color: #fff; font-size: 22px; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0; box-shadow: 0 3px 10px rgba(249,115,22,0.4);
@@ -113,18 +113,39 @@ img { max-width: 100%; height: auto; }
     color: #fff; border-radius: 10px; padding: 8px 12px;
     font-size: 15px; font-weight: 700; cursor: pointer;
 }
-.nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; width: 100%; }
-.nav-links a#nav-teacher-login { margin-left: 0; background: var(--saffron); color: #fff; font-weight: 700; }
-.nav-links a#nav-teacher-login.logged-in { background: var(--success); color: #fff; }
+.nav-links {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+}
+.nav-links a#nav-teacher-login { margin-left: 0; background: var(--saffron); color: #fff; font-weight: 700; border-color: var(--saffron); }
+.nav-links a#nav-teacher-login.logged-in { background: var(--success); color: #fff; border-color: var(--success); }
 .nav-links a {
-    padding: 7px 10px; border-radius: 9px; font-size: 13px; font-weight: 600;
-    color: #f1f5f9; transition: 0.2s; white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 36px;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .nav-links a:hover, .nav-links a.active { background: var(--saffron); color: #fff; }
 
 /* ===== लाइव सूचना पट्टी (दाएं से बाएं स्क्रॉल) ===== */
 .notice-bar {
-    background: linear-gradient(90deg, #fdf2f8 0%, #eff6ff 100%);
+    background: linear-gradient(90deg, #fff7ed 0%, #eff6ff 100%);
     border-bottom: 2px solid var(--saffron);
     color: var(--navy-dark);
     box-shadow: 0 2px 8px rgba(15, 43, 91, 0.08);
@@ -245,8 +266,8 @@ body.dark .notice-nav-chip:hover {
 
 /* ===== नीली लाइव लिंक पट्टी (ताज़ा सूचना पट्टी के ठीक नीचे) ===== */
 .live-link-bar {
-    background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 55%, #db2777 100%);
-    border-bottom: 2px solid #f472b6;
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
+    border-bottom: 2px solid #ff6b00;
     color: #fff;
     box-shadow: 0 3px 10px rgba(15, 43, 91, 0.18);
 }
@@ -479,7 +500,7 @@ body.dark .home-private-note {
     flex: 1;
 }
 .orders-pill-head {
-    background: linear-gradient(180deg, #2563eb 0%, #db2777 100%);
+    background: linear-gradient(180deg, #0f2b5b 0%, #163a70 100%);
     color: #fff;
     border-radius: 999px;
     padding: 9px 10px;
@@ -640,7 +661,7 @@ body.dark .order-dl-chip { background: #1e3a5f; color: #7dd3fc; }
 }
 /* ===== दायाँ न्यूज़ साइडबार (TOP 20 LIVE NEWS - देश • विदेश • राजस्थान) ===== */
 .news-pill-head {
-    background: linear-gradient(135deg, #1d4ed8 0%, #ec4899 100%);
+    background: linear-gradient(135deg, #0f2b5b 0%, #163a70 100%);
     color: #fff;
     border-radius: 14px;
     padding: 9px 10px;
@@ -824,7 +845,7 @@ body.dark .news-wa-link { color: #4ade80; }
 
 /* ===== हीरो बैनर एवं त्वरित एक्सेस कार्ड्स ===== */
 .hero {
-    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #db2777 100%);
+    background: linear-gradient(135deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     border-radius: 18px;
     padding: 28px 24px;
@@ -1287,7 +1308,7 @@ body.dark #pl-maker .pl-mode-title { color: #fde68a; }
     overflow: hidden;
 }
 #pl-maker .pl-card-hd {
-    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     padding: 10px 14px;
     font-size: 13.5px;
@@ -1518,7 +1539,7 @@ body.dark #pl-maker .pl-pv-stage { background: #1e293b; }
     overflow: hidden;
 }
 #qp-maker .qp-card-hd {
-    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     padding: 10px 14px;
     font-size: 13.5px;
@@ -2471,7 +2492,7 @@ body.dark #arrear-maker .ar-mode-title { color: #fde68a; }
     overflow: hidden;
 }
 #arrear-maker .ar-card-hd {
-    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     padding: 9px 13px;
     font-size: 13px;
@@ -2654,7 +2675,7 @@ body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
 #mdm-calc .mdm-card-hd {
     cursor: pointer;
     user-select: none;
-    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     padding: 10px 14px;
     font-size: 14px;
@@ -2970,7 +2991,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 #income-tax .itx-acc-hd {
     cursor: pointer;
     user-select: none;
-    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
     color: #fff;
     padding: 10px 14px;
     font-size: 13.8px;
@@ -3090,6 +3111,69 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     margin: 0 2px;
 }
 
+
+/* ===== ऑटोफिट बटन + अनुपातिक छोटा फ़ॉन्ट + हाई-कॉन्ट्रास्ट विजिबल कलर ===== */
+:root {
+    --text: #000000;
+    --text-muted: #1e293b;
+}
+body {
+    font-size: 12.5px;
+    color: #000000;
+}
+.top-bar { font-size: 11.5px; color: #ffffff; }
+.nav-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    width: 100% !important;
+    justify-content: center !important;
+}
+.nav-links a {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 112px !important;
+    min-height: 31px !important;
+    padding: 4px 8px !important;
+    font-size: 11.2px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    white-space: nowrap !important;
+}
+.nav-links a:hover, .nav-links a.active {
+    background: var(--saffron) !important;
+    color: #ffffff !important;
+    border-color: var(--saffron) !important;
+}
+.notice-marquee-track { font-size: 12.5px; color: #091a3a; }
+.live-link-bar { color: #ffffff; }
+.live-link-chip { font-size: 11.5px; color: #ffffff !important; background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.38); }
+.hero { padding: 20px 18px; }
+.hero h2 { font-size: 22px; color: #ffffff; }
+.hero-sub { font-size: 12.8px; color: #f1f5f9; }
+.stat-num { font-size: 20px; color: #ffffff; }
+.stat-lbl { font-size: 11.5px; color: #ffffff; }
+.quote-text { font-size: 12.8px; color: #ffffff; }
+.sec-title { font-size: 16.5px; color: #0f2b5b; }
+.sec-sub { font-size: 11.8px; color: #1e293b; }
+.info-lbl { font-size: 11px; color: #0f2b5b; font-weight: 800; }
+.info-val { font-size: 12.8px; color: #000000; font-weight: 700; }
+.btn { font-size: 12px; min-height: 33px; padding: 6px 11px; }
+.btn-sm { font-size: 11px; min-height: 26px; padding: 4px 8px; }
+.btn-outline { color: #0f2b5b; border-color: #0f2b5b; }
+table { font-size: 11.8px; color: #000000; }
+.input, .select, .textarea { font-size: 12.2px; color: #000000; padding: 7px 10px; }
+.field label { font-size: 11.5px; color: #0f2b5b; font-weight: 800; }
+.feedback-head h3 { font-size: 15px; color: #0f2b5b; }
+.feedback-card { color: #000000; }
+footer { font-size: 11.8px; color: #ffffff; }
+body.dark { --text: #ffffff; --text-muted: #e2e8f0; }
+body.dark .info-lbl, body.dark .field label { color: #fde68a; }
+body.dark .info-val, body.dark .feedback-card, body.dark table, body.dark .input, body.dark .select, body.dark .textarea { color: #ffffff; }
+body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -3162,16 +3246,8 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     </div>
 </div>
 
-<!-- ===== नीली लाइव लिंक पट्टी (त्वरित विभागीय पोर्टल लिंक) ===== -->
-<div class="live-link-bar no-print" id="live-link-bar">
-    <div class="live-link-bar-inner">
-        <span class="live-link-label">🔗 लाइव लिंक</span>
-        <div class="live-link-marquee-wrap" title="लिंक पर क्लिक करने के लिए माउस ऊपर रखें (पॉज़)">
-            <div class="live-link-scroll" id="live-link-track"></div>
-        </div>
-        <button type="button" id="btn-manage-live-links" class="btn btn-sm btn-saffron admin-only" style="white-space:nowrap;flex-shrink:0;">✏️ लिंक जोड़ें</button>
-    </div>
-</div>
+
+
 
 <main class="container">
 
@@ -3180,9 +3256,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     <!-- आज के जन्मदिन शुभकामना संदेश (स्वतः प्रदर्शित) -->
     <div id="birthday-banner" class="bday-banner no-print"></div>
 
-    <div class="home-private-note no-print">
-        ℹ️ <strong>सूचना:</strong> यह विद्यालय की निजी वेबसाइट है। इस पर दी गई सूचनाएं विद्यार्थियों, अभिभावकों एवं कर्मचारियों की सहायता हेतु हैं।
-    </div>
+
 
     <div class="home-layout">
         <!-- बायाँ कॉलम: Order,Circular,Notification & Latest News (Google Drive लाइव डाउनलोड) -->
@@ -3815,6 +3889,17 @@ body.dark .feedback-head h3 { color: #fbbf24; }
 
 </main>
 
+<!-- ===== नीली लाइव लिंक पट्टी (त्वरित विभागीय पोर्टल लिंक) ===== -->
+<div class="live-link-bar no-print" style="margin: 0 auto 14px; max-width: 1420px; border-radius: 12px; overflow: hidden;" id="live-link-bar">
+    <div class="live-link-bar-inner">
+        <span class="live-link-label">🔗 लाइव लिंक</span>
+        <div class="live-link-marquee-wrap" title="लिंक पर क्लिक करने के लिए माउस ऊपर रखें (पॉज़)">
+            <div class="live-link-scroll" id="live-link-track"></div>
+        </div>
+        <button type="button" id="btn-manage-live-links" class="btn btn-sm btn-saffron admin-only" style="white-space:nowrap;flex-shrink:0;">✏️ लिंक जोड़ें</button>
+    </div>
+</div>
+
 <!-- ===== सुझाव / समस्या सेक्शन (वेबसाइट के निचले हिस्से में) ===== -->
 <section class="feedback-strip no-print" id="feedback-box" aria-label="संपर्क, सुझाव एवं समस्या">
     <div class="feedback-card">
@@ -3881,7 +3966,7 @@ body.dark .feedback-head h3 { color: #fbbf24; }
     <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.85;font-size:12px;">विद्यालय डिजिटल सूचना पोर्टल • सत्र <span id="ft-year">2026</span></span>
-    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by Fakarudeen • 📞 <a href="tel:8005755299" style="color:#fde047;text-decoration:underline;">8005755299</a></div>
+    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
     <div id="site-stats-bar" class="site-stats-bar no-print">
         <span class="admin-only">🟢 Online: <strong id="stat-online">1</strong> <span class="stat-sep">|</span></span>
         <span>Today: <strong id="stat-today">0</strong></span>
