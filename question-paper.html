@@ -3085,7 +3085,17 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             <div class="qp-card-bd">
                 <div class="qp-field">
                     <label>1. विद्यालय का नाम (School Name)</label>
-                    <input type="text" id="qp-school" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="qpRender()">
+                    <input type="text" id="qp-school" class="input" value="" placeholder="अपने विद्यालय का नाम लिखें..." oninput="qpSaveSchoolDetails();qpRender()">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div class="qp-field">
+                        <label>UDISE+ कोड</label>
+                        <input type="text" id="qp-udise" class="input" value="" placeholder="उदा. 08151408901" oninput="qpSaveSchoolDetails();qpRender()">
+                    </div>
+                    <div class="qp-field">
+                        <label>NIC-SD आईडी</label>
+                        <input type="text" id="qp-nic" class="input" value="" placeholder="उदा. 467416" oninput="qpSaveSchoolDetails();qpRender()">
+                    </div>
                 </div>
                 <div class="qp-field">
                     <label>2. शैक्षिक सत्र चुनें (Academic Session)</label>
@@ -3331,6 +3341,8 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     }
 
     var qpCls = '6';
+    var QP_ALPHAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    var qpPaperAlpha = QP_ALPHAS.charAt(Math.floor(Math.random() * QP_ALPHAS.length));
     var qpSeeds = {
         mcq: Math.floor(Math.random() * 1000000),
         vsa: Math.floor(Math.random() * 1000000),
@@ -3480,10 +3492,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 ? '<strong>عام ہدایات:</strong> 1. تمام سوالات حل کرنا لازمی ہیں۔ 2. ہر سوال کے نمبر اس کے سامنے درج ہیں۔ 3. جوابات صاف اور خوشخط لکھیں۔'
                 : '<strong>सामान्य निर्देश:</strong> 1. सभी प्रश्न करने अनिवार्य हैं। 2. प्रत्येक प्रश्न के अंक उसके सामने अंकित हैं। 3. सुंदर एवं स्पष्ट लेख में उत्तर लिखें।');
 
+        var paperCode = qpPaperAlpha + '-' + nic;
+        var paperCodeLbl = 'Paper Code: ';
         var urduClsAttr = isUrdu ? ' qp-urdu-paper" dir="rtl' : '';
         var paperHtml = '<div class="qp-sheet' + urduClsAttr + '">' +
             '<div class="qp-sheet-hd">' +
-                '<div class="qp-sheet-codes"><span>UDISE+: ' + escQ(udise) + '</span><span>राजस्थान बोर्ड (RBSE) पैटर्न</span><span>NIC-SD: ' + escQ(nic) + '</span></div>' +
+                '<div class="qp-sheet-codes"><span>UDISE+: ' + escQ(udise) + '</span><span>' + paperCodeLbl + '<strong>' + escQ(paperCode) + '</strong></span><span>NIC-SD: ' + escQ(nic) + '</span></div>' +
                 '<div class="qp-sheet-school">' + escQ(schoolName) + '</div>' +
                 '<div class="qp-sheet-exam">' + escQ(bp.examTitle) + '</div>' +
                 '<div class="qp-sheet-meta">' +
@@ -3544,6 +3558,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                     '<span>' + escQ(bp.examTitle) + '</span>' +
                     '<span>कक्षा: ' + escQ(qpCls) + '</span>' +
                     '<span>विषय: ' + escQ(QP_SUB_NAMES[subKey] || subKey) + '</span>' +
+                    '<span>' + paperCodeLbl + '<strong>' + escQ(paperCode) + '</strong></span>' +
                     '<span>पूर्णांक: ' + bp.totalMarks + ' अंक</span>' +
                 '</div>' +
             '</div>' +
@@ -3561,14 +3576,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         if(!wrap) return;
         var examKey = (g('qp-exam-type') && g('qp-exam-type').value) || 'hy50';
         var subKey  = (g('qp-subject') && g('qp-subject').value) || 'hindi';
-        var schoolName = (g('qp-school') && g('qp-school').value.trim()) || 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना';
+        var schoolName = (g('qp-school') && g('qp-school').value.trim()) || 'राजकीय उच्च प्राथमिक विद्यालय';
         var timeStr = (g('qp-time') && g('qp-time').value.trim()) || '2 घंटे 30 मिनट';
         var bp = qpGetBlueprint(examKey);
 
-
-        var udiseEl = g('top-udise'), nicEl = g('top-nic');
-        var udise = udiseEl ? udiseEl.textContent.replace(/^UDISE\+:\s*/i, '').trim() : '08151408901';
-        var nic   = nicEl   ? nicEl.textContent.replace(/^NIC-SD:\s*/i, '').trim()   : '467416';
+        var udise = (g('qp-udise') && g('qp-udise').value.trim()) || '____________';
+        var nic   = (g('qp-nic') && g('qp-nic').value.trim()) || '________';
 
         var subLabel = QP_SUB_NAMES[subKey] || subKey;
         var modeLabel = qpViewMode === 'key' ? 'उत्तर कुंजी (Answer Key)' : (qpViewMode === 'both' ? 'पेपर + उत्तर कुंजी' : 'प्रश्न पत्र');
@@ -3585,7 +3598,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var bankModeLbl = bp.isHalfYearly ? 'अर्द्धवार्षिक प्रश्न बैंक' : 'वार्षिक प्रश्न बैंक';
         if(g('qp-kpi-set'))    g('qp-kpi-set').textContent    = bankModeLbl;
         if(g('qp-bank-mode-note')) g('qp-bank-mode-note').textContent = '📌 ' + bankModeLbl + ' से ऑटो रैंडम प्रश्न चयनित';
-        if(g('qp-pv-title'))   g('qp-pv-title').textContent   = '📄 कक्षा ' + qpCls + ' - ' + subLabel + ' (' + bp.examTitle + ' • ' + modeLabel + ')';
+        if(g('qp-pv-title'))   g('qp-pv-title').textContent   = '📄 कक्षा ' + qpCls + ' - ' + subLabel + ' (' + bp.examTitle + ' • Paper Code: ' + qpPaperAlpha + '-' + nic + ' • ' + modeLabel + ')';
 
         var res = buildPaperAndKey(subKey, bp, schoolName, timeStr, udise, nic);
         if(qpViewMode === 'key'){
@@ -3629,6 +3642,7 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     };
 
     function qpRandomizeSeeds(){
+        qpPaperAlpha = QP_ALPHAS.charAt(Math.floor(Math.random() * QP_ALPHAS.length));
         qpSeeds.mcq = Math.floor(Math.random() * 1000000);
         qpSeeds.vsa = Math.floor(Math.random() * 1000000);
         qpSeeds.sa  = Math.floor(Math.random() * 1000000);
@@ -3805,12 +3819,11 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     async function qpExportPdfInternal(modeOverride, layoutOverride){
         var examKey = (g('qp-exam-type') && g('qp-exam-type').value) || 'hy50';
         var subKey  = (g('qp-subject') && g('qp-subject').value) || 'hindi';
-        var schoolName = (g('qp-school') && g('qp-school').value.trim()) || 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना';
+        var schoolName = (g('qp-school') && g('qp-school').value.trim()) || 'राजकीय उच्च प्राथमिक विद्यालय';
         var timeStr = (g('qp-time') && g('qp-time').value.trim()) || '2 घंटे 30 मिनट';
         var bp = qpGetBlueprint(examKey);
-        var udiseEl = g('top-udise'), nicEl = g('top-nic');
-        var udise = udiseEl ? udiseEl.textContent.replace(/^UDISE\+:\s*/i, '').trim() : '08151408901';
-        var nic   = nicEl   ? nicEl.textContent.replace(/^NIC-SD:\s*/i, '').trim()   : '467416';
+        var udise = (g('qp-udise') && g('qp-udise').value.trim()) || '____________';
+        var nic   = (g('qp-nic') && g('qp-nic').value.trim()) || '________';
 
         var activeMode = modeOverride || qpViewMode;
         var is2Up = (activeMode === 'paper' && (layoutOverride || qpLayout) === '2up');
@@ -3955,6 +3968,29 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
             'राजस्थान बोर्ड (RBSE) प्रश्न पत्र एवं उत्तर कुंजी पोर्टल पर तैयार की गई।';
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     };
+
+    /* विद्यालय विवरण (नाम, UDISE+, NIC-SD) लोकल सेव व लोड */
+    var QP_SCH_LS = 'qp_custom_school_details_v1';
+    window.qpSaveSchoolDetails = function(){
+        try {
+            localStorage.setItem(QP_SCH_LS, JSON.stringify({
+                school: g('qp-school') ? g('qp-school').value : '',
+                udise:  g('qp-udise')  ? g('qp-udise').value  : '',
+                nic:    g('qp-nic')    ? g('qp-nic').value    : ''
+            }));
+        } catch(e){}
+    };
+    (function loadSavedSchoolDetails(){
+        try {
+            var raw = localStorage.getItem(QP_SCH_LS);
+            if(raw){
+                var d = JSON.parse(raw);
+                if(g('qp-school') && d.school) g('qp-school').value = d.school;
+                if(g('qp-udise')  && d.udise)  g('qp-udise').value  = d.udise;
+                if(g('qp-nic')    && d.nic)    g('qp-nic').value    = d.nic;
+            }
+        } catch(e){}
+    })();
 
     /* प्रारंभिक रेंडर */
     qpRender();
