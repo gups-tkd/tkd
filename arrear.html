@@ -3344,12 +3344,12 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 <div class="ar-card-bd">
                     <div class="ar-grid2">
                         <div class="ar-field">
-                            <label>कब से (From Month)</label>
-                            <input type="month" id="ar-from" class="input" value="2026-01" onchange="arSaveAndRender()">
+                            <label>कब से (From Date)</label>
+                            <input type="date" id="ar-from" class="input" value="2026-01-01" onchange="arSaveAndRender()">
                         </div>
                         <div class="ar-field">
-                            <label>कब तक (To Month)</label>
-                            <input type="month" id="ar-to" class="input" value="2026-06" onchange="arSaveAndRender()">
+                            <label>कब तक (To Date)</label>
+                            <input type="date" id="ar-to" class="input" value="2026-06-30" onchange="arSaveAndRender()">
                         </div>
                     </div>
 
@@ -3569,18 +3569,31 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         return rate;
     }
 
-    function getMonthsBetween(fromYm, toYm){
-        if(!fromYm || !toYm) return [];
-        var f = fromYm.split('-').map(Number);
-        var t = toYm.split('-').map(Number);
+    function getMonthsBetween(fromDateStr, toDateStr){
+        if(!fromDateStr || !toDateStr) return [];
+        var f = fromDateStr.split('-').map(Number);
+        var t = toDateStr.split('-').map(Number);
         if(f.length < 2 || t.length < 2) return [];
+        var fy = f[0], fm = f[1], fd = f[2] || 1;
+        var ty = t[0], tm = t[1], td = t[2] || new Date(ty, tm, 0).getDate();
+        var startDt = new Date(fy, fm - 1, fd);
+        var endDt = new Date(ty, tm - 1, td);
+        if(isNaN(startDt.getTime()) || isNaN(endDt.getTime()) || startDt > endDt) return [];
+
         var list = [];
-        var y = f[0], m = f[1];
+        var y = fy, m = fm;
         var guard = 0;
-        while((y < t[0] || (y === t[0] && m <= t[1])) && guard < 120){
+        while((y < ty || (y === ty && m <= tm)) && guard < 120){
             var ym = y + '-' + String(m).padStart(2,'0');
-            var days = new Date(y, m, 0).getDate();
-            list.push({ ym: ym, y: y, m: m, label: MON_NAMES[m-1] + '-' + y, days: days });
+            var totalDays = new Date(y, m, 0).getDate();
+            var dStart = (y === fy && m === fm) ? fd : 1;
+            var dEnd   = (y === ty && m === tm) ? Math.min(td, totalDays) : totalDays;
+            var days   = Math.max(0, dEnd - dStart + 1);
+            var isPartial = (dStart !== 1 || dEnd !== totalDays);
+            var lbl = MON_NAMES[m-1] + '-' + y + (isPartial ? (' (' + dStart + '-' + dEnd + ')') : '');
+            if(days > 0){
+                list.push({ ym: ym, y: y, m: m, label: lbl, days: days, totalDays: totalDays });
+            }
             m++;
             if(m > 12){ m = 1; y++; }
             guard++;
@@ -3589,18 +3602,18 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     }
 
     function computeAutoRows(){
-        var fromYm = (g('ar-from') && g('ar-from').value) || '2026-01';
-        var toYm   = (g('ar-to') && g('ar-to').value) || '2026-06';
-        var months = getMonthsBetween(fromYm, toYm);
+        var fromDate = (g('ar-from') && g('ar-from').value) || '2026-01-01';
+        var toDate   = (g('ar-to') && g('ar-to').value) || '2026-06-30';
+        var months = getMonthsBetween(fromDate, toDate);
 
-        var dueBasic = num(g('ar-due-basic').value);
-        var drnBasic = num(g('ar-drn-basic').value);
+        var dueBasicBase = num(g('ar-due-basic').value);
+        var drnBasicBase = num(g('ar-drn-basic').value);
         var dueDaIn  = num(g('ar-due-da').value);
         var drnDaIn  = num(g('ar-drn-da').value);
         var dueHraPct = num(g('ar-due-hra-pct').value);
         var drnHraPct = num(g('ar-drn-hra-pct').value);
-        var dueOth   = num(g('ar-due-oth').value);
-        var drnOth   = num(g('ar-drn-oth').value);
+        var dueOthBase = num(g('ar-due-oth').value);
+        var drnOthBase = num(g('ar-drn-oth').value);
         var gpfPct   = num(g('ar-gpf-pct').value);
         var itFix    = num(g('ar-it-fix').value);
         var othDed   = num(g('ar-oth-ded').value);
@@ -3610,9 +3623,15 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var rows = [];
         months.forEach(function(mo, idx){
             if(julyInc && idx > 0 && mo.m === 7){
-                dueBasic = Math.round((dueBasic * 1.03) / 100) * 100;
-                if(drnBasic > 0) drnBasic = Math.round((drnBasic * 1.03) / 100) * 100;
+                dueBasicBase = Math.round((dueBasicBase * 1.03) / 100) * 100;
+                if(drnBasicBase > 0) drnBasicBase = Math.round((drnBasicBase * 1.03) / 100) * 100;
             }
+            var ratio = mo.totalDays > 0 ? (mo.days / mo.totalDays) : 1;
+            var dueBasic = r0(dueBasicBase * ratio);
+            var drnBasic = r0(drnBasicBase * ratio);
+            var dueOth   = r0(dueOthBase * ratio);
+            var drnOth   = r0(drnOthBase * ratio);
+
             var dueDaPct = useSlabs ? getSlabDa(mo.ym) : dueDaIn;
             var drnDaPct = useSlabs ? (arMode === 'da' ? drnDaIn : getSlabDa(mo.ym)) : drnDaIn;
 
@@ -3842,7 +3861,14 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
         var ordNo   = (g('ar-order-no') && g('ar-order-no').value.trim()) || '-';
         var bank    = (g('ar-bank') && g('ar-bank').value.trim()) || '';
         var title   = (g('ar-custom-title') && g('ar-custom-title').value.trim()) || MODE_TITLES[arMode];
-        var period  = rows.length ? (rows[0].month + ' से ' + rows[rows.length - 1].month) : '-';
+        function fmtDateIN(iso){
+            if(!iso || iso.length < 10) return iso || '-';
+            var p = iso.split('-');
+            return p[2] + '-' + p[1] + '-' + p[0];
+        }
+        var period = (arSheetType === 'auto' && g('ar-from') && g('ar-to') && g('ar-from').value && g('ar-to').value)
+            ? (fmtDateIN(g('ar-from').value) + ' से ' + fmtDateIN(g('ar-to').value))
+            : (rows.length ? (rows[0].month + ' से ' + rows[rows.length - 1].month) : '-');
 
         if(g('ar-pv-title')){
             g('ar-pv-title').textContent = '📄 ' + title + ' (' + (arSheetType === 'manual' ? 'Manual Sheet' : 'Auto Sheet') + ' • ' + rows.length + ' माह)';
@@ -4033,8 +4059,16 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
                 if(d.orderNo !== undefined) g('ar-order-no').value = d.orderNo;
                 if(d.bank !== undefined) g('ar-bank').value = d.bank;
                 if(d.customTitle !== undefined) g('ar-custom-title').value = d.customTitle;
-                if(d.from) g('ar-from').value = d.from;
-                if(d.to) g('ar-to').value = d.to;
+                if(d.from) g('ar-from').value = d.from.length === 7 ? (d.from + '-01') : d.from;
+                if(d.to){
+                    if(d.to.length === 7){
+                        var tp = d.to.split('-').map(Number);
+                        var ld = new Date(tp[0], tp[1], 0).getDate();
+                        g('ar-to').value = d.to + '-' + String(ld).padStart(2,'0');
+                    } else {
+                        g('ar-to').value = d.to;
+                    }
+                }
                 if(d.dueBasic !== undefined) g('ar-due-basic').value = d.dueBasic;
                 if(d.drnBasic !== undefined) g('ar-drn-basic').value = d.drnBasic;
                 if(d.dueDa !== undefined) g('ar-due-da').value = d.dueDa;
