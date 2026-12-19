@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💰 वेतन अन्तर शीट (Auto Arrear Sheet) — राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</title>
+<title>💰 सैलरी, ACP व फिक्सेशन एरियर मेकर (Auto &amp; Manual) — राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+
 /* ===== डिज़ाइन टोकन (क्लासिक नेवी ब्लू एवं केसरिया थीम) ===== */
 :root {
     --navy: #0f2b5b;
@@ -2966,6 +2967,162 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     border-radius: 0;
     box-shadow: none;
 }
+
+/* ===== उर्दू (RTL) पेपर स्टाइल ===== */
+.qp-urdu-paper {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', Arial, sans-serif !important;
+    line-height: 2.05 !important;
+}
+.qp-urdu-paper .qp-sheet-codes {
+    direction: ltr;
+    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
+    line-height: 1.4;
+}
+.qp-urdu-paper .qp-q-text {
+    flex-direction: row;
+    text-align: right;
+}
+.qp-urdu-paper .qp-opts {
+    padding-left: 0;
+    padding-right: 18px;
+}
+.qp-urdu-paper .qp-ak-tbl th,
+.qp-urdu-paper .qp-ak-tbl td {
+    text-align: right;
+}
+.qp-urdu-paper .qp-ak-tbl th.c,
+.qp-urdu-paper .qp-ak-tbl td.c {
+    text-align: center;
+}
+
+
+
+/* ===== ऑटो / मैनुअल स्विचर व मैनुअल एडिटेबल शीट स्टाइल ===== */
+#arrear-maker .ar-sheet-type-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card);
+    border: 2px solid var(--navy);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+}
+#arrear-maker .ar-type-pills {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 4px;
+}
+#arrear-maker .ar-type-btn {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.16s;
+}
+#arrear-maker .ar-type-btn.active {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(15, 43, 91, 0.25);
+}
+#arrear-maker .ar-type-btn.manual-active {
+    background: var(--saffron);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+}
+#arrear-maker .ar-manual-panel {
+    background: var(--card);
+    border: 2px solid var(--saffron);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+#arrear-maker .ar-manual-tbl-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 8px;
+}
+#arrear-maker table.ar-man-tbl {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    background: var(--card);
+}
+#arrear-maker table.ar-man-tbl th, #arrear-maker table.ar-man-tbl td {
+    border: 1px solid var(--border);
+    padding: 4px 4px;
+    text-align: center;
+    vertical-align: middle;
+}
+#arrear-maker table.ar-man-tbl th {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+#arrear-maker table.ar-man-tbl th.m-due { background: #1d4ed8; }
+#arrear-maker table.ar-man-tbl th.m-drn { background: #475569; }
+#arrear-maker table.ar-man-tbl th.m-ded { background: #b91c1c; }
+#arrear-maker table.ar-man-tbl th.m-net { background: #15803d; }
+#arrear-maker .ar-man-in {
+    width: 68px;
+    padding: 4px 5px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: #fffbe6;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+}
+#arrear-maker .ar-man-in:focus {
+    border-color: var(--saffron);
+    background: #ffffff;
+}
+#arrear-maker .ar-man-in.w-mon { width: 96px; text-align: left; }
+#arrear-maker .ar-man-in.w-sm { width: 48px; text-align: center; }
+#arrear-maker .ar-badge-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+#arrear-maker .ar-badge-auto { background: #dbeafe; color: #1e3a8a; }
+#arrear-maker .ar-badge-manual { background: #ffedd5; color: #9a3412; }
+@media print {
+    @page { size: A4 landscape; margin: 7mm 8mm; }
+    #print-root #ar-sheet {
+        min-width: 0 !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    #print-root #ar-sheet table.ar-tbl { font-size: 9.5px !important; }
+    #print-root #ar-sheet table.ar-tbl th, #print-root #ar-sheet table.ar-tbl td { padding: 3px 3px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -3003,296 +3160,300 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
 
 <main class="container">
 <section class="tab-section panel active" id="arrear-maker">
+    <!-- हीरो बैनर -->
     <div class="ar-hero no-print">
         <div class="ar-hero-top">
             <div>
-                <span style="display:inline-block;background:rgba(249,115,22,0.25);border:1px solid rgba(249,115,22,0.65);color:#fed7aa;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">5-in-1 (ACP • Salary • Probation • Promotion • DA) • DA/HRA Rate Update</span>
-                <h2>💰 सैलरी, ACP व फिक्सेशन एरियर मेकर (Auto Salary &amp; ACP Arrear Maker)</h2>
-                <div class="ar-hero-sub">माहवार स्वतः गणना (Due – Drawn = Difference) • कस्टम DA व HRA रेट अपडेट • GPF-2004, RGHS, TDS • A4 Landscape PDF, Excel व प्रिंट</div>
+                <span style="display:inline-block;background:rgba(249,115,22,0.25);border:1px solid rgba(249,115,22,0.65);color:#fed7aa;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:6px;">राजस्थान सरकार (7th CPC / Pay Matrix / IFMS 3.0) • Auto &amp; Manual Arrear Sheet</span>
+                <h2>💰 सैलरी, ACP व फिक्सेशन एरियर मेकर (Auto &amp; Manual Arrear Maker)</h2>
+                <div class="ar-hero-sub">DA एरियर • ACP/MACP • फिक्सेशन/स्थायीकरण • वेतन वृद्धि • बकाया वेतन — ऑटो कैलकुलेशन व मैनुअल एन्ट्री दोनों मोड में A4 Landscape प्रिंट, PDF व Excel</div>
             </div>
             <div class="btn-group">
-                <button type="button" class="btn btn-sm btn-saffron" onclick="arLoadSample()">🧪 सैंपल भरें</button>
-                <button type="button" class="btn btn-sm btn-ghost" onclick="arResetForm()">🧹 रीसेट</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="arDownloadPDF()">📄 A4 PDF</button>
-                <button type="button" class="btn btn-sm btn-success" onclick="arDownloadExcel()">📊 Excel</button>
-                <button type="button" class="btn btn-sm btn-ghost" onclick="arPrint()">🖨️ प्रिंट</button>
-                <button type="button" class="btn btn-sm btn-success" style="background:#16a34a;" onclick="arShareWhatsApp()">💬 WhatsApp</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="arPrintSheet()">🖨️ A4 प्रिंट</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="arDownloadPDF()">⬇️ A4 PDF</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="arExportCSV()">📊 Excel (CSV)</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="arResetDemo()">🔄 रीसेट</button>
             </div>
         </div>
     </div>
 
+    <!-- शीट टाइप स्विचर (ऑटो बनाम मैनुअल) -->
+    <div class="ar-sheet-type-bar no-print">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <strong style="font-size:13.5px;color:var(--navy);">📋 एरियर शीट का प्रकार (Sheet Type):</strong>
+            <div class="ar-type-pills">
+                <button type="button" id="btn-type-auto" class="ar-type-btn active" onclick="arSetSheetType('auto')">⚡ ऑटो शीट (Auto)</button>
+                <button type="button" id="btn-type-manual" class="ar-type-btn" onclick="arSetSheetType('manual')">✍️ मैनुअल शीट (Manual)</button>
+            </div>
+            <span id="ar-type-badge" class="ar-badge-mode ar-badge-auto">⚡ ऑटो मोड सक्रिय</span>
+        </div>
+        <div class="btn-group">
+            <button type="button" id="btn-copy-to-manual" class="btn btn-sm btn-navy" onclick="arCopyAutoToManual()" title="ऑटो शीट के सभी माह मैनुअल टेबल में कॉपी करके एडिट करें">📋 ऑटो डेटा को मैनुअल में एडिट करें</button>
+        </div>
+    </div>
+
+    <!-- 5 एरियर प्रकार कार्ड्स -->
     <div class="ar-mode-grid no-print" id="ar-mode-grid">
-        <button type="button" class="ar-mode-card active" data-armode="acp" onclick="arSetMode('acp')">
-            <span class="ar-mode-title">1. ACP एरियर शीट</span>
-            <span class="ar-mode-desc">9, 18, 27 वर्षीय चयनित वेतनमान (ACP) एरियर गणना</span>
+        <button type="button" class="ar-mode-card active" data-armode="da" onclick="arSetMode('da')">
+            <span class="ar-mode-title">📈 DA एरियर</span>
+            <span class="ar-mode-desc">महँगाई भत्ता दर वृद्धि का अंतर</span>
+        </button>
+        <button type="button" class="ar-mode-card" data-armode="acp" onclick="arSetMode('acp')">
+            <span class="ar-mode-title">🏅 ACP / MACP</span>
+            <span class="ar-mode-desc">9/18/27 वर्ष चयनित वेतनमान एरियर</span>
+        </button>
+        <button type="button" class="ar-mode-card" data-armode="fixation" onclick="arSetMode('fixation')">
+            <span class="ar-mode-title">📌 फिक्सेशन / स्थायीकरण</span>
+            <span class="ar-mode-desc">प्रोबेशन पूर्ण होने पर वेतन स्थिरीकरण</span>
+        </button>
+        <button type="button" class="ar-mode-card" data-armode="increment" onclick="arSetMode('increment')">
+            <span class="ar-mode-title">📊 वेतन वृद्धि / पदोन्नति</span>
+            <span class="ar-mode-desc">वार्षिक वेतन वृद्धि या पदोन्नति अंतर</span>
         </button>
         <button type="button" class="ar-mode-card" data-armode="salary" onclick="arSetMode('salary')">
-            <span class="ar-mode-title">2. सैलरी एरियर शीट</span>
-            <span class="ar-mode-desc">बकाया वेतन / वेतन अंतर माहवार एरियर शीट</span>
-        </button>
-        <button type="button" class="ar-mode-card" data-armode="probation" onclick="arSetMode('probation')">
-            <span class="ar-mode-title">3. प्रोबेशन फिक्सेशन</span>
-            <span class="ar-mode-desc">2 वर्ष परिवीक्षा काल पूर्ण होने पर नियमित वेतन फिक्सेशन एरियर</span>
-        </button>
-        <button type="button" class="ar-mode-card" data-armode="promotion" onclick="arSetMode('promotion')">
-            <span class="ar-mode-title">4. प्रमोशन / फिक्सेशन</span>
-            <span class="ar-mode-desc">पदोन्नति (Promotion) अथवा Pay Fixation एरियर शीट</span>
-        </button>
-        <button type="button" class="ar-mode-card" data-armode="da" onclick="arSetMode('da')">
-            <span class="ar-mode-title">5. DA एरियर</span>
-            <span class="ar-mode-desc">महंगाई भत्ता (DA) अंतर माहवार एरियर शीट (Single व Multiple)</span>
+            <span class="ar-mode-title">💼 बकाया वेतन / अन्य</span>
+            <span class="ar-mode-desc">रुका हुआ वेतन या अन्य वेतन अंतर</span>
         </button>
     </div>
 
+    <!-- 4 लाइव KPI कार्ड्स -->
     <div class="ar-kpi-grid no-print">
         <div class="ar-kpi" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a);">
-            <small>कुल एरियर राशि (Gross Arrear)</small>
-            <strong id="ar-kpi-gross">₹ 0</strong>
-            <span id="ar-kpi-months">कुल माह: 0</span>
+            <small>कुल देय राशि (Total Due)</small>
+            <strong id="kpi-due">₹ 0</strong>
+            <span id="kpi-months">0 माह / पंक्तियाँ</span>
+        </div>
+        <div class="ar-kpi" style="background:linear-gradient(135deg,#475569,#334155);">
+            <small>कुल आहरित राशि (Total Drawn)</small>
+            <strong id="kpi-drawn">₹ 0</strong>
+            <span>पूर्व में प्राप्त भुगतान</span>
         </div>
         <div class="ar-kpi" style="background:linear-gradient(135deg,#d97706,#b45309);">
-            <small>GPF / GPF-2004 कटौती</small>
-            <strong id="ar-kpi-gpf">₹ 0</strong>
-            <span id="ar-kpi-gpfsub">GPF खाते में जमा</span>
-        </div>
-        <div class="ar-kpi" style="background:linear-gradient(135deg,#dc2626,#991b1b);">
-            <small>कुल कटौती (Total Deduction)</small>
-            <strong id="ar-kpi-ded">₹ 0</strong>
-            <span id="ar-kpi-dedsub">GPF + RGHS + IT</span>
+            <small>कुल सकल अंतर (Gross Arrear)</small>
+            <strong id="kpi-diff">₹ 0</strong>
+            <span id="kpi-ded">कुल कटौती: ₹ 0</span>
         </div>
         <div class="ar-kpi" style="background:linear-gradient(135deg,#15803d,#166534);">
-            <small>शुद्ध देय राशि (Net Payable Cash)</small>
-            <strong id="ar-kpi-net">₹ 0</strong>
-            <span>बैंक खाते में देय राशि ✓</span>
+            <small>शुद्ध देय राशि (Net Payable)</small>
+            <strong id="kpi-net">₹ 0</strong>
+            <span>नकद / बैंक खाते में देय</span>
         </div>
     </div>
 
+    <!-- मैनुअल एन्ट्री टेबल (केवल Manual मोड में दिखाई देगी) -->
+    <div id="ar-manual-panel" class="ar-manual-panel no-print" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+                <strong style="font-size:14.5px;color:var(--navy);">✍️ मैनुअल एरियर शीट एडिटर (प्रत्येक माह का डेटा सीधे टाइप करें)</strong>
+                <div style="font-size:11.8px;color:var(--text-muted);">आप किसी भी पंक्ति में माह, दिन, देय/आहरित Basic, DA, HRA व कटौती सीधे बदल सकते हैं — कुल अंतर व शुद्ध देय स्वतः अपडेट होंगे।</div>
+            </div>
+            <div class="btn-group">
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:var(--bg);padding:5px 10px;border-radius:8px;border:1px solid var(--border);cursor:pointer;">
+                    <input type="checkbox" id="ar-man-da-mode" checked onchange="arRenderManualEditor();arRender();"> DA % से ऑटो निकालें
+                </label>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="arAddManualRow()">➕ नई पंक्ति जोड़ें</button>
+                <button type="button" class="btn btn-sm btn-navy" onclick="arCopyAutoToManual()">📥 ऑटो से भरें</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="arClearManualRows()">🗑️ सभी साफ करें</button>
+            </div>
+        </div>
+        <div class="ar-manual-tbl-wrap">
+            <table class="ar-man-tbl">
+                <thead>
+                    <tr>
+                        <th rowspan="2">#</th>
+                        <th rowspan="2">माह / अवधि</th>
+                        <th rowspan="2">दिन</th>
+                        <th colspan="4" class="m-due">देय वेतन (DUE)</th>
+                        <th colspan="4" class="m-drn">आहरित वेतन (DRAWN)</th>
+                        <th colspan="3" class="m-ded">कटौती (DEDUCTION)</th>
+                        <th rowspan="2" class="m-net">अंतर / शुद्ध</th>
+                        <th rowspan="2">हटाएं</th>
+                    </tr>
+                    <tr>
+                        <th class="m-due">Basic</th>
+                        <th class="m-due" id="th-man-due-da">DA %</th>
+                        <th class="m-due">HRA</th>
+                        <th class="m-due">अन्य</th>
+                        <th class="m-drn">Basic</th>
+                        <th class="m-drn" id="th-man-drn-da">DA %</th>
+                        <th class="m-drn">HRA</th>
+                        <th class="m-drn">अन्य</th>
+                        <th class="m-ded">GPF/NPS</th>
+                        <th class="m-ded">IT</th>
+                        <th class="m-ded">अन्य</th>
+                    </tr>
+                </thead>
+                <tbody id="ar-man-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 2-कॉलम कार्यक्षेत्र -->
     <div class="ar-workspace">
+        <!-- बायाँ कॉलम: फॉर्म -->
         <div class="ar-form-col no-print">
+            <!-- कार्ड 1: कार्यालय व कार्मिक विवरण -->
             <div class="ar-card">
                 <div class="ar-card-hd">
-                    <span>👤 1. कार्यालय एवं कार्मिक विवरण</span>
-                    <div class="ar-emp-toggle">
-                        <button type="button" id="ar-emp-single-btn" class="ar-emp-tbtn active" onclick="arSetEmpMode('single')">Single Employee</button>
-                        <button type="button" id="ar-emp-multi-btn" class="ar-emp-tbtn" onclick="arSetEmpMode('multi')">Multiple Employee</button>
-                    </div>
+                    <span>👤 कार्यालय एवं कार्मिक विवरण</span>
+                    <span class="badge badge-saffron">आवश्यक</span>
                 </div>
                 <div class="ar-card-bd">
                     <div class="ar-field">
-                        <label>शीट का शीर्षक (Sheet Heading)</label>
-                        <select id="ar-sheet-title" class="select" onchange="arRender()">
-                            <option value="ACP ARREAR SHEET">ACP ARREAR SHEET</option>
-                            <option value="SALARY ARREAR SHEET">SALARY ARREAR SHEET</option>
-                            <option value="PROBATION FIXATION ARREAR SHEET">PROBATION FIXATION ARREAR SHEET</option>
-                            <option value="PROMOTION ARREAR SHEET">PROMOTION ARREAR SHEET</option>
-                            <option value="PAY FIXATION ARREAR SHEET">PAY FIXATION ARREAR SHEET</option>
-                            <option value="DA ARREAR SHEET">DA ARREAR SHEET</option>
-                        </select>
+                        <label>कार्यालय / विद्यालय का नाम (Office / School Name)</label>
+                        <input type="text" id="ar-office" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना (पीपाड़ शहर, जोधपुर)" oninput="arSaveAndRender()">
                     </div>
-                    <div class="ar-field">
-                        <label>कार्यालय / विद्यालय का नाम (Office Name)</label>
-                        <input type="text" id="ar-office" class="input" value="" placeholder="कार्यालय / विद्यालय का नाम लिखें" oninput="arRender()">
-                    </div>
-                    <!-- Single Employee Fields -->
-                    <div id="ar-single-emp-box" class="ar-grid2">
+                    <div class="ar-grid2">
                         <div class="ar-field">
                             <label>कार्मिक का नाम (Employee Name)</label>
-                            <input type="text" id="ar-name" class="input" value="" placeholder="कार्मिक का नाम लिखें" oninput="arRender()">
-                        </div>
-                        <div class="ar-field">
-                            <label>Employee ID</label>
-                            <input type="text" id="ar-empid" class="input" value="" placeholder="Employee ID लिखें" oninput="arRender()">
+                            <input type="text" id="ar-emp-name" class="input" value="फकरुदीन" oninput="arSaveAndRender()">
                         </div>
                         <div class="ar-field">
                             <label>पद (Designation)</label>
-                            <input type="text" id="ar-post" class="input" value="" placeholder="पद (Designation) लिखें" oninput="arRender()">
+                            <input type="text" id="ar-emp-post" class="input" value="अध्यापक लेवल-2 (संस्कृत)" oninput="arSaveAndRender()">
                         </div>
                         <div class="ar-field">
-                            <label>Pay Level</label>
-                            <select id="ar-level" class="select" onchange="arRender()">
-                                <option value="L-5">L-5</option><option value="L-8">L-8</option>
-                                <option value="L-10">L-10 (अध्यापक L-1/L-2)</option>
-                                <option value="L-11">L-11 (वरिष्ठ अध्यापक)</option>
-                                <option value="L-12" selected>L-12 (ACP / व्याख्याता)</option>
-                                <option value="L-13">L-13</option><option value="L-14">L-14</option>
-                                <option value="L-15">L-15</option><option value="L-16">L-16</option>
-                                <option value="PROBATION (L-10)">PROBATION (L-10)</option>
-                                <option value="PROBATION (L-11)">PROBATION (L-11)</option>
-                            </select>
+                            <label>Employee ID</label>
+                            <input type="text" id="ar-emp-id" class="input" value="RJJO200825003532" oninput="arSaveAndRender()">
+                        </div>
+                        <div class="ar-field">
+                            <label>पे लेवल / पे मैट्रिक्स (Pay Level)</label>
+                            <input type="text" id="ar-pay-level" class="input" value="L-11" oninput="arSaveAndRender()">
+                        </div>
+                        <div class="ar-field">
+                            <label>आदेश क्रमांक व दिनांक (Order No. &amp; Date)</label>
+                            <input type="text" id="ar-order-no" class="input" value="वित्त विभाग आदेशानुसार" oninput="arSaveAndRender()">
+                        </div>
+                        <div class="ar-field">
+                            <label>बैंक खाता / IFSC (वैकल्पिक)</label>
+                            <input type="text" id="ar-bank" class="input" placeholder="A/c No. / IFSC" oninput="arSaveAndRender()">
                         </div>
                     </div>
-                    <!-- Multiple Employee Box -->
-                    <div id="ar-multi-emp-box" style="display:none;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-                            <strong style="font-size:12px;color:var(--navy);">👥 कार्मिक सूची (<span id="ar-multi-cnt">2</span> कार्मिक)</strong>
-                            <button type="button" class="btn btn-sm btn-saffron" style="min-height:28px;padding:3px 10px;font-size:11.5px;" onclick="arAddMultiEmp()">➕ Add Employee</button>
-                        </div>
-                        <div id="ar-multi-emp-list" style="max-height:340px;overflow-y:auto;padding-right:2px;"></div>
+                    <div class="ar-field">
+                        <label>एरियर शीट का शीर्षक (Sheet Heading)</label>
+                        <input type="text" id="ar-custom-title" class="input" value="महँगाई भत्ता (DA) अंतर एरियर गणना प्रपत्र" oninput="arSaveAndRender()">
                     </div>
                 </div>
             </div>
 
-            <div class="ar-card">
+            <!-- कार्ड 2: ऑटो गणना सेटिंग्स (Auto Mode में सक्रिय) -->
+            <div class="ar-card" id="ar-auto-settings-card">
                 <div class="ar-card-hd teal">
-                    <span>📅 2. अवधि एवं मूल वेतन (Basic Pay)</span>
+                    <span>⚡ ऑटो एरियर गणना सेटिंग (Auto Calculation)</span>
                 </div>
                 <div class="ar-card-bd">
-                    <div class="ar-field">
-                        <label>कब से (From Date — दिन / माह / वर्ष)</label>
-                        <div class="ar-grid3">
-                            <select id="ar-from-day" class="select" onchange="arRender()"></select>
-                            <select id="ar-from-mon" class="select" onchange="arRender()"></select>
-                            <select id="ar-from-yr" class="select" onchange="arRender()"></select>
-                        </div>
-                    </div>
-                    <div class="ar-field">
-                        <label>कब तक (Up to Month — माह / वर्ष)</label>
-                        <div class="ar-grid2">
-                            <select id="ar-to-mon" class="select" onchange="arRender()"></select>
-                            <select id="ar-to-yr" class="select" onchange="arRender()"></select>
-                        </div>
-                    </div>
-                    <div class="ar-grid2">
-                        <div id="ar-single-basic-new-wrap" class="ar-field">
-                            <label>नया मूल वेतन (NEW / DUE Basic ₹)</label>
-                            <input type="number" id="ar-new-basic" class="input" value="0" min="0" placeholder="नया मूल वेतन ₹" oninput="arRender()">
-                        </div>
-                        <div id="ar-single-basic-old-wrap" class="ar-field">
-                            <label>पुराना मूल वेतन (OLD / DRAWN Basic ₹)</label>
-                            <input type="number" id="ar-old-basic" class="input" value="0" min="0" placeholder="पुराना मूल वेतन ₹" oninput="arRender()">
-                        </div>
-                    </div>
                     <div class="ar-grid2">
                         <div class="ar-field">
-                            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);">
-                                <input type="checkbox" id="ar-auto-inc" checked onchange="arRender()"> वार्षिक 3% इंक्रीमेंट (Auto)
-                            </label>
+                            <label>कब से (From Month)</label>
+                            <input type="month" id="ar-from" class="input" value="2026-01" onchange="arSaveAndRender()">
                         </div>
                         <div class="ar-field">
-                            <select id="ar-inc-mon" class="select" onchange="arRender()">
-                                <option value="7" selected>जुलाई (July)</option>
-                                <option value="1">जनवरी (January)</option>
+                            <label>कब तक (To Month)</label>
+                            <input type="month" id="ar-to" class="input" value="2026-06" onchange="arSaveAndRender()">
+                        </div>
+                    </div>
+
+                    <div class="ar-grid2">
+                        <div class="ar-field">
+                            <label>देय मूल वेतन (Due Basic ₹)</label>
+                            <input type="number" id="ar-due-basic" class="input" value="49800" oninput="arSaveAndRender()">
+                        </div>
+                        <div class="ar-field">
+                            <label>आहरित मूल वेतन (Drawn Basic ₹)</label>
+                            <input type="number" id="ar-drn-basic" class="input" value="49800" oninput="arSaveAndRender()">
+                        </div>
+                    </div>
+
+                    <div class="ar-grid2">
+                        <div class="ar-field">
+                            <label>देय DA दर (%)</label>
+                            <input type="number" id="ar-due-da" class="input" value="58" step="1" oninput="arSaveAndRender()">
+                        </div>
+                        <div class="ar-field">
+                            <label>आहरित DA दर (%)</label>
+                            <input type="number" id="ar-drn-da" class="input" value="55" step="1" oninput="arSaveAndRender()">
+                        </div>
+                    </div>
+
+                    <div class="ar-grid2">
+                        <div class="ar-field">
+                            <label>देय HRA दर (%)</label>
+                            <select id="ar-due-hra-pct" class="select" onchange="arSaveAndRender()">
+                                <option value="0">0% (शून्य / DA एरियर)</option>
+                                <option value="9">9% (ग्रामीण / अन्य शहर)</option>
+                                <option value="10">10% (संशोधित ग्रामीण)</option>
+                                <option value="18">18% (जयपुर/जोधपुर आदि)</option>
+                                <option value="20">20% (संशोधित शहरी)</option>
+                            </select>
+                        </div>
+                        <div class="ar-field">
+                            <label>आहरित HRA दर (%)</label>
+                            <select id="ar-drn-hra-pct" class="select" onchange="arSaveAndRender()">
+                                <option value="0">0% (शून्य / DA एरियर)</option>
+                                <option value="9">9% (ग्रामीण / अन्य शहर)</option>
+                                <option value="10">10% (संशोधित ग्रामीण)</option>
+                                <option value="18">18% (जयपुर/जोधपुर आदि)</option>
+                                <option value="20">20% (संशोधित शहरी)</option>
                             </select>
                         </div>
                     </div>
 
-                    <div style="border-top:1px dashed var(--border);padding-top:8px;">
-                        <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
-                            <input type="checkbox" id="ar-mid-toggle" onchange="arToggleMid()"> बीच में बेसिक पे बदलाव (ACP / प्रमोशन) जोड़ें
-                        </label>
-                        <div id="ar-mid-box" style="display:none;margin-top:8px;" class="ar-grid2">
-                            <div class="ar-field">
-                                <label>बदलाव माह</label>
-                                <select id="ar-mid-mon" class="select" onchange="arRender()"></select>
-                            </div>
-                            <div class="ar-field">
-                                <label>बदलाव वर्ष</label>
-                                <select id="ar-mid-yr" class="select" onchange="arRender()"></select>
-                            </div>
-                            <div class="ar-field">
-                                <label>बदलाव बाद NEW Basic ₹</label>
-                                <input type="number" id="ar-mid-new" class="input" value="0" min="0" oninput="arRender()">
-                            </div>
-                            <div class="ar-field">
-                                <label>बदलाव बाद OLD Basic ₹</label>
-                                <input type="number" id="ar-mid-old" class="input" value="0" min="0" oninput="arRender()">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ar-card">
-                <div class="ar-card-hd amber">
-                    <span>⚙️ 3. भत्ते (DA / HRA रेट अपडेट) एवं कटौतियाँ</span>
-                    <button type="button" class="btn btn-sm btn-ghost" style="min-height:24px;padding:2px 8px;font-size:11px;" onclick="arToggleDaMgr()">✏️ DA रेट बदलें</button>
-                </div>
-                <div class="ar-card-bd">
-                    <div class="ar-field">
-                        <label>महंगाई भत्ता (DA %) गणना का प्रकार</label>
-                        <select id="ar-da-mode" class="select" onchange="arOnDaHraModeChange()">
-                            <option value="auto" selected>🤖 ऑटोमैटिक DA स्लैब (दिनांक अनुसार स्वतः लागू)</option>
-                            <option value="custom">✍️ कस्टम / अपडेटेड DA % (Due व Drawn अलग-अलग भरें)</option>
-                        </select>
-                    </div>
-                    <div id="ar-da-custom-box" class="ar-grid2" style="display:none;">
+                    <div class="ar-grid2">
                         <div class="ar-field">
-                            <label>Due DA % (नया DA रेट)</label>
-                            <input type="number" id="ar-due-da" class="input" value="60" min="0" max="200" step="1" oninput="arRender()">
+                            <label>देय अन्य भत्ता (₹ / माह)</label>
+                            <input type="number" id="ar-due-oth" class="input" value="0" oninput="arSaveAndRender()">
                         </div>
                         <div class="ar-field">
-                            <label>Drawn DA % (पुराना DA रेट)</label>
-                            <input type="number" id="ar-drawn-da" class="input" value="58" min="0" max="200" step="1" oninput="arRender()">
+                            <label>आहरित अन्य भत्ता (₹ / माह)</label>
+                            <input type="number" id="ar-drn-oth" class="input" value="0" oninput="arSaveAndRender()">
                         </div>
                     </div>
 
-                    <div id="ar-da-mgr" class="ar-da-mgr" style="display:none;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                            <strong style="font-size:12px;color:var(--navy);">📊 राजस्थान सरकार DA स्लैब अपडेट करें</strong>
-                            <button type="button" class="btn btn-sm btn-outline" style="min-height:24px;padding:2px 7px;font-size:10.5px;" onclick="arResetDaSlabs()">🔄 डिफ़ॉल्ट रीसेट</button>
+                    <div class="ar-grid3">
+                        <div class="ar-field">
+                            <label>GPF/NPS कटौती (%)</label>
+                            <input type="number" id="ar-gpf-pct" class="input" value="0" min="0" max="100" oninput="arSaveAndRender()">
                         </div>
-                        <div class="ar-grid3" style="margin-top:6px;">
-                            <input type="month" id="ar-add-da-ym" class="input" style="padding:5px;font-size:11.5px;" value="2026-07">
-                            <input type="number" id="ar-add-da-rate" class="input" style="padding:5px;font-size:11.5px;" placeholder="DA % (उदा. 63)" value="63">
-                            <button type="button" class="btn btn-sm btn-saffron" style="min-height:30px;font-size:11.5px;" onclick="arAddOrUpdateDaSlab()">➕ सेव / अपडेट</button>
+                        <div class="ar-field">
+                            <label>आयकर / IT (₹ / माह)</label>
+                            <input type="number" id="ar-it-fix" class="input" value="0" min="0" oninput="arSaveAndRender()">
                         </div>
-                        <div style="max-height:160px;overflow-y:auto;margin-top:6px;">
-                            <table class="ar-da-tbl">
-                                <thead><tr><th>प्रभावी माह (From)</th><th>DA रेट (%)</th><th>हटाएं</th></tr></thead>
-                                <tbody id="ar-da-slab-tbody"></tbody>
-                            </table>
+                        <div class="ar-field">
+                            <label>अन्य कटौती (₹ / माह)</label>
+                            <input type="number" id="ar-oth-ded" class="input" value="0" min="0" oninput="arSaveAndRender()">
                         </div>
                     </div>
 
-                    <div class="ar-field">
-                        <label>मकान किराया भत्ता (HRA %) — रेट अपडेट विकल्प सहित</label>
-                        <select id="ar-hra-mode" class="select" onchange="arOnDaHraModeChange()">
-                            <option value="auto9_10" selected>ऑटो Z-सिटी HRA (50% DA से पहले 9%, बाद में 10%)</option>
-                            <option value="auto18_20">ऑटो Y-सिटी HRA (50% DA से पहले 18%, बाद में 20%)</option>
-                            <option value="zero">0% HRA (प्रोबेशन / सरकारी आवास)</option>
-                            <option value="custom">✍️ कस्टम HRA % (अपनी मर्जी का HRA % अपडेट करें)</option>
-                        </select>
-                    </div>
-                    <div id="ar-hra-custom-box" class="ar-grid2" style="display:none;">
-                        <div class="ar-field">
-                            <label>Due HRA % (नया HRA रेट)</label>
-                            <input type="number" id="ar-due-hra" class="input" value="10" min="0" max="50" step="0.5" oninput="arRender()">
-                        </div>
-                        <div class="ar-field">
-                            <label>Drawn HRA % (पुराना HRA रेट)</label>
-                            <input type="number" id="ar-drawn-hra" class="input" value="9" min="0" max="50" step="0.5" oninput="arRender()">
-                        </div>
-                    </div>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;margin-top:2px;">
+                        <input type="checkbox" id="ar-auto-july-inc" onchange="arSaveAndRender()"> 1 जुलाई को स्वतः 3% वार्षिक वेतन वृद्धि (Pay Matrix Round ₹100) लागू करें
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
+                        <input type="checkbox" id="ar-use-da-slabs" onchange="arSaveAndRender()"> माह के अनुसार राजस्थान DA स्लैब स्वतः लागू करें (लंबी अवधि के ACP/Fixation हेतु)
+                    </label>
 
-                    <div class="ar-grid2" style="border-top:1px dashed var(--border);padding-top:8px;">
-                        <div class="ar-field">
-                            <label>GPF / GPF-2004 कटौती (%)</label>
-                            <input type="number" id="ar-gpf-pct" class="input" value="10" min="0" max="100" step="1" oninput="arRender()">
+                    <!-- DA स्लैब मैनेजर -->
+                    <div id="ar-da-slab-box" class="ar-da-mgr" style="display:none;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <strong style="font-size:12px;color:var(--navy);">📅 राजस्थान DA दर स्लैब (Due &amp; Drawn)</strong>
+                            <button type="button" class="btn btn-sm btn-saffron" style="min-height:24px;padding:2px 8px;font-size:11px;" onclick="arAddDaSlab()">➕ स्लैब</button>
                         </div>
-                        <div class="ar-field">
-                            <label>Income Tax / TDS (%)</label>
-                            <input type="number" id="ar-it-pct" class="input" value="10" min="0" max="40" step="1" oninput="arRender()">
-                        </div>
-                        <div class="ar-field">
-                            <label>RGHS अंतर कटौती (₹/माह)</label>
-                            <input type="number" id="ar-rghs-m" class="input" value="0" min="0" oninput="arRender()">
-                        </div>
-                        <div class="ar-field">
-                            <label>अन्य भत्ता / CCA अंतर (₹/माह)</label>
-                            <input type="number" id="ar-cca-m" class="input" value="0" min="0" oninput="arRender()">
-                        </div>
+                        <table class="ar-da-tbl">
+                            <thead><tr><th>कब से (YYYY-MM)</th><th>DA %</th><th>×</th></tr></thead>
+                            <tbody id="ar-da-slab-tbody"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- दायाँ कॉलम: लाइव A4 Landscape एरियर शीट प्रीव्यू -->
         <div class="ar-preview-col">
             <div class="ar-pv-bar no-print">
-                <span id="ar-pv-heading" style="font-size:13px;font-weight:800;">📊 SALARY &amp; FIXATION ARREAR STATEMENT (Month-wise Calculation Sheet)</span>
+                <span id="ar-pv-title" style="font-size:13px;font-weight:800;">📄 एरियर गणना शीट (A4 Landscape प्रीव्यू)</span>
                 <div class="btn-group">
-                    <button type="button" class="btn btn-sm btn-danger" onclick="arDownloadPDF()">📄 PDF</button>
-                    <button type="button" class="btn btn-sm btn-success" onclick="arDownloadExcel()">📊 Excel</button>
-                    <button type="button" class="btn btn-sm btn-ghost" onclick="arPrint()">🖨️ प्रिंट</button>
+                    <button type="button" class="btn btn-sm btn-saffron" onclick="arPrintSheet()">🖨️ प्रिंट</button>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="arDownloadPDF()">⬇️ PDF</button>
+                    <button type="button" class="btn btn-sm btn-success" onclick="arExportCSV()">📊 Excel</button>
                 </div>
             </div>
             <div class="ar-pv-stage">
@@ -3307,28 +3468,24 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.8;font-size:12px;">© <span id="ft-year">2026</span> सर्वाधिकार सुरक्षित • राजस्थान सरकार शिक्षा विभाग</span>
-    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir •
+    <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
-        <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
+        <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। एरियर बिल तैयार करने के पश्चात विभागीय नियमों एवं IFMS 3.0 के अनुसार मिलान अवश्य करें।
     </div>
 </footer>
 
 <div id="print-root"></div>
 <div id="toast" class="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
     var THEME_KEY = 'gups_tkd_theme_v7';
-    try {
-        if (localStorage.getItem(THEME_KEY) === 'dark') {
-            document.body.classList.add('dark');
-        }
-    } catch(e) {}
+    try { if (localStorage.getItem(THEME_KEY) === 'dark') document.body.classList.add('dark'); } catch(e) {}
     var btnTheme = document.getElementById('btn-theme');
     if (btnTheme) {
-        function updThemeBtn() {
-            btnTheme.textContent = document.body.classList.contains('dark') ? '☀️ लाइट मोड' : '🌙 डार्क मोड';
-        }
+        function updThemeBtn() { btnTheme.textContent = document.body.classList.contains('dark') ? '☀️ लाइट मोड' : '🌙 डार्क मोड'; }
         updThemeBtn();
         btnTheme.addEventListener('click', function(){
             document.body.classList.toggle('dark');
@@ -3338,1048 +3495,573 @@ body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
     }
     var btnMenu = document.getElementById('btn-menu-toggle');
     var navLinks = document.getElementById('nav-links');
-    if (btnMenu && navLinks) {
-        btnMenu.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
-    }
-    if (!window.showToast) {
-        var tmr = null;
-        window.showToast = function(msg, ms) {
-            var el = document.getElementById('toast');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('show');
-            clearTimeout(tmr);
-            tmr = setTimeout(function(){ el.classList.remove('show'); }, ms || 3200);
-        };
-    }
+    if (btnMenu && navLinks) btnMenu.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+    var tmr = null;
+    window.showToast = function(msg, ms) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(tmr);
+        tmr = setTimeout(function(){ el.classList.remove('show'); }, ms || 3200);
+    };
 })();
 </script>
 <script>
 (function(){
-    function syncNavHeight(){
-        var nav = document.querySelector('.navbar');
-        if(nav){
-            var h = Math.ceil(nav.getBoundingClientRect().height);
-            if(h > 40) document.documentElement.style.setProperty('--nav-h', h + 'px');
-        }
-    }
-    window.addEventListener('load', syncNavHeight);
-    window.addEventListener('resize', syncNavHeight);
-    if(window.ResizeObserver){
-        var navEl = document.querySelector('.navbar');
-        if(navEl) new ResizeObserver(syncNavHeight).observe(navEl);
-    }
-    setTimeout(syncNavHeight, 100);
-})();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script>
-/* ===== सैलरी, ACP व फिक्सेशन एरियर मेकर (Auto Arrear Maker + DA/HRA Rate Update Engine) ===== */
-(function(){
-    var DA_LS_KEY = 'gups_arrear_da_slabs_v1';
-    var DEFAULT_DA_SLABS = [
-        { ym: '2018-01', rate: 7 },
-        { ym: '2018-07', rate: 9 },
-        { ym: '2019-01', rate: 12 },
-        { ym: '2019-07', rate: 17 },
-        { ym: '2021-07', rate: 28 },
-        { ym: '2021-10', rate: 31 },
-        { ym: '2022-01', rate: 34 },
-        { ym: '2022-07', rate: 38 },
-        { ym: '2023-01', rate: 42 },
-        { ym: '2023-07', rate: 46 },
-        { ym: '2024-01', rate: 50 },
-        { ym: '2024-07', rate: 53 },
-        { ym: '2025-01', rate: 55 },
-        { ym: '2025-07', rate: 58 },
-        { ym: '2026-01', rate: 60 },
-        { ym: '2026-07', rate: 63 },
-        { ym: '2027-01', rate: 66 }
+    var LS_AR_KEY = 'gups_tkd_arrear_maker_v2';
+    var MON_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var MODE_TITLES = {
+        da: 'महँगाई भत्ता (DA) अंतर एरियर गणना प्रपत्र',
+        acp: 'चयनित वेतनमान (ACP / MACP) वेतन अंतर एरियर प्रपत्र',
+        fixation: 'स्थायीकरण / वेतन स्थिरीकरण (Pay Fixation) एरियर प्रपत्र',
+        increment: 'वार्षिक वेतन वृद्धि / पदोन्नति वेतन अंतर एरियर प्रपत्र',
+        salary: 'बकाया वेतन / अन्य वेतन अंतर एरियर गणना प्रपत्र'
+    };
+
+    var arSheetType = 'auto';
+    var arMode = 'da';
+    var daSlabs = [
+        { from: '2021-07', rate: 31 },
+        { from: '2022-01', rate: 34 },
+        { from: '2022-07', rate: 38 },
+        { from: '2023-01', rate: 42 },
+        { from: '2023-07', rate: 46 },
+        { from: '2024-01', rate: 50 },
+        { from: '2024-07', rate: 53 },
+        { from: '2025-01', rate: 55 },
+        { from: '2025-07', rate: 58 },
+        { from: '2026-01', rate: 58 }
+    ];
+    var manualRows = [
+        { month: 'Jan-2026', days: 31, dueBasic: 49800, dueDaPct: 58, dueDaAmt: 28884, dueHra: 0, dueOth: 0, drnBasic: 49800, drnDaPct: 55, drnDaAmt: 27390, drnHra: 0, drnOth: 0, dedGpf: 0, dedIt: 0, dedOth: 0 },
+        { month: 'Feb-2026', days: 28, dueBasic: 49800, dueDaPct: 58, dueDaAmt: 28884, dueHra: 0, dueOth: 0, drnBasic: 49800, drnDaPct: 55, drnDaAmt: 27390, drnHra: 0, drnOth: 0, dedGpf: 0, dedIt: 0, dedOth: 0 },
+        { month: 'Mar-2026', days: 31, dueBasic: 49800, dueDaPct: 58, dueDaAmt: 28884, dueHra: 0, dueOth: 0, drnBasic: 49800, drnDaPct: 55, drnDaAmt: 27390, drnHra: 0, drnOth: 0, dedGpf: 0, dedIt: 0, dedOth: 0 }
     ];
 
-    var MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var ifmsDueMap = {};
-    var ifmsDrawnMap = {};
-    var arEmpMode = 'single';
-    var arMultiEmps = [
-        { id: 1, name: '', empId: '', post: '', level: 'L-10', newBasic: 0, oldBasic: 0 }
-    ];
+    function g(id){ return document.getElementById(id); }
+    function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+    function r0(v){ return Math.round(num(v)); }
+    function fmt(n){ return Math.round(num(n)).toLocaleString('en-IN'); }
+    function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-    window.arSetEmpMode = function(mode){
-        arEmpMode = (mode === 'multi') ? 'multi' : 'single';
-        if(el('ar-emp-single-btn')) el('ar-emp-single-btn').classList.toggle('active', arEmpMode === 'single');
-        if(el('ar-emp-multi-btn'))  el('ar-emp-multi-btn').classList.toggle('active', arEmpMode === 'multi');
-        if(el('ar-single-emp-box')) el('ar-single-emp-box').style.display = (arEmpMode === 'single') ? 'grid' : 'none';
-        if(el('ar-multi-emp-box'))  el('ar-multi-emp-box').style.display  = (arEmpMode === 'multi')  ? 'block' : 'none';
-        if(el('ar-single-basic-new-wrap')) el('ar-single-basic-new-wrap').style.display = (arEmpMode === 'single') ? 'block' : 'none';
-        if(el('ar-single-basic-old-wrap')) el('ar-single-basic-old-wrap').style.display = (arEmpMode === 'single') ? 'block' : 'none';
-        if(arEmpMode === 'multi') renderMultiEmpList();
-        arRender();
-    };
-
-    function renderMultiEmpList(){
-        var box = el('ar-multi-emp-list');
-        if(!box) return;
-        if(el('ar-multi-cnt')) el('ar-multi-cnt').textContent = arMultiEmps.length;
-        var isDaOnly = (el('ar-sheet-title') && el('ar-sheet-title').value === 'DA ARREAR SHEET');
-        box.innerHTML = arMultiEmps.map(function(emp, idx){
-            return '<div class="ar-memp-card">' +
-                '<div class="ar-memp-hd">' +
-                    '<span>#' + (idx + 1) + ' ' + escA(emp.name || 'नया कार्मिक') + '</span>' +
-                    (arMultiEmps.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" style="min-height:22px;padding:1px 7px;font-size:10.5px;" onclick="arDelMultiEmp(' + emp.id + ')">🗑️ हटाएं</button>' : '') +
-                '</div>' +
-                '<div class="ar-grid2">' +
-                    '<div class="ar-field"><label>कार्मिक का नाम</label><input type="text" class="input" style="padding:5px 7px;font-size:12px;" value="' + escA(emp.name) + '" oninput="arUpdMultiEmp(' + emp.id + ', \'name\', this.value)"></div>' +
-                    '<div class="ar-field"><label>Employee ID</label><input type="text" class="input" style="padding:5px 7px;font-size:12px;" value="' + escA(emp.empId) + '" oninput="arUpdMultiEmp(' + emp.id + ', \'empId\', this.value)"></div>' +
-                    '<div class="ar-field"><label>पद (Designation)</label><input type="text" class="input" style="padding:5px 7px;font-size:12px;" value="' + escA(emp.post) + '" oninput="arUpdMultiEmp(' + emp.id + ', \'post\', this.value)"></div>' +
-                    '<div class="ar-field"><label>Pay Level</label><input type="text" class="input" style="padding:5px 7px;font-size:12px;" value="' + escA(emp.level) + '" oninput="arUpdMultiEmp(' + emp.id + ', \'level\', this.value)"></div>' +
-                    '<div class="ar-field"><label>' + (isDaOnly ? 'मूल वेतन (Basic Pay ₹)' : 'NEW / DUE Basic ₹') + '</label><input type="number" class="input" style="padding:5px 7px;font-size:12px;" value="' + (emp.newBasic || 0) + '" oninput="arUpdMultiEmp(' + emp.id + ', \'newBasic\', this.value)"></div>' +
-                    '<div class="ar-field"><label>OLD / DRAWN Basic ₹</label><input type="number" class="input" style="padding:5px 7px;font-size:12px;" value="' + (emp.oldBasic || 0) + '" oninput="arUpdMultiEmp(' + emp.id + ', \'oldBasic\', this.value)"></div>' +
-                '</div>' +
-            '</div>';
-        }).join('');
+    function numToIndianWords(n){
+        n = Math.round(Math.abs(num(n)));
+        if(n === 0) return 'Zero Only';
+        var a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+        var b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+        function two(x){ return x < 20 ? a[x] : b[Math.floor(x/10)] + (x%10 ? ' ' + a[x%10] : ''); }
+        function three(x){ return (x >= 100 ? a[Math.floor(x/100)] + ' Hundred ' : '') + two(x%100); }
+        var out = '';
+        if(n >= 10000000){ out += two(Math.floor(n/10000000)) + ' Crore '; n %= 10000000; }
+        if(n >= 100000){ out += two(Math.floor(n/100000)) + ' Lakh '; n %= 100000; }
+        if(n >= 1000){ out += two(Math.floor(n/1000)) + ' Thousand '; n %= 1000; }
+        if(n > 0){ out += three(n); }
+        return 'Rupees ' + out.trim() + ' Only';
     }
 
-    window.arAddMultiEmp = function(){
-        var nextId = Date.now();
-        arMultiEmps.push({ id: nextId, name: '', empId: '', post: 'अध्यापक', level: 'L-10', newBasic: 41100, oldBasic: 41100 });
-        renderMultiEmpList();
-        arRender();
-    };
-
-    window.arDelMultiEmp = function(id){
-        if(arMultiEmps.length <= 1) return;
-        arMultiEmps = arMultiEmps.filter(function(e){ return e.id !== id; });
-        renderMultiEmpList();
-        arRender();
-    };
-
-    window.arUpdMultiEmp = function(id, key, val){
-        for(var i = 0; i < arMultiEmps.length; i++){
-            if(arMultiEmps[i].id === id){
-                if(key === 'newBasic' || key === 'oldBasic'){
-                    var num = Number(val) || 0;
-                    arMultiEmps[i][key] = num;
-                    if(key === 'newBasic' && el('ar-sheet-title') && el('ar-sheet-title').value === 'DA ARREAR SHEET'){
-                        arMultiEmps[i].oldBasic = num;
-                    }
-                } else {
-                    arMultiEmps[i][key] = val;
-                }
-                break;
-            }
-        }
-        arRender();
-    };
-
-    function parseMoneyA(str){
-        return Math.round(parseFloat(String(str || '0').replace(/,/g, '')) || 0);
-    }
-
-    async function parseGa55Files(fileList){
-        if(typeof pdfjsLib === 'undefined'){
-            throw new Error('PDF लाइब्रेरी लोड नहीं हुई। कृपया इंटरनेट कनेक्शन जांचकर पेज रिफ्रेश करें।');
-        }
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        var map = {};
-        var meta = {};
-        for(var fi = 0; fi < fileList.length; fi++){
-            var buf = await fileList[fi].arrayBuffer();
-            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-            var full = '';
-            for(var p = 1; p <= pdf.numPages; p++){
-                var pg = await pdf.getPage(p);
-                var cc = await pg.getTextContent();
-                full += ' ' + cc.items.map(function(x){ return x.str; }).join(' ') + ' ';
-            }
-            full = full.replace(/\s+/g, ' ');
-
-            if(!meta.name){
-                var mName = full.match(/Employee\s+Name\s*:?\s*([A-Z][A-Z\s\.]+?)\s+Employee\s+ID/i);
-                if(mName) meta.name = mName[1].trim();
-            }
-            if(!meta.empId){
-                var mEmpId = full.match(/Employee\s+ID\s*:?\s*([A-Z0-9]+)/i);
-                if(mEmpId) meta.empId = mEmpId[1].trim();
-            }
-            if(!meta.office){
-                var mOff = full.match(/Office\s+Name\s*:?\s*(.+?)\s+(?:TAN|Page\s+No|Financial\s+Year|Employee\s+Name)/i);
-                if(mOff) meta.office = mOff[1].trim();
-            }
-            if(!meta.post){
-                var mDes = full.match(/Designation\s*:?\s*([A-Za-z\s\(\)\-\/]+?)(?:\s+Pay\s+Scale|\s+Employee|\s+Basic|\s+Office|$)/i);
-                if(mDes) meta.post = mDes[1].trim();
-            }
-            if(!meta.level){
-                var mSc = full.match(/Pay\s+Scale\s*:?\s*(L-?\d+)/i);
-                if(mSc) meta.level = mSc[1].toUpperCase().replace(/^L(\d)/, 'L-$1');
-            }
-
-            var rowRe = /(March|April|May|June|July|August|September|October|November|December|January|February)\s+(20\d\d)\s+(Regular\s+Salary|Bonus|DA|Surrender|Arrear)\b([\s\S]*?)(?=(?:March|April|May|June|July|August|September|October|November|December|January|February)\s+20\d\d\s+(?:Regular\s+Salary|Bonus|DA|Surrender|Arrear)\b|Total\s+Allowances|Note:|$)/gi;
-            var m;
-            while((m = rowRe.exec(full)) !== null){
-                var monFull = m[1], yrFull = m[2], bType = m[3].replace(/\s+/g, ' ').trim(), seg = m[4];
-                if(!/Regular\s+Salary/i.test(bType)) continue;
-                var mIdx = MONTHS_FULL.findIndex(function(x){ return x.toLowerCase() === monFull.toLowerCase(); });
-                if(mIdx < 0) continue;
-                var ym = yrFull + '-' + String(mIdx + 1).padStart(2, '0');
-                function grab(re){
-                    var mm = seg.match(re);
-                    return mm ? parseMoneyA(mm[1]) : 0;
-                }
-                var b   = grab(/\bBasic(?:\s*Pay)?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
-                var da  = grab(/\bD\.?\s*A\.?\s*(?!Arrear)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
-                var hra = grab(/\bH\.?\s*R\.?\s*A\.?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
-                var cca = grab(/\bC\.?\s*C\.?\s*A\.?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);
-                if(b > 0 || da > 0 || hra > 0){
-                    if(!map[ym]){
-                        map[ym] = { basic: b, da: da, hra: hra, cca: cca };
-                    } else {
-                        map[ym].basic += b; map[ym].da += da; map[ym].hra += hra; map[ym].cca += cca;
-                    }
-                }
-            }
-        }
-        return { map: map, meta: meta };
-    }
-
-    window.arReadIFMS = async function(e, target){
-        var files = e.target && e.target.files;
-        if(!files || !files.length) return;
-        var stEl = el(target === 'due' ? 'ar-pdf-due-st' : 'ar-pdf-drawn-st');
-        var clrEl = el(target === 'due' ? 'ar-pdf-due-clr' : 'ar-pdf-drawn-clr');
-        var rngEl = el(target === 'due' ? 'ar-pdf-due-rng' : 'ar-pdf-drawn-rng');
-        if(stEl){ stEl.style.color = '#1d4ed8'; stEl.textContent = '⏳ IFMS 3.0 GA-55 PDF पढ़ी जा रही है...'; }
-        try {
-            var res = await parseGa55Files(files);
-            var keys = Object.keys(res.map).sort();
-            if(!keys.length){
-                if(stEl){ stEl.style.color = '#dc2626'; stEl.textContent = '⚠️ PDF में Regular Salary (Basic/DA/HRA) माहवार डेटा नहीं मिला।'; }
-                return;
-            }
-            if(target === 'due'){
-                ifmsDueMap = Object.assign({}, ifmsDueMap, res.map);
-            } else {
-                ifmsDrawnMap = Object.assign({}, ifmsDrawnMap, res.map);
-            }
-            if(res.meta.name && el('ar-name')) el('ar-name').value = res.meta.name;
-            if(res.meta.empId && el('ar-empid')) el('ar-empid').value = res.meta.empId;
-            if(res.meta.office && el('ar-office')) el('ar-office').value = res.meta.office;
-            if(res.meta.post && el('ar-post')) el('ar-post').value = res.meta.post;
-            if(res.meta.level && el('ar-level')){
-                var lv = el('ar-level');
-                for(var i = 0; i < lv.options.length; i++){
-                    if(lv.options[i].value === res.meta.level){ lv.value = res.meta.level; break; }
-                }
-            }
-
-            // Update manual Basic input with starting month's synced Basic Pay
-            var activeMap = (target === 'due') ? ifmsDueMap : ifmsDrawnMap;
-            var allKeys = Object.keys(activeMap).sort();
-            var fMon = Number((el('ar-from-mon') && el('ar-from-mon').value) || 1);
-            var fYr  = Number((el('ar-from-yr') && el('ar-from-yr').value) || 2025);
-            var startYm = fYr + '-' + String(fMon).padStart(2, '0');
-            var pickKey = activeMap[startYm] ? startYm : allKeys[0];
-            if(target === 'due' && el('ar-new-basic')) el('ar-new-basic').value = activeMap[pickKey].basic;
-            if(target === 'drawn' && el('ar-old-basic')) el('ar-old-basic').value = activeMap[pickKey].basic;
-
-            if(stEl){
-                stEl.style.color = '#15803d';
-                stEl.textContent = '✅ IFMS सिंक: ' + allKeys.length + ' माह (' + allKeys[0] + ' से ' + allKeys[allKeys.length - 1] + ') • Basic/DA/HRA ऑटो लागू!';
-            }
-            if(clrEl) clrEl.style.display = 'inline-flex';
-            if(rngEl) rngEl.style.display = 'inline-flex';
-            arRender();
-        } catch(err){
-            if(stEl){ stEl.style.color = '#dc2626'; stEl.textContent = '❌ त्रुटि: ' + (err.message || err); }
-        } finally {
-            e.target.value = '';
-        }
-    };
-
-    window.arClearIFMS = function(target){
-        if(target === 'due'){
-            ifmsDueMap = {};
-            if(el('ar-pdf-due-st')) el('ar-pdf-due-st').textContent = '';
-            if(el('ar-pdf-due-clr')) el('ar-pdf-due-clr').style.display = 'none';
-            if(el('ar-pdf-due-rng')) el('ar-pdf-due-rng').style.display = 'none';
-        } else {
-            ifmsDrawnMap = {};
-            if(el('ar-pdf-drawn-st')) el('ar-pdf-drawn-st').textContent = '';
-            if(el('ar-pdf-drawn-clr')) el('ar-pdf-drawn-clr').style.display = 'none';
-            if(el('ar-pdf-drawn-rng')) el('ar-pdf-drawn-rng').style.display = 'none';
-        }
-        arRender();
-    };
-
-    window.arApplyIFMSRange = function(target){
-        var activeMap = (target === 'due') ? ifmsDueMap : ifmsDrawnMap;
-        var keys = Object.keys(activeMap).sort();
-        if(!keys.length) return;
-        var first = keys[0].split('-'), last = keys[keys.length - 1].split('-');
-        if(el('ar-from-day')) el('ar-from-day').value = '1';
-        if(el('ar-from-yr'))  el('ar-from-yr').value  = String(Number(first[0]));
-        if(el('ar-from-mon')) el('ar-from-mon').value = String(Number(first[1]));
-        if(el('ar-to-yr'))    el('ar-to-yr').value    = String(Number(last[0]));
-        if(el('ar-to-mon'))   el('ar-to-mon').value   = String(Number(last[1]));
-        arRender();
-    };
-    var MONTHS_HI = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
-
-    function el(id){ return document.getElementById(id); }
-    function escA(s){
-        return String(s == null ? '' : s)
-            .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-            .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function fmtINR(n){
-        return Math.round(Number(n) || 0).toLocaleString('en-IN');
-    }
-
-    function loadDaSlabs(){
-        try {
-            var raw = localStorage.getItem(DA_LS_KEY);
-            if(raw){
-                var arr = JSON.parse(raw);
-                if(Array.isArray(arr) && arr.length) return arr;
-            }
-        } catch(e){}
-        return JSON.parse(JSON.stringify(DEFAULT_DA_SLABS));
-    }
-    var daSlabs = loadDaSlabs();
-
-    function saveDaSlabs(){
-        daSlabs.sort(function(a, b){ return a.ym.localeCompare(b.ym); });
-        try { localStorage.setItem(DA_LS_KEY, JSON.stringify(daSlabs)); } catch(e){}
-    }
-
-    function getAutoDaRate(yr, mon1){
-        var ym = yr + '-' + String(mon1).padStart(2, '0');
-        var rate = daSlabs.length ? daSlabs[0].rate : 50;
-        for(var i = 0; i < daSlabs.length; i++){
-            if(daSlabs[i].ym <= ym) rate = Number(daSlabs[i].rate) || 0;
+    function getSlabDa(ym){
+        var sorted = daSlabs.slice().sort(function(a,b){ return String(a.from).localeCompare(String(b.from)); });
+        var rate = 0;
+        for(var i=0;i<sorted.length;i++){
+            if(String(sorted[i].from) <= ym) rate = num(sorted[i].rate);
         }
         return rate;
     }
 
-    function renderDaSlabTable(){
-        var tb = el('ar-da-slab-tbody');
-        if(!tb) return;
-        var list = daSlabs.slice().reverse();
-        tb.innerHTML = list.map(function(s){
-            return '<tr>' +
-                '<td><strong>' + escA(s.ym) + '</strong></td>' +
-                '<td><input type="number" class="input" style="width:72px;padding:3px 5px;font-size:11.5px;text-align:center;" value="' + s.rate + '" onchange="arEditDaSlab(\'' + s.ym + '\', this.value)"> %</td>' +
-                '<td><button type="button" class="btn btn-sm btn-danger" style="min-height:22px;padding:1px 7px;font-size:10.5px;" onclick="arDelDaSlab(\'' + s.ym + '\')">✖</button></td>' +
-            '</tr>';
-        }).join('');
-    }
-
-    window.arToggleDaMgr = function(){
-        var box = el('ar-da-mgr');
-        if(!box) return;
-        box.style.display = (box.style.display === 'none') ? 'block' : 'none';
-        renderDaSlabTable();
-    };
-
-    window.arAddOrUpdateDaSlab = function(){
-        var ym = (el('ar-add-da-ym') && el('ar-add-da-ym').value) || '';
-        var rate = Number((el('ar-add-da-rate') && el('ar-add-da-rate').value) || 0);
-        if(!ym || isNaN(rate) || rate < 0){ return; }
-        var found = false;
-        for(var i = 0; i < daSlabs.length; i++){
-            if(daSlabs[i].ym === ym){ daSlabs[i].rate = rate; found = true; break; }
-        }
-        if(!found) daSlabs.push({ ym: ym, rate: rate });
-        saveDaSlabs();
-        renderDaSlabTable();
-        arRender();
-    };
-
-    window.arEditDaSlab = function(ym, val){
-        var r = Number(val);
-        if(isNaN(r) || r < 0) return;
-        for(var i = 0; i < daSlabs.length; i++){
-            if(daSlabs[i].ym === ym){ daSlabs[i].rate = r; break; }
-        }
-        saveDaSlabs();
-        arRender();
-    };
-
-    window.arDelDaSlab = function(ym){
-        if(daSlabs.length <= 1) return;
-        daSlabs = daSlabs.filter(function(s){ return s.ym !== ym; });
-        saveDaSlabs();
-        renderDaSlabTable();
-        arRender();
-    };
-
-    window.arResetDaSlabs = function(){
-        daSlabs = JSON.parse(JSON.stringify(DEFAULT_DA_SLABS));
-        saveDaSlabs();
-        renderDaSlabTable();
-        arRender();
-    };
-
-    window.arOnDaHraModeChange = function(){
-        var dm = el('ar-da-mode') ? el('ar-da-mode').value : 'auto';
-        var hm = el('ar-hra-mode') ? el('ar-hra-mode').value : 'auto9_10';
-        if(el('ar-da-custom-box')) el('ar-da-custom-box').style.display = (dm === 'custom') ? 'grid' : 'none';
-        if(el('ar-hra-custom-box')) el('ar-hra-custom-box').style.display = (hm === 'custom') ? 'grid' : 'none';
-        arRender();
-    };
-
-    window.arToggleMid = function(){
-        var on = el('ar-mid-toggle') && el('ar-mid-toggle').checked;
-        if(el('ar-mid-box')) el('ar-mid-box').style.display = on ? 'grid' : 'none';
-        arRender();
-    };
-
-    function numToWordsINR(num){
-        num = Math.round(Math.abs(Number(num) || 0));
-        if(num === 0) return 'ZERO ONLY';
-        var a = ['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN'];
-        var b = ['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];
-        function two(n){ return n < 20 ? a[n] : b[Math.floor(n/10)] + (n%10 ? ' ' + a[n%10] : ''); }
-        function three(n){ return n >= 100 ? a[Math.floor(n/100)] + ' HUNDRED' + (n%100 ? ' ' + two(n%100) : '') : two(n); }
-        var out = '';
-        var cr = Math.floor(num / 10000000); num %= 10000000;
-        var lk = Math.floor(num / 100000); num %= 100000;
-        var th = Math.floor(num / 1000); num %= 1000;
-        if(cr) out += two(cr) + ' CRORE ';
-        if(lk) out += two(lk) + ' LAKH ';
-        if(th) out += two(th) + ' THOUSAND ';
-        if(num) out += three(num);
-        return out.trim() + ' ONLY';
-    }
-
-    function applyInc(basic){
-        return Math.round((basic * 1.03) / 100) * 100;
-    }
-
-    function initSelects(){
-        var fd = el('ar-from-day'), fm = el('ar-from-mon'), fy = el('ar-from-yr');
-        var tm = el('ar-to-mon'), ty = el('ar-to-yr');
-        var mm = el('ar-mid-mon'), my = el('ar-mid-yr');
-        if(!fd) return;
-        var dHtml = '';
-        for(var d = 1; d <= 31; d++) dHtml += '<option value="' + d + '">' + String(d).padStart(2,'0') + '</option>';
-        fd.innerHTML = dHtml;
-        var mHtml = '';
-        for(var m = 1; m <= 12; m++) mHtml += '<option value="' + m + '">' + MONTHS_SHORT[m-1] + ' (' + MONTHS_HI[m-1] + ')</option>';
-        fm.innerHTML = mHtml; tm.innerHTML = mHtml; mm.innerHTML = mHtml;
-        var yHtml = '';
-        for(var y = 2016; y <= 2030; y++) yHtml += '<option value="' + y + '">' + y + '</option>';
-        fy.innerHTML = yHtml; ty.innerHTML = yHtml; my.innerHTML = yHtml;
-
-        fd.value = '1';
-        fm.value = '10'; fy.value = '2025';
-        tm.value = '11'; ty.value = '2026';
-        mm.value = '7'; my.value = '2026';
-    }
-
-    window.arSetMode = function(mode){
-        document.querySelectorAll('#ar-mode-grid .ar-mode-card').forEach(function(b){
-            b.classList.toggle('active', b.getAttribute('data-armode') === mode);
-        });
-        var titleMap = {
-            acp: 'ACP ARREAR SHEET',
-            salary: 'SALARY ARREAR SHEET',
-            probation: 'PROBATION FIXATION ARREAR SHEET',
-            promotion: 'PROMOTION ARREAR SHEET',
-            da: 'DA ARREAR SHEET'
-        };
-        if(el('ar-sheet-title') && titleMap[mode]) el('ar-sheet-title').value = titleMap[mode];
-        if(mode === 'da'){
-            if(el('ar-da-mode')) el('ar-da-mode').value = 'custom';
-            if(el('ar-old-basic') && el('ar-new-basic')) el('ar-old-basic').value = el('ar-new-basic').value;
-            arOnDaHraModeChange();
-        } else if(mode === 'probation'){
-            if(el('ar-level')) el('ar-level').value = 'PROBATION (L-10)';
-            if(el('ar-hra-mode')) el('ar-hra-mode').value = 'auto9_10';
-            arOnDaHraModeChange();
-        } else {
-            if(el('ar-da-mode')) el('ar-da-mode').value = 'auto';
-            arOnDaHraModeChange();
-        }
-    };
-
-    window.arLoadSample = function(){
-        if(el('ar-office')) el('ar-office').value = 'राजकीय विद्यालय (उदाहरण)';
-        if(el('ar-name')) el('ar-name').value = 'रमेश कुमार (सैंपल)';
-        if(el('ar-empid')) el('ar-empid').value = 'RJXX202000000001';
-        if(el('ar-post')) el('ar-post').value = 'अध्यापक लेवल-2';
-        arMultiEmps = [
-            { id: 1, name: 'रमेश कुमार (सैंपल)', empId: 'RJXX202000000001', post: 'अध्यापक लेवल-2', level: 'L-12', newBasic: 56100, oldBasic: 52900 },
-            { id: 2, name: 'सुरेश शर्मा (सैंपल)', empId: 'RJXX201800000002', post: 'वरिष्ठ अध्यापक', level: 'L-12', newBasic: 62200, oldBasic: 58600 }
-        ];
-        if(arEmpMode === 'multi') renderMultiEmpList();
-        if(el('ar-level')) el('ar-level').value = 'L-12';
-        if(el('ar-from-day')) el('ar-from-day').value = '1';
-        if(el('ar-from-mon')) el('ar-from-mon').value = '10';
-        if(el('ar-from-yr')) el('ar-from-yr').value = '2025';
-        if(el('ar-to-mon')) el('ar-to-mon').value = '11';
-        if(el('ar-to-yr')) el('ar-to-yr').value = '2026';
-        if(el('ar-new-basic')) el('ar-new-basic').value = '56100';
-        if(el('ar-old-basic')) el('ar-old-basic').value = '52900';
-        if(el('ar-gpf-pct')) el('ar-gpf-pct').value = '10';
-        if(el('ar-it-pct')) el('ar-it-pct').value = '10';
-        if(el('ar-rghs-m')) el('ar-rghs-m').value = '0';
-        if(el('ar-cca-m')) el('ar-cca-m').value = '0';
-        arSetMode('acp');
-    };
-
-    window.arResetForm = function(){
-        ['ar-office','ar-name','ar-empid','ar-post'].forEach(function(id){ if(el(id)) el(id).value = ''; });
-        arMultiEmps = [{ id: 1, name: '', empId: '', post: '', level: 'L-10', newBasic: 0, oldBasic: 0 }];
-        if(arEmpMode === 'multi') renderMultiEmpList();
-        if(el('ar-new-basic')) el('ar-new-basic').value = '0';
-        if(el('ar-old-basic')) el('ar-old-basic').value = '0';
-        if(el('ar-gpf-pct')) el('ar-gpf-pct').value = '0';
-        if(el('ar-it-pct')) el('ar-it-pct').value = '0';
-        if(el('ar-rghs-m')) el('ar-rghs-m').value = '0';
-        if(el('ar-cca-m')) el('ar-cca-m').value = '0';
-        if(el('ar-mid-toggle')){ el('ar-mid-toggle').checked = false; arToggleMid(); }
-        arClearIFMS('due');
-        arClearIFMS('drawn');
-        arRender();
-    };
-
-    function computeRows(ovNew, ovOld, skipIfms){
-        var fDay = Number((el('ar-from-day') && el('ar-from-day').value) || 1);
-        var fMon = Number((el('ar-from-mon') && el('ar-from-mon').value) || 10);
-        var fYr  = Number((el('ar-from-yr') && el('ar-from-yr').value) || 2025);
-        var tMon = Number((el('ar-to-mon') && el('ar-to-mon').value) || 11);
-        var tYr  = Number((el('ar-to-yr') && el('ar-to-yr').value) || 2026);
-
-        var curNew = (ovNew !== undefined) ? Number(ovNew || 0) : Number((el('ar-new-basic') && el('ar-new-basic').value) || 0);
-        var curOld = (ovOld !== undefined) ? Number(ovOld || 0) : Number((el('ar-old-basic') && el('ar-old-basic').value) || 0);
-        var autoInc = el('ar-auto-inc') ? el('ar-auto-inc').checked : true;
-        var incMon  = Number((el('ar-inc-mon') && el('ar-inc-mon').value) || 7);
-
-        var midOn  = el('ar-mid-toggle') && el('ar-mid-toggle').checked;
-        var midMon = Number((el('ar-mid-mon') && el('ar-mid-mon').value) || 7);
-        var midYr  = Number((el('ar-mid-yr') && el('ar-mid-yr').value) || 2026);
-        var midNew = Number((el('ar-mid-new') && el('ar-mid-new').value) || 0);
-        var midOld = Number((el('ar-mid-old') && el('ar-mid-old').value) || 0);
-
-        var daMode   = (el('ar-da-mode') && el('ar-da-mode').value) || 'auto';
-        var dueDaIn  = Number((el('ar-due-da') && el('ar-due-da').value) || 0);
-        var drnDaIn  = Number((el('ar-drawn-da') && el('ar-drawn-da').value) || 0);
-
-        var hraMode   = (el('ar-hra-mode') && el('ar-hra-mode').value) || 'auto9_10';
-        var dueHraIn  = Number((el('ar-due-hra') && el('ar-due-hra').value) || 0);
-        var drnHraIn  = Number((el('ar-drawn-hra') && el('ar-drawn-hra').value) || 0);
-
-        var gpfPct = Number((el('ar-gpf-pct') && el('ar-gpf-pct').value) || 0);
-        var itPct  = Number((el('ar-it-pct') && el('ar-it-pct').value) || 0);
-        var rghsM  = Number((el('ar-rghs-m') && el('ar-rghs-m').value) || 0);
-        var ccaM   = Number((el('ar-cca-m') && el('ar-cca-m').value) || 0);
-
-        var rows = [];
-        var y = fYr, m = fMon, guard = 0;
-        while((y < tYr || (y === tYr && m <= tMon)) && guard < 120){
-            if(guard > 0){
-                if(midOn && y === midYr && m === midMon){
-                    curNew = midNew; curOld = midOld;
-                } else if(autoInc && m === incMon){
-                    curNew = applyInc(curNew);
-                    curOld = applyInc(curOld);
-                }
-            }
-            var daysInMonth = new Date(y, m, 0).getDate();
-            var effDays = (guard === 0 && fDay > 1) ? Math.max(1, daysInMonth - fDay + 1) : daysInMonth;
-            var ratio = effDays / daysInMonth;
-
-            var ymKey = y + '-' + String(m).padStart(2, '0');
-            var dueSync = skipIfms ? null : (ifmsDueMap[ymKey] || null);
-            var drnSync = skipIfms ? null : (ifmsDrawnMap[ymKey] || null);
-
-            var dueB = Math.round((dueSync ? dueSync.basic : curNew) * ratio);
-            var drnB = Math.round((drnSync ? drnSync.basic : curOld) * ratio);
-
-            var dueDaPct = (daMode === 'custom') ? dueDaIn : getAutoDaRate(y, m);
-            var drnDaPct = (daMode === 'custom') ? drnDaIn : getAutoDaRate(y, m);
-
-            var dueHraPct = 0, drnHraPct = 0;
-            if(hraMode === 'auto9_10'){
-                dueHraPct = (dueDaPct >= 50) ? 10 : 9;
-                drnHraPct = (drnDaPct >= 50) ? 10 : 9;
-            } else if(hraMode === 'auto18_20'){
-                dueHraPct = (dueDaPct >= 50) ? 20 : 18;
-                drnHraPct = (drnDaPct >= 50) ? 20 : 18;
-            } else if(hraMode === 'custom'){
-                dueHraPct = dueHraIn;
-                drnHraPct = drnHraIn;
-            }
-
-            var dueDA  = dueSync ? Math.round(dueSync.da * ratio)  : Math.round(dueB * dueDaPct / 100);
-            var drnDA  = drnSync ? Math.round(drnSync.da * ratio)  : Math.round(drnB * drnDaPct / 100);
-            var dueHRA = dueSync ? Math.round(dueSync.hra * ratio) : Math.round(dueB * dueHraPct / 100);
-            var drnHRA = drnSync ? Math.round(drnSync.hra * ratio) : Math.round(drnB * drnHraPct / 100);
-
-            if(dueSync && dueSync.basic > 0) dueDaPct = Math.round((dueSync.da / dueSync.basic) * 100);
-            if(drnSync && drnSync.basic > 0) drnDaPct = Math.round((drnSync.da / drnSync.basic) * 100);
-
-            var ccaEff = Math.round(ccaM * ratio);
-            var dueTot = dueB + dueDA + dueHRA + ccaEff;
-            var drnTot = drnB + drnDA + drnHRA;
-
-            var difB   = dueB - drnB;
-            var difDA  = dueDA - drnDA;
-            var difHRA = dueHRA - drnHRA;
-            var gross  = dueTot - drnTot;
-
-            var gpfDed  = gross > 0 ? Math.round(gross * gpfPct / 100) : 0;
-            var rghsDed = Math.round(rghsM * ratio);
-            var itDed   = gross > 0 ? Math.round(gross * itPct / 100) : 0;
-            var totDed  = gpfDed + rghsDed + itDed;
-            var netPay  = gross - totDed;
-
-            rows.push({
-                sno: guard + 1,
-                label: MONTHS_SHORT[m-1] + '-' + String(y).slice(-2) + (effDays < daysInMonth ? ' (' + effDays + 'd)' : ''),
-                daDisp: (dueDaPct === drnDaPct) ? (dueDaPct + '%') : (drnDaPct + '→' + dueDaPct + '%'),
-                hraDisp: (dueHraPct === drnHraPct) ? (dueHraPct + '%') : (drnHraPct + '→' + dueHraPct + '%'),
-                dueB: dueB, dueDA: dueDA, dueHRA: dueHRA, dueTot: dueTot,
-                drnB: drnB, drnDA: drnDA, drnHRA: drnHRA, drnTot: drnTot,
-                difB: difB, difDA: difDA, difHRA: difHRA, gross: gross,
-                gpfDed: gpfDed, rghsDed: rghsDed, itDed: itDed, totDed: totDed, netPay: netPay
-            });
-
+    function getMonthsBetween(fromYm, toYm){
+        if(!fromYm || !toYm) return [];
+        var f = fromYm.split('-').map(Number);
+        var t = toYm.split('-').map(Number);
+        if(f.length < 2 || t.length < 2) return [];
+        var list = [];
+        var y = f[0], m = f[1];
+        var guard = 0;
+        while((y < t[0] || (y === t[0] && m <= t[1])) && guard < 120){
+            var ym = y + '-' + String(m).padStart(2,'0');
+            var days = new Date(y, m, 0).getDate();
+            list.push({ ym: ym, y: y, m: m, label: MON_NAMES[m-1] + '-' + y, days: days });
             m++;
             if(m > 12){ m = 1; y++; }
             guard++;
         }
+        return list;
+    }
+
+    function computeAutoRows(){
+        var fromYm = (g('ar-from') && g('ar-from').value) || '2026-01';
+        var toYm   = (g('ar-to') && g('ar-to').value) || '2026-06';
+        var months = getMonthsBetween(fromYm, toYm);
+
+        var dueBasic = num(g('ar-due-basic').value);
+        var drnBasic = num(g('ar-drn-basic').value);
+        var dueDaIn  = num(g('ar-due-da').value);
+        var drnDaIn  = num(g('ar-drn-da').value);
+        var dueHraPct = num(g('ar-due-hra-pct').value);
+        var drnHraPct = num(g('ar-drn-hra-pct').value);
+        var dueOth   = num(g('ar-due-oth').value);
+        var drnOth   = num(g('ar-drn-oth').value);
+        var gpfPct   = num(g('ar-gpf-pct').value);
+        var itFix    = num(g('ar-it-fix').value);
+        var othDed   = num(g('ar-oth-ded').value);
+        var julyInc  = g('ar-auto-july-inc') && g('ar-auto-july-inc').checked;
+        var useSlabs = g('ar-use-da-slabs') && g('ar-use-da-slabs').checked;
+
+        var rows = [];
+        months.forEach(function(mo, idx){
+            if(julyInc && idx > 0 && mo.m === 7){
+                dueBasic = Math.round((dueBasic * 1.03) / 100) * 100;
+                if(drnBasic > 0) drnBasic = Math.round((drnBasic * 1.03) / 100) * 100;
+            }
+            var dueDaPct = useSlabs ? getSlabDa(mo.ym) : dueDaIn;
+            var drnDaPct = useSlabs ? (arMode === 'da' ? drnDaIn : getSlabDa(mo.ym)) : drnDaIn;
+
+            var dueDa = r0(dueBasic * dueDaPct / 100);
+            var drnDa = r0(drnBasic * drnDaPct / 100);
+            var dueHra = r0(dueBasic * dueHraPct / 100);
+            var drnHra = r0(drnBasic * drnHraPct / 100);
+            var dueTot = dueBasic + dueDa + dueHra + dueOth;
+            var drnTot = drnBasic + drnDa + drnHra + drnOth;
+
+            var difBasic = dueBasic - drnBasic;
+            var difDa    = dueDa - drnDa;
+            var difHra   = dueHra - drnHra;
+            var difOth   = dueOth - drnOth;
+            var difTot   = dueTot - drnTot;
+
+            var dedGpf = r0(Math.max(0, difBasic + difDa) * gpfPct / 100);
+            var dedIt  = r0(itFix);
+            var dedOth = r0(othDed);
+            var dedTot = dedGpf + dedIt + dedOth;
+            var netPay = difTot - dedTot;
+
+            rows.push({
+                month: mo.label, days: mo.days,
+                dueBasic: dueBasic, dueDaPct: dueDaPct, dueDaAmt: dueDa, dueHra: dueHra, dueOth: dueOth, dueTot: dueTot,
+                drnBasic: drnBasic, drnDaPct: drnDaPct, drnDaAmt: drnDa, drnHra: drnHra, drnOth: drnOth, drnTot: drnTot,
+                difBasic: difBasic, difDa: difDa, difHra: difHra, difOth: difOth, difTot: difTot,
+                dedGpf: dedGpf, dedIt: dedIt, dedOth: dedOth, dedTot: dedTot, netPay: netPay
+            });
+        });
         return rows;
     }
 
-    var lastTotals = { gross: 0, gpf: 0, rghs: 0, it: 0, ded: 0, net: 0, months: 0 };
-
-    function renderMultiSheet(sheet){
-        var office = (el('ar-office') && el('ar-office').value.trim()) || 'विद्यालय कार्यालय';
-        var title  = (el('ar-sheet-title') && el('ar-sheet-title').value) || 'DA ARREAR SHEET';
-        var fDay = String((el('ar-from-day') && el('ar-from-day').value) || 1).padStart(2,'0');
-        var fMon = String((el('ar-from-mon') && el('ar-from-mon').value) || 10).padStart(2,'0');
-        var fYr  = (el('ar-from-yr') && el('ar-from-yr').value) || '2025';
-        var tMon = Number((el('ar-to-mon') && el('ar-to-mon').value) || 11);
-        var tYr  = Number((el('ar-to-yr') && el('ar-to-yr').value) || 2026);
-        var tLastDay = String(new Date(tYr, tMon, 0).getDate()).padStart(2,'0');
-        var periodStr = fDay + '-' + fMon + '-' + fYr + ' TO ' + tLastDay + '-' + String(tMon).padStart(2,'0') + '-' + tYr;
-
-        var udiseEl = el('top-udise'), nicEl = el('top-nic');
-        var udise = '';
-        var nic   = '';
-
-        var gTot = { dueB:0, dueDA:0, dueHRA:0, dueTot:0, drnTot:0, difB:0, difDA:0, difHRA:0, gross:0, gpf:0, rghs:0, it:0, ded:0, net:0 };
-        var empRowsHtml = arMultiEmps.map(function(emp, idx){
-            var mRows = computeRows(emp.newBasic, emp.oldBasic, true);
-            var t = { dueB:0, dueDA:0, dueHRA:0, dueTot:0, drnTot:0, difB:0, difDA:0, difHRA:0, gross:0, gpf:0, rghs:0, it:0, ded:0, net:0 };
-            mRows.forEach(function(r){
-                t.dueB += r.dueB; t.dueDA += r.dueDA; t.dueHRA += r.dueHRA; t.dueTot += r.dueTot;
-                t.drnTot += r.drnTot; t.difB += r.difB; t.difDA += r.difDA; t.difHRA += r.difHRA; t.gross += r.gross;
-                t.gpf += r.gpfDed; t.rghs += r.rghsDed; t.it += r.itDed; t.ded += r.totDed; t.net += r.netPay;
-            });
-            gTot.dueB += t.dueB; gTot.dueDA += t.dueDA; gTot.dueHRA += t.dueHRA; gTot.dueTot += t.dueTot;
-            gTot.drnTot += t.drnTot; gTot.difB += t.difB; gTot.difDA += t.difDA; gTot.difHRA += t.difHRA; gTot.gross += t.gross;
-            gTot.gpf += t.gpf; gTot.rghs += t.rghs; gTot.it += t.it; gTot.ded += t.ded; gTot.net += t.net;
-            var daStr = mRows.length ? mRows[0].daDisp : '-';
-            return '<tr>' +
-                '<td class="c">' + (idx + 1) + '</td>' +
-                '<td class="l">' + escA(emp.name || ('Employee ' + (idx + 1))) + (emp.empId ? '<br><span style="font-size:9.5px;color:#475569;">' + escA(emp.empId) + '</span>' : '') + '</td>' +
-                '<td class="l" style="font-weight:600;">' + escA(emp.post || '-') + (emp.level ? ' (' + escA(emp.level) + ')' : '') + '</td>' +
-                '<td class="c">' + mRows.length + '</td>' +
-                '<td class="c">' + escA(daStr) + '</td>' +
-                '<td>' + fmtINR(t.dueB) + '</td><td>' + fmtINR(t.dueDA) + '</td><td>' + fmtINR(t.dueHRA) + '</td><td><strong>' + fmtINR(t.dueTot) + '</strong></td>' +
-                '<td>' + fmtINR(t.drnTot) + '</td>' +
-                '<td class="col-dif">' + fmtINR(t.difB) + '</td><td class="col-dif">' + fmtINR(t.difDA) + '</td><td class="col-dif">' + fmtINR(t.difHRA) + '</td><td class="col-dif">' + fmtINR(t.gross) + '</td>' +
-                '<td>' + fmtINR(t.gpf) + '</td><td>' + fmtINR(t.rghs) + '</td><td>' + fmtINR(t.it) + '</td><td><strong>' + fmtINR(t.ded) + '</strong></td>' +
-                '<td class="col-net">' + fmtINR(t.net) + '</td>' +
-            '</tr>';
-        }).join('');
-
-        lastTotals = { gross: gTot.gross, gpf: gTot.gpf, rghs: gTot.rghs, it: gTot.it, ded: gTot.ded, net: gTot.net, months: arMultiEmps.length };
-        if(el('ar-kpi-gross'))  el('ar-kpi-gross').textContent  = '₹ ' + fmtINR(gTot.gross);
-        if(el('ar-kpi-months')) el('ar-kpi-months').textContent = 'कुल कार्मिक: ' + arMultiEmps.length;
-        if(el('ar-kpi-gpf'))    el('ar-kpi-gpf').textContent    = '₹ ' + fmtINR(gTot.gpf);
-        if(el('ar-kpi-ded'))    el('ar-kpi-ded').textContent    = '₹ ' + fmtINR(gTot.ded);
-        if(el('ar-kpi-dedsub')) el('ar-kpi-dedsub').textContent = 'GPF: ' + fmtINR(gTot.gpf) + ' | IT: ' + fmtINR(gTot.it);
-        if(el('ar-kpi-net'))    el('ar-kpi-net').textContent    = '₹ ' + fmtINR(gTot.net);
-
-        sheet.innerHTML =
-            '<div class="ar-sh-hd">' +
-                '<div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:2px;"><span>' + escA(udise) + '</span><span>राजस्थान सरकार — शिक्षा विभाग</span><span>' + escA(nic) + '</span></div>' +
-                '<div class="ar-sh-office">OFFICE OF THE ' + escA(office) + '</div>' +
-                '<div class="ar-sh-title">CONSOLIDATED ' + escA(title) + ' (MULTIPLE EMPLOYEES) • ' + escA(periodStr) + '</div>' +
-            '</div>' +
-            '<table class="ar-tbl">' +
-                '<thead>' +
-                    '<tr>' +
-                        '<th class="th-main" rowspan="2">S.No.</th>' +
-                        '<th class="th-main" rowspan="2">Employee Name &amp; ID</th>' +
-                        '<th class="th-main" rowspan="2">Post / Level</th>' +
-                        '<th class="th-main" rowspan="2">M</th>' +
-                        '<th class="th-main" rowspan="2">DA%</th>' +
-                        '<th class="th-due" colspan="4">DUE TOTAL (देय)</th>' +
-                        '<th class="th-drn" rowspan="2">DRAWN<br>TOTAL</th>' +
-                        '<th class="th-dif" colspan="4">DIFFERENCE (एरियर)</th>' +
-                        '<th class="th-ded" colspan="4">DEDUCTIONS (कटौतियाँ)</th>' +
-                        '<th class="th-net" rowspan="2">NET PAY<br>(₹)</th>' +
-                    '</tr>' +
-                    '<tr>' +
-                        '<th class="th-due">Basic</th><th class="th-due">DA</th><th class="th-due">HRA</th><th class="th-due">Total</th>' +
-                        '<th class="th-dif">Basic</th><th class="th-dif">DA</th><th class="th-dif">HRA</th><th class="th-dif">Gross</th>' +
-                        '<th class="th-ded">GPF</th><th class="th-ded">RGHS</th><th class="th-ded">IT/TDS</th><th class="th-ded">Tot Ded</th>' +
-                    '</tr>' +
-                '</thead>' +
-                '<tbody>' + empRowsHtml + '</tbody>' +
-                '<tfoot>' +
-                    '<tr class="ar-tot-row">' +
-                        '<td colspan="5" class="c">GRAND TOTAL (' + arMultiEmps.length + ' Employees)</td>' +
-                        '<td>' + fmtINR(gTot.dueB) + '</td><td>' + fmtINR(gTot.dueDA) + '</td><td>' + fmtINR(gTot.dueHRA) + '</td><td>' + fmtINR(gTot.dueTot) + '</td>' +
-                        '<td>' + fmtINR(gTot.drnTot) + '</td>' +
-                        '<td>' + fmtINR(gTot.difB) + '</td><td>' + fmtINR(gTot.difDA) + '</td><td>' + fmtINR(gTot.difHRA) + '</td><td>' + fmtINR(gTot.gross) + '</td>' +
-                        '<td>' + fmtINR(gTot.gpf) + '</td><td>' + fmtINR(gTot.rghs) + '</td><td>' + fmtINR(gTot.it) + '</td><td>' + fmtINR(gTot.ded) + '</td>' +
-                        '<td style="color:#14532d;">' + fmtINR(gTot.net) + '</td>' +
-                    '</tr>' +
-                '</tfoot>' +
-            '</table>' +
-            '<div class="ar-words-box">' +
-                '<div>Grand Total Net Payable in Words: <span style="color:#0f2b5b;">RUPEES ' + escA(numToWordsINR(gTot.net)) + '</span></div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;font-size:11.2px;">' +
-                    '<span>Total Employees: ' + arMultiEmps.length + '</span>' +
-                    '<span>Gross Arrear: ₹ ' + fmtINR(gTot.gross) + '</span>' +
-                    '<span>GPF-2004: ₹ ' + fmtINR(gTot.gpf) + '</span>' +
-                    '<span>Income Tax: ₹ ' + fmtINR(gTot.it) + '</span>' +
-                    '<span style="color:#15803d;">Net Cash Payable: ₹ ' + fmtINR(gTot.net) + '</span>' +
-                '</div>' +
-            '</div>' +
-            '<div class="ar-sign-row">' +
-                '<div>Prepared By / Clerk Signature</div>' +
-                '<div style="text-align:right;">Signature of DDO / Principal<br>(' + escA(office) + ')</div>' +
-            '</div>';
+    function computeManualRows(){
+        var usePct = g('ar-man-da-mode') && g('ar-man-da-mode').checked;
+        return manualRows.map(function(r){
+            var dueBasic = r0(r.dueBasic);
+            var drnBasic = r0(r.drnBasic);
+            var dueDa = usePct ? r0(dueBasic * num(r.dueDaPct) / 100) : r0(r.dueDaAmt);
+            var drnDa = usePct ? r0(drnBasic * num(r.drnDaPct) / 100) : r0(r.drnDaAmt);
+            var dueHra = r0(r.dueHra), dueOth = r0(r.dueOth);
+            var drnHra = r0(r.drnHra), drnOth = r0(r.drnOth);
+            var dueTot = dueBasic + dueDa + dueHra + dueOth;
+            var drnTot = drnBasic + drnDa + drnHra + drnOth;
+            var difBasic = dueBasic - drnBasic;
+            var difDa = dueDa - drnDa;
+            var difHra = dueHra - drnHra;
+            var difOth = dueOth - drnOth;
+            var difTot = dueTot - drnTot;
+            var dedGpf = r0(r.dedGpf), dedIt = r0(r.dedIt), dedOth = r0(r.dedOth);
+            var dedTot = dedGpf + dedIt + dedOth;
+            var netPay = difTot - dedTot;
+            return {
+                month: r.month || '-', days: r0(r.days) || 30,
+                dueBasic: dueBasic, dueDaPct: num(r.dueDaPct), dueDaAmt: dueDa, dueHra: dueHra, dueOth: dueOth, dueTot: dueTot,
+                drnBasic: drnBasic, drnDaPct: num(r.drnDaPct), drnDaAmt: drnDa, drnHra: drnHra, drnOth: drnOth, drnTot: drnTot,
+                difBasic: difBasic, difDa: difDa, difHra: difHra, difOth: difOth, difTot: difTot,
+                dedGpf: dedGpf, dedIt: dedIt, dedOth: dedOth, dedTot: dedTot, netPay: netPay
+            };
+        });
     }
 
-    window.arRender = function(){
-        var sheet = el('ar-sheet');
-        if(!sheet) return;
-        if(arEmpMode === 'multi'){
-            renderMultiSheet(sheet);
-            return;
-        }
-        var rows = computeRows();
-        var tot = { dueB:0, dueDA:0, dueHRA:0, dueTot:0, drnB:0, drnDA:0, drnHRA:0, drnTot:0, difB:0, difDA:0, difHRA:0, gross:0, gpf:0, rghs:0, it:0, ded:0, net:0 };
-        rows.forEach(function(r){
-            tot.dueB += r.dueB; tot.dueDA += r.dueDA; tot.dueHRA += r.dueHRA; tot.dueTot += r.dueTot;
-            tot.drnB += r.drnB; tot.drnDA += r.drnDA; tot.drnHRA += r.drnHRA; tot.drnTot += r.drnTot;
-            tot.difB += r.difB; tot.difDA += r.difDA; tot.difHRA += r.difHRA; tot.gross += r.gross;
-            tot.gpf  += r.gpfDed; tot.rghs += r.rghsDed; tot.it += r.itDed; tot.ded += r.totDed; tot.net += r.netPay;
-        });
-        lastTotals = { gross: tot.gross, gpf: tot.gpf, rghs: tot.rghs, it: tot.it, ded: tot.ded, net: tot.net, months: rows.length };
+    function getActiveRows(){
+        return arSheetType === 'manual' ? computeManualRows() : computeAutoRows();
+    }
 
-        if(el('ar-kpi-gross'))  el('ar-kpi-gross').textContent  = '₹ ' + fmtINR(tot.gross);
-        if(el('ar-kpi-months')) el('ar-kpi-months').textContent = 'कुल माह: ' + rows.length;
-        if(el('ar-kpi-gpf'))    el('ar-kpi-gpf').textContent    = '₹ ' + fmtINR(tot.gpf);
-        if(el('ar-kpi-ded'))    el('ar-kpi-ded').textContent    = '₹ ' + fmtINR(tot.ded);
-        if(el('ar-kpi-dedsub')) el('ar-kpi-dedsub').textContent = 'GPF: ' + fmtINR(tot.gpf) + ' | IT: ' + fmtINR(tot.it);
-        if(el('ar-kpi-net'))    el('ar-kpi-net').textContent    = '₹ ' + fmtINR(tot.net);
-
-        var office = (el('ar-office') && el('ar-office').value.trim()) || 'विद्यालय कार्यालय';
-        var title  = (el('ar-sheet-title') && el('ar-sheet-title').value) || 'ACP ARREAR SHEET';
-        var name   = (el('ar-name') && el('ar-name').value.trim()) || '-';
-        var empId  = (el('ar-empid') && el('ar-empid').value.trim()) || '-';
-        var post   = (el('ar-post') && el('ar-post').value.trim()) || '-';
-        var level  = (el('ar-level') && el('ar-level').value) || '-';
-
-        var fDay = String((el('ar-from-day') && el('ar-from-day').value) || 1).padStart(2,'0');
-        var fMon = String((el('ar-from-mon') && el('ar-from-mon').value) || 10).padStart(2,'0');
-        var fYr  = (el('ar-from-yr') && el('ar-from-yr').value) || '2025';
-        var tMon = Number((el('ar-to-mon') && el('ar-to-mon').value) || 11);
-        var tYr  = Number((el('ar-to-yr') && el('ar-to-yr').value) || 2026);
-        var tLastDay = String(new Date(tYr, tMon, 0).getDate()).padStart(2,'0');
-        var periodStr = fDay + '-' + fMon + '-' + fYr + ' TO ' + tLastDay + '-' + String(tMon).padStart(2,'0') + '-' + tYr;
-
-        var udiseEl = el('top-udise'), nicEl = el('top-nic');
-        var udise = '';
-        var nic   = '';
-
-        var bodyHtml = rows.length ? rows.map(function(r){
+    window.arRenderDaSlabs = function(){
+        var box = g('ar-da-slab-box');
+        var tb = g('ar-da-slab-tbody');
+        if(!box || !tb) return;
+        box.style.display = (g('ar-use-da-slabs') && g('ar-use-da-slabs').checked) ? 'block' : 'none';
+        tb.innerHTML = daSlabs.map(function(s, i){
             return '<tr>' +
-                '<td class="c">' + r.sno + '</td>' +
-                '<td class="l">' + escA(r.label) + '</td>' +
-                '<td class="c">' + escA(r.daDisp) + '</td>' +
-                '<td>' + fmtINR(r.dueB) + '</td><td>' + fmtINR(r.dueDA) + '</td><td>' + fmtINR(r.dueHRA) + '</td><td><strong>' + fmtINR(r.dueTot) + '</strong></td>' +
-                '<td>' + fmtINR(r.drnB) + '</td><td>' + fmtINR(r.drnDA) + '</td><td>' + fmtINR(r.drnHRA) + '</td><td>' + fmtINR(r.drnTot) + '</td>' +
-                '<td class="col-dif">' + fmtINR(r.difB) + '</td><td class="col-dif">' + fmtINR(r.difDA) + '</td><td class="col-dif">' + fmtINR(r.difHRA) + '</td><td class="col-dif">' + fmtINR(r.gross) + '</td>' +
-                '<td>' + fmtINR(r.gpfDed) + '</td><td>' + fmtINR(r.rghsDed) + '</td><td>' + fmtINR(r.itDed) + '</td><td><strong>' + fmtINR(r.totDed) + '</strong></td>' +
-                '<td class="col-net">' + fmtINR(r.netPay) + '</td>' +
+                '<td><input type="month" value="' + esc(s.from) + '" style="padding:2px 4px;font-size:11px;border:1px solid var(--border);border-radius:4px;" onchange="arUpdDaSlab(' + i + ',\'from\',this.value)"></td>' +
+                '<td><input type="number" value="' + num(s.rate) + '" style="width:55px;padding:2px 4px;font-size:11px;text-align:center;border:1px solid var(--border);border-radius:4px;" onchange="arUpdDaSlab(' + i + ',\'rate\',this.value)">%</td>' +
+                '<td><button type="button" class="mini-del" onclick="arDelDaSlab(' + i + ')">×</button></td>' +
             '</tr>';
-        }).join('') : '<tr><td colspan="20" class="c" style="padding:14px;">कृपया सही अवधि (From Date ≤ Up to Month) चुनें।</td></tr>';
+        }).join('');
+    };
+    window.arAddDaSlab = function(){ daSlabs.push({ from: '2026-07', rate: 61 }); arRenderDaSlabs(); arSaveAndRender(); };
+    window.arUpdDaSlab = function(i, k, v){ if(daSlabs[i]){ daSlabs[i][k] = k === 'rate' ? num(v) : v; arSaveAndRender(); } };
+    window.arDelDaSlab = function(i){ daSlabs.splice(i, 1); arRenderDaSlabs(); arSaveAndRender(); };
 
-        sheet.innerHTML =
+    window.arRenderManualEditor = function(){
+        var tb = g('ar-man-tbody');
+        if(!tb) return;
+        var usePct = g('ar-man-da-mode') && g('ar-man-da-mode').checked;
+        if(g('th-man-due-da')) g('th-man-due-da').textContent = usePct ? 'DA %' : 'DA ₹';
+        if(g('th-man-drn-da')) g('th-man-drn-da').textContent = usePct ? 'DA %' : 'DA ₹';
+
+        var comp = computeManualRows();
+        tb.innerHTML = manualRows.map(function(r, i){
+            var c = comp[i];
+            var dueDaKey = usePct ? 'dueDaPct' : 'dueDaAmt';
+            var drnDaKey = usePct ? 'drnDaPct' : 'drnDaAmt';
+            return '<tr>' +
+                '<td><strong>' + (i+1) + '</strong></td>' +
+                '<td><input type="text" class="ar-man-in w-mon" value="' + esc(r.month) + '" oninput="arUpdMan(' + i + ',\'month\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in w-sm" value="' + num(r.days) + '" oninput="arUpdMan(' + i + ',\'days\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.dueBasic) + '" oninput="arUpdMan(' + i + ',\'dueBasic\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in w-sm" value="' + (usePct ? num(r.dueDaPct) : num(r.dueDaAmt)) + '" oninput="arUpdMan(' + i + ',\'' + dueDaKey + '\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.dueHra) + '" oninput="arUpdMan(' + i + ',\'dueHra\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.dueOth) + '" oninput="arUpdMan(' + i + ',\'dueOth\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.drnBasic) + '" oninput="arUpdMan(' + i + ',\'drnBasic\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in w-sm" value="' + (usePct ? num(r.drnDaPct) : num(r.drnDaAmt)) + '" oninput="arUpdMan(' + i + ',\'' + drnDaKey + '\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.drnHra) + '" oninput="arUpdMan(' + i + ',\'drnHra\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.drnOth) + '" oninput="arUpdMan(' + i + ',\'drnOth\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.dedGpf) + '" oninput="arUpdMan(' + i + ',\'dedGpf\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.dedIt) + '" oninput="arUpdMan(' + i + ',\'dedIt\',this.value)"></td>' +
+                '<td><input type="number" class="ar-man-in" value="' + num(r.dedOth) + '" oninput="arUpdMan(' + i + ',\'dedOth\',this.value)"></td>' +
+                '<td style="font-weight:800;color:#15803d;white-space:nowrap;">₹ ' + fmt(c.netPay) + '</td>' +
+                '<td><button type="button" class="mini-del" onclick="arDelManRow(' + i + ')" title="पंक्ति हटाएं">🗑️</button></td>' +
+            '</tr>';
+        }).join('');
+    };
+
+    window.arUpdMan = function(i, k, v){
+        if(!manualRows[i]) return;
+        manualRows[i][k] = (k === 'month') ? v : num(v);
+        if(k === 'dueBasic' || k === 'dueDaPct') manualRows[i].dueDaAmt = r0(num(manualRows[i].dueBasic) * num(manualRows[i].dueDaPct) / 100);
+        if(k === 'drnBasic' || k === 'drnDaPct') manualRows[i].drnDaAmt = r0(num(manualRows[i].drnBasic) * num(manualRows[i].drnDaPct) / 100);
+        arSave();
+        arRender();
+        var rows = computeManualRows();
+        var trs = g('ar-man-tbody') ? g('ar-man-tbody').querySelectorAll('tr') : [];
+        if(trs[i] && rows[i]){
+            var tds = trs[i].querySelectorAll('td');
+            if(tds[14]) tds[14].textContent = '₹ ' + fmt(rows[i].netPay);
+        }
+    };
+
+    window.arAddManualRow = function(){
+        var last = manualRows.length ? Object.assign({}, manualRows[manualRows.length - 1]) : {
+            month: 'Apr-2026', days: 30, dueBasic: 49800, dueDaPct: 58, dueDaAmt: 28884, dueHra: 0, dueOth: 0,
+            drnBasic: 49800, drnDaPct: 55, drnDaAmt: 27390, drnHra: 0, drnOth: 0, dedGpf: 0, dedIt: 0, dedOth: 0
+        };
+        if(manualRows.length) last.month = 'Month-' + (manualRows.length + 1);
+        manualRows.push(last);
+        arRenderManualEditor();
+        arSaveAndRender();
+    };
+
+    window.arDelManRow = function(i){
+        manualRows.splice(i, 1);
+        arRenderManualEditor();
+        arSaveAndRender();
+    };
+
+    window.arClearManualRows = function(){
+        manualRows = [];
+        arAddManualRow();
+        showToast('🗑️ मैनुअल शीट रीसेट हो गई।');
+    };
+
+    window.arCopyAutoToManual = function(){
+        var autoRows = computeAutoRows();
+        if(!autoRows.length){ showToast('⚠️ ऑटो शीट में कोई माह नहीं है।'); return; }
+        manualRows = autoRows.map(function(r){
+            return {
+                month: r.month, days: r.days,
+                dueBasic: r.dueBasic, dueDaPct: r.dueDaPct, dueDaAmt: r.dueDaAmt, dueHra: r.dueHra, dueOth: r.dueOth,
+                drnBasic: r.drnBasic, drnDaPct: r.drnDaPct, drnDaAmt: r.drnDaAmt, drnHra: r.drnHra, drnOth: r.drnOth,
+                dedGpf: r.dedGpf, dedIt: r.dedIt, dedOth: r.dedOth
+            };
+        });
+        arSetSheetType('manual');
+        showToast('✅ ऑटो डेटा मैनुअल शीट में कॉपी हो गया! अब आप किसी भी माह को सीधे एडिट कर सकते हैं।');
+    };
+
+    window.arSetSheetType = function(t){
+        arSheetType = (t === 'manual') ? 'manual' : 'auto';
+        var bAuto = g('btn-type-auto'), bMan = g('btn-type-manual'), badge = g('ar-type-badge');
+        if(bAuto){ bAuto.className = 'ar-type-btn' + (arSheetType === 'auto' ? ' active' : ''); }
+        if(bMan){ bMan.className = 'ar-type-btn' + (arSheetType === 'manual' ? ' manual-active' : ''); }
+        if(badge){
+            badge.className = 'ar-badge-mode ' + (arSheetType === 'manual' ? 'ar-badge-manual' : 'ar-badge-auto');
+            badge.textContent = arSheetType === 'manual' ? '✍️ मैनुअल मोड सक्रिय' : '⚡ ऑटो मोड सक्रिय';
+        }
+        if(g('ar-manual-panel')) g('ar-manual-panel').style.display = (arSheetType === 'manual') ? 'block' : 'none';
+        if(g('ar-auto-settings-card')) g('ar-auto-settings-card').style.display = (arSheetType === 'auto') ? 'block' : 'none';
+        if(arSheetType === 'manual') arRenderManualEditor();
+        arSaveAndRender();
+    };
+
+    window.arSetMode = function(m){
+        arMode = m;
+        document.querySelectorAll('#ar-mode-grid .ar-mode-card').forEach(function(b){
+            b.classList.toggle('active', b.getAttribute('data-armode') === m);
+        });
+        if(g('ar-custom-title')) g('ar-custom-title').value = MODE_TITLES[m] || MODE_TITLES.da;
+        if(m === 'da'){
+            g('ar-due-hra-pct').value = '0'; g('ar-drn-hra-pct').value = '0';
+        } else if(m === 'acp' || m === 'fixation' || m === 'increment'){
+            if(g('ar-due-hra-pct').value === '0'){ g('ar-due-hra-pct').value = '9'; g('ar-drn-hra-pct').value = '9'; }
+        }
+        arSaveAndRender();
+    };
+
+    window.arRender = function(){
+        arRenderDaSlabs();
+        var rows = getActiveRows();
+        var tot = {
+            dueBasic:0, dueDa:0, dueHra:0, dueOth:0, dueTot:0,
+            drnBasic:0, drnDa:0, drnHra:0, drnOth:0, drnTot:0,
+            difBasic:0, difDa:0, difHra:0, difOth:0, difTot:0,
+            dedGpf:0, dedIt:0, dedOth:0, dedTot:0, netPay:0
+        };
+        rows.forEach(function(r){
+            tot.dueBasic += r.dueBasic; tot.dueDa += r.dueDaAmt; tot.dueHra += r.dueHra; tot.dueOth += r.dueOth; tot.dueTot += r.dueTot;
+            tot.drnBasic += r.drnBasic; tot.drnDa += r.drnDaAmt; tot.drnHra += r.drnHra; tot.drnOth += r.drnOth; tot.drnTot += r.drnTot;
+            tot.difBasic += r.difBasic; tot.difDa += r.difDa; tot.difHra += r.difHra; tot.difOth += r.difOth; tot.difTot += r.difTot;
+            tot.dedGpf += r.dedGpf; tot.dedIt += r.dedIt; tot.dedOth += r.dedOth; tot.dedTot += r.dedTot; tot.netPay += r.netPay;
+        });
+
+        if(g('kpi-due')) g('kpi-due').textContent = '₹ ' + fmt(tot.dueTot);
+        if(g('kpi-months')) g('kpi-months').textContent = rows.length + ' माह / पंक्तियाँ';
+        if(g('kpi-drawn')) g('kpi-drawn').textContent = '₹ ' + fmt(tot.drnTot);
+        if(g('kpi-diff')) g('kpi-diff').textContent = '₹ ' + fmt(tot.difTot);
+        if(g('kpi-ded')) g('kpi-ded').textContent = 'कुल कटौती: ₹ ' + fmt(tot.dedTot);
+        if(g('kpi-net')) g('kpi-net').textContent = '₹ ' + fmt(tot.netPay);
+
+        var office = (g('ar-office') && g('ar-office').value.trim()) || 'कार्यालय का नाम';
+        var empName = (g('ar-emp-name') && g('ar-emp-name').value.trim()) || '-';
+        var empPost = (g('ar-emp-post') && g('ar-emp-post').value.trim()) || '-';
+        var empId   = (g('ar-emp-id') && g('ar-emp-id').value.trim()) || '-';
+        var payLvl  = (g('ar-pay-level') && g('ar-pay-level').value.trim()) || '-';
+        var ordNo   = (g('ar-order-no') && g('ar-order-no').value.trim()) || '-';
+        var bank    = (g('ar-bank') && g('ar-bank').value.trim()) || '';
+        var title   = (g('ar-custom-title') && g('ar-custom-title').value.trim()) || MODE_TITLES[arMode];
+        var period  = rows.length ? (rows[0].month + ' से ' + rows[rows.length - 1].month) : '-';
+
+        if(g('ar-pv-title')){
+            g('ar-pv-title').textContent = '📄 ' + title + ' (' + (arSheetType === 'manual' ? 'Manual Sheet' : 'Auto Sheet') + ' • ' + rows.length + ' माह)';
+        }
+
+        var tbodyHtml = rows.length ? rows.map(function(r, i){
+            return '<tr>' +
+                '<td class="c">' + (i+1) + '</td>' +
+                '<td class="l">' + esc(r.month) + '</td>' +
+                '<td class="c">' + r.days + '</td>' +
+                '<td>' + fmt(r.dueBasic) + '</td>' +
+                '<td>' + fmt(r.dueDaAmt) + '</td>' +
+                '<td>' + fmt(r.dueHra) + '</td>' +
+                '<td>' + fmt(r.dueOth) + '</td>' +
+                '<td><strong>' + fmt(r.dueTot) + '</strong></td>' +
+                '<td>' + fmt(r.drnBasic) + '</td>' +
+                '<td>' + fmt(r.drnDaAmt) + '</td>' +
+                '<td>' + fmt(r.drnHra) + '</td>' +
+                '<td>' + fmt(r.drnOth) + '</td>' +
+                '<td><strong>' + fmt(r.drnTot) + '</strong></td>' +
+                '<td class="col-dif">' + fmt(r.difBasic) + '</td>' +
+                '<td class="col-dif">' + fmt(r.difDa) + '</td>' +
+                '<td class="col-dif">' + fmt(r.difHra + r.difOth) + '</td>' +
+                '<td class="col-dif"><strong>' + fmt(r.difTot) + '</strong></td>' +
+                '<td>' + fmt(r.dedGpf) + '</td>' +
+                '<td>' + fmt(r.dedIt + r.dedOth) + '</td>' +
+                '<td class="col-net">' + fmt(r.netPay) + '</td>' +
+            '</tr>';
+        }).join('') : '<tr><td colspan="20" class="c" style="padding:14px;">कृपया अवधि चुनें या मैनुअल पंक्ति जोड़ें।</td></tr>';
+
+        var sheetHtml =
             '<div class="ar-sh-hd">' +
-                '<div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:2px;"><span>' + escA(udise) + '</span><span>राजस्थान सरकार — शिक्षा विभाग</span><span>' + escA(nic) + '</span></div>' +
-                '<div class="ar-sh-office">OFFICE OF THE ' + escA(office) + '</div>' +
-                '<div class="ar-sh-title">' + escA(title) + ' FROM ' + escA(periodStr) + '</div>' +
+                '<div style="font-size:11px;font-weight:700;color:#475569;">राजस्थान सरकार — वेतन अंतर / एरियर गणना प्रपत्र (ARREAR BILL STATEMENT)</div>' +
+                '<div class="ar-sh-office">' + esc(office) + '</div>' +
+                '<div class="ar-sh-title">' + esc(title) + '</div>' +
             '</div>' +
             '<div class="ar-sh-meta">' +
-                '<span>Name: ' + escA(name) + '</span>' +
-                '<span>Designation: ' + escA(post) + '</span>' +
-                '<span>Employee ID: ' + escA(empId) + '</span>' +
-                '<span>Pay Level: ' + escA(level) + '</span>' +
+                '<span>कार्मिक नाम: ' + esc(empName) + '</span>' +
+                '<span>पद: ' + esc(empPost) + '</span>' +
+                '<span>Emp ID: ' + esc(empId) + '</span>' +
+                '<span>Pay Level: ' + esc(payLvl) + '</span>' +
+                '<span>अवधि: ' + esc(period) + '</span>' +
+                '<span>आदेश: ' + esc(ordNo) + '</span>' +
+                (bank ? '<span>बैंक: ' + esc(bank) + '</span>' : '') +
             '</div>' +
             '<table class="ar-tbl">' +
                 '<thead>' +
                     '<tr>' +
-                        '<th class="th-main" rowspan="2">S.No.</th>' +
-                        '<th class="th-main" rowspan="2">Month</th>' +
-                        '<th class="th-main" rowspan="2">DA%</th>' +
-                        '<th class="th-due" colspan="4">DUE (देय वेतन)</th>' +
-                        '<th class="th-drn" colspan="4">DRAWN (आहरित वेतन)</th>' +
-                        '<th class="th-dif" colspan="4">DIFFERENCE (अंतर / एरियर)</th>' +
-                        '<th class="th-ded" colspan="4">DEDUCTIONS (कटौतियाँ)</th>' +
-                        '<th class="th-net" rowspan="2">NET PAY<br>(₹)</th>' +
+                        '<th rowspan="2" class="th-main">क्र.</th>' +
+                        '<th rowspan="2" class="th-main">माह / अवधि</th>' +
+                        '<th rowspan="2" class="th-main">दिन</th>' +
+                        '<th colspan="5" class="th-due">देय वेतन (DUE)</th>' +
+                        '<th colspan="5" class="th-drn">आहरित वेतन (DRAWN)</th>' +
+                        '<th colspan="4" class="th-dif">अंतर राशि (DIFFERENCE)</th>' +
+                        '<th colspan="2" class="th-ded">कटौती</th>' +
+                        '<th rowspan="2" class="th-net">शुद्ध देय<br>(Net Pay)</th>' +
                     '</tr>' +
                     '<tr>' +
-                        '<th class="th-due">Basic</th><th class="th-due">DA</th><th class="th-due">HRA</th><th class="th-due">Total</th>' +
-                        '<th class="th-drn">Basic</th><th class="th-drn">DA</th><th class="th-drn">HRA</th><th class="th-drn">Total</th>' +
-                        '<th class="th-dif">Basic</th><th class="th-dif">DA</th><th class="th-dif">HRA</th><th class="th-dif">Gross</th>' +
-                        '<th class="th-ded">GPF</th><th class="th-ded">RGHS</th><th class="th-ded">IT/TDS</th><th class="th-ded">Tot Ded</th>' +
+                        '<th class="th-due">Basic</th><th class="th-due">DA</th><th class="th-due">HRA</th><th class="th-due">अन्य</th><th class="th-due">कुल देय</th>' +
+                        '<th class="th-drn">Basic</th><th class="th-drn">DA</th><th class="th-drn">HRA</th><th class="th-drn">अन्य</th><th class="th-drn">कुल आहरित</th>' +
+                        '<th class="th-dif">Basic</th><th class="th-dif">DA</th><th class="th-dif">HRA/अन्य</th><th class="th-dif">सकल अंतर</th>' +
+                        '<th class="th-ded">GPF/NPS</th><th class="th-ded">IT/अन्य</th>' +
                     '</tr>' +
                 '</thead>' +
-                '<tbody>' + bodyHtml + '</tbody>' +
+                '<tbody>' + tbodyHtml + '</tbody>' +
                 '<tfoot>' +
                     '<tr class="ar-tot-row">' +
-                        '<td colspan="3" class="c">TOTAL (' + rows.length + ' M)</td>' +
-                        '<td>' + fmtINR(tot.dueB) + '</td><td>' + fmtINR(tot.dueDA) + '</td><td>' + fmtINR(tot.dueHRA) + '</td><td>' + fmtINR(tot.dueTot) + '</td>' +
-                        '<td>' + fmtINR(tot.drnB) + '</td><td>' + fmtINR(tot.drnDA) + '</td><td>' + fmtINR(tot.drnHRA) + '</td><td>' + fmtINR(tot.drnTot) + '</td>' +
-                        '<td>' + fmtINR(tot.difB) + '</td><td>' + fmtINR(tot.difDA) + '</td><td>' + fmtINR(tot.difHRA) + '</td><td>' + fmtINR(tot.gross) + '</td>' +
-                        '<td>' + fmtINR(tot.gpf) + '</td><td>' + fmtINR(tot.rghs) + '</td><td>' + fmtINR(tot.it) + '</td><td>' + fmtINR(tot.ded) + '</td>' +
-                        '<td style="color:#14532d;">' + fmtINR(tot.net) + '</td>' +
+                        '<td colspan="3" class="c">महायोग (TOTAL)</td>' +
+                        '<td>' + fmt(tot.dueBasic) + '</td><td>' + fmt(tot.dueDa) + '</td><td>' + fmt(tot.dueHra) + '</td><td>' + fmt(tot.dueOth) + '</td><td>' + fmt(tot.dueTot) + '</td>' +
+                        '<td>' + fmt(tot.drnBasic) + '</td><td>' + fmt(tot.drnDa) + '</td><td>' + fmt(tot.drnHra) + '</td><td>' + fmt(tot.drnOth) + '</td><td>' + fmt(tot.drnTot) + '</td>' +
+                        '<td>' + fmt(tot.difBasic) + '</td><td>' + fmt(tot.difDa) + '</td><td>' + fmt(tot.difHra + tot.difOth) + '</td><td>' + fmt(tot.difTot) + '</td>' +
+                        '<td>' + fmt(tot.dedGpf) + '</td><td>' + fmt(tot.dedIt + tot.dedOth) + '</td>' +
+                        '<td style="color:#14532d;">₹ ' + fmt(tot.netPay) + '</td>' +
                     '</tr>' +
                 '</tfoot>' +
             '</table>' +
             '<div class="ar-words-box">' +
-                '<div>Net Payable Amount in Words: <span style="color:#0f2b5b;">RUPEES ' + escA(numToWordsINR(tot.net)) + '</span></div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;font-size:11.2px;">' +
-                    '<span>Gross Arrear: ₹ ' + fmtINR(tot.gross) + '</span>' +
-                    '<span>GPF-2004 Deposit: ₹ ' + fmtINR(tot.gpf) + '</span>' +
-                    '<span>RGHS: ₹ ' + fmtINR(tot.rghs) + '</span>' +
-                    '<span>Income Tax: ₹ ' + fmtINR(tot.it) + '</span>' +
-                    '<span style="color:#15803d;">Net Cash Payable: ₹ ' + fmtINR(tot.net) + '</span>' +
-                '</div>' +
+                'कुल सकल एरियर: ₹ ' + fmt(tot.difTot) + ' &nbsp;|&nbsp; कुल कटौती: ₹ ' + fmt(tot.dedTot) + ' &nbsp;|&nbsp; शुद्ध देय राशि (Net Payable): ₹ ' + fmt(tot.netPay) + '/-<br>' +
+                '<span style="color:#0f2b5b;">शब्दों में (In Words): ' + esc(numToIndianWords(tot.netPay)) + '</span>' +
             '</div>' +
             '<div class="ar-sign-row">' +
-                '<div>Prepared By / Employee Signature<br>(' + escA(name) + ')</div>' +
-                '<div style="text-align:right;">Signature of DDO / Principal<br>(' + escA(office) + ')</div>' +
+                '<span>हस्ताक्षर कार्मिक<br>(' + esc(empName) + ')</span>' +
+                '<span>जाँचकर्ता / लेखा लिपिक</span>' +
+                '<span style="text-align:center;">हस्ताक्षर एवं मोहर<br>संस्था प्रधान / आहरण एवं वितरण अधिकारी (DDO)</span>' +
             '</div>';
+
+        if(g('ar-sheet')) g('ar-sheet').innerHTML = sheetHtml;
     };
 
-    window.arDownloadPDF = async function(){
-        var sheet = el('ar-sheet');
-        if(!sheet) return;
-        if(typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF){
-            arPrint(); return;
-        }
+    function arSave(){
         try {
-            var canvas = await html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
-            var jsPDFCtor = window.jspdf.jsPDF;
-            var pdf = new jsPDFCtor({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-            var pageW = pdf.internal.pageSize.getWidth();
-            var pageH = pdf.internal.pageSize.getHeight();
-            var margin = 7;
-            var imgW = pageW - margin * 2;
-            var imgH = (canvas.height * imgW) / canvas.width;
-            var imgData = canvas.toDataURL('image/jpeg', 0.95);
-            if(imgH <= pageH - margin * 2){
-                pdf.addImage(imgData, 'JPEG', margin, margin, imgW, imgH);
-            } else {
-                var remainH = imgH, posY = margin;
-                pdf.addImage(imgData, 'JPEG', margin, posY, imgW, imgH);
-                remainH -= (pageH - margin * 2);
-                while(remainH > 2){
-                    pdf.addPage();
-                    posY = -(imgH - remainH) + margin;
-                    pdf.addImage(imgData, 'JPEG', margin, posY, imgW, imgH);
-                    remainH -= (pageH - margin * 2);
-                }
-            }
-            var emp = ((el('ar-name') && el('ar-name').value) || 'Arrear').replace(/\s+/g, '_');
-            pdf.save('Arrear_Sheet_' + emp + '.pdf');
-        } catch(err){
-            console.error('Arrear PDF Error:', err);
-            arPrint();
-        }
+            var data = {
+                arSheetType: arSheetType,
+                arMode: arMode,
+                office: g('ar-office').value,
+                empName: g('ar-emp-name').value,
+                empPost: g('ar-emp-post').value,
+                empId: g('ar-emp-id').value,
+                payLevel: g('ar-pay-level').value,
+                orderNo: g('ar-order-no').value,
+                bank: g('ar-bank').value,
+                customTitle: g('ar-custom-title').value,
+                from: g('ar-from').value,
+                to: g('ar-to').value,
+                dueBasic: g('ar-due-basic').value,
+                drnBasic: g('ar-drn-basic').value,
+                dueDa: g('ar-due-da').value,
+                drnDa: g('ar-drn-da').value,
+                dueHraPct: g('ar-due-hra-pct').value,
+                drnHraPct: g('ar-drn-hra-pct').value,
+                dueOth: g('ar-due-oth').value,
+                drnOth: g('ar-drn-oth').value,
+                gpfPct: g('ar-gpf-pct').value,
+                itFix: g('ar-it-fix').value,
+                othDed: g('ar-oth-ded').value,
+                julyInc: g('ar-auto-july-inc').checked,
+                useSlabs: g('ar-use-da-slabs').checked,
+                manDaMode: g('ar-man-da-mode').checked,
+                daSlabs: daSlabs,
+                manualRows: manualRows
+            };
+            localStorage.setItem(LS_AR_KEY, JSON.stringify(data));
+        } catch(e){}
+    }
+
+    window.arSaveAndRender = function(){ arSave(); arRender(); };
+
+    window.arResetDemo = function(){
+        try { localStorage.removeItem(LS_AR_KEY); } catch(e){}
+        location.reload();
     };
 
-    window.arDownloadExcel = function(){
-        var sheet = el('ar-sheet');
-        if(!sheet) return;
-        var htmlDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;}th,td{border:1px solid #333;padding:4px;font-family:Arial;font-size:11px;}</style></head><body>' + sheet.innerHTML + '</body></html>';
-        var blob = new Blob([htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        var emp = ((el('ar-name') && el('ar-name').value) || 'Arrear').replace(/\s+/g, '_');
-        a.download = 'Arrear_Sheet_' + emp + '.xls';
-        a.click();
-    };
-
-    window.arPrint = function(){
-        var sheet = el('ar-sheet');
-        var pr = el('print-root');
-        if(!sheet || !pr) return;
-        var prevTitle = document.title;
-        document.title = '\u00A0';
-        var st = '<style>@page{size:A4 landscape;margin:8mm;}#ar-print-box{font-family:"Noto Sans Devanagari",Arial,sans-serif;font-size:10.5px;color:#000;}#ar-print-box table{width:100%;border-collapse:collapse;font-size:9.8px;}#ar-print-box th,#ar-print-box td{border:1px solid #334155;padding:3px 4px;text-align:right;}#ar-print-box th{text-align:center;background:#0f2b5b !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}#ar-print-box td.c{text-align:center;}#ar-print-box td.l{text-align:left;font-weight:700;}.ar-sh-hd{text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:6px;margin-bottom:6px;}.ar-sh-office{font-size:15px;font-weight:800;}.ar-sh-title{font-size:12px;font-weight:800;margin-top:3px;}.ar-sh-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700;border:1px solid #94a3b8;padding:4px 8px;margin-bottom:6px;}.ar-words-box{margin-top:8px;padding:6px 8px;border:1px solid #0f2b5b;font-weight:700;}.ar-sign-row{display:flex;justify-content:space-between;margin-top:24px;font-weight:800;}</style>';
-        pr.innerHTML = st + '<div id="ar-print-box">' + sheet.innerHTML + '</div>';
-        var restore = function(){
-            document.title = prevTitle;
-            window.removeEventListener('afterprint', restore);
-        };
-        window.addEventListener('afterprint', restore);
+    window.arPrintSheet = function(){
+        var pr = g('print-root'), sh = g('ar-sheet');
+        if(!pr || !sh) return;
+        pr.innerHTML = '<div id="ar-sheet">' + sh.innerHTML + '</div>';
         window.print();
     };
 
-    window.arShareWhatsApp = function(){
-        var name = (el('ar-name') && el('ar-name').value.trim()) || 'Employee';
-        var title = (el('ar-sheet-title') && el('ar-sheet-title').value) || 'ARREAR SHEET';
-        var txt = '💰 *' + title + '*\n' +
-            'कार्मिक: ' + name + '\n' +
-            'कुल माह: ' + lastTotals.months + '\n' +
-            'कुल एरियर (Gross): ₹ ' + fmtINR(lastTotals.gross) + '\n' +
-            'कुल कटौती (GPF/IT): ₹ ' + fmtINR(lastTotals.ded) + '\n' +
-            'शुद्ध देय (Net Payable): ₹ ' + fmtINR(lastTotals.net);
-        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    window.arDownloadPDF = async function(){
+        var sh = g('ar-sheet');
+        if(!sh || typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF){
+            arPrintSheet(); return;
+        }
+        showToast('⏳ A4 Landscape PDF तैयार हो रही है...', 4000);
+        try {
+            var canvas = await html2canvas(sh, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            var pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            var pw = 297, ph = 210, m = 8;
+            var w = pw - m*2;
+            var h = (canvas.height * w) / canvas.width;
+            if(h > ph - m*2){ h = ph - m*2; w = (canvas.width * h) / canvas.height; }
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', (pw - w)/2, m, w, h);
+            var emp = (g('ar-emp-name').value || 'Employee').replace(/\s+/g, '_');
+            pdf.save('Arrear_Sheet_' + emp + '_' + arSheetType + '.pdf');
+            showToast('✅ A4 Landscape PDF डाउनलोड हो गई!');
+        } catch(err){
+            arPrintSheet();
+        }
     };
 
-    initSelects();
-    renderDaSlabTable();
-    arRender();
-})();
-</script>
-<script>
-/* ===== डिफ़ॉल्ट बंद (Collapsed) सेक्शन इंजन: Income Tax, PL Maker, Arrear Maker ===== */
-(function(){
-    function makeToggleBtn(isOpen){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'btn btn-sm btn-ghost sec-col-toggle-btn no-print';
-        b.style.cssText = 'min-height:26px;font-size:11.5px;padding:2px 9px;';
-        b.textContent = isOpen ? '🔼 बंद करें' : '📂 खोलें';
-        return b;
-    }
-    function setPair(hd, bd, open){
-        if(!bd) return;
-        bd.style.display = open ? '' : 'none';
-        var btn = hd ? hd.querySelector('.sec-col-toggle-btn') : null;
-        if(btn) btn.textContent = open ? '🔼 बंद करें' : '📂 खोलें';
-    }
-    function bindCollapsible(hd, bd){
-        if(!hd || !bd || hd.dataset.colBound) return;
-        hd.dataset.colBound = '1';
-        var btn = makeToggleBtn(bd.style.display !== 'none');
-        btn.addEventListener('click', function(ev){
-            ev.stopPropagation();
-            setPair(hd, bd, bd.style.display === 'none');
+    window.arExportCSV = function(){
+        var rows = getActiveRows();
+        var hdr = ['Sr','Month','Days','Due Basic','Due DA','Due HRA','Due Other','Total Due','Drawn Basic','Drawn DA','Drawn HRA','Drawn Other','Total Drawn','Diff Basic','Diff DA','Diff HRA/Oth','Gross Diff','GPF/NPS','IT/Other','Net Payable'];
+        var lines = [hdr.join(',')];
+        rows.forEach(function(r, i){
+            lines.push([i+1, '"' + r.month + '"', r.days, r.dueBasic, r.dueDaAmt, r.dueHra, r.dueOth, r.dueTot, r.drnBasic, r.drnDaAmt, r.drnHra, r.drnOth, r.drnTot, r.difBasic, r.difDa, (r.difHra+r.difOth), r.difTot, r.dedGpf, (r.dedIt+r.dedOth), r.netPay].join(','));
         });
-        var grp = hd.querySelector('.btn-group');
-        if(grp) grp.appendChild(btn);
-        else hd.appendChild(btn);
-        hd.addEventListener('click', function(ev){
-            if(ev.target.closest('button, a, input, select')) return;
-            setPair(hd, bd, bd.style.display === 'none');
-        });
-    }
+        var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Arrear_Sheet_' + arSheetType + '.csv';
+        a.click();
+        showToast('✅ Excel (CSV) फ़ाइल डाउनलोड हो गई!');
+    };
 
-    /* 1. PL आदेश मेकर (#pl-maker) */
-    var plSec = document.getElementById('pl-maker');
-    if(plSec){
-        plSec.querySelectorAll('.pl-card').forEach(function(card){
-            bindCollapsible(card.querySelector('.pl-card-hd'), card.querySelector('.pl-card-bd'));
-        });
-        var plPvBar = plSec.querySelector('.pl-pv-bar');
-        var plPvStage = plSec.querySelector('.pl-pv-stage');
-        bindCollapsible(plPvBar, plPvStage);
-        if(typeof window.plDownloadPDF === 'function'){
-            var _origPlPdf = window.plDownloadPDF;
-            window.plDownloadPDF = function(){
-                setPair(plPvBar, plPvStage, true);
-                return _origPlPdf.apply(this, arguments);
-            };
-        }
-    }
-
-    /* 2. एरियर मेकर (#arrear-maker) */
-    var arSec = document.getElementById('arrear-maker');
-    if(arSec){
-        arSec.querySelectorAll('.ar-card').forEach(function(card){
-            bindCollapsible(card.querySelector('.ar-card-hd'), card.querySelector('.ar-card-bd'));
-        });
-        var arPvBar = arSec.querySelector('.ar-pv-bar');
-        var arPvStage = arSec.querySelector('.ar-pv-stage');
-        bindCollapsible(arPvBar, arPvStage);
-        if(typeof window.arDownloadPDF === 'function'){
-            var _origArPdf = window.arDownloadPDF;
-            window.arDownloadPDF = function(){
-                setPair(arPvBar, arPvStage, true);
-                return _origArPdf.apply(this, arguments);
-            };
-        }
-    }
-
-    /* 3. आयकर गणना (#income-tax) — सभी 8 विवरण/प्रीव्यू कार्ड डिफ़ॉल्ट खुले (जरूरत पर बंद करें) */
-    var itxSec = document.getElementById('income-tax');
-    if(itxSec){
-        var itxCards = Array.from(itxSec.children).filter(function(el){
-            return el.classList && el.classList.contains('itx-card')
-                && !el.classList.contains('itx-hero')
-                && !el.classList.contains('itx-kpi')
-                && !el.querySelector('.itx-actions');
-        });
-        var titles = [
-            { t: '📄 1. IFMS 3.0 GA55 A PDF ऑटो-सिंक (Upload & Auto-Fill)', cls: 'green' },
-            { t: '⚙️ 2. AUTO FY CONFIG (DA दरें, Standard Deduction व 87A स्लैब)', cls: '' },
-            { t: '👤 3. MASTER DATA (कार्मिक एवं वेतन विवरण)', cls: '' },
-            { t: '💰 4. OTHER INCOME & OLD REGIME DEDUCTIONS', cls: '' },
-            { t: '🏛️ 5. आयकरदाता प्रोफाइल व टैक्स नियम (Section 202 / Old vs New)', cls: 'blue' },
-            { t: '📊 6. GA-55A Salary & Deduction Statement (A4 Landscape प्रीव्यू)', cls: 'orange' },
-            { t: '🧾 7. आयकर गणना तालिका — OLD vs NEW प्रीव्यू', cls: 'purple' },
-            { t: '📋 8. FORM NO. 124 [See rule 205] — A4 Portrait प्रीव्यू', cls: 'purple' }
-        ];
-        itxCards.forEach(function(card, idx){
-            var info = titles[idx] || { t: '📂 सेक्शन ' + (idx + 1), cls: '' };
-            var wrap = document.createElement('div');
-            wrap.className = 'itx-acc-wrap';
-            var hd = document.createElement('div');
-            hd.className = 'itx-acc-hd no-print' + (info.cls ? ' ' + info.cls : '');
-            var sp = document.createElement('span');
-            sp.textContent = info.t;
-            hd.appendChild(sp);
-            var bd = document.createElement('div');
-            bd.className = 'itx-acc-bd';
-            bd.style.display = '';
-            card.parentNode.insertBefore(wrap, card);
-            bd.appendChild(card);
-            wrap.appendChild(hd);
-            wrap.appendChild(bd);
-            bindCollapsible(hd, bd);
-        });
-        if(typeof window.downloadPDF === 'function'){
-            var _origItxPdf = window.downloadPDF;
-            window.downloadPDF = function(id){
-                var target = document.getElementById(id);
-                if(target){
-                    var w = target.closest('.itx-acc-wrap');
-                    if(w) setPair(w.querySelector('.itx-acc-hd'), w.querySelector('.itx-acc-bd'), true);
+    /* लोड सेव्ड डेटा */
+    (function loadSaved(){
+        try {
+            var raw = localStorage.getItem(LS_AR_KEY);
+            if(raw){
+                var d = JSON.parse(raw);
+                if(d.office !== undefined) g('ar-office').value = d.office;
+                if(d.empName !== undefined) g('ar-emp-name').value = d.empName;
+                if(d.empPost !== undefined) g('ar-emp-post').value = d.empPost;
+                if(d.empId !== undefined) g('ar-emp-id').value = d.empId;
+                if(d.payLevel !== undefined) g('ar-pay-level').value = d.payLevel;
+                if(d.orderNo !== undefined) g('ar-order-no').value = d.orderNo;
+                if(d.bank !== undefined) g('ar-bank').value = d.bank;
+                if(d.customTitle !== undefined) g('ar-custom-title').value = d.customTitle;
+                if(d.from) g('ar-from').value = d.from;
+                if(d.to) g('ar-to').value = d.to;
+                if(d.dueBasic !== undefined) g('ar-due-basic').value = d.dueBasic;
+                if(d.drnBasic !== undefined) g('ar-drn-basic').value = d.drnBasic;
+                if(d.dueDa !== undefined) g('ar-due-da').value = d.dueDa;
+                if(d.drnDa !== undefined) g('ar-drn-da').value = d.drnDa;
+                if(d.dueHraPct !== undefined) g('ar-due-hra-pct').value = d.dueHraPct;
+                if(d.drnHraPct !== undefined) g('ar-drn-hra-pct').value = d.drnHraPct;
+                if(d.dueOth !== undefined) g('ar-due-oth').value = d.dueOth;
+                if(d.drnOth !== undefined) g('ar-drn-oth').value = d.drnOth;
+                if(d.gpfPct !== undefined) g('ar-gpf-pct').value = d.gpfPct;
+                if(d.itFix !== undefined) g('ar-it-fix').value = d.itFix;
+                if(d.othDed !== undefined) g('ar-oth-ded').value = d.othDed;
+                if(d.julyInc !== undefined) g('ar-auto-july-inc').checked = !!d.julyInc;
+                if(d.useSlabs !== undefined) g('ar-use-da-slabs').checked = !!d.useSlabs;
+                if(d.manDaMode !== undefined) g('ar-man-da-mode').checked = !!d.manDaMode;
+                if(Array.isArray(d.daSlabs) && d.daSlabs.length) daSlabs = d.daSlabs;
+                if(Array.isArray(d.manualRows) && d.manualRows.length) manualRows = d.manualRows;
+                if(d.arMode){
+                    arMode = d.arMode;
+                    document.querySelectorAll('#ar-mode-grid .ar-mode-card').forEach(function(b){
+                        b.classList.toggle('active', b.getAttribute('data-armode') === arMode);
+                    });
                 }
-                return _origItxPdf.apply(this, arguments);
-            };
-        }
-    }
+                if(d.arSheetType) arSheetType = d.arSheetType;
+            }
+        } catch(e){}
+        arSetSheetType(arSheetType);
+    })();
 })();
 </script>
 </body>
