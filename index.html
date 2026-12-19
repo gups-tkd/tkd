@@ -3231,6 +3231,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             <a href="circular.html">📢 Circulars &amp; Orders</a>
             <a href="#useful-links">🔗 Useful Links</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
+            <a href="javascript:void(0)" id="nav-live-badge" class="no-print" style="background:#15803d !important;border:1.5px solid #4ade80 !important;color:#ffffff !important;cursor:default;flex:0 0 auto !important;min-width:auto !important;padding:4px 12px !important;" title="वर्तमान में ऑनलाइन यूज़र">🟢 Live&nbsp;<strong id="stat-online" style="color:#fde047;">1</strong></a>
         </nav>
     </div>
 </header>
@@ -3969,14 +3970,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.85;font-size:12px;">विद्यालय डिजिटल सूचना पोर्टल • सत्र <span id="ft-year">2026</span></span>
     <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
-    <div id="site-stats-bar" class="site-stats-bar no-print">
-        <span class="admin-only">🟢 Online: <strong id="stat-online">1</strong> <span class="stat-sep">|</span></span>
-        <span>Today: <strong id="stat-today">0</strong></span>
-        <span class="stat-sep">|</span>
-        <span>Visitors: <strong id="stat-visitors">0</strong></span>
-        <span class="stat-sep">|</span>
-        <span>Total Views: <strong id="stat-views">0</strong></span>
-    </div>
+    <div id="site-last-update" style="margin-top:5px;font-size:12px;color:#93c5fd;font-weight:700;">🕒 Last Update: <span id="last-update-val">19/12/2026, 6:49 AM</span></div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
         <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
     </div>
@@ -4775,6 +4769,23 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         if (h12 === 0) h12 = 12;
         return dt + ', ' + h12 + ':' + mins + ' ' + ampm;
     }
+    function formatDateTimeFromAny(val) {
+        var d = val ? new Date(val) : new Date();
+        if (isNaN(d.getTime())) return getFormattedDateTime();
+        var dt = String(d.getDate()).padStart(2, '0') + '/' +
+            String(d.getMonth() + 1).padStart(2, '0') + '/' +
+            d.getFullYear();
+        var hrs = d.getHours();
+        var mins = String(d.getMinutes()).padStart(2, '0');
+        var ampm = hrs >= 12 ? 'PM' : 'AM';
+        var h12 = hrs % 12;
+        if (h12 === 0) h12 = 12;
+        return dt + ', ' + h12 + ':' + mins + ' ' + ampm;
+    }
+    function updateLastUpdateUI(val) {
+        var el = $('last-update-val');
+        if (el) el.textContent = formatDateTimeFromAny(val);
+    }
 
     var toastTimer = null;
     function showToast(msg, ms) {
@@ -5150,7 +5161,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 if ($('cloud-sync-badge')) $('cloud-sync-badge').textContent = '⏳ क्लाउड पर सेव हो रहा है...';
                 fbDb.collection('school_portal').doc('main_data').set({
                     payload: serialized,
-                    updatedAt: new Date().toISOString(),
+                    updatedAt: (function(){ var iso = new Date().toISOString(); updateLastUpdateUI(iso); return iso; })(),
                     updatedBy: currentTeacher.email || 'teacher'
                 }).then(function () {
                     if ($('cloud-sync-badge')) $('cloud-sync-badge').textContent = '☁️ ऑनलाइन लाइव सिंक चालू ✓';
@@ -10052,6 +10063,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 cloudInitialized = true;
                 if (docSnap.exists) {
                     var data = docSnap.data();
+                    if (data && data.updatedAt) updateLastUpdateUI(data.updatedAt);
                     if (data && typeof data.payload === 'string') {
                         try {
                             var parsed = JSON.parse(data.payload);
@@ -10308,6 +10320,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         }, function () {});
     }
 
+    if (document.lastModified) updateLastUpdateUI(document.lastModified);
     initFirebaseSafely();
     initSiteStatsCounter();
 })();
