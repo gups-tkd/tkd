@@ -3970,7 +3970,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.85;font-size:12px;">विद्यालय डिजिटल सूचना पोर्टल • सत्र <span id="ft-year">2026</span></span>
     <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
-    <div id="site-last-update" style="margin-top:5px;font-size:12px;color:#93c5fd;font-weight:700;">🕒 Last Update: <span id="last-update-val">19/12/2026, 6:49 AM</span></div>
+    <div id="site-last-update" style="margin-top:5px;font-size:12px;color:#93c5fd;font-weight:700;">🕒 Last Update: <span id="last-update-val">19/12/2026, 6:54 AM</span></div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
         <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
     </div>
@@ -4782,9 +4782,16 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         if (h12 === 0) h12 = 12;
         return dt + ', ' + h12 + ':' + mins + ' ' + ampm;
     }
-    function updateLastUpdateUI(val) {
+    var latestUpdateTs = 0;
+    function updateLastUpdateUI(val, force) {
         var el = $('last-update-val');
-        if (el) el.textContent = formatDateTimeFromAny(val);
+        if (!el) return;
+        var d = val ? new Date(val) : new Date();
+        if (isNaN(d.getTime())) return;
+        var ts = d.getTime();
+        if (!force && ts < latestUpdateTs) return;
+        latestUpdateTs = ts;
+        el.textContent = formatDateTimeFromAny(d);
     }
 
     var toastTimer = null;
