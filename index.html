@@ -10516,6 +10516,67 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 })();
 </script>
 <!-- ===== /ऑफलाइन एप्प डाउनलोड पॉपअप ===== -->
+<script>
+(function syncAllReposLastUpdate() {
+  const CACHE_KEY = 'gups_tkd_all_repos_last_push';
+  const CACHE_TTL = 5 * 60 * 1000; // 5 मिनट कैश (GitHub API रेट लिमिट से बचने हेतु)
+  const TRACKED_REPOS = ['tkd', 'letterhead-pro', 'itax', 'apar-acr', 'sessional-marks'];
+
+  function applyLatestTime(ts) {
+    if (!ts || Number.isNaN(ts)) return;
+    if (typeof latestUpdateTs !== 'undefined') {
+      if (ts > latestUpdateTs) {
+        latestUpdateTs = ts;
+        if (typeof updateLastUpdateUI === 'function') {
+          updateLastUpdateUI(latestUpdateTs);
+        }
+      }
+    } else if (typeof updateLastUpdateUI === 'function') {
+      updateLastUpdateUI(ts);
+    } else {
+      const el = document.getElementById('lastUpdateText'); // अपनी ID के अनुसार बदलें
+      if (el) {
+        el.textContent = new Date(ts).toLocaleString('hi-IN', {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+    }
+  }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.ts && (Date.now() - cached.savedAt) < CACHE_TTL) {
+      applyLatestTime(cached.ts);
+      return;
+    }
+  } catch (e) {}
+
+  fetch('https://api.github.com/users/gups-tkd/repos?per_page=100')
+    .then(res => (res.ok ? res.json() : null))
+    .then(repos => {
+      if (!Array.isArray(repos)) return;
+      let maxTs = 0;
+      repos.forEach(repo => {
+        if (!TRACKED_REPOS.includes(repo.name)) return;
+        const t = Date.parse(repo.pushed_at);
+        if (!Number.isNaN(t) && t > maxTs) maxTs = t;
+      });
+      if (maxTs > 0) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: maxTs, savedAt: Date.now() }));
+        } catch (e) {}
+        applyLatestTime(maxTs);
+      }
+    })
+    .catch(() => {});
+})();
+</script>
 
 </body>
 </html>
