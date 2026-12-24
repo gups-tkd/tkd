@@ -548,11 +548,13 @@ body.dark .share-box h4 { color: #fde68a; }
     align-items: center;
     gap: 5px;
 }
-.sh-wa { background: #16a34a; }
-.sh-tg { background: #0284c7; }
-.sh-fb { background: #1d4ed8; }
-.sh-x { background: #0f172a; }
-.sh-cp { background: #475569; }
+.sh-wa { background: #16a34a; padding: 9px 20px; font-size: 13.5px; }
+.sh-wa:hover { background: #15803d; }
+
+/* ===== एडमिन मोड सुरक्षा (बिना एडमिन लॉगिन डेटा अपलोड/प्रबंधन छिपा रहेगा) ===== */
+body:not(.admin-logged-in) .admin-only { display: none !important; }
+.btn-auth-logged { background: #15803d !important; border-color: #4ade80 !important; color: #fff !important; }
+.form-err { color: var(--danger); font-size: 12.6px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
 
 /* ===== मॉडल (Seniority Profile Card + Data Manager) ===== */
 .modal {
@@ -742,7 +744,8 @@ footer {
         </div>
         <div class="top-actions">
             <a href="index.html" class="btn btn-sm btn-saffron">🏠 मुख्य पृष्ठ</a>
-            <button type="button" id="btn-open-dm-top" class="btn btn-sm btn-ghost" onclick="openDataManager()">⚙️ डेटा अपलोड</button>
+            <button type="button" id="btn-open-dm-top" class="btn btn-sm btn-ghost admin-only" onclick="openDataManager()">⚙️ डेटा अपलोड</button>
+            <button type="button" id="btn-admin-auth" class="btn btn-sm btn-ghost" onclick="handleAdminAuthClick()">🔐 एडमिन लॉगिन</button>
             <button type="button" id="btn-theme" class="btn btn-sm btn-ghost">🌙 डार्क मोड</button>
         </div>
     </div>
@@ -776,7 +779,7 @@ footer {
     <!-- डेटा स्रोत सूचना पट्टी -->
     <div class="demo-strip no-print" id="data-source-strip">
         <span id="data-source-text">⏳ वरिष्ठता सूची डेटा जाँचा जा रहा है...</span>
-        <button type="button" class="btn btn-sm btn-navy" onclick="openDataManager()">⚙️ डेटा अपलोड / प्रबंधन</button>
+        <button type="button" class="btn btn-sm btn-navy admin-only" onclick="openDataManager()">⚙️ डेटा अपलोड / प्रबंधन</button>
     </div>
 
     <!-- मुख्य सर्च बॉक्स कार्ड -->
@@ -891,15 +894,11 @@ footer {
         </div>
     </section>
 
-    <!-- Share With Friends -->
+    <!-- Share With Friends (केवल WhatsApp) -->
     <div class="share-box no-print">
         <h4>📢 Share With Friends (शिक्षक साथियों के साथ साझा करें)</h4>
         <div class="share-btns">
-            <button type="button" class="sh-btn sh-wa" onclick="sharePortal('wa')">💬 WhatsApp</button>
-            <button type="button" class="sh-btn sh-tg" onclick="sharePortal('tg')">✈️ Telegram</button>
-            <button type="button" class="sh-btn sh-fb" onclick="sharePortal('fb')">📘 Facebook</button>
-            <button type="button" class="sh-btn sh-x" onclick="sharePortal('x')">𝕏 X</button>
-            <button type="button" class="sh-btn sh-cp" onclick="copyShareLink()">📋 Copy Link</button>
+            <button type="button" class="sh-btn sh-wa" onclick="sharePortal('wa')">💬 WhatsApp पर शेयर करें</button>
         </div>
     </div>
 </main>
@@ -922,8 +921,36 @@ footer {
     </div>
 </div>
 
-<!-- डेटा अपलोड / प्रबंधन मॉडल -->
-<div class="modal no-print" id="modal-dm">
+<!-- एडमिन लॉगिन मॉडल (डेटा अपलोड / प्रबंधन हेतु) -->
+<div class="modal no-print" id="modal-admin-login">
+    <div class="modal-box" style="max-width:440px;">
+        <div class="modal-hd">
+            <h3>🔐 एडमिन लॉगिन (Admin Login)</h3>
+            <button type="button" class="modal-close" onclick="closeModal('modal-admin-login')">×</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
+            JSON, Excel या CSV वरिष्ठता सूची अपलोड व प्रबंधन केवल <strong>एडमिन लॉगिन</strong> के बाद ही उपलब्ध होगा।
+        </p>
+        <div class="form-err" id="err-admin-login"></div>
+        <form id="admin-login-form" onsubmit="submitAdminLogin(event)">
+            <div class="field">
+                <label for="adm-email">एडमिन ईमेल (Admin Email) *</label>
+                <input type="email" id="adm-email" class="input" placeholder="gupsthinglonkidhani@gmail.com" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="adm-pass">पासवर्ड (Password) *</label>
+                <input type="password" id="adm-pass" class="input" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <div class="btn-group" style="justify-content:flex-end;margin-top:12px;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('modal-admin-login')">रद्द करें</button>
+                <button type="submit" id="btn-do-admin-login" class="btn btn-sm btn-saffron">🔓 लॉगिन करें</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- डेटा अपलोड / प्रबंधन मॉडल (केवल एडमिन लॉगिन पर) -->
+<div class="modal no-print admin-only" id="modal-dm">
     <div class="modal-box" style="max-width:780px;">
         <div class="modal-hd">
             <h3>⚙️ वरिष्ठता डेटा अपलोड एवं प्रबंधन (<span id="dm-cadre-name"></span>)</h3>
@@ -1010,6 +1037,8 @@ footer {
 <div id="print-root"></div>
 <div id="toast" class="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1019,8 +1048,11 @@ footer {
     var THEME_KEY = 'gups_tkd_theme_v7';
     var LS_DATA_KEY = 'gups_tkd_seniority_custom_v1';
     var LS_META_KEY = 'gups_tkd_seniority_meta_v1';
+    var SESSION_FLAG_KEY = 'gups_active_login_session_v1';
     var REMOTE_COMBINED_URL = 'seniority-data/seniority-data.json';
     var PAGE_SIZE = 50;
+    var fbAuth = null;
+    var currentAdmin = null;
 
     /* 7 संवर्ग */
     var CADRES = [
@@ -1326,9 +1358,14 @@ footer {
             strip.classList.add('loading');
             $('data-source-text').innerHTML = '⏳ <strong>' + esc(activeCadreId + '.json') + '</strong> से आधिकारिक राज्य स्तरीय वरिष्ठता सूची लोड हो रही है... कृपया 1–2 सेकंड प्रतीक्षा करें।';
         } else if (info.source === 'demo') {
-            var fileHint = location.protocol === 'file:'
-                ? 'ऑफ़लाइन फ़ाइल मोड में हैं — <strong>⚙️ डेटा अपलोड</strong> से अपनी <code>' + esc(activeCadreId) + '.json</code> फ़ाइल चुनें।'
-                : 'अभी <strong>सैंपल डेमो डेटा</strong> लोड है। लाइव सूची के लिए GitHub पर <code>' + esc(activeCadreId) + '.json</code> अपलोड करें या <strong>⚙️ डेटा अपलोड</strong> दबाएँ।';
+            var fileHint;
+            if (isAdminLoggedIn()) {
+                fileHint = location.protocol === 'file:'
+                    ? 'एडमिन मोड — <strong>⚙️ डेटा अपलोड / प्रबंधन</strong> से अपनी <code>' + esc(activeCadreId) + '.json</code>, Excel या CSV फ़ाइल चुनें।'
+                    : 'एडमिन मोड — अभी <strong>सैंपल डेमो डेटा</strong> लोड है। लाइव सूची के लिए <strong>⚙️ डेटा अपलोड / प्रबंधन</strong> से JSON/Excel/CSV अपलोड करें।';
+            } else {
+                fileHint = 'इस संवर्ग की आधिकारिक वरिष्ठता सूची शीघ्र अपडेट की जा रही है।';
+            }
             $('data-source-text').innerHTML = 'ℹ️ ' + fileHint;
         } else {
             strip.classList.add('live');
@@ -1495,7 +1532,11 @@ footer {
             if (loadingCadreId === activeCadreId) {
                 showSearchMsg('⏳ आधिकारिक वरिष्ठता सूची (2nd-grade.json) अभी लोड हो रही है — कृपया 2 सेकंड बाद पुनः Search दबाएँ।', 'info');
             } else if (info.source === 'demo') {
-                showSearchMsg('⚠️ अभी केवल सैंपल डेमो डेटा (' + rows.length + ' रिकॉर्ड) लोड है, असली 63,175 रिकॉर्ड वाली 2nd-grade.json फ़ाइल लोड नहीं हुई है। कृपया GitHub रूट पर 2nd-grade.json अपलोड करें या ऊपर "⚙️ डेटा अपलोड" से फ़ाइल चुनें।', 'error');
+                if (isAdminLoggedIn()) {
+                    showSearchMsg('⚠️ अभी केवल सैंपल डेमो डेटा (' + rows.length + ' रिकॉर्ड) लोड है। कृपया एडमिन पैनल (⚙️ डेटा अपलोड / प्रबंधन) से इस संवर्ग की JSON / Excel / CSV फ़ाइल अपलोड करें।', 'error');
+                } else {
+                    showSearchMsg('ℹ️ इस संवर्ग की आधिकारिक वरिष्ठता सूची अभी अपडेट नहीं हुई है। कृपया अन्य संवर्ग टैब जाँचें।', 'info');
+                }
             } else {
                 showSearchMsg('No matching records found. (कोई मिलता-जुलता रिकॉर्ड नहीं मिला — कृपया नाम की अंग्रेज़ी वर्तनी, सही Employee ID या संवर्ग टैब जाँचें।)', 'error');
             }
@@ -1814,19 +1855,142 @@ footer {
         try { document.execCommand('copy'); showToast(okMsg); } catch (e) {}
         document.body.removeChild(ta);
     }
-    window.sharePortal = function (kind) {
+    window.sharePortal = function () {
         var meta = getCadreMeta(activeCadreId);
         var url = getDirectShareUrl(null);
         var msg = '🏅 ' + meta.title + ' — नाम या Employee ID से अपनी वरिष्ठता देखें व डाउनलोड करें:\n' + url;
-        if (kind === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-        else if (kind === 'tg') window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(meta.title), '_blank', 'noopener');
-        else if (kind === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
-        else if (kind === 'x') window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     };
-    window.copyShareLink = function () { copyText(getDirectShareUrl(null), '📋 लिंक कॉपी हो गया!'); };
 
-    /* ===== डेटा प्रबंधन / Excel / CSV / JSON / Google Sheet ===== */
+    /* ===== एडमिन लॉगिन एवं सुरक्षा नियंत्रण (Firebase Auth — index.html के साथ सिंक्ड) ===== */
+    function setLoginSessionFlag(active) {
+        try {
+            if (active) window.sessionStorage.setItem(SESSION_FLAG_KEY, '1');
+            else window.sessionStorage.removeItem(SESSION_FLAG_KEY);
+        } catch (e) {}
+    }
+    function hasLoginSessionFlag() {
+        try { return window.sessionStorage.getItem(SESSION_FLAG_KEY) === '1'; } catch (e) { return false; }
+    }
+    function isAdminLoggedIn() {
+        return !!currentAdmin && document.body.classList.contains('admin-logged-in');
+    }
+    function requireAdmin() {
+        if (isAdminLoggedIn()) return true;
+        showToast('🔐 डेटा अपलोड / प्रबंधन केवल एडमिन लॉगिन के बाद ही उपलब्ध है।');
+        openModal('modal-admin-login');
+        return false;
+    }
+    function setAdminUI(user) {
+        currentAdmin = user || null;
+        var btn = $('btn-admin-auth');
+        if (currentAdmin) {
+            document.body.classList.add('admin-logged-in');
+            if (btn) {
+                btn.textContent = '🔓 एडमिन लॉगआउट';
+                btn.classList.add('btn-auth-logged');
+                btn.title = 'एडमिन लॉगिन सक्रिय (' + (currentAdmin.email || 'Admin') + ') — लॉगआउट करने के लिए क्लिक करें';
+            }
+        } else {
+            document.body.classList.remove('admin-logged-in');
+            closeModal('modal-dm');
+            if (btn) {
+                btn.textContent = '🔐 एडमिन लॉगिन';
+                btn.classList.remove('btn-auth-logged');
+                btn.title = 'केवल एडमिन के लिए डेटा अपलोड व प्रबंधन लॉगिन';
+            }
+        }
+        updateCadreUI();
+    }
+
+    window.handleAdminAuthClick = function () {
+        if (isAdminLoggedIn()) {
+            setLoginSessionFlag(false);
+            if (fbAuth) {
+                fbAuth.signOut().then(function () {
+                    setAdminUI(null);
+                    showToast('🔒 एडमिन लॉगआउट सफल।');
+                }).catch(function () {
+                    setAdminUI(null);
+                    showToast('🔒 एडमिन लॉगआउट सफल।');
+                });
+            } else {
+                setAdminUI(null);
+                showToast('🔒 एडमिन लॉगआउट सफल।');
+            }
+            return;
+        }
+        if ($('err-admin-login')) $('err-admin-login').textContent = '';
+        if ($('adm-pass')) $('adm-pass').value = '';
+        openModal('modal-admin-login');
+        setTimeout(function () { if ($('adm-email')) $('adm-email').focus(); }, 60);
+    };
+
+    window.submitAdminLogin = function (ev) {
+        if (ev) ev.preventDefault();
+        var email = ($('adm-email').value || '').trim();
+        var pass = $('adm-pass').value || '';
+        var errEl = $('err-admin-login');
+        errEl.textContent = '';
+        if (!email || !pass) {
+            errEl.textContent = 'कृपया एडमिन ईमेल और पासवर्ड दोनों दर्ज करें।';
+            return;
+        }
+        if (!fbAuth) {
+            errEl.textContent = '⚠️ लॉगिन सेवा (Firebase Auth) लोड नहीं हुई है। कृपया इंटरनेट कनेक्शन जाँचें।';
+            return;
+        }
+        var btn = $('btn-do-admin-login');
+        btn.disabled = true;
+        btn.textContent = '⏳ जाँच हो रही है...';
+        setLoginSessionFlag(true);
+        fbAuth.signInWithEmailAndPassword(email, pass).then(function (cred) {
+            setAdminUI(cred && cred.user ? cred.user : fbAuth.currentUser);
+            closeModal('modal-admin-login');
+            $('adm-pass').value = '';
+            showToast('✅ एडमिन लॉगिन सफल! अब आप डेटा अपलोड / प्रबंधन कर सकते हैं।');
+        }).catch(function (err) {
+            setLoginSessionFlag(false);
+            var code = (err && err.code) || '';
+            if (code === 'auth/unauthorized-domain') {
+                errEl.textContent = '❌ यह डोमेन Firebase Authorized Domains में जुड़ा नहीं है।';
+            } else {
+                errEl.textContent = '❌ अमान्य एडमिन ईमेल या पासवर्ड।';
+            }
+        }).finally(function () {
+            btn.disabled = false;
+            btn.textContent = '🔓 लॉगिन करें';
+        });
+    };
+
+    function initAdminAuth() {
+        try {
+            if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) return;
+            var firebaseConfig = {
+                apiKey: "AIzaSyA5Mn41dFu9GHb7MUhVNbIuSBjfemrddUs",
+                authDomain: "gups-thinglon-ki-dhani-6f41e.firebaseapp.com",
+                projectId: "gups-thinglon-ki-dhani-6f41e",
+                storageBucket: "gups-thinglon-ki-dhani-6f41e.firebasestorage.app",
+                messagingSenderId: "1028820395437",
+                appId: "1:1028820395437:web:b0d57c275454da2ef0ed24"
+            };
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            fbAuth = firebase.auth();
+            try { fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
+            fbAuth.onAuthStateChanged(function (user) {
+                if (user && !hasLoginSessionFlag()) {
+                    fbAuth.signOut().catch(function () {});
+                    setAdminUI(null);
+                    return;
+                }
+                setAdminUI(user || null);
+            });
+        } catch (e) {}
+    }
+
+    /* ===== डेटा प्रबंधन / Excel / CSV / JSON / Google Sheet (केवल एडमिन लॉगिन पर) ===== */
     window.openDataManager = function () {
+        if (!requireAdmin()) return;
         var cObj = getCadreObj(activeCadreId);
         var meta = getCadreMeta(activeCadreId);
         $('dm-cadre-name').textContent = cObj.hiLabel;
@@ -1956,6 +2120,7 @@ footer {
     }
 
     window.importUploadedFile = function () {
+        if (!requireAdmin()) return;
         var inp = $('dm-file-in');
         var file = inp.files && inp.files[0];
         if (!file) { showToast('⚠️ कृपया पहले Excel, CSV या JSON फ़ाइल चुनें।'); return; }
@@ -2022,6 +2187,7 @@ footer {
     };
 
     window.downloadCsvTemplate = function () {
+        if (!requireAdmin()) return;
         var csv = '\uFEFFSeniority No.,Employee ID,Name,Caste,Specially Abled,DOB,Selection Year,Range,Subject,Qualifications\n' +
             '1,RJJO200800000001,उदाहरण शिक्षक नाम,OBC,Not Applicable,01-01-1984,2008-09,Jodhpur,संस्कृत,B.A. | B.Ed.\n';
         var a = document.createElement('a');
@@ -2032,6 +2198,7 @@ footer {
     };
 
     window.resetCadreToDemo = function () {
+        if (!requireAdmin()) return;
         delete customData[activeCadreId];
         saveCustomStorage();
         updateCadreUI();
@@ -2040,6 +2207,7 @@ footer {
     };
 
     window.saveCadreMeta = function () {
+        if (!requireAdmin()) return;
         customMeta[activeCadreId] = {
             title: $('dm-title-in').value.trim(),
             subtitle: $('dm-sub-in').value.trim(),
@@ -2070,11 +2238,13 @@ footer {
     }
 
     window.syncGoogleSheetNow = function () {
+        if (!requireAdmin()) return;
         saveCadreMeta();
         fetchGoogleSheetForCadre(activeCadreId, $('dm-gsheet-in').value.trim(), false);
     };
 
     window.exportAllDataJSON = function () {
+        if (!requireAdmin()) return;
         var payload = { updatedAt: new Date().toISOString(), meta: {}, records: {} };
         CADRES.forEach(function (c) {
             payload.meta[c.id] = getCadreMeta(c.id);
@@ -2094,6 +2264,7 @@ footer {
     };
 
     window.exportCurrentCadreJSON = function () {
+        if (!requireAdmin()) return;
         var info = getCadreSourceAndRecords(activeCadreId);
         var payload = {
             format: 'compact_v1',
@@ -2208,6 +2379,7 @@ footer {
     }
 
     initThemeAndNav();
+    initAdminAuth();
     loadSavedLocal();
     renderCadreBar();
     updateCadreUI();
