@@ -1430,9 +1430,11 @@ footer {
                 <button type="button" class="btn btn-sm btn-success" id="btn-import-upload" onclick="importUploadedFile()">✅ अपलोड व क्लाउड सेव करें</button>
                 <button type="button" class="btn btn-sm btn-blue" id="btn-push-cloud" onclick="pushCurrentCadreToCloud()">☁️ मौजूदा डेटा क्लाउड सेव करें</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="downloadCsvTemplate()">⬇️ सैंपल CSV टेम्पलेट</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="recheckCadreSources()">🔄 स्रोत री-चेक</button>
                 <button type="button" class="btn btn-sm btn-danger" onclick="resetCadreToDemo()">🗑️ अपलोड डेटा हटाएँ</button>
             </div>
-            <div id="dm-upload-status" style="font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5;"></div>
+            <div id="dm-upload-status" style="font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5;margin-bottom:8px;"></div>
+            <div id="dm-diag-box" class="dm-help" style="margin-bottom:0;font-size:11.6px;"><strong>📡 डेटा स्रोत स्थिति:</strong> जाँच हो रही है...</div>
         </div>
 
         <!-- TAB B: Meta & Google Sheet -->
@@ -2475,6 +2477,7 @@ footer {
         $('dm-gsheet-in').value = meta.gsheetUrl;
         $('dm-upload-status').textContent = '';
         setDmTab('upload');
+        renderDiagBox();
         openModal('modal-dm');
     };
 
@@ -2639,13 +2642,9 @@ footer {
 
     async function compressStringForCloud(str) {
         try {
-            if (typeof CompressionStream !== 'undefined' && typeof TextEncoder !== 'undefined' && typeof Response !== 'undefined') {
-                var bytes = new TextEncoder().encode(str);
-                var cs = new CompressionStream('gzip');
-                var writer = cs.writable.getWriter();
-                writer.write(bytes);
-                writer.close();
-                var buf = await new Response(cs.readable).arrayBuffer();
+            if (typeof CompressionStream !== 'undefined' && typeof Blob !== 'undefined' && typeof Response !== 'undefined') {
+                var stream = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
+                var buf = await new Response(stream).arrayBuffer();
                 return { encoding: 'gzip_b64', data: u8ToBase64(new Uint8Array(buf)) };
             }
         } catch (e) {}
@@ -2655,13 +2654,39 @@ footer {
     async function decompressStringFromCloud(encoding, str) {
         if (encoding === 'gzip_b64') {
             var u8 = base64ToU8(str);
-            var ds = new DecompressionStream('gzip');
-            var writer = ds.writable.getWriter();
-            writer.write(u8);
-            writer.close();
-            return await new Response(ds.readable).text();
+            var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+            return await new Response(stream).text();
         }
         return str;
+    }
+
+    var diagInfo = {};
+    function setDiag(cid, patch) {
+        diagInfo[cid] = Object.assign(diagInfo[cid] || { idb: 'जाँच शेष', cloud: 'जाँच शेष', staticJson: 'जाँच शेष' }, patch);
+        if (cid === activeCadreId) renderDiagBox();
+    }
+    function renderDiagBox() {
+        var box = $('dm-diag-box');
+        if (!box) return;
+        var d = diagInfo[activeCadreId] || { idb: 'जाँच शेष', cloud: 'जाँच शेष', staticJson: 'जाँच शेष' };
+        box.innerHTML = '<strong>📡 डेटा स्रोत स्थिति (' + esc(activeCadreId) + '):</strong><br>' +
+            '• <strong>☁️ Firebase क्लाउड:</strong> ' + esc(d.cloud) + '<br>' +
+            '• <strong>🌐 सर्वर / GitHub फ़ाइल (<code>' + esc(activeCadreId) + '.json</code>):</strong> ' + esc(d.staticJson) + '<br>' +
+            '• <strong>💾 ब्राउज़र IndexedDB:</strong> ' + esc(d.idb);
+    }
+
+    function withTimeout(promise, ms, label) {
+        return new Promise(function (resolve, reject) {
+            var done = false;
+            var t = setTimeout(function () {
+                if (!done) { done = true; reject(new Error((label || 'timeout') + ' (' + ms + 'ms)')); }
+            }, ms);
+            promise.then(function (v) {
+                if (!done) { done = true; clearTimeout(t); resolve(v); }
+            }, function (e) {
+                if (!done) { done = true; clearTimeout(t); reject(e); }
+            });
+        });
     }
 
     function saveCustomStorage() {
@@ -2745,6 +2770,7 @@ footer {
 
             cloudSourceFlag[cid] = true;
             loadedCloudVersion[cid] = ver;
+            setDiag(cid, { cloud: '✅ सेव व सक्रिय (' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड)', idb: '✅ सेव (' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड)' });
             remoteMeta[cid] = compact.meta;
             await idbPutCadre(cid, {
                 version: ver,
@@ -2809,23 +2835,31 @@ footer {
     }
 
     async function loadCadreFromCloud(cid) {
-        if (!fbDb) return false;
+        if (!fbDb) {
+            setDiag(cid, { cloud: 'Firebase लोड नहीं (ऑफ़लाइन)' });
+            return false;
+        }
         try {
             var col = fbDb.collection(CLOUD_COLLECTION);
-            var snap = await col.doc('sen_meta_' + cid).get();
-            if (!snap.exists) return false;
+            var snap = await withTimeout(col.doc('sen_meta_' + cid).get(), 7000, 'cloud-meta');
+            if (!snap.exists) {
+                setDiag(cid, { cloud: 'क्लाउड पर अभी अपलोड नहीं (0 रिकॉर्ड)' });
+                return false;
+            }
             var d = snap.data() || {};
             if (d.meta && typeof d.meta === 'object') {
                 remoteMeta[cid] = Object.assign({}, remoteMeta[cid] || {}, d.meta);
             }
             var chunkCount = Number(d.chunkCount) || 0;
             if (chunkCount <= 0) {
+                setDiag(cid, { cloud: 'केवल मेटाडेटा सेव है (0 रिकॉर्ड)' });
                 if (cid === activeCadreId) updateCadreUI();
                 return false;
             }
             var cloudVer = Number(d.version) || 0;
             if (cloudVer && loadedCloudVersion[cid] === cloudVer && ((remoteData[cid] && remoteData[cid].length) || (customData[cid] && customData[cid].length))) {
                 cloudSourceFlag[cid] = true;
+                setDiag(cid, { cloud: '✅ सक्रिय (' + Number(d.totalRecords || 0).toLocaleString('en-IN') + ' रिकॉर्ड, वर्ज़न सिंक्ड)' });
                 if (cid === activeCadreId) updateCadreUI();
                 return true;
             }
@@ -2835,7 +2869,7 @@ footer {
 
             var reqs = [];
             for (var i = 0; i < chunkCount; i++) {
-                reqs.push(col.doc('sen_chunk_' + cid + '_' + i).get());
+                reqs.push(withTimeout(col.doc('sen_chunk_' + cid + '_' + i).get(), 15000, 'chunk-' + i));
             }
             var snaps = await Promise.all(reqs);
             var parts = [];
@@ -2849,6 +2883,7 @@ footer {
             delete customData[cid];
             cloudSourceFlag[cid] = true;
             loadedCloudVersion[cid] = cloudVer;
+            setDiag(cid, { cloud: '✅ लोड सफल (' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड)' });
 
             await idbPutCadre(cid, {
                 version: cloudVer,
@@ -2857,6 +2892,7 @@ footer {
                 compact: parsed,
                 updatedAt: d.updatedAt || new Date().toISOString()
             });
+            setDiag(cid, { idb: '✅ कैश अपडेट (' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड)' });
 
             if (loadingCadreId === cid) loadingCadreId = null;
             if (cid === activeCadreId) {
@@ -2866,6 +2902,7 @@ footer {
             }
             return true;
         } catch (err) {
+            setDiag(cid, { cloud: '⚠️ त्रुटि: ' + (err && err.message ? err.message : 'connect error') });
             if (loadingCadreId === cid) loadingCadreId = null;
             if (cid === activeCadreId) updateCadreUI();
             return false;
@@ -2882,7 +2919,7 @@ footer {
 
     async function loadCadrePermanentData(cid) {
         // 1. पहले ब्राउज़र IndexedDB से तुरंत लोड करें (0.05 सेकंड में — HTML बदलने पर भी सुरक्षित)
-        var hasLocalOrCached = false;
+        var hasIdb = false;
         if (!((customData[cid] && customData[cid].length) || (remoteData[cid] && remoteData[cid].length))) {
             var cached = await idbGetCadre(cid);
             if (cached && cached.compact && Array.isArray(cached.compact.rows) && cached.compact.rows.length) {
@@ -2894,28 +2931,43 @@ footer {
                 }
                 cloudSourceFlag[cid] = isCloudCached;
                 loadedCloudVersion[cid] = Number(cached.version) || 0;
-                hasLocalOrCached = true;
+                hasIdb = true;
+                setDiag(cid, { idb: '✅ उपलब्ध (' + cached.compact.rows.length.toLocaleString('en-IN') + ' रिकॉर्ड, ' + (isCloudCached ? 'क्लाउड कैश' : 'लोकल अपलोड') + ')' });
                 if (cid === activeCadreId) {
                     updateCadreUI();
                     runPendingUrlSearchIfReady();
                 }
+            } else {
+                setDiag(cid, { idb: 'खाली (0 रिकॉर्ड)' });
             }
-        } else {
-            hasLocalOrCached = true;
         }
 
-        // 2. फिर Firebase Firestore क्लाउड से ताज़ा वर्ज़न जाँचें
-        var gotCloud = false;
+        // 2. Firebase क्लाउड और सर्वर/GitHub स्टैटिक JSON दोनों को समानांतर (Parallel) जाँचें ताकि एक दूसरे को न रोकें!
+        var cloudPromise = Promise.resolve(false);
         if (fbDb && !cloudCheckedFlag[cid]) {
             cloudCheckedFlag[cid] = true;
-            gotCloud = await loadCadreFromCloud(cid);
+            cloudPromise = loadCadreFromCloud(cid);
+        } else if (!fbDb) {
+            setDiag(cid, { cloud: 'Firebase उपलब्ध नहीं' });
         }
 
-        // 3. यदि क्लाउड व IndexedDB दोनों में डेटा नहीं है, तो स्टैटिक JSON (<cadre>.json) लोड करें
-        if (!gotCloud && !hasLocalOrCached) {
-            tryFetchCadreJSON(cid);
+        // यदि क्लाउड से अभी तक डेटा नहीं मिला है और लोकल में कोई बड़ा डेटा नहीं है, तो तुरंत स्टैटिक JSON (<cadre>.json) भी फेच करें
+        var staticPromise = Promise.resolve(false);
+        if (!cloudSourceFlag[cid]) {
+            staticPromise = tryFetchCadreJSON(cid);
         }
+
+        await Promise.all([cloudPromise, staticPromise]);
     }
+
+    window.recheckCadreSources = function () {
+        if (!requireAdmin()) return;
+        var cid = activeCadreId;
+        delete cloudCheckedFlag[cid];
+        delete fetchedCadreFlag[cid];
+        showToast('🔄 क्लाउड, सर्वर JSON व लोकल डेटा पुनः जाँचा जा रहा है...');
+        loadCadrePermanentData(cid);
+    };
 
     function applyParsedJsonPayload(parsed, targetCadreId, isRemote) {
         var storeData = isRemote ? remoteData : customData;
@@ -3131,37 +3183,60 @@ footer {
 
     /* ===== रिमोट स्टैटिक JSON ऑटो-लोडिंग (रूट `<cadre>.json` → `seniority-data/<cadre>.json` → `seniority-data/seniority-data.json`) ===== */
     function tryFetchCadreJSON(cid) {
-        if (location.protocol === 'file:' || location.protocol === 'content:') return;
-        if (fetchedCadreFlag[cid] || (Array.isArray(remoteData[cid]) && remoteData[cid].length) || (Array.isArray(customData[cid]) && customData[cid].length)) return;
+        if (location.protocol === 'file:' || location.protocol === 'content:') {
+            setDiag(cid, { staticJson: 'लोकल file:// मोड में ब्राउज़र ऑटो-फ़ेच बंद रखता है' });
+            return Promise.resolve(false);
+        }
+        if (fetchedCadreFlag[cid]) return Promise.resolve(false);
+        if (cloudSourceFlag[cid] && Array.isArray(remoteData[cid]) && remoteData[cid].length) {
+            setDiag(cid, { staticJson: 'क्लाउड डेटा सक्रिय (स्टैटिक की आवश्यकता नहीं)' });
+            return Promise.resolve(false);
+        }
         fetchedCadreFlag[cid] = true;
-        loadingCadreId = cid;
-        updateCadreUI();
+        var hasAnythingAlready = (Array.isArray(remoteData[cid]) && remoteData[cid].length) || (Array.isArray(customData[cid]) && customData[cid].length);
+        if (!hasAnythingAlready) {
+            loadingCadreId = cid;
+            if (cid === activeCadreId) updateCadreUI();
+        }
 
         var urls = [cid + '.json', 'seniority-data/' + cid + '.json'];
-        function tryNext(idx) {
-            if (idx >= urls.length) {
-                if (loadingCadreId === cid) loadingCadreId = null;
-                updateCadreUI();
-                return;
-            }
-            fetch(urls[idx])
-                .then(function (r) {
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
-                    return r.json();
-                })
-                .then(function (json) {
-                    if (!json) throw new Error('Empty JSON');
-                    var res = applyParsedJsonPayload(json, cid, true);
+        return new Promise(function (resolve) {
+            function tryNext(idx) {
+                if (idx >= urls.length) {
+                    setDiag(cid, { staticJson: 'फ़ाइल सर्वर/GitHub पर नहीं मिली (404)' });
                     if (loadingCadreId === cid) loadingCadreId = null;
-                    if (cid === activeCadreId) {
-                        updateCadreUI();
-                        showToast('✅ ' + res.count.toLocaleString('en-IN') + ' आधिकारिक शिक्षक रिकॉर्ड लोड हुए!', 2600);
-                        runPendingUrlSearchIfReady();
-                    }
-                })
-                .catch(function () { tryNext(idx + 1); });
-        }
-        tryNext(0);
+                    if (cid === activeCadreId) updateCadreUI();
+                    resolve(false);
+                    return;
+                }
+                fetch(urls[idx], { cache: 'no-cache' })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        return r.json();
+                    })
+                    .then(function (json) {
+                        if (!json) throw new Error('Empty JSON');
+                        // यदि इस बीच Firebase क्लाउड से डेटा आ गया हो, तो क्लाउड डेटा को ओवरराइट न करें
+                        if (cloudSourceFlag[cid] && Array.isArray(remoteData[cid]) && remoteData[cid].length) {
+                            setDiag(cid, { staticJson: 'उपलब्ध (' + urls[idx] + '), पर क्लाउड डेटा प्राथमिक है' });
+                            if (loadingCadreId === cid) loadingCadreId = null;
+                            resolve(true);
+                            return;
+                        }
+                        var res = applyParsedJsonPayload(json, cid, true);
+                        setDiag(cid, { staticJson: '✅ लोड हुई: ' + urls[idx] + ' (' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड)' });
+                        if (loadingCadreId === cid) loadingCadreId = null;
+                        if (cid === activeCadreId) {
+                            updateCadreUI();
+                            showToast('✅ ' + res.count.toLocaleString('en-IN') + ' आधिकारिक शिक्षक रिकॉर्ड लोड हुए!', 2600);
+                            runPendingUrlSearchIfReady();
+                        }
+                        resolve(true);
+                    })
+                    .catch(function () { tryNext(idx + 1); });
+            }
+            tryNext(0);
+        });
     }
 
     function tryFetchCombinedJSON() {
