@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seniority Search — शिक्षक वरिष्ठता सूची खोजें एवं डाउनलोड करें | रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --navy: #0f2b5b;
+    --navy-mid: #163a70;
+    --navy-dark: #091a3a;
+    --saffron: #ff6b00;
+    --saffron-dark: #ea580c;
+    --btn-blue: #1d4ed8;
+    --btn-blue-hover: #1e40af;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --amber-bg: #fff7ed;
+    --shadow: 0 4px 18px rgba(15, 43, 91, 0.10);
+    --radius: 14px;
+}
+body.dark {
+    --bg: #0b1220;
+    --card: #131c31;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2c3a57;
+    --border-soft: #1e293b;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    --success-bg: #0f291e;
+    --danger-bg: #3b1219;
+    --amber-bg: #271a0e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ===== शीर्ष उपयोगिता पट्टी ===== */
+.top-bar {
+    background: var(--navy-dark);
+    color: #e2e8f0;
+    font-size: 11.8px;
+    border-bottom: 2px solid var(--saffron);
+}
+.top-bar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 7px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.top-codes { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-weight: 600; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ===== मुख्य वेबसाइट नेविगेशन बार ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(9, 26, 58, 0.25);
+}
+.nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+}
+.brand-logo {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--saffron), #163a70);
+    color: #fff; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.menu-toggle {
+    display: none;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; border-radius: 8px; padding: 5px 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+}
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    width: 100%;
+}
+.nav-links a {
+    padding: 3px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f1f5f9;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: 0.16s;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: #fde047;
+    border-bottom-color: var(--saffron);
+}
+
+/* ===== कंटेनर व बटन ===== */
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 14px 36px;
+    flex: 1;
+}
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    border: none; cursor: pointer; font-family: inherit; transition: 0.15s;
+    min-height: 36px; color: #fff; white-space: nowrap;
+}
+.btn:hover { opacity: 0.93; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-sm { padding: 4px 10px; font-size: 11.8px; min-height: 29px; border-radius: 7px; }
+.btn-navy { background: var(--navy); }
+.btn-blue { background: var(--btn-blue); }
+.btn-blue:hover { background: var(--btn-blue-hover); }
+.btn-saffron { background: var(--saffron); }
+.btn-saffron:hover { background: var(--saffron-dark); }
+.btn-success { background: var(--success); }
+.btn-danger { background: var(--danger); }
+.btn-ghost { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+.btn-outline { background: var(--card); color: var(--navy); border: 1.5px solid var(--border); }
+body.dark .btn-outline { color: #f1f5f9; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+/* ===== संवर्ग (Cadre) टैब बार ===== */
+.cadre-bar {
+    background: linear-gradient(90deg, #0f2b5b 0%, #1d4ed8 55%, #0f2b5b 100%);
+    border-radius: 13px;
+    padding: 6px 8px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    margin-bottom: 14px;
+    box-shadow: 0 5px 16px rgba(15, 43, 91, 0.22);
+    border-bottom: 3px solid var(--saffron);
+    scrollbar-width: thin;
+}
+.cadre-tab {
+    flex: 0 0 auto;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1.5px solid rgba(255, 255, 255, 0.20);
+    color: #f8fafc;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12.6px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.16s;
+}
+.cadre-tab:hover { background: rgba(255, 255, 255, 0.22); }
+.cadre-tab.active {
+    background: var(--saffron);
+    border-color: #fde047;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(255, 107, 0, 0.42);
+}
+
+/* ===== डेटा स्रोत / लोडिंग सूचना पट्टी ===== */
+.demo-strip {
+    background: var(--amber-bg);
+    border: 1.5px solid rgba(255, 107, 0, 0.55);
+    border-left: 5px solid var(--saffron);
+    border-radius: 10px;
+    padding: 9px 13px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.4px;
+}
+.demo-strip.live {
+    background: var(--success-bg);
+    border-color: var(--success);
+    border-left-color: var(--success);
+    color: var(--success);
+}
+.demo-strip.loading {
+    background: rgba(29, 78, 216, 0.08);
+    border-color: var(--btn-blue);
+    border-left-color: var(--btn-blue);
+    color: var(--navy);
+}
+body.dark .demo-strip.live { color: #86efac; }
+body.dark .demo-strip.loading { color: #93c5fd; }
+
+/* ===== मुख्य सर्च कार्ड ===== */
+.search-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--navy);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 20px 22px 22px;
+    margin-bottom: 16px;
+}
+.cadre-heading {
+    text-align: center;
+    margin: 0 0 6px;
+    font-size: clamp(18px, 2.5vw, 23px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.3;
+}
+body.dark .cadre-heading { color: #fde68a; }
+.cadre-subtitle {
+    text-align: center;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+.cadre-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.6px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 43, 91, 0.08);
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+body.dark .meta-pill { background: rgba(255,255,255,0.08); color: #fde68a; }
+
+/* ===== महत्वपूर्ण निर्देश बॉक्स ===== */
+.instructions-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border-soft);
+    border-left: 4px solid var(--danger);
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin: 0 auto 18px;
+    max-width: 820px;
+    font-size: 12.6px;
+}
+.instructions-box h3 {
+    margin: 0 0 5px;
+    font-size: 13.2px;
+    font-weight: 800;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+body.dark .instructions-box h3 { color: #fca5a5; }
+.instructions-box ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text);
+}
+.instructions-box li { margin-bottom: 2px; }
+
+/* ===== सर्च फ़ॉर्म ===== */
+.search-form-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.dual-input-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+}
+.pre-filter-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.or-badge {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.input, .select, .textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus, .select:focus, .textarea:focus {
+    border-color: var(--btn-blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+}
+.captcha-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.captcha-lbl {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+}
+.captcha-eq {
+    display: inline-block;
+    background: rgba(15, 43, 91, 0.09);
+    border: 1.5px dashed var(--navy);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    font-family: 'Inter', monospace;
+}
+body.dark .captcha-eq { background: rgba(255,255,255,0.08); color: #fde047; border-color: #fde047; }
+.captcha-in {
+    width: 125px !important;
+    text-align: center;
+    padding: 7px 10px !important;
+    font-size: 14.5px !important;
+}
+.search-msg {
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 14px;
+    border-radius: 9px;
+    display: none;
+    width: 100%;
+    max-width: 720px;
+}
+.search-msg.show { display: block; }
+.search-msg.error { background: var(--danger-bg); color: var(--danger); border: 1.5px solid var(--danger); }
+body.dark .search-msg.error { color: #fca5a5; }
+.search-msg.info { background: rgba(29, 78, 216, 0.08); color: var(--navy); border: 1.5px solid #93c5fd; }
+body.dark .search-msg.info { color: #bfdbfe; }
+
+/* ===== ऑफिशियल फुल PDF डाउनलोड बॉक्स ===== */
+.full-pdf-strip {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== परिणाम तालिका ===== */
+.results-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+    display: none;
+}
+.results-card.show { display: block; }
+.results-hd {
+    padding: 12px 16px;
+    background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.results-hd h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+.results-filter-bar {
+    padding: 9px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.results-filter-bar .select { width: auto; min-width: 130px; padding: 6px 9px; font-size: 12.4px; }
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+table.res-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+    background: var(--card);
+}
+table.res-tbl thead th {
+    background: #1d4ed8;
+    color: #fff;
+    padding: 9px 9px;
+    text-align: center;
+    font-weight: 800;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+table.res-tbl tbody td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+    text-align: center;
+    vertical-align: middle;
+}
+table.res-tbl tbody td.name-cell {
+    text-align: left;
+    font-weight: 700;
+    color: var(--text);
+}
+table.res-tbl tbody tr:nth-child(even) { background: rgba(15, 43, 91, 0.03); }
+body.dark table.res-tbl tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+table.res-tbl tbody tr:hover { background: rgba(255, 107, 0, 0.08); }
+.sr-badge {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--navy);
+    background: rgba(15, 43, 91, 0.08);
+    padding: 2px 9px;
+    border-radius: 6px;
+}
+body.dark .sr-badge { color: #fde047; background: rgba(255,255,255,0.09); }
+.tag-abled {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+body.dark .tag-abled { background: #431407; color: #fdba74; border-color: #9a3412; }
+.pagination-bar {
+    padding: 10px 14px;
+    background: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.4px;
+    font-weight: 700;
+}
+
+/* ===== Share With Friends पट्टी ===== */
+.share-box {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+}
+.share-box h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+}
+body.dark .share-box h4 { color: #fde68a; }
+.share-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.sh-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 12.4px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.sh-wa { background: #16a34a; }
+.sh-tg { background: #0284c7; }
+.sh-fb { background: #1d4ed8; }
+.sh-x { background: #0f172a; }
+.sh-cp { background: #475569; }
+
+/* ===== मॉडल (Seniority Profile Card + Data Manager) ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(9, 26, 58, 0.78);
+    padding: 14px;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+.modal.open { display: flex; }
+.modal-box {
+    background: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 740px;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.4);
+    max-height: 92vh;
+    overflow-y: auto;
+    border-top: 5px solid var(--saffron);
+}
+.modal-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--border-soft);
+    padding-bottom: 9px;
+    margin-bottom: 13px;
+}
+.modal-hd h3 { margin: 0; font-size: 17px; color: var(--navy); }
+body.dark .modal-hd h3 { color: #fde68a; }
+.modal-close {
+    background: var(--bg);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text);
+}
+
+/* वरिष्ठता प्रमाण-पत्र / प्रोफाइल शीट */
+.profile-sheet {
+    background: #ffffff;
+    color: #0f172a;
+    border: 2.5px solid #0f2b5b;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+.pf-header {
+    text-align: center;
+    border-bottom: 2.5px double #ff6b00;
+    padding-bottom: 9px;
+    margin-bottom: 12px;
+}
+.pf-header h2 { margin: 2px 0; font-size: 16.5px; color: #0f2b5b; }
+.pf-header p { margin: 2px 0; font-size: 11.2px; color: #475569; font-weight: 600; }
+.pf-hero-badge {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0f2b5b, #1d4ed8);
+    color: #fff;
+    border-radius: 10px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+}
+.pf-hero-badge strong { font-size: 20px; color: #fde047; display: block; line-height: 1.18; }
+.pf-hero-badge small { font-size: 11.2px; opacity: 0.92; }
+table.pf-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+}
+table.pf-tbl td {
+    border: 1px solid #cbd5e1;
+    padding: 6.5px 10px;
+    color: #0f172a;
+    vertical-align: top;
+    word-break: break-word;
+}
+table.pf-tbl td.lbl {
+    width: 36%;
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0f2b5b;
+}
+.pf-note {
+    margin-top: 10px;
+    padding: 7px 10px;
+    background: #fff7ed;
+    border-left: 4px solid #ff6b00;
+    font-size: 10.8px;
+    color: #7c2d12;
+    border-radius: 6px;
+}
+
+/* डेटा मैनेजर कार्ड्स */
+.dm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.dm-tab {
+    padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--text); font-family: inherit;
+    font-size: 12.2px; font-weight: 700; cursor: pointer;
+}
+.dm-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+body.dark .field label { color: #fde68a; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dm-help {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 11.8px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    line-height: 1.55;
+}
+
+/* ===== फ़ुटर व टोस्ट ===== */
+footer {
+    background: var(--navy-dark);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 16px 14px;
+    border-top: 3px solid var(--saffron);
+    font-size: 12px;
+}
+.toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 400;
+    background: var(--navy-dark); color: #fff; padding: 10px 14px;
+    border-radius: 10px; border-left: 4px solid var(--saffron);
+    font-size: 12.4px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    display: none; max-width: 380px;
+}
+.toast.show { display: block; }
+
+/* ===== प्रिंट रिपोर्ट इंजन (A4 Portrait — Clean Print-Ready) ===== */
+#print-root { display: none; }
+@media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body > *:not(#print-root) { display: none !important; }
+    #print-root { display: block !important; background: #fff; color: #000; font-family: 'Noto Sans Devanagari', Arial, sans-serif; }
+    #print-root table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    #print-root th, #print-root td { border: 1px solid #334155; padding: 5px 7px; }
+    #print-root th { background: #0f2b5b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root .pf-hero-badge { background: #0f2b5b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===== रिस्पॉन्सिव (मोबाइल) ===== */
+@media (max-width: 860px) {
+    .menu-toggle { display: inline-flex; }
+    .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--navy-dark); flex-direction: column; align-items: stretch;
+        padding: 10px 14px; gap: 6px; border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .nav-links.open { display: flex; }
+}
+@media (max-width: 640px) {
+    .search-card { padding: 15px 13px 18px; }
+    .dual-input-row, .pre-filter-row { grid-template-columns: 1fr; gap: 7px; }
+    .or-badge { justify-self: center; }
+    .grid2 { grid-template-columns: 1fr; }
+    table.res-tbl { font-size: 11.6px; }
+    table.res-tbl thead th, table.res-tbl tbody td { padding: 6px 5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar no-print">
+    <div class="top-bar-inner">
+        <div class="top-codes">
+            <span>🏛️ राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</span>
+            <span>UDISE+: 08151408901</span>
+            <span>NIC-SD: 467416</span>
+        </div>
+        <div class="top-actions">
+            <a href="index.html" class="btn btn-sm btn-saffron">🏠 मुख्य पृष्ठ</a>
+            <button type="button" id="btn-open-dm-top" class="btn btn-sm btn-ghost" onclick="openDataManager()">⚙️ डेटा अपलोड</button>
+            <button type="button" id="btn-theme" class="btn btn-sm btn-ghost">🌙 डार्क मोड</button>
+        </div>
+    </div>
+</div>
+
+<header class="navbar no-print">
+    <div class="nav-inner">
+        <a href="index.html" class="brand-logo" title="मुख्य पृष्ठ">🏫</a>
+        <button type="button" id="btn-menu-toggle" class="menu-toggle">☰ मेनू</button>
+        <nav class="nav-links" id="nav-links">
+            <a href="index.html">🏠 मुख्य पृष्ठ</a>
+            <a href="incometax.html">🧾 आयकर गणना</a>
+            <a href="pl-order.html">📝 पी. एल. आदेश</a>
+            <a href="arrear.html">💰 वेतन अन्तर</a>
+            <a href="question-paper.html">📄 प्रश्न पत्र</a>
+            <a href="mdm-calculator.html">🍛 MDM कैलकुलेटर</a>
+            <a href="si-emi-calculator.html">🏦 SI / EMI कैलकुलेटर</a>
+            <a href="seniority-search.html" class="active">🏅 Seniority Search</a>
+            <a href="apar-acr.html">📋 ACR/APAR</a>
+            <a href="sessional-marks.html">📊 सत्रांक गणना</a>
+            <a href="circular.html">📢 Circulars</a>
+            <a href="https://gups-tkd.github.io/letterhead-pro/" target="_blank" rel="noopener">📜 लेटर पैड Pro</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- संवर्ग (Cadre) टैब बार -->
+    <div class="cadre-bar no-print" id="cadre-bar" role="tablist" aria-label="वरिष्ठता संवर्ग चुनें"></div>
+
+    <!-- डेटा स्रोत सूचना पट्टी -->
+    <div class="demo-strip no-print" id="data-source-strip">
+        <span id="data-source-text">⏳ वरिष्ठता सूची डेटा जाँचा जा रहा है...</span>
+        <button type="button" class="btn btn-sm btn-navy" onclick="openDataManager()">⚙️ डेटा अपलोड / प्रबंधन</button>
+    </div>
+
+    <!-- मुख्य सर्च बॉक्स कार्ड -->
+    <section class="search-card no-print">
+        <h1 class="cadre-heading" id="cadre-title">Final Seniority List of Senior Teacher (2nd Grade) — State Level</h1>
+        <p class="cadre-subtitle" id="cadre-subtitle">कार्यालय निदेशक, माध्यमिक शिक्षा राजस्थान, बीकानेर • दिनांक 01.04.2023 की स्थिति के अनुसार मिश्रित राज्य स्तरीय स्थायी वरिष्ठता सूची</p>
+        <div class="cadre-meta-row">
+            <span class="meta-pill" id="meta-records">📋 कुल रिकॉर्ड: 0</span>
+            <span class="meta-pill" id="meta-updated">📅 स्थिति: 01.04.2023</span>
+            <span class="meta-pill" id="meta-source">⏳ लोड हो रहा है</span>
+        </div>
+
+        <div class="instructions-box">
+            <h3>📌 महत्वपूर्ण निर्देश:</h3>
+            <ul>
+                <li><strong>Employee ID</strong> (जैसे <code>RJJO199925001255</code>) या <strong>वरिष्ठता क्रमांक</strong> (जैसे <code>26424</code>) से सर्च करने पर सीधे पूरा वरिष्ठता विवरण कार्ड व PDF/PNG डाउनलोड विकल्प खुलेगा।</li>
+                <li><strong>नाम (Name)</strong> से सर्च करने पर मिलते-जुलते सभी परिणाम नीचे तालिका में दिखेंगे (आप संभाग/वर्ग/चयन वर्ष से फ़िल्टर भी कर सकते हैं)।</li>
+                <li>सटीक जानकारी के लिए कृपया सही <strong>Employee ID</strong> दर्ज करें।</li>
+            </ul>
+        </div>
+
+        <form class="search-form-wrap" id="seniority-form" onsubmit="handleSearchSubmit(event)">
+            <div class="dual-input-row">
+                <input type="text" id="in-name" class="input" placeholder="Search by Name (नाम से खोजें — जैसे BHARMAL)" autocomplete="off">
+                <span class="or-badge">OR</span>
+                <input type="text" id="in-empid" class="input" placeholder="Employee ID या वरिष्ठता क्र. (जैसे RJJO... / 26424)" autocomplete="off" style="text-transform:uppercase;">
+            </div>
+
+            <div class="pre-filter-row" id="pre-filter-row" style="display:none;">
+                <select id="pre-district" class="select">
+                    <option value="">सभी संभाग / जिला (All Ranges)</option>
+                </select>
+                <select id="pre-year" class="select">
+                    <option value="">सभी चयन वर्ष (All Selection Years)</option>
+                </select>
+            </div>
+
+            <div class="captcha-row" id="captcha-wrap">
+                <span class="captcha-lbl">Captcha:</span>
+                <span class="captcha-eq" id="captcha-eq">6 + 3</span>
+                <input type="number" id="in-captcha" class="input captcha-in" inputmode="numeric" placeholder="उत्तर लिखें" autocomplete="off">
+                <button type="button" class="btn btn-sm btn-blue" onclick="refreshCaptcha()" title="नया Captcha लाएँ">🔄</button>
+            </div>
+
+            <div class="btn-group" style="justify-content:center;">
+                <button type="submit" class="btn btn-blue" style="min-width:148px;">🔍 Search (खोजें)</button>
+                <button type="button" class="btn btn-outline" onclick="clearSearchForm()">↺ साफ़ करें</button>
+            </div>
+
+            <div id="search-msg" class="search-msg"></div>
+        </form>
+
+        <!-- संपूर्ण आधिकारिक PDF डाउनलोड स्ट्रिप (लिंक सेट होने पर दिखेगा) -->
+        <div class="full-pdf-strip" id="full-pdf-strip" style="display:none;">
+            <a id="btn-full-pdf" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-danger">📄 संपूर्ण वरिष्ठता सूची PDF डाउनलोड करें ↗</a>
+        </div>
+    </section>
+
+    <!-- परिणाम तालिका (Matching Results) -->
+    <section class="results-card" id="results-card">
+        <div class="results-hd">
+            <h3 id="results-heading">Matching Results (खोज परिणाम)</h3>
+            <div class="btn-group no-print">
+                <button type="button" class="btn btn-sm btn-success" onclick="downloadResultsCSV()">📊 Excel (CSV)</button>
+                <button type="button" class="btn btn-sm btn-saffron" onclick="printResultsList()">🖨️ सूची प्रिंट / PDF</button>
+            </div>
+        </div>
+        <div class="results-filter-bar no-print">
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);">फ़िल्टर:</span>
+            <select id="flt-district" class="select" onchange="applyResultFilters()" style="display:none;">
+                <option value="">सभी संभाग/जिला</option>
+            </select>
+            <select id="flt-caste" class="select" onchange="applyResultFilters()">
+                <option value="">सभी वर्ग (All Caste)</option>
+            </select>
+            <select id="flt-year" class="select" onchange="applyResultFilters()">
+                <option value="">सभी चयन वर्ष</option>
+            </select>
+            <select id="flt-subject" class="select" onchange="applyResultFilters()" style="display:none;">
+                <option value="">सभी विषय</option>
+            </select>
+            <select id="flt-abled" class="select" onchange="applyResultFilters()" style="display:none;">
+                <option value="">सभी (विशेष योग्यजन)</option>
+                <option value="YES">केवल विशेष योग्यजन</option>
+            </select>
+            <span id="flt-count-lbl" style="margin-left:auto;font-size:12px;font-weight:700;color:var(--navy);"></span>
+        </div>
+        <div class="table-wrap">
+            <table class="res-tbl">
+                <thead>
+                    <tr>
+                        <th>Seniority No.<br>(वरिष्ठता क्र.)</th>
+                        <th>Employee ID</th>
+                        <th>Name<br>(नाम)</th>
+                        <th>Caste<br>(वर्ग)</th>
+                        <th id="th-dob" style="display:none;">DOB<br>(जन्म दिनांक)</th>
+                        <th>Selection Year<br>(चयन वर्ष)</th>
+                        <th id="th-district" style="display:none;">Range / District<br>(संभाग / जिला)</th>
+                        <th id="th-subject" style="display:none;">Subject<br>(विषय)</th>
+                        <th>Action<br>(देखें / डाउनलोड)</th>
+                    </tr>
+                </thead>
+                <tbody id="results-tbody"></tbody>
+            </table>
+        </div>
+        <div class="pagination-bar no-print" id="pagination-bar" style="display:none;">
+            <span id="page-info"></span>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-outline" id="btn-prev-page" onclick="changePage(-1)">◀ पिछला</button>
+                <button type="button" class="btn btn-sm btn-outline" id="btn-next-page" onclick="changePage(1)">अगला ▶</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share With Friends -->
+    <div class="share-box no-print">
+        <h4>📢 Share With Friends (शिक्षक साथियों के साथ साझा करें)</h4>
+        <div class="share-btns">
+            <button type="button" class="sh-btn sh-wa" onclick="sharePortal('wa')">💬 WhatsApp</button>
+            <button type="button" class="sh-btn sh-tg" onclick="sharePortal('tg')">✈️ Telegram</button>
+            <button type="button" class="sh-btn sh-fb" onclick="sharePortal('fb')">📘 Facebook</button>
+            <button type="button" class="sh-btn sh-x" onclick="sharePortal('x')">𝕏 X</button>
+            <button type="button" class="sh-btn sh-cp" onclick="copyShareLink()">📋 Copy Link</button>
+        </div>
+    </div>
+</main>
+
+<!-- वरिष्ठता प्रोफाइल / डाउनलोड कार्ड मॉडल -->
+<div class="modal no-print" id="modal-profile">
+    <div class="modal-box">
+        <div class="modal-hd">
+            <h3>🏅 शिक्षक वरिष्ठता विवरण पत्रक (Seniority Profile)</h3>
+            <button type="button" class="modal-close" onclick="closeModal('modal-profile')">×</button>
+        </div>
+        <div id="profile-sheet-wrap"></div>
+        <div class="btn-group" style="justify-content:center;margin-top:14px;">
+            <button type="button" class="btn btn-navy" onclick="printProfileCard()">🖨️ A4 प्रिंट</button>
+            <button type="button" class="btn btn-danger" onclick="downloadProfilePDF()">⬇️ PDF डाउनलोड</button>
+            <button type="button" class="btn btn-saffron" onclick="downloadProfilePNG()">🖼️ PNG इमेज</button>
+            <button type="button" class="btn btn-success" onclick="shareProfileWhatsApp()">💬 WhatsApp शेयर</button>
+            <button type="button" class="btn btn-outline" onclick="copyProfileLink()">🔗 डायरेक्ट लिंक</button>
+        </div>
+    </div>
+</div>
+
+<!-- डेटा अपलोड / प्रबंधन मॉडल -->
+<div class="modal no-print" id="modal-dm">
+    <div class="modal-box" style="max-width:780px;">
+        <div class="modal-hd">
+            <h3>⚙️ वरिष्ठता डेटा अपलोड एवं प्रबंधन (<span id="dm-cadre-name"></span>)</h3>
+            <button type="button" class="modal-close" onclick="closeModal('modal-dm')">×</button>
+        </div>
+        <div class="dm-tabs">
+            <button type="button" class="dm-tab active" data-dmt="upload" onclick="setDmTab('upload')">📤 Excel / CSV / JSON अपलोड</button>
+            <button type="button" class="dm-tab" data-dmt="meta" onclick="setDmTab('meta')">📝 शीर्षक, PDF लिंक व Google Sheet</button>
+            <button type="button" class="dm-tab" data-dmt="export" onclick="setDmTab('export')">🌐 वेबसाइट पर सभी हेतु लाइव करें</button>
+        </div>
+
+        <!-- TAB A: Upload -->
+        <div id="dm-pane-upload">
+            <div class="dm-help">
+                आधिकारिक शिक्षा विभाग / शाला दर्पण की वरिष्ठता सूची की <strong>Excel (<code>.xlsx</code> / <code>.xls</code>), <code>.csv</code> या <code>.json</code> (जिसमें <code>2nd-grade.json</code> भी शामिल है)</strong> फ़ाइल सीधे अपलोड करें। कॉलम नाम अंग्रेजी या हिंदी अपने-आप पहचान लिए जाएँगे।
+            </div>
+            <div class="field">
+                <label for="dm-file-in">चयनित संवर्ग की फ़ाइल चुनें (<code>.xlsx</code>, <code>.csv</code>, <code>.json</code>)</label>
+                <input type="file" id="dm-file-in" class="input" accept=".xlsx,.xls,.csv,.json">
+            </div>
+            <div class="btn-group" style="margin-bottom:10px;">
+                <button type="button" class="btn btn-sm btn-success" onclick="importUploadedFile()">✅ फ़ाइल लोड करें</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="downloadCsvTemplate()">⬇️ सैंपल CSV टेम्पलेट</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="resetCadreToDemo()">↺ लोकल डेटा हटाएँ</button>
+            </div>
+            <div id="dm-upload-status" style="font-size:12.5px;font-weight:700;color:var(--navy);"></div>
+        </div>
+
+        <!-- TAB B: Meta & Google Sheet -->
+        <div id="dm-pane-meta" style="display:none;">
+            <div class="field">
+                <label for="dm-title-in">मुख्य शीर्षक (Title)</label>
+                <input type="text" id="dm-title-in" class="input">
+            </div>
+            <div class="field">
+                <label for="dm-sub-in">उप-शीर्षक / आदेश व स्थिति दिनांक विवरण (Subtitle)</label>
+                <textarea id="dm-sub-in" class="textarea" rows="2"></textarea>
+            </div>
+            <div class="grid2">
+                <div class="field">
+                    <label for="dm-ason-in">स्थिति दिनांक (As On Date)</label>
+                    <input type="text" id="dm-ason-in" class="input" placeholder="01.04.2023">
+                </div>
+                <div class="field">
+                    <label for="dm-pdf-in">आधिकारिक संपूर्ण PDF डाउनलोड लिंक (वैकल्पिक)</label>
+                    <input type="url" id="dm-pdf-in" class="input" placeholder="https://drive.google.com/...">
+                </div>
+            </div>
+            <div class="field">
+                <label for="dm-gsheet-in">Google Sheet Published CSV लिंक (ऑटो लाइव सिंक — वैकल्पिक)</label>
+                <input type="url" id="dm-gsheet-in" class="input" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-saffron" onclick="saveCadreMeta()">💾 सेटिंग सहेजें</button>
+                <button type="button" class="btn btn-sm btn-blue" onclick="syncGoogleSheetNow()">🔄 Google Sheet से अभी सिंक करें</button>
+            </div>
+        </div>
+
+        <!-- TAB C: Publish globally -->
+        <div id="dm-pane-export" style="display:none;">
+            <div class="dm-help">
+                <strong>सभी शिक्षक साथियों</strong> को अपनी वेबसाइट पर लाइव डेटा दिखाने के दो आसान तरीके हैं:<br>
+                1. <strong>अलग-अलग संवर्ग फ़ाइल (सबसे तेज़ — 63,000+ रिकॉर्ड के लिए श्रेष्ठ):</strong> GitHub पर <strong><code>gups-tkd/tkd</code></strong> में सीधे रूट पर <strong><code>2nd-grade.json</code></strong> (या <code>principal.json</code>, <code>lecturer.json</code>, <code>3rd-grade.json</code> आदि) अपलोड करें। यह पेज खुलते ही अपने-आप उस संवर्ग की JSON फ़ाइल लोड कर लेगा!<br>
+                2. <strong>संयुक्त फ़ाइल:</strong> छोटे संवर्गों के लिए <code>seniority-data/seniority-data.json</code> भी स्वतः सपोर्टेड है।
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-saffron" onclick="exportCurrentCadreJSON()">⬇️ केवल इसी संवर्ग का JSON डाउनलोड करें</button>
+                <button type="button" class="btn btn-navy" onclick="exportAllDataJSON()">⬇️ पूरा seniority-data.json डाउनलोड करें</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="no-print">
+    <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
+    UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
+    <div style="margin-top:4px;opacity:0.85;">विद्यालय डिजिटल सूचना पोर्टल • सत्र 2026</div>
+    <div style="margin-top:4px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
+    <div style="max-width:860px;margin:8px auto 0;padding:7px 12px;background:rgba(255,255,255,0.08);border-left:3px solid var(--saffron);border-radius:7px;font-size:11.3px;color:#e2e8f0;">
+        <strong>नोट / अस्वीकरण:</strong> यह शिक्षक साथियों की सुविधा हेतु बनाया गया खोज टूल है। आधिकारिक पुष्टि, पदोन्नति या आपत्ति हेतु सदैव राजस्थान शिक्षा विभाग / शाला दर्पण की मूल अधिसूचना व आदेश ही मान्य होंगे।
+    </div>
+</footer>
+
+<div id="print-root"></div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+    'use strict';
+    var THEME_KEY = 'gups_tkd_theme_v7';
+    var LS_DATA_KEY = 'gups_tkd_seniority_custom_v1';
+    var LS_META_KEY = 'gups_tkd_seniority_meta_v1';
+    var REMOTE_COMBINED_URL = 'seniority-data/seniority-data.json';
+    var PAGE_SIZE = 50;
+
+    /* 7 संवर्ग */
+    var CADRES = [
+        {
+            id: 'principal',
+            tabLabel: 'Principal',
+            hiLabel: 'प्राचार्य',
+            title: 'Final Seniority List of Principal & Equivalent 2025',
+            subtitle: 'राजस्थान शिक्षा सेवा के प्राचार्य एवं समकक्ष पदों पर चयनित अधिकारियों की दिनांक 01.04.2025 की स्थिति के अनुसार स्थाई वरिष्ठता सूची (Final Seniority List)',
+            asOn: '01.04.2025'
+        },
+        {
+            id: 'vice-principal',
+            tabLabel: 'Vice Principal',
+            hiLabel: 'उप प्राचार्य',
+            title: 'Final Seniority List of Vice Principal & Equivalent 2025',
+            subtitle: 'राजस्थान शिक्षा सेवा के उप प्राचार्य एवं समकक्ष पदों पर चयनित अधिकारियों की दिनांक 01.04.2025 की स्थिति के अनुसार स्थाई वरिष्ठता सूची (Final Seniority List)',
+            asOn: '01.04.2025'
+        },
+        {
+            id: 'lecturer',
+            tabLabel: 'Lecturers Seniority',
+            hiLabel: 'व्याख्याता',
+            title: 'Lecturer Final Seniority List',
+            subtitle: 'राजस्थान शिक्षा सेवा में व्याख्याता पद पर चयनित कार्मिकों की दिनांक 01.04.2025 की स्थिति के अनुसार राज्य स्तरीय स्थाई वरिष्ठता सूची (Final Seniority List)',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '2nd-grade',
+            tabLabel: '2nd Grade Teachers',
+            hiLabel: 'वरिष्ठ अध्यापक',
+            title: 'Final Seniority List of Senior Teacher (2nd Grade) — State Level',
+            subtitle: 'कार्यालय निदेशक, माध्यमिक शिक्षा राजस्थान, बीकानेर • आदेश क्र. shivira/madhya/seni/k-2/working/senior teacher/51023 (RajKaj Ref: 21186677, दिनांक 22.03.2026) • दिनांक 01.04.2023 की स्थिति के अनुसार मिश्रित राज्य स्तरीय स्थायी वरिष्ठता सूची',
+            asOn: '01.04.2023',
+            orderNo: 'shivira/madhya/seni/k-2/working/senior teacher/51023',
+            rajkajRef: '21186677',
+            orderDate: '22.03.2026'
+        },
+        {
+            id: '2nd-grade-pet',
+            tabLabel: '2nd Grade PET',
+            hiLabel: 'वरिष्ठ शारीरिक शिक्षक',
+            title: 'Final Seniority List of Physical Education Teacher Grade II 2025',
+            subtitle: 'वरिष्ठ शारीरिक शिक्षक ग्रेड-II पद पर चयनित दिनांक 01.04.2025 की स्थिति के अनुसार राज्य स्तरीय स्थाई वरिष्ठता सूची (Final Seniority List)',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade',
+            tabLabel: '3rd Grade Teachers',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी)',
+            title: 'Final Seniority List of Teacher Grade III (Level-1 & Level-2)',
+            subtitle: 'अध्यापक (तृतीय श्रेणी) संवर्ग की स्थिति के अनुसार वरिष्ठता सूची (Final Seniority List)',
+            asOn: '01.04.2025'
+        },
+        {
+            id: 'others',
+            tabLabel: 'Others',
+            hiLabel: 'अन्य संवर्ग',
+            title: 'Seniority List — Other Cadres (अन्य संवर्ग)',
+            subtitle: 'पुस्तकालयाध्यक्ष, प्रयोगशाला सहायक, मंत्रालयिक व अन्य कार्मिकों की वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        }
+    ];
+
+    /* सैंपल डेमो डेटा (यदि किसी संवर्ग की लाइव JSON फ़ाइल उपलब्ध न हो) */
+    var DEMO_RECORDS = {
+        'principal': [
+            { srNo: '12', empId: 'DEMOPR1001', name: 'Dr. Ashok Kumar Sharma / डॉ. अशोक कुमार शर्मा (डेमो)', caste: 'GEN', selYear: '2019-20', subject: 'इतिहास', dob: '15-07-1972', fatherName: 'रामेश्वर लाल', district: 'Jodhpur', orderNo: 'DEMO/PR/2020/101' },
+            { srNo: '45', empId: 'DEMOPR1002', name: 'Sunita Verma / सुनीता वर्मा (डेमो)', caste: 'OBC', selYear: '2020-21', subject: 'हिंदी', dob: '10-03-1975', fatherName: 'हरिप्रसाद वर्मा', district: 'Jaipur', orderNo: 'DEMO/PR/2021/204' }
+        ],
+        'vice-principal': [
+            { srNo: '108', empId: 'DEMOVP2001', name: 'Manohar Lal Demo / मनोहर लाल (डेमो)', caste: 'SC', selYear: '2022-23', subject: 'राजनीति विज्ञान', dob: '05-04-1979', fatherName: 'नाथूलाल', district: 'Udaipur', orderNo: 'DEMO/VP/2023/11' },
+            { srNo: '245', empId: 'DEMOVP2002', name: 'Kavita Choudhary / कविता चौधरी (डेमो)', caste: 'OBC', selYear: '2022-23', subject: 'अंग्रेजी', dob: '18-11-1980', fatherName: 'महेन्द्र सिंह', district: 'Jodhpur', orderNo: 'DEMO/VP/2023/56' }
+        ],
+        'lecturer': [
+            { srNo: '512', empId: 'DEMOLC3001', name: 'Pradeep Kumar Meena / प्रदीप कुमार मीणा (डेमो)', caste: 'ST', selYear: '2018-19', subject: 'भूगोल', dob: '02-09-1984', fatherName: 'गंगाराम मीणा', district: 'Kota', orderNo: 'DEMO/LC/2019/88' },
+            { srNo: '894', empId: 'DEMOLC3002', name: 'Rekha Agrawal / रेखा अग्रवाल (डेमो)', caste: 'GEN', selYear: '2020-21', subject: 'गणित', dob: '21-01-1986', fatherName: 'दिनेश अग्रवाल', district: 'Ajmer', orderNo: 'DEMO/LC/2021/142' }
+        ],
+        '2nd-grade': [
+            { srNo: '75', empId: 'DEMO2G1001', name: 'Rakesh Kumar Sharma / राकेश कुमार शर्मा (डेमो)', caste: 'GEN', abled: '', dob: '12-06-1979', selYear: '2003-04', qual: 'B.A. | B.Ed.', district: 'Jodhpur' },
+            { srNo: '198', empId: 'DEMO2G1002', name: 'Rakesh Kumar Yadav / राकेश कुमार यादव (डेमो)', caste: 'OBC', abled: '', dob: '24-02-1983', selYear: '2008-09', qual: 'B.Sc. | B.Ed.', district: 'Jaipur' }
+        ],
+        '2nd-grade-pet': [
+            { srNo: '89', empId: 'DEMOPET401', name: 'Vikram Singh / विक्रम सिंह (डेमो)', caste: 'OBC', selYear: '2013-14', subject: 'शारीरिक शिक्षा', dob: '15-03-1985', district: 'Churu', orderNo: 'DEMO/PET/2014/31' }
+        ],
+        '3rd-grade': [
+            { srNo: '204', empId: 'DEMO3G5001', name: 'Dinesh Kumar Jangid / दिनेश कुमार जांगिड़ (डेमो)', caste: 'OBC', selYear: '2018-19', subject: 'लेवल-2 संस्कृत', dob: '07-04-1988', district: 'Jodhpur', orderNo: 'DEMO/3G/2019/155' }
+        ],
+        'others': [
+            { srNo: '17', empId: 'DEMOOT6001', name: 'Mahesh Kumar Paliwal / महेश कुमार पालीवाल (डेमो)', caste: 'GEN', selYear: '2016-17', subject: 'पुस्तकालयाध्यक्ष', dob: '30-10-1986', district: 'Jodhpur', orderNo: 'DEMO/OT/2017/19' }
+        ]
+    };
+
+    var activeCadreId = '2nd-grade';
+    var customData = {};       // { cadreId: [normalized records...] }
+    var customMeta = {};       // { cadreId: { title, subtitle, asOn, pdfUrl, gsheetUrl, ... } }
+    var remoteData = {};       // Loaded from <cadreId>.json or seniority-data/seniority-data.json
+    var remoteMeta = {};
+    var fetchedCadreFlag = {}; // Track per-cadre remote JSON fetch attempts
+    var loadingCadreId = null; // Currently fetching JSON
+    var pendingUrlEmp = null;
+
+    var captchaAnswer = 9;
+    var lastSearchResults = [];
+    var filteredResults = [];
+    var currentPage = 1;
+    var activeProfileRec = null;
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function norm(s) {
+        return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+    var toastTmr = null;
+    function showToast(msg, ms) {
+        var el = $('toast'); if (!el) return;
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastTmr);
+        toastTmr = setTimeout(function () { el.classList.remove('show'); }, ms || 3400);
+    }
+    window.closeModal = function (id) {
+        var el = $(id); if (el) el.classList.remove('open');
+    };
+    function openModal(id) {
+        var el = $(id); if (el) el.classList.add('open');
+    }
+
+    function getCadreObj(id) {
+        for (var i = 0; i < CADRES.length; i++) if (CADRES[i].id === id) return CADRES[i];
+        return CADRES[3];
+    }
+
+    function getCadreMeta(id) {
+        var base = getCadreObj(id);
+        var rm = remoteMeta[id] || {};
+        var cm = customMeta[id] || {};
+        return {
+            title: cm.title || rm.title || base.title,
+            subtitle: cm.subtitle || rm.subtitle || base.subtitle,
+            asOn: cm.asOn || rm.asOn || base.asOn,
+            pdfUrl: cm.pdfUrl || rm.pdfUrl || '',
+            gsheetUrl: cm.gsheetUrl || rm.gsheetUrl || '',
+            orderNo: cm.orderNo || rm.orderNo || base.orderNo || '',
+            rajkajRef: cm.rajkajRef || rm.rajkajRef || base.rajkajRef || '',
+            orderDate: cm.orderDate || rm.orderDate || base.orderDate || ''
+        };
+    }
+
+    /* रिकॉर्ड को इंडेक्स सहित तैयार करना (63,175+ रिकॉर्ड में 15ms खोज के लिए) */
+    function indexRecord(r) {
+        if (!r._indexed) {
+            r.srNo = r.srNo == null ? '' : String(r.srNo).trim();
+            r.empId = r.empId == null ? '' : String(r.empId).trim();
+            r.name = r.name == null ? '' : String(r.name).trim();
+            r.caste = r.caste == null ? '' : String(r.caste).trim();
+            r.abled = r.abled == null ? '' : String(r.abled).trim();
+            r.dob = r.dob == null ? '' : String(r.dob).trim();
+            r.selYear = r.selYear == null ? '' : String(r.selYear).trim();
+            r.qual = r.qual == null ? '' : String(r.qual).trim();
+            r.district = r.district == null ? '' : String(r.district).trim();
+            r.subject = r.subject == null ? '' : String(r.subject).trim();
+            r._n = r.name.toLowerCase();
+            r._e = r.empId.toLowerCase().replace(/\s+/g, '');
+            r._s = r.srNo.toLowerCase();
+            r._indexed = true;
+        }
+        return r;
+    }
+
+    /* compact_v1 फ़ॉर्मेट ([srNo, empId, name, caste, abled, dob, selYear, qual, district]) को तुरंत ऑब्जेक्ट में बदलना */
+    function unpackCompactV1(payload) {
+        var cols = Array.isArray(payload.cols) ? payload.cols : ['srNo', 'empId', 'name', 'caste', 'abled', 'dob', 'selYear', 'qual', 'district'];
+        var rows = Array.isArray(payload.rows) ? payload.rows : [];
+        var cIdx = {};
+        cols.forEach(function (c, i) { cIdx[c] = i; });
+        var iSr = cIdx.srNo != null ? cIdx.srNo : 0;
+        var iEmp = cIdx.empId != null ? cIdx.empId : 1;
+        var iName = cIdx.name != null ? cIdx.name : 2;
+        var iCaste = cIdx.caste != null ? cIdx.caste : 3;
+        var iAbled = cIdx.abled != null ? cIdx.abled : 4;
+        var iDob = cIdx.dob != null ? cIdx.dob : 5;
+        var iYr = cIdx.selYear != null ? cIdx.selYear : 6;
+        var iQual = cIdx.qual != null ? cIdx.qual : 7;
+        var iDist = cIdx.district != null ? cIdx.district : 8;
+        var iSub = cIdx.subject;
+
+        var out = new Array(rows.length);
+        for (var i = 0; i < rows.length; i++) {
+            var a = rows[i];
+            var sr = a[iSr] == null ? '' : String(a[iSr]);
+            var emp = a[iEmp] == null ? '' : String(a[iEmp]);
+            var nm = a[iName] == null ? '' : String(a[iName]);
+            out[i] = {
+                srNo: sr,
+                empId: emp,
+                name: nm,
+                caste: a[iCaste] || '',
+                abled: a[iAbled] || '',
+                dob: a[iDob] || '',
+                selYear: a[iYr] || '',
+                qual: a[iQual] || '',
+                district: a[iDist] || '',
+                subject: iSub != null ? (a[iSub] || '') : '',
+                _n: nm.toLowerCase(),
+                _e: emp.toLowerCase().replace(/\s+/g, ''),
+                _s: sr.toLowerCase(),
+                _indexed: true
+            };
+        }
+        return out;
+    }
+
+    function getCadreSourceAndRecords(id) {
+        if (Array.isArray(customData[id]) && customData[id].length) {
+            return { source: 'custom', label: 'लोकल अपलोड डेटा', rows: customData[id] };
+        }
+        if (Array.isArray(remoteData[id]) && remoteData[id].length) {
+            return { source: 'live', label: 'आधिकारिक लाइव राज्य स्तरीय डेटा', rows: remoteData[id] };
+        }
+        var demo = DEMO_RECORDS[id] || [];
+        for (var i = 0; i < demo.length; i++) indexRecord(demo[i]);
+        return { source: 'demo', label: 'सैंपल डेमो डेटा', rows: demo };
+    }
+
+    /* ===== थीम व नेविगेशन ===== */
+    function initThemeAndNav() {
+        try { if (localStorage.getItem(THEME_KEY) === 'dark') document.body.classList.add('dark'); } catch (e) {}
+        var bt = $('btn-theme');
+        function upd() { if (bt) bt.textContent = document.body.classList.contains('dark') ? '☀️ लाइट मोड' : '🌙 डार्क मोड'; }
+        upd();
+        if (bt) {
+            bt.addEventListener('click', function () {
+                document.body.classList.toggle('dark');
+                try { localStorage.setItem(THEME_KEY, document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+                upd();
+            });
+        }
+        if ($('btn-menu-toggle') && $('nav-links')) {
+            $('btn-menu-toggle').addEventListener('click', function () {
+                $('nav-links').classList.toggle('open');
+            });
+        }
+        document.querySelectorAll('.modal').forEach(function (m) {
+            m.addEventListener('click', function (e) {
+                if (e.target === m) m.classList.remove('open');
+            });
+        });
+    }
+
+    /* ===== संवर्ग टैब रेंडर ===== */
+    function renderCadreBar() {
+        $('cadre-bar').innerHTML = CADRES.map(function (c) {
+            return '<button type="button" class="cadre-tab ' + (c.id === activeCadreId ? 'active' : '') + '" data-cadre="' + c.id + '" onclick="selectCadre(\'' + c.id + '\')">' +
+                esc(c.tabLabel) + '</button>';
+        }).join('');
+    }
+
+    function updatePreFilters(rows) {
+        var preRow = $('pre-filter-row');
+        if (!rows || rows.length < 20) {
+            preRow.style.display = 'none';
+            $('pre-district').value = '';
+            $('pre-year').value = '';
+            return;
+        }
+        var distMap = {}, yrMap = {};
+        for (var i = 0; i < rows.length; i++) {
+            var d = rows[i].district; if (d) distMap[d] = true;
+            var y = rows[i].selYear; if (y) yrMap[y] = true;
+        }
+        var dists = Object.keys(distMap).sort();
+        var yrs = Object.keys(yrMap).sort();
+        if (dists.length || yrs.length) {
+            $('pre-district').innerHTML = '<option value="">सभी संभाग / जिला (' + dists.length + ')</option>' +
+                dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            $('pre-year').innerHTML = '<option value="">सभी चयन वर्ष (' + yrs.length + ')</option>' +
+                yrs.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            preRow.style.display = 'grid';
+        } else {
+            preRow.style.display = 'none';
+        }
+    }
+
+    function updateCadreUI() {
+        var meta = getCadreMeta(activeCadreId);
+        var info = getCadreSourceAndRecords(activeCadreId);
+        var isLoading = loadingCadreId === activeCadreId;
+
+        $('cadre-title').textContent = meta.title;
+        $('cadre-subtitle').textContent = meta.subtitle;
+        $('meta-records').textContent = '📋 कुल रिकॉर्ड: ' + info.rows.length.toLocaleString('en-IN');
+        $('meta-updated').textContent = '📅 स्थिति: ' + meta.asOn;
+        $('meta-source').textContent = isLoading ? '⏳ डेटा लोड हो रहा है...' :
+            (info.source === 'demo' ? '🧪 सैंपल डेमो' : (info.source === 'live' ? '✅ आधिकारिक लाइव' : '💾 लोकल अपलोड'));
+
+        var strip = $('data-source-strip');
+        strip.classList.remove('live', 'loading');
+        if (isLoading) {
+            strip.classList.add('loading');
+            $('data-source-text').innerHTML = '⏳ <strong>' + esc(activeCadreId + '.json') + '</strong> से आधिकारिक राज्य स्तरीय वरिष्ठता सूची लोड हो रही है... कृपया 1–2 सेकंड प्रतीक्षा करें।';
+        } else if (info.source === 'demo') {
+            var fileHint = location.protocol === 'file:'
+                ? 'ऑफ़लाइन फ़ाइल मोड में हैं — <strong>⚙️ डेटा अपलोड</strong> से अपनी <code>' + esc(activeCadreId) + '.json</code> फ़ाइल चुनें।'
+                : 'अभी <strong>सैंपल डेमो डेटा</strong> लोड है। लाइव सूची के लिए GitHub पर <code>' + esc(activeCadreId) + '.json</code> अपलोड करें या <strong>⚙️ डेटा अपलोड</strong> दबाएँ।';
+            $('data-source-text').innerHTML = 'ℹ️ ' + fileHint;
+        } else {
+            strip.classList.add('live');
+            $('data-source-text').innerHTML = '✅ <strong>' + esc(info.label) + '</strong> सक्रिय — कुल <strong>' + info.rows.length.toLocaleString('en-IN') + '</strong> शिक्षक रिकॉर्ड खोज हेतु तैयार हैं।';
+        }
+
+        updatePreFilters(info.rows);
+
+        var pdfStrip = $('full-pdf-strip');
+        if (meta.pdfUrl) {
+            $('btn-full-pdf').href = meta.pdfUrl;
+            pdfStrip.style.display = 'flex';
+        } else {
+            pdfStrip.style.display = 'none';
+        }
+    }
+
+    window.selectCadre = function (cid) {
+        activeCadreId = cid;
+        renderCadreBar();
+        updateCadreUI();
+        hideSearchMsg();
+        $('results-card').classList.remove('show');
+        lastSearchResults = [];
+        filteredResults = [];
+        refreshCaptcha();
+        tryFetchCadreJSON(cid);
+        var meta = getCadreMeta(cid);
+        if (meta.gsheetUrl && !customData[cid] && !remoteData[cid]) {
+            fetchGoogleSheetForCadre(cid, meta.gsheetUrl, true);
+        }
+    };
+
+    /* ===== Captcha ===== */
+    window.refreshCaptcha = function () {
+        var a = Math.floor(Math.random() * 9) + 1;
+        var b = Math.floor(Math.random() * 9) + 1;
+        captchaAnswer = a + b;
+        $('captcha-eq').textContent = a + ' + ' + b;
+        $('in-captcha').value = '';
+    };
+
+    function showSearchMsg(msg, kind) {
+        var el = $('search-msg');
+        el.textContent = msg;
+        el.className = 'search-msg show ' + (kind || 'info');
+    }
+    function hideSearchMsg() {
+        var el = $('search-msg');
+        el.className = 'search-msg';
+        el.textContent = '';
+    }
+
+    window.clearSearchForm = function () {
+        $('in-name').value = '';
+        $('in-empid').value = '';
+        $('pre-district').value = '';
+        $('pre-year').value = '';
+        hideSearchMsg();
+        $('results-card').classList.remove('show');
+        lastSearchResults = [];
+        filteredResults = [];
+        refreshCaptcha();
+    };
+
+    /* ===== खोज इंजन (63,175+ रिकॉर्ड के लिए सुपरफास्ट सर्च) ===== */
+    window.handleSearchSubmit = function (ev) {
+        if (ev) ev.preventDefault();
+        hideSearchMsg();
+
+        var qName = norm($('in-name').value);
+        var qEmp = norm($('in-empid').value).replace(/\s/g, '');
+        var preDist = $('pre-district').value;
+        var preYr = $('pre-year').value;
+        var ansStr = String($('in-captcha').value || '').trim();
+
+        if (!qName && !qEmp && !preDist && !preYr) {
+            showSearchMsg('कृपया नाम (Name), कर्मचारी ID (Employee ID) या वरिष्ठता क्रमांक दर्ज करें।', 'error');
+            return;
+        }
+        if (ansStr === '' || Number(ansStr) !== captchaAnswer) {
+            showSearchMsg('गलत Captcha उत्तर! कृपया सही योग लिखकर पुनः खोजें।', 'error');
+            refreshCaptcha();
+            $('in-captcha').focus();
+            return;
+        }
+
+        executeSearch(qName, qEmp, preDist, preYr, true);
+        refreshCaptcha();
+    };
+
+    function executeSearch(qName, qEmp, preDist, preYr, openDirectOnExact) {
+        var info = getCadreSourceAndRecords(activeCadreId);
+        var rows = info.rows || [];
+        var matches = [];
+
+        // यदि उपयोगकर्ता ने पहले (Name) बॉक्स में Employee ID या वरिष्ठता क्र. लिख दिया हो तो स्वतः पहचान लें
+        var qNameCompact = qName ? qName.replace(/\s+/g, '') : '';
+        var looksLikeEmpInName = !qEmp && qNameCompact && (/^rj[a-z]{2}\d{4,}/i.test(qNameCompact) || /^[a-z]{2,6}\d{4,}/i.test(qNameCompact) || /^\d{1,6}$/.test(qNameCompact));
+        if (looksLikeEmpInName) {
+            qEmp = qNameCompact;
+            qName = '';
+        }
+
+        if (qEmp) {
+            var isPureNum = /^\d{1,6}$/.test(qEmp);
+            if (isPureNum) {
+                for (var i = 0; i < rows.length; i++) {
+                    if (rows[i]._s === qEmp) { matches.push(rows[i]); break; }
+                }
+            }
+            if (!matches.length) {
+                for (var j = 0; j < rows.length; j++) {
+                    if (rows[j]._e === qEmp) { matches.push(rows[j]); }
+                }
+            }
+            if (!matches.length) {
+                for (var k = 0; k < rows.length; k++) {
+                    if (rows[k]._e.indexOf(qEmp) !== -1) { matches.push(rows[k]); }
+                }
+            }
+            // यदि Employee ID बॉक्स में नाम लिखा गया हो तो नाम से भी खोजें
+            if (!matches.length && /[a-z\u0900-\u097f]{3,}/i.test(qEmp) && !/\d{4,}/.test(qEmp)) {
+                var eToks = norm($('in-empid').value).split(' ').filter(Boolean);
+                for (var f = 0; f < rows.length; f++) {
+                    var r0 = rows[f];
+                    if (preDist && r0.district !== preDist) continue;
+                    if (preYr && r0.selYear !== preYr) continue;
+                    var ok0 = true;
+                    for (var tt = 0; tt < eToks.length; tt++) {
+                        if (r0._n.indexOf(eToks[tt]) === -1) { ok0 = false; break; }
+                    }
+                    if (ok0) matches.push(r0);
+                }
+            }
+            if (openDirectOnExact && matches.length === 1) {
+                lastSearchResults = matches;
+                populateFilterDropdowns(matches);
+                applyResultFilters();
+                $('results-card').classList.add('show');
+                openProfileCard(matches[0]);
+                return;
+            }
+        } else {
+            var tokens = qName ? qName.split(' ').filter(Boolean) : [];
+            for (var m = 0; m < rows.length; m++) {
+                var r = rows[m];
+                if (preDist && r.district !== preDist) continue;
+                if (preYr && r.selYear !== preYr) continue;
+                if (tokens.length) {
+                    var ok = true;
+                    for (var t = 0; t < tokens.length; t++) {
+                        if (r._n.indexOf(tokens[t]) === -1 && r._e.indexOf(tokens[t]) === -1) { ok = false; break; }
+                    }
+                    if (ok) matches.push(r);
+                } else {
+                    matches.push(r);
+                }
+            }
+        }
+
+        if (!matches.length) {
+            $('results-card').classList.remove('show');
+            if (loadingCadreId === activeCadreId) {
+                showSearchMsg('⏳ आधिकारिक वरिष्ठता सूची (2nd-grade.json) अभी लोड हो रही है — कृपया 2 सेकंड बाद पुनः Search दबाएँ।', 'info');
+            } else if (info.source === 'demo') {
+                showSearchMsg('⚠️ अभी केवल सैंपल डेमो डेटा (' + rows.length + ' रिकॉर्ड) लोड है, असली 63,175 रिकॉर्ड वाली 2nd-grade.json फ़ाइल लोड नहीं हुई है। कृपया GitHub रूट पर 2nd-grade.json अपलोड करें या ऊपर "⚙️ डेटा अपलोड" से फ़ाइल चुनें।', 'error');
+            } else {
+                showSearchMsg('No matching records found. (कोई मिलता-जुलता रिकॉर्ड नहीं मिला — कृपया नाम की अंग्रेज़ी वर्तनी, सही Employee ID या संवर्ग टैब जाँचें।)', 'error');
+            }
+            return;
+        }
+
+        lastSearchResults = matches;
+        currentPage = 1;
+        populateFilterDropdowns(matches);
+        applyResultFilters();
+        $('results-card').classList.add('show');
+        $('results-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function populateFilterDropdowns(rows) {
+        var cMap = {}, yMap = {}, sMap = {}, dMap = {};
+        var hasDob = false, hasAbled = false;
+        for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            if (r.caste) cMap[r.caste] = true;
+            if (r.selYear) yMap[r.selYear] = true;
+            if (r.subject) sMap[r.subject] = true;
+            if (r.district) dMap[r.district] = true;
+            if (r.dob) hasDob = true;
+            if (r.abled) hasAbled = true;
+        }
+        var castes = Object.keys(cMap).sort();
+        var years = Object.keys(yMap).sort();
+        var subs = Object.keys(sMap).sort();
+        var dists = Object.keys(dMap).sort();
+
+        $('flt-caste').innerHTML = '<option value="">सभी वर्ग (All Caste)</option>' + castes.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+        $('flt-year').innerHTML = '<option value="">सभी चयन वर्ष</option>' + years.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+
+        if (dists.length) {
+            $('flt-district').innerHTML = '<option value="">सभी संभाग/जिला</option>' + dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            $('flt-district').style.display = 'inline-block';
+            $('th-district').style.display = '';
+        } else {
+            $('flt-district').style.display = 'none';
+            $('flt-district').value = '';
+            $('th-district').style.display = 'none';
+        }
+
+        if (subs.length) {
+            $('flt-subject').innerHTML = '<option value="">सभी विषय</option>' + subs.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            $('flt-subject').style.display = 'inline-block';
+            $('th-subject').style.display = '';
+        } else {
+            $('flt-subject').style.display = 'none';
+            $('flt-subject').value = '';
+            $('th-subject').style.display = 'none';
+        }
+
+        $('th-dob').style.display = hasDob ? '' : 'none';
+        $('flt-abled').style.display = hasAbled ? 'inline-block' : 'none';
+        $('flt-abled').value = '';
+    }
+
+    window.applyResultFilters = function () {
+        var d = $('flt-district').value;
+        var c = $('flt-caste').value;
+        var y = $('flt-year').value;
+        var s = $('flt-subject').value;
+        var ab = $('flt-abled').value;
+        filteredResults = lastSearchResults.filter(function (r) {
+            if (d && r.district !== d) return false;
+            if (c && r.caste !== c) return false;
+            if (y && r.selYear !== y) return false;
+            if (s && r.subject !== s) return false;
+            if (ab === 'YES' && !r.abled) return false;
+            return true;
+        });
+        currentPage = 1;
+        renderResultsPage();
+    };
+
+    window.changePage = function (delta) {
+        var totalPages = Math.max(1, Math.ceil(filteredResults.length / PAGE_SIZE));
+        currentPage = Math.max(1, Math.min(totalPages, currentPage + delta));
+        renderResultsPage();
+    };
+
+    function renderResultsPage() {
+        var showSub = $('th-subject').style.display !== 'none';
+        var showDist = $('th-district').style.display !== 'none';
+        var showDob = $('th-dob').style.display !== 'none';
+        var colCount = 6 + (showSub ? 1 : 0) + (showDist ? 1 : 0) + (showDob ? 1 : 0);
+
+        var total = filteredResults.length;
+        $('results-heading').textContent = 'Matching Results — ' + total.toLocaleString('en-IN') + ' परिणाम';
+        $('flt-count-lbl').textContent = 'दिखाए गए: ' + total.toLocaleString('en-IN');
+
+        if (!total) {
+            $('results-tbody').innerHTML = '<tr><td colspan="' + colCount + '" style="padding:18px;color:var(--text-muted);">चयनित फ़िल्टर के अनुसार कोई परिणाम नहीं है।</td></tr>';
+            $('pagination-bar').style.display = 'none';
+            return;
+        }
+
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        var start = (currentPage - 1) * PAGE_SIZE;
+        var slice = filteredResults.slice(start, start + PAGE_SIZE);
+
+        $('results-tbody').innerHTML = slice.map(function (r, idx) {
+            var absIdx = start + idx;
+            var abBadge = r.abled ? '<span class="tag-abled" title="' + esc(r.abled) + '">♿ दिव्यांग</span>' : '';
+            return '<tr>' +
+                '<td><span class="sr-badge">' + esc(r.srNo || '-') + '</span></td>' +
+                '<td style="font-family:Inter,monospace;font-weight:700;white-space:nowrap;">' + esc(r.empId || '-') + '</td>' +
+                '<td class="name-cell">' + esc(r.name || '-') + abBadge + '</td>' +
+                '<td>' + esc(r.caste || '-') + '</td>' +
+                (showDob ? '<td style="white-space:nowrap;">' + esc(r.dob || '-') + '</td>' : '') +
+                '<td style="white-space:nowrap;">' + esc(r.selYear || '-') + '</td>' +
+                (showDist ? '<td style="white-space:nowrap;font-weight:600;">' + esc(r.district || '-') + '</td>' : '') +
+                (showSub ? '<td>' + esc(r.subject || '-') + '</td>' : '') +
+                '<td style="white-space:nowrap;"><button type="button" class="btn btn-sm btn-blue" onclick="openProfileByIdx(' + absIdx + ')">👁️ View</button></td>' +
+            '</tr>';
+        }).join('');
+
+        if (totalPages > 1) {
+            $('pagination-bar').style.display = 'flex';
+            $('page-info').textContent = 'पृष्ठ ' + currentPage + ' / ' + totalPages + ' (' + (start + 1).toLocaleString('en-IN') + '–' + Math.min(total, start + PAGE_SIZE).toLocaleString('en-IN') + ')';
+            $('btn-prev-page').disabled = currentPage <= 1;
+            $('btn-next-page').disabled = currentPage >= totalPages;
+        } else {
+            $('pagination-bar').style.display = 'none';
+        }
+    }
+
+    /* ===== वरिष्ठता प्रोफाइल कार्ड (View + Download PDF/PNG/Print) ===== */
+    function buildProfileSheetHTML(r) {
+        var meta = getCadreMeta(activeCadreId);
+        var cObj = getCadreObj(activeCadreId);
+        var today = new Date();
+        var dtStr = String(today.getDate()).padStart(2, '0') + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + today.getFullYear();
+
+        var rows = [
+            ['संवर्ग (Cadre)', cObj.hiLabel + ' (' + cObj.tabLabel + ')'],
+            ['वरिष्ठता क्रमांक (Seniority No.)', r.srNo || '-'],
+            ['Employee ID', r.empId || '-'],
+            ['कार्मिक का नाम (Name)', r.name || '-'],
+            ['वर्ग / श्रेणी (Caste Category)', r.caste || '-']
+        ];
+        if (activeCadreId === '2nd-grade' || r.abled) {
+            rows.push(['विशेष योग्यजन श्रेणी (Specially Abled)', r.abled || 'Not Applicable']);
+        }
+        if (r.dob) rows.push(['जन्म दिनांक (Date of Birth)', r.dob]);
+        rows.push(['चयन वर्ष (Selection Year)', r.selYear || '-']);
+        if (r.district) rows.push(['संभाग / मण्डल (Range / District)', r.district]);
+        if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
+        if (r.fatherName) rows.push(['पिता / पति का नाम', r.fatherName]);
+        if (r.qual) rows.push(['शैक्षणिक एवं प्रशैक्षणिक योग्यता (Academic & Professional)', r.qual]);
+        if (r.joiningDate) rows.push(['कार्यग्रहण दिनांक (Joining Date)', r.joiningDate]);
+        if (r.orderNo || meta.orderNo) {
+            var ordTxt = r.orderNo || (meta.orderNo + (meta.rajkajRef ? ' (RajKaj Ref: ' + meta.rajkajRef + (meta.orderDate ? ', दिनांक ' + meta.orderDate : '') + ')' : ''));
+            rows.push(['विभागीय आदेश क्रमांक', ordTxt]);
+        }
+        rows.push(['सूची स्थिति दिनांक (As On)', meta.asOn]);
+
+        return '<div class="profile-sheet" id="capture-profile-sheet">' +
+            '<div class="pf-header">' +
+                '<div style="font-size:11px;font-weight:700;color:#ea580c;">राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना • शिक्षक सेवा पोर्टल</div>' +
+                '<h2>' + esc(meta.title) + '</h2>' +
+                '<p>' + esc(meta.subtitle) + '</p>' +
+            '</div>' +
+            '<div class="pf-hero-badge">' +
+                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + '</strong><small>ID: ' + esc(r.empId || '-') + (r.district ? ' • संभाग: ' + esc(r.district) : '') + '</small></div>' +
+                '<div style="text-align:right;"><small>वरिष्ठता क्रमांक</small><strong>#' + esc(r.srNo || '-') + '</strong><small>चयन वर्ष: ' + esc(r.selYear || '-') + '</small></div>' +
+            '</div>' +
+            '<table class="pf-tbl"><tbody>' +
+                rows.map(function (kv) {
+                    return '<tr><td class="lbl">' + esc(kv[0]) + '</td><td><strong>' + esc(kv[1]) + '</strong></td></tr>';
+                }).join('') +
+            '</tbody></table>' +
+            '<div class="pf-note"><strong>अस्वीकरण:</strong> यह विवरण पत्रक शिक्षक साथियों की सुविधा हेतु (' + dtStr + ') को जनरेट किया गया है। अंतिम आधिकारिक पुष्टि के लिए कार्यालय निदेशक, माध्यमिक शिक्षा राजस्थान, बीकानेर द्वारा जारी मूल वरिष्ठता आदेश देखें।</div>' +
+        '</div>';
+    }
+
+    window.openProfileByIdx = function (idx) {
+        var r = filteredResults[idx];
+        if (r) openProfileCard(r);
+    };
+
+    function openProfileCard(r) {
+        activeProfileRec = r;
+        $('profile-sheet-wrap').innerHTML = buildProfileSheetHTML(r);
+        openModal('modal-profile');
+    }
+
+    window.printProfileCard = function () {
+        if (!activeProfileRec) return;
+        $('print-root').innerHTML = buildProfileSheetHTML(activeProfileRec);
+        window.print();
+    };
+
+    window.downloadProfilePDF = async function () {
+        if (!activeProfileRec) return;
+        if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+            showToast('ℹ️ ऑफ़लाइन मोड में प्रिंट डायलॉग से "Save as PDF" चुनें।');
+            printProfileCard();
+            return;
+        }
+        showToast('⏳ PDF तैयार हो रही है...');
+        try {
+            var el = $('capture-profile-sheet');
+            var canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            var pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+            var w = 190, h = (canvas.height * w) / canvas.width;
+            if (h > 272) { w = w * (272 / h); h = 272; }
+            pdf.addImage(canvas.toDataURL('image/png'), 'PNG', (210 - w) / 2, 12, w, h);
+            var safeId = String(activeProfileRec.empId || activeProfileRec.srNo || 'profile').replace(/[^a-zA-Z0-9_-]/g, '_');
+            pdf.save('Seniority_' + activeCadreId + '_' + safeId + '.pdf');
+            showToast('✅ वरिष्ठता PDF डाउनलोड हो गई!');
+        } catch (e) {
+            printProfileCard();
+        }
+    };
+
+    window.downloadProfilePNG = async function () {
+        if (!activeProfileRec) return;
+        if (typeof html2canvas === 'undefined') {
+            showToast('⚠️ इमेज डाउनलोड के लिए इंटरनेट आवश्यक है।');
+            return;
+        }
+        showToast('⏳ PNG इमेज तैयार हो रही है...');
+        try {
+            var canvas = await html2canvas($('capture-profile-sheet'), { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            var a = document.createElement('a');
+            var safeId = String(activeProfileRec.empId || activeProfileRec.srNo || 'profile').replace(/[^a-zA-Z0-9_-]/g, '_');
+            a.download = 'Seniority_' + activeCadreId + '_' + safeId + '.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+            showToast('✅ वरिष्ठता PNG इमेज डाउनलोड हो गई!');
+        } catch (e) {
+            showToast('⚠️ इमेज बनाने में त्रुटि हुई।');
+        }
+    };
+
+    function getDirectShareUrl(rec) {
+        var base = location.href.split('?')[0].split('#')[0];
+        if (rec && rec.empId) {
+            return base + '?cadre=' + encodeURIComponent(activeCadreId) + '&emp=' + encodeURIComponent(rec.empId);
+        }
+        return base + '?cadre=' + encodeURIComponent(activeCadreId);
+    }
+
+    window.shareProfileWhatsApp = function () {
+        if (!activeProfileRec) return;
+        var r = activeProfileRec;
+        var cObj = getCadreObj(activeCadreId);
+        var txt = '🏅 *वरिष्ठता विवरण — ' + cObj.hiLabel + '*\n' +
+            'वरिष्ठता क्र.: *' + (r.srNo || '-') + '*\n' +
+            'नाम: *' + (r.name || '-') + '*\n' +
+            'Employee ID: ' + (r.empId || '-') + '\n' +
+            'वर्ग: ' + (r.caste || '-') + '\n' +
+            (r.dob ? 'जन्म दिनांक: ' + r.dob + '\n' : '') +
+            'चयन वर्ष: ' + (r.selYear || '-') + '\n' +
+            (r.district ? 'संभाग: ' + r.district + '\n' : '') +
+            (r.subject ? 'विषय: ' + r.subject + '\n' : '') +
+            'देखें व डाउनलोड करें: ' + getDirectShareUrl(r);
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
+
+    window.copyProfileLink = function () {
+        var url = getDirectShareUrl(activeProfileRec);
+        copyText(url, '🔗 डायरेक्ट लिंक कॉपी हो गया!');
+    };
+
+    /* ===== परिणाम सूची CSV / Print ===== */
+    window.downloadResultsCSV = function () {
+        if (!filteredResults.length) { showToast('⚠️ डाउनलोड हेतु कोई परिणाम नहीं है।'); return; }
+        var headers = ['Seniority No.', 'Employee ID', 'Name', 'Caste', 'Specially Abled', 'DOB', 'Selection Year', 'Range / District', 'Subject', 'Qualifications'];
+        var csv = [headers.join(',')];
+        filteredResults.forEach(function (r) {
+            csv.push([r.srNo, r.empId, r.name, r.caste, r.abled || 'Not Applicable', r.dob, r.selYear, r.district, r.subject, r.qual].map(function (v) {
+                return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+            }).join(','));
+        });
+        var blob = new Blob(['\uFEFF' + csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Seniority_Results_' + activeCadreId + '.csv';
+        a.click();
+        showToast('✅ CSV फ़ाइल डाउनलोड हो गई!');
+    };
+
+    window.printResultsList = function () {
+        if (!filteredResults.length) { showToast('⚠️ प्रिंट हेतु कोई परिणाम नहीं है।'); return; }
+        var meta = getCadreMeta(activeCadreId);
+        var rowsHtml = filteredResults.slice(0, 500).map(function (r) {
+            return '<tr><td style="text-align:center;"><strong>' + esc(r.srNo || '-') + '</strong></td>' +
+                '<td>' + esc(r.empId || '-') + '</td>' +
+                '<td><strong>' + esc(r.name || '-') + '</strong></td>' +
+                '<td style="text-align:center;">' + esc(r.caste || '-') + '</td>' +
+                '<td style="text-align:center;">' + esc(r.dob || '-') + '</td>' +
+                '<td style="text-align:center;">' + esc(r.selYear || '-') + '</td>' +
+                '<td style="text-align:center;">' + esc(r.district || r.subject || '-') + '</td></tr>';
+        }).join('');
+        $('print-root').innerHTML =
+            '<div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:7px;margin-bottom:10px;">' +
+            '<h2 style="margin:0;color:#0f2b5b;font-size:15px;">' + esc(meta.title) + '</h2>' +
+            '<div style="font-size:10.5px;color:#475569;">' + esc(meta.subtitle) + '</div></div>' +
+            '<table><thead><tr><th>Seniority No.</th><th>Employee ID</th><th>Name</th><th>Caste</th><th>DOB</th><th>Selection Year</th><th>Range / Subject</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+            (filteredResults.length > 500 ? '<p style="font-size:10px;margin-top:6px;">नोट: प्रिंट में प्रथम 500 रिकॉर्ड दिखाए गए हैं। संपूर्ण सूची के लिए Excel (CSV) डाउनलोड करें।</p>' : '');
+        window.print();
+    };
+
+    /* ===== Share Buttons ===== */
+    function copyText(txt, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); }).catch(function () { fallbackCopy(txt, okMsg); });
+        } else fallbackCopy(txt, okMsg);
+    }
+    function fallbackCopy(txt, okMsg) {
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(okMsg); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+    window.sharePortal = function (kind) {
+        var meta = getCadreMeta(activeCadreId);
+        var url = getDirectShareUrl(null);
+        var msg = '🏅 ' + meta.title + ' — नाम या Employee ID से अपनी वरिष्ठता देखें व डाउनलोड करें:\n' + url;
+        if (kind === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        else if (kind === 'tg') window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(meta.title), '_blank', 'noopener');
+        else if (kind === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
+        else if (kind === 'x') window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    };
+    window.copyShareLink = function () { copyText(getDirectShareUrl(null), '📋 लिंक कॉपी हो गया!'); };
+
+    /* ===== डेटा प्रबंधन / Excel / CSV / JSON / Google Sheet ===== */
+    window.openDataManager = function () {
+        var cObj = getCadreObj(activeCadreId);
+        var meta = getCadreMeta(activeCadreId);
+        $('dm-cadre-name').textContent = cObj.hiLabel;
+        $('dm-title-in').value = meta.title;
+        $('dm-sub-in').value = meta.subtitle;
+        $('dm-ason-in').value = meta.asOn;
+        $('dm-pdf-in').value = meta.pdfUrl;
+        $('dm-gsheet-in').value = meta.gsheetUrl;
+        $('dm-upload-status').textContent = '';
+        setDmTab('upload');
+        openModal('modal-dm');
+    };
+
+    window.setDmTab = function (t) {
+        document.querySelectorAll('.dm-tab').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-dmt') === t);
+        });
+        $('dm-pane-upload').style.display = t === 'upload' ? 'block' : 'none';
+        $('dm-pane-meta').style.display = t === 'meta' ? 'block' : 'none';
+        $('dm-pane-export').style.display = t === 'export' ? 'block' : 'none';
+    };
+
+    function mapHeaderKey(raw) {
+        var k = String(raw || '').toLowerCase().replace(/[\s._\-/()]+/g, '');
+        if (k.indexOf('seniority') !== -1 || /^(varishtha|वरिष्ठता)/.test(k)) return 'srNo';
+        if (/^(srno|sno|serialno|क्रसं|क्रमांक)/.test(k)) return 'srNo_fallback';
+        if (/^(empid|employeeid|eid|staffid|nic|कर्मचारी)/.test(k) || k.indexOf('empid') !== -1 || k.indexOf('employeeid') !== -1) return 'empId';
+        if (/^(name|employeename|teachername|naam|नाम)/.test(k)) return 'name';
+        if (/^(caste|cast|category|cat|वर्ग|श्रेणी|जाति)/.test(k)) return 'caste';
+        if (/^(abled|speciallyabled|divyang|ph|disability|विशेषयोग्यजन|दिव्यांग)/.test(k)) return 'abled';
+        if (/^(selyear|selectionyear|year|batch|चयनवर्ष|वर्ष)/.test(k) || k.indexOf('selection') !== -1) return 'selYear';
+        if (/^(subject|sub|विषय|level|लेवल)/.test(k)) return 'subject';
+        if (/^(qual|qualification|qualifications|academic|योग्यता)/.test(k)) return 'qual';
+        if (/^(father|fathername|spouse|husband|पिता|पति)/.test(k)) return 'fatherName';
+        if (/^(dob|dateofbirth|birthdate|जन्म)/.test(k)) return 'dob';
+        if (/^(district|dist|zone|division|range|remarkrange|posting|जिला|संभाग|मण्डल)/.test(k)) return 'district';
+        if (/^(joining|doj|dateofjoining|कार्यग्रहण)/.test(k)) return 'joiningDate';
+        if (/^(order|orderno|आदेश)/.test(k)) return 'orderNo';
+        return null;
+    }
+
+    function normalizeRowsFromArray(objArr) {
+        var out = [];
+        objArr.forEach(function (raw) {
+            if (!raw || typeof raw !== 'object') return;
+            var rec = { srNo: '', empId: '', name: '', caste: '', abled: '', dob: '', selYear: '', qual: '', subject: '', fatherName: '', district: '', joiningDate: '', orderNo: '' };
+            var srFallback = '';
+            Object.keys(raw).forEach(function (k) {
+                var mapped = mapHeaderKey(k);
+                if (mapped === 'srNo_fallback') {
+                    if (raw[k] != null && String(raw[k]).trim() !== '') srFallback = String(raw[k]).trim();
+                } else if (mapped && raw[k] != null && String(raw[k]).trim() !== '') {
+                    rec[mapped] = String(raw[k]).trim();
+                } else if (['srNo','empId','name','caste','abled','dob','selYear','qual','subject','fatherName','district','joiningDate','orderNo'].indexOf(k) !== -1) {
+                    rec[k] = String(raw[k] == null ? '' : raw[k]).trim();
+                }
+            });
+            if (!rec.srNo && srFallback) rec.srNo = srFallback;
+            if (rec.abled.toLowerCase() === 'not applicable') rec.abled = '';
+            if (rec.name || rec.empId) out.push(indexRecord(rec));
+        });
+        return out;
+    }
+
+    function parseCSV(text) {
+        var lines = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split('\n').filter(function (l) { return l.trim() !== ''; });
+        if (lines.length < 2) return [];
+        function splitLine(ln) {
+            var res = [], cur = '', q = false;
+            for (var i = 0; i < ln.length; i++) {
+                var ch = ln[i];
+                if (ch === '"') {
+                    if (q && ln[i + 1] === '"') { cur += '"'; i++; }
+                    else q = !q;
+                } else if (ch === ',' && !q) { res.push(cur.trim()); cur = ''; }
+                else cur += ch;
+            }
+            res.push(cur.trim());
+            return res;
+        }
+        var headers = splitLine(lines[0]);
+        var arr = [];
+        for (var r = 1; r < lines.length; r++) {
+            var vals = splitLine(lines[r]);
+            var obj = {};
+            headers.forEach(function (h, i) { obj[h] = vals[i] || ''; });
+            arr.push(obj);
+        }
+        return normalizeRowsFromArray(arr);
+    }
+
+    function saveCustomStorage() {
+        try { localStorage.setItem(LS_META_KEY, JSON.stringify(customMeta)); } catch (e) {}
+        try {
+            // 2000 से अधिक रिकॉर्ड localStorage में न सहेजें (ब्राउज़र कोटा बचाने हेतु)
+            var light = {};
+            Object.keys(customData).forEach(function (k) {
+                if (Array.isArray(customData[k]) && customData[k].length <= 2000) light[k] = customData[k];
+            });
+            localStorage.setItem(LS_DATA_KEY, JSON.stringify(light));
+        } catch (e) {}
+    }
+
+    function applyParsedJsonPayload(parsed, targetCadreId, isRemote) {
+        var storeData = isRemote ? remoteData : customData;
+        var storeMeta = isRemote ? remoteMeta : customMeta;
+        if (parsed && parsed.format === 'compact_v1' && Array.isArray(parsed.rows)) {
+            var cid = parsed.cadre || targetCadreId;
+            storeData[cid] = unpackCompactV1(parsed);
+            if (parsed.meta && typeof parsed.meta === 'object') storeMeta[cid] = Object.assign({}, storeMeta[cid] || {}, parsed.meta);
+            return { cadre: cid, count: storeData[cid].length };
+        }
+        if (Array.isArray(parsed)) {
+            storeData[targetCadreId] = normalizeRowsFromArray(parsed);
+            return { cadre: targetCadreId, count: storeData[targetCadreId].length };
+        }
+        if (parsed && parsed.records && typeof parsed.records === 'object') {
+            var total = 0;
+            Object.keys(parsed.records).forEach(function (k) {
+                storeData[k] = normalizeRowsFromArray(parsed.records[k]);
+                total += storeData[k].length;
+            });
+            if (parsed.meta && typeof parsed.meta === 'object') Object.assign(storeMeta, parsed.meta);
+            return { cadre: targetCadreId, count: (storeData[targetCadreId] || []).length || total };
+        }
+        throw new Error('अमान्य JSON फ़ॉर्मेट');
+    }
+
+    window.importUploadedFile = function () {
+        var inp = $('dm-file-in');
+        var file = inp.files && inp.files[0];
+        if (!file) { showToast('⚠️ कृपया पहले Excel, CSV या JSON फ़ाइल चुनें।'); return; }
+        var ext = file.name.split('.').pop().toLowerCase();
+        $('dm-upload-status').textContent = '⏳ फ़ाइल पढ़ी जा रही है...';
+
+        if (ext === 'json') {
+            var rd = new FileReader();
+            rd.onload = function (e) {
+                try {
+                    var parsed = JSON.parse(e.target.result);
+                    var res = applyParsedJsonPayload(parsed, activeCadreId, false);
+                    saveCustomStorage();
+                    if (res.cadre && res.cadre !== activeCadreId) {
+                        activeCadreId = res.cadre;
+                        renderCadreBar();
+                    }
+                    updateCadreUI();
+                    $('dm-upload-status').textContent = '✅ सफलतापूर्वक ' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड लोड हो गए!';
+                    showToast('✅ ' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड लोड हुए!');
+                } catch (err) {
+                    $('dm-upload-status').textContent = '❌ JSON पढ़ने में त्रुटि: ' + err.message;
+                }
+            };
+            rd.readAsText(file, 'utf-8');
+        } else if (ext === 'csv') {
+            var rd2 = new FileReader();
+            rd2.onload = function (e) {
+                var rows = parseCSV(e.target.result);
+                if (!rows.length) { $('dm-upload-status').textContent = '❌ CSV में मान्य रिकॉर्ड नहीं मिले।'; return; }
+                customData[activeCadreId] = rows;
+                saveCustomStorage();
+                updateCadreUI();
+                $('dm-upload-status').textContent = '✅ CSV से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हो गए!';
+                showToast('✅ ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हुए!');
+            };
+            rd2.readAsText(file, 'utf-8');
+        } else if (ext === 'xlsx' || ext === 'xls') {
+            if (typeof XLSX === 'undefined') {
+                $('dm-upload-status').textContent = '⚠️ Excel पढ़ने के लिए इंटरनेट चाहिए (या फ़ाइल को Excel में Save As → CSV करके अपलोड करें)।';
+                return;
+            }
+            var rd3 = new FileReader();
+            rd3.onload = function (e) {
+                try {
+                    var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    var ws = wb.Sheets[wb.SheetNames[0]];
+                    var json = XLSX.utils.sheet_to_json(ws, { defval: '' });
+                    var rows = normalizeRowsFromArray(json);
+                    if (!rows.length) { $('dm-upload-status').textContent = '❌ Excel शीट में मान्य कॉलम/रिकॉर्ड नहीं मिले।'; return; }
+                    customData[activeCadreId] = rows;
+                    saveCustomStorage();
+                    updateCadreUI();
+                    $('dm-upload-status').textContent = '✅ Excel से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हो गए!';
+                    showToast('✅ Excel से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हुए!');
+                } catch (err) {
+                    $('dm-upload-status').textContent = '❌ Excel त्रुटि: ' + err.message;
+                }
+            };
+            rd3.readAsArrayBuffer(file);
+        } else {
+            $('dm-upload-status').textContent = '⚠️ केवल .xlsx, .xls, .csv या .json फ़ाइल चुनें।';
+        }
+    };
+
+    window.downloadCsvTemplate = function () {
+        var csv = '\uFEFFSeniority No.,Employee ID,Name,Caste,Specially Abled,DOB,Selection Year,Range,Subject,Qualifications\n' +
+            '1,RJJO200800000001,उदाहरण शिक्षक नाम,OBC,Not Applicable,01-01-1984,2008-09,Jodhpur,संस्कृत,B.A. | B.Ed.\n';
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = 'seniority_template_' + activeCadreId + '.csv';
+        a.click();
+        showToast('⬇️ सैंपल CSV टेम्पलेट डाउनलोड हो गया!');
+    };
+
+    window.resetCadreToDemo = function () {
+        delete customData[activeCadreId];
+        saveCustomStorage();
+        updateCadreUI();
+        $('dm-upload-status').textContent = '↺ इस संवर्ग का लोकल डेटा हटा दिया गया।';
+        showToast('↺ लोकल डेटा हटाकर लाइव/डेमो डेटा सक्रिय किया गया।');
+    };
+
+    window.saveCadreMeta = function () {
+        customMeta[activeCadreId] = {
+            title: $('dm-title-in').value.trim(),
+            subtitle: $('dm-sub-in').value.trim(),
+            asOn: $('dm-ason-in').value.trim(),
+            pdfUrl: $('dm-pdf-in').value.trim(),
+            gsheetUrl: $('dm-gsheet-in').value.trim()
+        };
+        saveCustomStorage();
+        updateCadreUI();
+        showToast('💾 संवर्ग विवरण व लिंक सहेजे गए!');
+    };
+
+    function fetchGoogleSheetForCadre(cid, url, silent) {
+        if (!url) { if (!silent) showToast('⚠️ पहले Google Sheet CSV लिंक दर्ज करें।'); return; }
+        if (!silent) showToast('⏳ Google Sheet से डेटा लाया जा रहा है...');
+        fetch(url)
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+            .then(function (txt) {
+                var rows = parseCSV(txt);
+                if (!rows.length) throw new Error('खाली शीट');
+                remoteData[cid] = rows;
+                if (cid === activeCadreId) updateCadreUI();
+                if (!silent) showToast('✅ Google Sheet से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड सिंक हुए!');
+            })
+            .catch(function (err) {
+                if (!silent) showToast('⚠️ Google Sheet सिंक नहीं हो सकी (' + err.message + ')।');
+            });
+    }
+
+    window.syncGoogleSheetNow = function () {
+        saveCadreMeta();
+        fetchGoogleSheetForCadre(activeCadreId, $('dm-gsheet-in').value.trim(), false);
+    };
+
+    window.exportAllDataJSON = function () {
+        var payload = { updatedAt: new Date().toISOString(), meta: {}, records: {} };
+        CADRES.forEach(function (c) {
+            payload.meta[c.id] = getCadreMeta(c.id);
+            var src = (Array.isArray(customData[c.id]) && customData[c.id].length) ? customData[c.id] :
+                      ((Array.isArray(remoteData[c.id]) && remoteData[c.id].length) ? remoteData[c.id] : null);
+            if (src) {
+                payload.records[c.id] = src.map(function (r) {
+                    return { srNo: r.srNo, empId: r.empId, name: r.name, caste: r.caste, abled: r.abled, dob: r.dob, selYear: r.selYear, qual: r.qual, district: r.district, subject: r.subject };
+                });
+            }
+        });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8;' }));
+        a.download = 'seniority-data.json';
+        a.click();
+        showToast('✅ seniority-data.json डाउनलोड हो गया!');
+    };
+
+    window.exportCurrentCadreJSON = function () {
+        var info = getCadreSourceAndRecords(activeCadreId);
+        var payload = {
+            format: 'compact_v1',
+            cadre: activeCadreId,
+            meta: getCadreMeta(activeCadreId),
+            cols: ['srNo', 'empId', 'name', 'caste', 'abled', 'dob', 'selYear', 'qual', 'district'],
+            rows: info.rows.map(function (r) {
+                return [r.srNo, r.empId, r.name, r.caste, r.abled, r.dob, r.selYear, r.qual, r.district];
+            })
+        };
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8;' }));
+        a.download = activeCadreId + '.json';
+        a.click();
+        showToast('✅ ' + activeCadreId + '.json डाउनलोड हो गया!');
+    };
+
+    /* ===== रिमोट JSON ऑटो-लोडिंग (रूट `<cadre>.json` → `seniority-data/<cadre>.json` → `seniority-data/seniority-data.json`) ===== */
+    function tryFetchCadreJSON(cid) {
+        if (location.protocol === 'file:' || location.protocol === 'content:') return;
+        if (fetchedCadreFlag[cid] || (Array.isArray(remoteData[cid]) && remoteData[cid].length)) return;
+        fetchedCadreFlag[cid] = true;
+        loadingCadreId = cid;
+        updateCadreUI();
+
+        var urls = [cid + '.json', 'seniority-data/' + cid + '.json'];
+        function tryNext(idx) {
+            if (idx >= urls.length) {
+                if (loadingCadreId === cid) loadingCadreId = null;
+                updateCadreUI();
+                return;
+            }
+            fetch(urls[idx])
+                .then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(function (json) {
+                    if (!json) throw new Error('Empty JSON');
+                    var res = applyParsedJsonPayload(json, cid, true);
+                    if (loadingCadreId === cid) loadingCadreId = null;
+                    if (cid === activeCadreId) {
+                        updateCadreUI();
+                        showToast('✅ ' + res.count.toLocaleString('en-IN') + ' आधिकारिक शिक्षक रिकॉर्ड लोड हुए!', 2600);
+                        if (pendingUrlEmp) {
+                            var empToRun = pendingUrlEmp;
+                            pendingUrlEmp = null;
+                            executeSearch('', norm(empToRun).replace(/\s/g, ''), '', '', true);
+                        }
+                    }
+                })
+                .catch(function () { tryNext(idx + 1); });
+        }
+        tryNext(0);
+    }
+
+    function tryFetchCombinedJSON() {
+        if (location.protocol === 'file:' || location.protocol === 'content:') return;
+        fetch(REMOTE_COMBINED_URL)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (json) {
+                if (!json || typeof json !== 'object') return;
+                if (json.meta && typeof json.meta === 'object') {
+                    Object.keys(json.meta).forEach(function (k) {
+                        if (!remoteMeta[k]) remoteMeta[k] = json.meta[k];
+                    });
+                }
+                if (json.records && typeof json.records === 'object') {
+                    Object.keys(json.records).forEach(function (k) {
+                        if (!Array.isArray(remoteData[k]) || !remoteData[k].length) {
+                            remoteData[k] = normalizeRowsFromArray(json.records[k]);
+                        }
+                    });
+                }
+                updateCadreUI();
+            })
+            .catch(function () {});
+    }
+
+    function loadSavedLocal() {
+        try {
+            var m = localStorage.getItem(LS_META_KEY);
+            if (m) customMeta = JSON.parse(m) || {};
+            var d = localStorage.getItem(LS_DATA_KEY);
+            if (d) {
+                var parsed = JSON.parse(d) || {};
+                Object.keys(parsed).forEach(function (k) {
+                    customData[k] = normalizeRowsFromArray(parsed[k]);
+                });
+            }
+        } catch (e) {}
+    }
+
+    function checkUrlParams() {
+        var sp = new URLSearchParams(location.search);
+        var cid = sp.get('cadre');
+        var emp = sp.get('emp');
+        if (cid && CADRES.some(function (c) { return c.id === cid; })) {
+            activeCadreId = cid;
+            renderCadreBar();
+            updateCadreUI();
+        }
+        if (emp) {
+            $('in-empid').value = emp;
+            var info = getCadreSourceAndRecords(activeCadreId);
+            if (info.source === 'demo' && location.protocol !== 'file:') {
+                pendingUrlEmp = emp;
+            } else {
+                executeSearch('', norm(emp).replace(/\s/g, ''), '', '', true);
+            }
+        }
+    }
+
+    initThemeAndNav();
+    loadSavedLocal();
+    renderCadreBar();
+    updateCadreUI();
+    refreshCaptcha();
+    checkUrlParams();
+    tryFetchCadreJSON(activeCadreId);
+    tryFetchCombinedJSON();
+})();
+</script>
+</body>
+</html>
