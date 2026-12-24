@@ -965,18 +965,19 @@ footer {
         <!-- TAB A: Upload -->
         <div id="dm-pane-upload">
             <div class="dm-help">
-                आधिकारिक शिक्षा विभाग / शाला दर्पण की वरिष्ठता सूची की <strong>Excel (<code>.xlsx</code> / <code>.xls</code>), <code>.csv</code> या <code>.json</code> (जिसमें <code>2nd-grade.json</code> भी शामिल है)</strong> फ़ाइल सीधे अपलोड करें। कॉलम नाम अंग्रेजी या हिंदी अपने-आप पहचान लिए जाएँगे।
+                आधिकारिक शिक्षा विभाग / शाला दर्पण की वरिष्ठता सूची की <strong>Excel (<code>.xlsx</code> / <code>.xls</code>), <code>.csv</code> या <code>.json</code></strong> फ़ाइल अपलोड करें। अपलोड किया गया डेटा स्वतः <strong>Firebase क्लाउड व ब्राउज़र IndexedDB</strong> में स्थायी रूप से सुरक्षित होगा — बाद में <code>seniority-search.html</code> अपडेट करने पर भी पहले से अपलोड किया गया डेटा नहीं हटेगा।
             </div>
             <div class="field">
                 <label for="dm-file-in">चयनित संवर्ग की फ़ाइल चुनें (<code>.xlsx</code>, <code>.csv</code>, <code>.json</code>)</label>
                 <input type="file" id="dm-file-in" class="input" accept=".xlsx,.xls,.csv,.json">
             </div>
             <div class="btn-group" style="margin-bottom:10px;">
-                <button type="button" class="btn btn-sm btn-success" onclick="importUploadedFile()">✅ फ़ाइल लोड करें</button>
+                <button type="button" class="btn btn-sm btn-success" id="btn-import-upload" onclick="importUploadedFile()">✅ अपलोड व क्लाउड सेव करें</button>
+                <button type="button" class="btn btn-sm btn-blue" id="btn-push-cloud" onclick="pushCurrentCadreToCloud()">☁️ मौजूदा डेटा क्लाउड सेव करें</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="downloadCsvTemplate()">⬇️ सैंपल CSV टेम्पलेट</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="resetCadreToDemo()">↺ लोकल डेटा हटाएँ</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="resetCadreToDemo()">🗑️ अपलोड डेटा हटाएँ</button>
             </div>
-            <div id="dm-upload-status" style="font-size:12.5px;font-weight:700;color:var(--navy);"></div>
+            <div id="dm-upload-status" style="font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.5;"></div>
         </div>
 
         <!-- TAB B: Meta & Google Sheet -->
@@ -1038,6 +1039,7 @@ footer {
 <div id="toast" class="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1049,10 +1051,18 @@ footer {
     var LS_DATA_KEY = 'gups_tkd_seniority_custom_v1';
     var LS_META_KEY = 'gups_tkd_seniority_meta_v1';
     var SESSION_FLAG_KEY = 'gups_active_login_session_v1';
+    var IDB_NAME = 'gups_seniority_permanent_db_v1';
+    var IDB_STORE = 'cadres';
+    var CLOUD_COLLECTION = 'school_portal';
+    var CLOUD_CHUNK_SIZE = 650000;
     var REMOTE_COMBINED_URL = 'seniority-data/seniority-data.json';
     var PAGE_SIZE = 50;
+    var fbDb = null;
     var fbAuth = null;
     var currentAdmin = null;
+    var cloudCheckedFlag = {};
+    var loadedCloudVersion = {};
+    var cloudSourceFlag = {};
 
     /* 7 संवर्ग */
     var CADRES = [
@@ -1271,10 +1281,16 @@ footer {
 
     function getCadreSourceAndRecords(id) {
         if (Array.isArray(customData[id]) && customData[id].length) {
-            return { source: 'custom', label: 'लोकल अपलोड डेटा', rows: customData[id] };
+            var isCloud = !!cloudSourceFlag[id];
+            return {
+                source: isCloud ? 'live' : 'custom',
+                label: isCloud ? '☁️ क्लाउड स्थायी लाइव डेटा' : '💾 स्थानीय (IndexedDB) स्थायी डेटा',
+                rows: customData[id]
+            };
         }
         if (Array.isArray(remoteData[id]) && remoteData[id].length) {
-            return { source: 'live', label: 'आधिकारिक लाइव राज्य स्तरीय डेटा', rows: remoteData[id] };
+            var lbl = cloudSourceFlag[id] ? '☁️ क्लाउड स्थायी लाइव डेटा' : 'आधिकारिक लाइव राज्य स्तरीय डेटा';
+            return { source: 'live', label: lbl, rows: remoteData[id] };
         }
         var demo = DEMO_RECORDS[id] || [];
         for (var i = 0; i < demo.length; i++) indexRecord(demo[i]);
@@ -1356,7 +1372,7 @@ footer {
         strip.classList.remove('live', 'loading');
         if (isLoading) {
             strip.classList.add('loading');
-            $('data-source-text').innerHTML = '⏳ <strong>' + esc(activeCadreId + '.json') + '</strong> से आधिकारिक राज्य स्तरीय वरिष्ठता सूची लोड हो रही है... कृपया 1–2 सेकंड प्रतीक्षा करें।';
+            $('data-source-text').innerHTML = '⏳ <strong>' + esc(getCadreObj(activeCadreId).hiLabel) + '</strong> की आधिकारिक वरिष्ठता सूची (क्लाउड / JSON) लोड हो रही है... कृपया 1–2 सेकंड प्रतीक्षा करें।';
         } else if (info.source === 'demo') {
             var fileHint;
             if (isAdminLoggedIn()) {
@@ -1392,7 +1408,7 @@ footer {
         lastSearchResults = [];
         filteredResults = [];
         refreshCaptcha();
-        tryFetchCadreJSON(cid);
+        loadCadrePermanentData(cid);
         var meta = getCadreMeta(cid);
         if (meta.gsheetUrl && !customData[cid] && !remoteData[cid]) {
             fetchGoogleSheetForCadre(cid, meta.gsheetUrl, true);
@@ -1975,6 +1991,7 @@ footer {
                 appId: "1:1028820395437:web:b0d57c275454da2ef0ed24"
             };
             if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            fbDb = firebase.firestore();
             fbAuth = firebase.auth();
             try { fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
             fbAuth.onAuthStateChanged(function (user) {
@@ -2082,16 +2099,365 @@ footer {
         return normalizeRowsFromArray(arr);
     }
 
+    /* ===== स्थायी डेटा संग्रहण: IndexedDB (असीमित लोकल) + Firebase Firestore (क्लाउड स्थायी) ===== */
+    function openSeniorityIDB() {
+        return new Promise(function (resolve, reject) {
+            if (!window.indexedDB) { reject(new Error('IndexedDB उपलब्ध नहीं')); return; }
+            var req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+                var db = e.target.result;
+                if (!db.objectStoreNames.contains(IDB_STORE)) {
+                    db.createObjectStore(IDB_STORE, { keyPath: 'cadre' });
+                }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error || new Error('IDB error')); };
+        });
+    }
+
+    function idbGetCadre(cid) {
+        return openSeniorityIDB().then(function (db) {
+            return new Promise(function (resolve) {
+                var tx = db.transaction(IDB_STORE, 'readonly');
+                var rq = tx.objectStore(IDB_STORE).get(cid);
+                rq.onsuccess = function () { resolve(rq.result || null); };
+                rq.onerror = function () { resolve(null); };
+            });
+        }).catch(function () { return null; });
+    }
+
+    function idbPutCadre(cid, payloadObj) {
+        return openSeniorityIDB().then(function (db) {
+            return new Promise(function (resolve, reject) {
+                var tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(Object.assign({ cadre: cid }, payloadObj));
+                tx.oncomplete = function () { resolve(true); };
+                tx.onerror = function () { reject(tx.error || new Error('IDB write error')); };
+            });
+        }).catch(function () { return false; });
+    }
+
+    function idbDeleteCadre(cid) {
+        return openSeniorityIDB().then(function (db) {
+            return new Promise(function (resolve) {
+                var tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).delete(cid);
+                tx.oncomplete = function () { resolve(true); };
+                tx.onerror = function () { resolve(false); };
+            });
+        }).catch(function () { return false; });
+    }
+
+    function buildCompactPayload(cid, rows, meta) {
+        return {
+            format: 'compact_v1',
+            cadre: cid,
+            meta: meta || getCadreMeta(cid),
+            cols: ['srNo', 'empId', 'name', 'caste', 'abled', 'dob', 'selYear', 'qual', 'district', 'subject'],
+            rows: (rows || []).map(function (r) {
+                return [
+                    r.srNo || '', r.empId || '', r.name || '', r.caste || '',
+                    r.abled || '', r.dob || '', r.selYear || '', r.qual || '',
+                    r.district || '', r.subject || ''
+                ];
+            })
+        };
+    }
+
+    function u8ToBase64(u8) {
+        var parts = [];
+        var step = 0x4000;
+        for (var i = 0; i < u8.length; i += step) {
+            parts.push(String.fromCharCode.apply(null, u8.subarray(i, i + step)));
+        }
+        return btoa(parts.join(''));
+    }
+
+    function base64ToU8(b64) {
+        var bin = atob(b64);
+        var u8 = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        return u8;
+    }
+
+    async function compressStringForCloud(str) {
+        try {
+            if (typeof CompressionStream !== 'undefined' && typeof TextEncoder !== 'undefined' && typeof Response !== 'undefined') {
+                var bytes = new TextEncoder().encode(str);
+                var cs = new CompressionStream('gzip');
+                var writer = cs.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                var buf = await new Response(cs.readable).arrayBuffer();
+                return { encoding: 'gzip_b64', data: u8ToBase64(new Uint8Array(buf)) };
+            }
+        } catch (e) {}
+        return { encoding: 'plain', data: str };
+    }
+
+    async function decompressStringFromCloud(encoding, str) {
+        if (encoding === 'gzip_b64') {
+            var u8 = base64ToU8(str);
+            var ds = new DecompressionStream('gzip');
+            var writer = ds.writable.getWriter();
+            writer.write(u8);
+            writer.close();
+            return await new Response(ds.readable).text();
+        }
+        return str;
+    }
+
     function saveCustomStorage() {
         try { localStorage.setItem(LS_META_KEY, JSON.stringify(customMeta)); } catch (e) {}
         try {
-            // 2000 से अधिक रिकॉर्ड localStorage में न सहेजें (ब्राउज़र कोटा बचाने हेतु)
             var light = {};
             Object.keys(customData).forEach(function (k) {
                 if (Array.isArray(customData[k]) && customData[k].length <= 2000) light[k] = customData[k];
             });
             localStorage.setItem(LS_DATA_KEY, JSON.stringify(light));
         } catch (e) {}
+    }
+
+    async function saveCadrePermanently(cid, rows, meta, statusEl) {
+        var compact = buildCompactPayload(cid, rows, meta);
+        var ver = Date.now();
+        saveCustomStorage();
+        await idbPutCadre(cid, {
+            version: ver,
+            source: 'local',
+            meta: compact.meta,
+            compact: compact,
+            updatedAt: new Date(ver).toISOString()
+        });
+
+        if (!fbDb || !isAdminLoggedIn()) {
+            if (statusEl) statusEl.textContent = '✅ ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड ब्राउज़र (IndexedDB) में सुरक्षित हो गए! क्लाउड पर सेव करने हेतु एडमिन लॉगिन व इंटरनेट आवश्यक है।';
+            return { cloud: false, version: ver };
+        }
+
+        try {
+            if (statusEl) statusEl.textContent = '⏳ ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड कंप्रेस कर Firebase क्लाउड पर स्थायी रूप से सेव किए जा रहे हैं...';
+            var jsonStr = JSON.stringify(compact);
+            var packed = await compressStringForCloud(jsonStr);
+            var totalLen = packed.data.length;
+            var chunkCount = Math.max(1, Math.ceil(totalLen / CLOUD_CHUNK_SIZE));
+            var col = fbDb.collection(CLOUD_COLLECTION);
+            var metaDocId = 'sen_meta_' + cid;
+
+            var oldChunkCount = 0;
+            try {
+                var prevSnap = await col.doc(metaDocId).get();
+                if (prevSnap.exists && prevSnap.data() && prevSnap.data().chunkCount) {
+                    oldChunkCount = Number(prevSnap.data().chunkCount) || 0;
+                }
+            } catch (e) {}
+
+            var updatedBy = (currentAdmin && currentAdmin.email) || 'admin';
+            for (var i = 0; i < chunkCount; i++) {
+                if (statusEl) {
+                    statusEl.textContent = '⏳ Firebase क्लाउड पर सेव हो रहा है... भाग ' + (i + 1) + ' / ' + chunkCount;
+                }
+                var part = packed.data.slice(i * CLOUD_CHUNK_SIZE, (i + 1) * CLOUD_CHUNK_SIZE);
+                await col.doc('sen_chunk_' + cid + '_' + i).set({
+                    type: 'seniority_chunk',
+                    cadre: cid,
+                    idx: i,
+                    version: ver,
+                    part: part,
+                    updatedBy: updatedBy
+                });
+            }
+
+            await col.doc(metaDocId).set({
+                type: 'seniority_cadre',
+                cadre: cid,
+                encoding: packed.encoding,
+                chunkCount: chunkCount,
+                totalRecords: rows.length,
+                meta: compact.meta,
+                version: ver,
+                updatedAt: new Date(ver).toISOString(),
+                updatedBy: updatedBy
+            });
+
+            if (oldChunkCount > chunkCount) {
+                for (var j = chunkCount; j < oldChunkCount; j++) {
+                    col.doc('sen_chunk_' + cid + '_' + j).delete().catch(function () {});
+                }
+            }
+
+            cloudSourceFlag[cid] = true;
+            loadedCloudVersion[cid] = ver;
+            remoteMeta[cid] = compact.meta;
+            await idbPutCadre(cid, {
+                version: ver,
+                source: 'cloud',
+                meta: compact.meta,
+                compact: compact,
+                updatedAt: new Date(ver).toISOString()
+            });
+            updateCadreUI();
+            if (statusEl) {
+                statusEl.textContent = '✅ सफलतापूर्वक ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड Firebase क्लाउड व लोकल दोनों में स्थायी रूप से सेव हो गए! अब HTML फ़ाइल बदलने पर भी डेटा नहीं हटेगा।';
+            }
+            showToast('☁️ ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड क्लाउड पर स्थायी रूप से सेव हो गए!', 4000);
+            return { cloud: true, version: ver };
+        } catch (err) {
+            if (statusEl) {
+                statusEl.textContent = '⚠️ लोकल (IndexedDB) में ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड सेव हैं, पर क्लाउड सेव में त्रुटि: ' + (err && err.message ? err.message : 'network error') + ' — "☁️ मौजूदा डेटा क्लाउड सेव करें" से पुनः प्रयास करें।';
+            }
+            showToast('⚠️ लोकल सेव सफल, क्लाउड सिंक में त्रुटि आई।');
+            return { cloud: false, error: err };
+        }
+    }
+
+    async function saveMetaToCloud(cid, meta) {
+        saveCustomStorage();
+        var existing = await idbGetCadre(cid);
+        if (existing) {
+            existing.meta = meta;
+            await idbPutCadre(cid, existing);
+        }
+        if (!fbDb || !isAdminLoggedIn()) return false;
+        try {
+            await fbDb.collection(CLOUD_COLLECTION).doc('sen_meta_' + cid).set({
+                type: 'seniority_cadre',
+                cadre: cid,
+                meta: meta,
+                updatedAt: new Date().toISOString(),
+                updatedBy: (currentAdmin && currentAdmin.email) || 'admin'
+            }, { merge: true });
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    async function deleteCadreFromCloud(cid) {
+        await idbDeleteCadre(cid);
+        if (!fbDb || !isAdminLoggedIn()) return false;
+        try {
+            var col = fbDb.collection(CLOUD_COLLECTION);
+            var metaDocId = 'sen_meta_' + cid;
+            var snap = await col.doc(metaDocId).get();
+            var oldCount = (snap.exists && snap.data() && Number(snap.data().chunkCount)) || 0;
+            for (var i = 0; i < oldCount; i++) {
+                await col.doc('sen_chunk_' + cid + '_' + i).delete().catch(function () {});
+            }
+            await col.doc(metaDocId).delete();
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    async function loadCadreFromCloud(cid) {
+        if (!fbDb) return false;
+        try {
+            var col = fbDb.collection(CLOUD_COLLECTION);
+            var snap = await col.doc('sen_meta_' + cid).get();
+            if (!snap.exists) return false;
+            var d = snap.data() || {};
+            if (d.meta && typeof d.meta === 'object') {
+                remoteMeta[cid] = Object.assign({}, remoteMeta[cid] || {}, d.meta);
+            }
+            var chunkCount = Number(d.chunkCount) || 0;
+            if (chunkCount <= 0) {
+                if (cid === activeCadreId) updateCadreUI();
+                return false;
+            }
+            var cloudVer = Number(d.version) || 0;
+            if (cloudVer && loadedCloudVersion[cid] === cloudVer && ((remoteData[cid] && remoteData[cid].length) || (customData[cid] && customData[cid].length))) {
+                cloudSourceFlag[cid] = true;
+                if (cid === activeCadreId) updateCadreUI();
+                return true;
+            }
+
+            loadingCadreId = cid;
+            if (cid === activeCadreId) updateCadreUI();
+
+            var reqs = [];
+            for (var i = 0; i < chunkCount; i++) {
+                reqs.push(col.doc('sen_chunk_' + cid + '_' + i).get());
+            }
+            var snaps = await Promise.all(reqs);
+            var parts = [];
+            for (var k = 0; k < snaps.length; k++) {
+                if (!snaps[k].exists) throw new Error('Missing cloud chunk ' + k);
+                parts.push(snaps[k].data().part || '');
+            }
+            var fullStr = await decompressStringFromCloud(d.encoding || 'plain', parts.join(''));
+            var parsed = JSON.parse(fullStr);
+            var res = applyParsedJsonPayload(parsed, cid, true);
+            delete customData[cid];
+            cloudSourceFlag[cid] = true;
+            loadedCloudVersion[cid] = cloudVer;
+
+            await idbPutCadre(cid, {
+                version: cloudVer,
+                source: 'cloud',
+                meta: d.meta || parsed.meta || getCadreMeta(cid),
+                compact: parsed,
+                updatedAt: d.updatedAt || new Date().toISOString()
+            });
+
+            if (loadingCadreId === cid) loadingCadreId = null;
+            if (cid === activeCadreId) {
+                updateCadreUI();
+                showToast('☁️ ' + res.count.toLocaleString('en-IN') + ' क्लाउड रिकॉर्ड लोड हुए!', 2400);
+                runPendingUrlSearchIfReady();
+            }
+            return true;
+        } catch (err) {
+            if (loadingCadreId === cid) loadingCadreId = null;
+            if (cid === activeCadreId) updateCadreUI();
+            return false;
+        }
+    }
+
+    function runPendingUrlSearchIfReady() {
+        if (pendingUrlEmp) {
+            var empToRun = pendingUrlEmp;
+            pendingUrlEmp = null;
+            executeSearch('', norm(empToRun).replace(/\s/g, ''), '', '', true);
+        }
+    }
+
+    async function loadCadrePermanentData(cid) {
+        // 1. पहले ब्राउज़र IndexedDB से तुरंत लोड करें (0.05 सेकंड में — HTML बदलने पर भी सुरक्षित)
+        var hasLocalOrCached = false;
+        if (!((customData[cid] && customData[cid].length) || (remoteData[cid] && remoteData[cid].length))) {
+            var cached = await idbGetCadre(cid);
+            if (cached && cached.compact && Array.isArray(cached.compact.rows) && cached.compact.rows.length) {
+                var isCloudCached = cached.source === 'cloud';
+                applyParsedJsonPayload(cached.compact, cid, isCloudCached);
+                if (cached.meta && typeof cached.meta === 'object') {
+                    if (isCloudCached) remoteMeta[cid] = Object.assign({}, remoteMeta[cid] || {}, cached.meta);
+                    else customMeta[cid] = Object.assign({}, customMeta[cid] || {}, cached.meta);
+                }
+                cloudSourceFlag[cid] = isCloudCached;
+                loadedCloudVersion[cid] = Number(cached.version) || 0;
+                hasLocalOrCached = true;
+                if (cid === activeCadreId) {
+                    updateCadreUI();
+                    runPendingUrlSearchIfReady();
+                }
+            }
+        } else {
+            hasLocalOrCached = true;
+        }
+
+        // 2. फिर Firebase Firestore क्लाउड से ताज़ा वर्ज़न जाँचें
+        var gotCloud = false;
+        if (fbDb && !cloudCheckedFlag[cid]) {
+            cloudCheckedFlag[cid] = true;
+            gotCloud = await loadCadreFromCloud(cid);
+        }
+
+        // 3. यदि क्लाउड व IndexedDB दोनों में डेटा नहीं है, तो स्टैटिक JSON (<cadre>.json) लोड करें
+        if (!gotCloud && !hasLocalOrCached) {
+            tryFetchCadreJSON(cid);
+        }
     }
 
     function applyParsedJsonPayload(parsed, targetCadreId, isRemote) {
@@ -2101,20 +2467,25 @@ footer {
             var cid = parsed.cadre || targetCadreId;
             storeData[cid] = unpackCompactV1(parsed);
             if (parsed.meta && typeof parsed.meta === 'object') storeMeta[cid] = Object.assign({}, storeMeta[cid] || {}, parsed.meta);
-            return { cadre: cid, count: storeData[cid].length };
+            return { cadre: cid, cadres: [cid], count: storeData[cid].length };
         }
         if (Array.isArray(parsed)) {
             storeData[targetCadreId] = normalizeRowsFromArray(parsed);
-            return { cadre: targetCadreId, count: storeData[targetCadreId].length };
+            return { cadre: targetCadreId, cadres: [targetCadreId], count: storeData[targetCadreId].length };
         }
         if (parsed && parsed.records && typeof parsed.records === 'object') {
             var total = 0;
+            var importedCadres = [];
             Object.keys(parsed.records).forEach(function (k) {
-                storeData[k] = normalizeRowsFromArray(parsed.records[k]);
-                total += storeData[k].length;
+                var arr = normalizeRowsFromArray(parsed.records[k]);
+                if (arr.length) {
+                    storeData[k] = arr;
+                    importedCadres.push(k);
+                    total += arr.length;
+                }
             });
             if (parsed.meta && typeof parsed.meta === 'object') Object.assign(storeMeta, parsed.meta);
-            return { cadre: targetCadreId, count: (storeData[targetCadreId] || []).length || total };
+            return { cadre: targetCadreId, cadres: importedCadres, count: (storeData[targetCadreId] || []).length || total };
         }
         throw new Error('अमान्य JSON फ़ॉर्मेट');
     }
@@ -2125,71 +2496,87 @@ footer {
         var file = inp.files && inp.files[0];
         if (!file) { showToast('⚠️ कृपया पहले Excel, CSV या JSON फ़ाइल चुनें।'); return; }
         var ext = file.name.split('.').pop().toLowerCase();
-        $('dm-upload-status').textContent = '⏳ फ़ाइल पढ़ी जा रही है...';
+        var st = $('dm-upload-status');
+        st.textContent = '⏳ फ़ाइल पढ़ी जा रही है...';
 
         if (ext === 'json') {
             var rd = new FileReader();
-            rd.onload = function (e) {
+            rd.onload = async function (e) {
                 try {
                     var parsed = JSON.parse(e.target.result);
                     var res = applyParsedJsonPayload(parsed, activeCadreId, false);
-                    saveCustomStorage();
                     if (res.cadre && res.cadre !== activeCadreId) {
                         activeCadreId = res.cadre;
                         renderCadreBar();
                     }
                     updateCadreUI();
-                    $('dm-upload-status').textContent = '✅ सफलतापूर्वक ' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड लोड हो गए!';
-                    showToast('✅ ' + res.count.toLocaleString('en-IN') + ' रिकॉर्ड लोड हुए!');
+                    var listToSave = (res.cadres && res.cadres.length) ? res.cadres : [activeCadreId];
+                    for (var i = 0; i < listToSave.length; i++) {
+                        var cid = listToSave[i];
+                        if (customData[cid] && customData[cid].length) {
+                            await saveCadrePermanently(cid, customData[cid], getCadreMeta(cid), st);
+                        }
+                    }
                 } catch (err) {
-                    $('dm-upload-status').textContent = '❌ JSON पढ़ने में त्रुटि: ' + err.message;
+                    st.textContent = '❌ JSON पढ़ने में त्रुटि: ' + err.message;
                 }
             };
             rd.readAsText(file, 'utf-8');
         } else if (ext === 'csv') {
             var rd2 = new FileReader();
-            rd2.onload = function (e) {
+            rd2.onload = async function (e) {
                 var rows = parseCSV(e.target.result);
-                if (!rows.length) { $('dm-upload-status').textContent = '❌ CSV में मान्य रिकॉर्ड नहीं मिले।'; return; }
+                if (!rows.length) { st.textContent = '❌ CSV में मान्य रिकॉर्ड नहीं मिले।'; return; }
                 customData[activeCadreId] = rows;
-                saveCustomStorage();
                 updateCadreUI();
-                $('dm-upload-status').textContent = '✅ CSV से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हो गए!';
-                showToast('✅ ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हुए!');
+                await saveCadrePermanently(activeCadreId, rows, getCadreMeta(activeCadreId), st);
             };
             rd2.readAsText(file, 'utf-8');
         } else if (ext === 'xlsx' || ext === 'xls') {
             if (typeof XLSX === 'undefined') {
-                $('dm-upload-status').textContent = '⚠️ Excel पढ़ने के लिए इंटरनेट चाहिए (या फ़ाइल को Excel में Save As → CSV करके अपलोड करें)।';
+                st.textContent = '⚠️ Excel पढ़ने के लिए इंटरनेट चाहिए (या फ़ाइल को Excel में Save As → CSV करके अपलोड करें)।';
                 return;
             }
             var rd3 = new FileReader();
-            rd3.onload = function (e) {
+            rd3.onload = async function (e) {
                 try {
                     var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
                     var ws = wb.Sheets[wb.SheetNames[0]];
                     var json = XLSX.utils.sheet_to_json(ws, { defval: '' });
                     var rows = normalizeRowsFromArray(json);
-                    if (!rows.length) { $('dm-upload-status').textContent = '❌ Excel शीट में मान्य कॉलम/रिकॉर्ड नहीं मिले।'; return; }
+                    if (!rows.length) { st.textContent = '❌ Excel शीट में मान्य कॉलम/रिकॉर्ड नहीं मिले।'; return; }
                     customData[activeCadreId] = rows;
-                    saveCustomStorage();
                     updateCadreUI();
-                    $('dm-upload-status').textContent = '✅ Excel से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हो गए!';
-                    showToast('✅ Excel से ' + rows.length.toLocaleString('en-IN') + ' रिकॉर्ड लोड हुए!');
+                    await saveCadrePermanently(activeCadreId, rows, getCadreMeta(activeCadreId), st);
                 } catch (err) {
-                    $('dm-upload-status').textContent = '❌ Excel त्रुटि: ' + err.message;
+                    st.textContent = '❌ Excel त्रुटि: ' + err.message;
                 }
             };
             rd3.readAsArrayBuffer(file);
         } else {
-            $('dm-upload-status').textContent = '⚠️ केवल .xlsx, .xls, .csv या .json फ़ाइल चुनें।';
+            st.textContent = '⚠️ केवल .xlsx, .xls, .csv या .json फ़ाइल चुनें।';
         }
+    };
+
+    window.pushCurrentCadreToCloud = async function () {
+        if (!requireAdmin()) return;
+        var info = getCadreSourceAndRecords(activeCadreId);
+        if (info.source === 'demo' || !info.rows.length) {
+            showToast('⚠️ क्लाउड पर सेव करने के लिए पहले इस संवर्ग की JSON/Excel/CSV फ़ाइल अपलोड करें।');
+            return;
+        }
+        var btn = $('btn-push-cloud');
+        if (btn) btn.disabled = true;
+        await saveCadrePermanently(activeCadreId, info.rows, getCadreMeta(activeCadreId), $('dm-upload-status'));
+        if (btn) btn.disabled = false;
     };
 
     window.downloadCsvTemplate = function () {
         if (!requireAdmin()) return;
-        var csv = '\uFEFFSeniority No.,Employee ID,Name,Caste,Specially Abled,DOB,Selection Year,Range,Subject,Qualifications\n' +
-            '1,RJJO200800000001,उदाहरण शिक्षक नाम,OBC,Not Applicable,01-01-1984,2008-09,Jodhpur,संस्कृत,B.A. | B.Ed.\n';
+        var csv = '﻿Seniority No.,Employee ID,Name,Caste,Specially Abled,DOB,Selection Year,Range,Subject,Qualifications
+' +
+            '1,RJJO200800000001,उदाहरण शिक्षक नाम,OBC,Not Applicable,01-01-1984,2008-09,Jodhpur,संस्कृत,B.A. | B.Ed.
+';
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
         a.download = 'seniority_template_' + activeCadreId + '.csv';
@@ -2197,27 +2584,40 @@ footer {
         showToast('⬇️ सैंपल CSV टेम्पलेट डाउनलोड हो गया!');
     };
 
-    window.resetCadreToDemo = function () {
+    window.resetCadreToDemo = async function () {
         if (!requireAdmin()) return;
+        var cObj = getCadreObj(activeCadreId);
+        if (!window.confirm('क्या आप वाकई "' + cObj.hiLabel + '" का अपलोड किया गया डेटा (क्लाउड व लोकल दोनों से) हटाना चाहते हैं?')) {
+            return;
+        }
+        var st = $('dm-upload-status');
+        st.textContent = '⏳ डेटा हटाया जा रहा है...';
         delete customData[activeCadreId];
+        delete remoteData[activeCadreId];
+        delete cloudSourceFlag[activeCadreId];
+        delete loadedCloudVersion[activeCadreId];
+        delete fetchedCadreFlag[activeCadreId];
         saveCustomStorage();
+        await deleteCadreFromCloud(activeCadreId);
         updateCadreUI();
-        $('dm-upload-status').textContent = '↺ इस संवर्ग का लोकल डेटा हटा दिया गया।';
-        showToast('↺ लोकल डेटा हटाकर लाइव/डेमो डेटा सक्रिय किया गया।');
+        tryFetchCadreJSON(activeCadreId);
+        st.textContent = '🗑️ इस संवर्ग का अपलोड किया गया डेटा हटा दिया गया।';
+        showToast('🗑️ अपलोड डेटा हटा दिया गया।');
     };
 
-    window.saveCadreMeta = function () {
+    window.saveCadreMeta = async function () {
         if (!requireAdmin()) return;
-        customMeta[activeCadreId] = {
+        var metaObj = {
             title: $('dm-title-in').value.trim(),
             subtitle: $('dm-sub-in').value.trim(),
             asOn: $('dm-ason-in').value.trim(),
             pdfUrl: $('dm-pdf-in').value.trim(),
             gsheetUrl: $('dm-gsheet-in').value.trim()
         };
-        saveCustomStorage();
+        customMeta[activeCadreId] = metaObj;
         updateCadreUI();
-        showToast('💾 संवर्ग विवरण व लिंक सहेजे गए!');
+        var okCloud = await saveMetaToCloud(activeCadreId, metaObj);
+        showToast(okCloud ? '☁️ संवर्ग विवरण व लिंक क्लाउड में स्थायी रूप से सहेजे गए!' : '💾 संवर्ग विवरण व लिंक लोकल में सहेजे गए!');
     };
 
     function fetchGoogleSheetForCadre(cid, url, silent) {
@@ -2266,15 +2666,7 @@ footer {
     window.exportCurrentCadreJSON = function () {
         if (!requireAdmin()) return;
         var info = getCadreSourceAndRecords(activeCadreId);
-        var payload = {
-            format: 'compact_v1',
-            cadre: activeCadreId,
-            meta: getCadreMeta(activeCadreId),
-            cols: ['srNo', 'empId', 'name', 'caste', 'abled', 'dob', 'selYear', 'qual', 'district'],
-            rows: info.rows.map(function (r) {
-                return [r.srNo, r.empId, r.name, r.caste, r.abled, r.dob, r.selYear, r.qual, r.district];
-            })
-        };
+        var payload = buildCompactPayload(activeCadreId, info.rows, getCadreMeta(activeCadreId));
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8;' }));
         a.download = activeCadreId + '.json';
@@ -2282,10 +2674,10 @@ footer {
         showToast('✅ ' + activeCadreId + '.json डाउनलोड हो गया!');
     };
 
-    /* ===== रिमोट JSON ऑटो-लोडिंग (रूट `<cadre>.json` → `seniority-data/<cadre>.json` → `seniority-data/seniority-data.json`) ===== */
+    /* ===== रिमोट स्टैटिक JSON ऑटो-लोडिंग (रूट `<cadre>.json` → `seniority-data/<cadre>.json` → `seniority-data/seniority-data.json`) ===== */
     function tryFetchCadreJSON(cid) {
         if (location.protocol === 'file:' || location.protocol === 'content:') return;
-        if (fetchedCadreFlag[cid] || (Array.isArray(remoteData[cid]) && remoteData[cid].length)) return;
+        if (fetchedCadreFlag[cid] || (Array.isArray(remoteData[cid]) && remoteData[cid].length) || (Array.isArray(customData[cid]) && customData[cid].length)) return;
         fetchedCadreFlag[cid] = true;
         loadingCadreId = cid;
         updateCadreUI();
@@ -2309,11 +2701,7 @@ footer {
                     if (cid === activeCadreId) {
                         updateCadreUI();
                         showToast('✅ ' + res.count.toLocaleString('en-IN') + ' आधिकारिक शिक्षक रिकॉर्ड लोड हुए!', 2600);
-                        if (pendingUrlEmp) {
-                            var empToRun = pendingUrlEmp;
-                            pendingUrlEmp = null;
-                            executeSearch('', norm(empToRun).replace(/\s/g, ''), '', '', true);
-                        }
+                        runPendingUrlSearchIfReady();
                     }
                 })
                 .catch(function () { tryNext(idx + 1); });
@@ -2334,7 +2722,7 @@ footer {
                 }
                 if (json.records && typeof json.records === 'object') {
                     Object.keys(json.records).forEach(function (k) {
-                        if (!Array.isArray(remoteData[k]) || !remoteData[k].length) {
+                        if ((!Array.isArray(remoteData[k]) || !remoteData[k].length) && (!Array.isArray(customData[k]) || !customData[k].length)) {
                             remoteData[k] = normalizeRowsFromArray(json.records[k]);
                         }
                     });
@@ -2385,7 +2773,7 @@ footer {
     updateCadreUI();
     refreshCaptcha();
     checkUrlParams();
-    tryFetchCadreJSON(activeCadreId);
+    loadCadrePermanentData(activeCadreId);
     tryFetchCombinedJSON();
 })();
 </script>
