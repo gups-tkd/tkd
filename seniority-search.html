@@ -820,7 +820,7 @@ footer {
             <div class="captcha-row" id="captcha-wrap">
                 <span class="captcha-lbl">Captcha:</span>
                 <span class="captcha-eq" id="captcha-eq">6 + 3</span>
-                <input type="number" id="in-captcha" class="input captcha-in" inputmode="numeric" placeholder="उत्तर लिखें" autocomplete="off">
+                <input type="text" id="in-captcha" class="input captcha-in" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="उत्तर लिखें" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
                 <button type="button" class="btn btn-sm btn-blue" onclick="refreshCaptcha()" title="नया Captcha लाएँ">🔄</button>
             </div>
 
