@@ -6,6 +6,9 @@
 <title>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== डिज़ाइन टोकन (रॉयल ब्लू एवं पिंक थीम) ===== */
@@ -1184,690 +1187,6 @@ body.dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
 .portal-card h3, .scheme-card h3 { margin: 0; font-size: 15.5px; color: var(--navy); }
 body.dark .portal-card h3, body.dark .scheme-card h3 { color: #fde68a; }
 .portal-card p, .scheme-card p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
-/* ===== उपार्जित अवकाश (PL) आवेदन एवं कार्यालय आदेश मेकर (4-in-1) स्टाइल ===== */
-#pl-maker .pl-hero {
-    background: linear-gradient(135deg, #0b1e3f 0%, #163a70 55%, #1e3a8a 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    border-bottom: 4px solid var(--saffron);
-    box-shadow: 0 8px 22px rgba(9, 26, 58, 0.22);
-}
-#pl-maker .pl-hero-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-#pl-maker .pl-hero h2 {
-    margin: 0;
-    font-size: clamp(18px, 2.5vw, 24px);
-    font-weight: 800;
-    color: #fff;
-}
-#pl-maker .pl-hero-sub {
-    font-size: 12.5px;
-    color: #dbeafe;
-    margin-top: 4px;
-}
-#pl-maker .pl-mode-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-}
-#pl-maker .pl-mode-card {
-    background: var(--bg);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 11px 12px;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    color: var(--text);
-    transition: all 0.18s;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-#pl-maker .pl-mode-card:hover {
-    border-color: var(--saffron);
-    transform: translateY(-2px);
-}
-#pl-maker .pl-mode-card.active {
-    background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
-    border-color: var(--saffron);
-    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.22);
-}
-body.dark #pl-maker .pl-mode-card.active {
-    background: linear-gradient(135deg, #2b1a0a 0%, #1e293b 100%);
-    border-color: var(--saffron);
-}
-#pl-maker .pl-mode-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-}
-#pl-maker .pl-mode-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--navy);
-}
-body.dark #pl-maker .pl-mode-title { color: #fde68a; }
-#pl-maker .pl-mode-tag {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #dbeafe;
-    color: #1e3a8a;
-    white-space: nowrap;
-}
-#pl-maker .pl-mode-card.active .pl-mode-tag {
-    background: var(--saffron);
-    color: #fff;
-}
-#pl-maker .pl-mode-desc {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    line-height: 1.38;
-}
-#pl-maker .pl-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-}
-#pl-maker .pl-kpi {
-    border-radius: 12px;
-    padding: 12px 14px;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.14);
-}
-#pl-maker .pl-kpi small { font-size: 11.5px; opacity: 0.9; font-weight: 600; display: block; }
-#pl-maker .pl-kpi strong { font-size: 19px; font-weight: 800; display: block; margin: 2px 0; line-height: 1.2; }
-#pl-maker .pl-kpi span { font-size: 11px; opacity: 0.88; }
-#pl-maker .pl-workspace {
-    display: grid;
-    grid-template-columns: minmax(320px, 43%) minmax(0, 57%);
-    gap: 16px;
-    align-items: start;
-}
-#pl-maker .pl-form-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-#pl-maker .pl-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-}
-#pl-maker .pl-card-hd {
-    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
-    color: #fff;
-    padding: 10px 14px;
-    font-size: 13.5px;
-    font-weight: 800;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#pl-maker .pl-card-hd.green { background: linear-gradient(90deg, #14532d 0%, #15803d 100%); }
-#pl-maker .pl-card-hd.slate { background: linear-gradient(90deg, #1e293b 0%, #334155 100%); }
-#pl-maker .pl-card-bd {
-    padding: 14px;
-}
-#pl-maker .pl-grid2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-#pl-maker .pl-field { display: flex; flex-direction: column; gap: 4px; }
-#pl-maker .pl-field.full { grid-column: 1 / -1; }
-#pl-maker .pl-field label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-}
-#pl-maker .pl-emp-box {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-left: 4px solid var(--saffron);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-}
-#pl-maker .pl-emp-box-hd {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--navy);
-}
-body.dark #pl-maker .pl-emp-box-hd { color: #fbbf24; }
-#pl-maker .pl-preview-col {
-    position: sticky;
-    top: 74px;
-}
-#pl-maker .pl-pv-bar {
-    background: #0f172a;
-    color: #fff;
-    border-radius: 12px 12px 0 0;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#pl-maker .pl-pv-stage {
-    background: #cbd5e1;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-    overflow-x: auto;
-}
-body.dark #pl-maker .pl-pv-stage { background: #1e293b; }
-#pl-a4-sheet {
-    background: #ffffff;
-    color: #000000;
-    width: 100%;
-    max-width: 794px;
-    min-height: 980px;
-    margin: 0 auto;
-    padding: 26px 32px;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 13.2px;
-    line-height: 1.62;
-    border: 1px solid #94a3b8;
-}
-#pl-a4-sheet .a4-top-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 700;
-    border-bottom: 1px solid #475569;
-    padding-bottom: 4px;
-    margin-bottom: 8px;
-    color: #0f172a;
-}
-#pl-a4-sheet .a4-office-head {
-    text-align: center;
-    font-size: 17px;
-    font-weight: 800;
-    margin: 4px 0 6px;
-    color: #000;
-}
-#pl-a4-sheet .a4-doc-title {
-    text-align: center;
-    font-size: 15.5px;
-    font-weight: 800;
-    text-decoration: underline;
-    margin: 10px 0 12px;
-    color: #000;
-}
-#pl-a4-sheet .a4-kramank-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
-    margin: 8px 0 10px;
-}
-#pl-a4-sheet table.a4-tbl {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 12.5px;
-    background: #fff;
-    color: #000;
-}
-#pl-a4-sheet table.a4-tbl th, #pl-a4-sheet table.a4-tbl td {
-    border: 1px solid #1e293b;
-    padding: 6px 8px;
-    text-align: left;
-    vertical-align: top;
-    color: #000;
-    background: #fff;
-}
-#pl-a4-sheet table.a4-tbl th {
-    background: #f1f5f9 !important;
-    font-weight: 800;
-    text-align: center;
-}
-#pl-a4-sheet table.a4-tbl td.c { text-align: center; }
-#pl-a4-sheet table.a4-tbl td.r { text-align: right; }
-#pl-a4-sheet .a4-sign-block {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 24px;
-    gap: 16px;
-}
-#pl-a4-sheet .a4-sign-right {
-    text-align: center;
-    min-width: 210px;
-}
-#pl-a4-sheet .a4-sign-img {
-    max-height: 52px;
-    max-width: 150px;
-    display: block;
-    margin: 0 auto 4px;
-    object-fit: contain;
-}
-#pl-a4-sheet .a4-copy-box {
-    margin-top: 18px;
-    padding-top: 10px;
-    border-top: 1px dashed #64748b;
-    font-size: 12.5px;
-}
-@media (max-width: 1020px) {
-    #pl-maker .pl-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pl-maker .pl-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #pl-maker .pl-workspace { grid-template-columns: 1fr; }
-    #pl-maker .pl-preview-col { position: static; }
-}
-@media (max-width: 560px) {
-    #pl-maker .pl-mode-grid { grid-template-columns: 1fr; }
-    #pl-maker .pl-grid2 { grid-template-columns: 1fr; }
-    #pl-a4-sheet { padding: 16px 14px; font-size: 12px; }
-}
-
-/* ===== स्कूल एग्जाम प्रश्न पत्र जनरेटर (RBSE Random Exam Paper Maker) स्टाइल ===== */
-#qp-maker .qp-hero {
-    background: linear-gradient(135deg, #0b1e3f 0%, #1e3a8a 58%, #312e81 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    border-bottom: 4px solid var(--saffron);
-    box-shadow: 0 8px 24px rgba(9, 26, 58, 0.25);
-}
-#qp-maker .qp-hero-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-#qp-maker .qp-hero h2 {
-    margin: 0;
-    font-size: clamp(18px, 2.4vw, 24px);
-    font-weight: 800;
-    color: #fff;
-}
-#qp-maker .qp-hero-sub {
-    font-size: 12.5px;
-    color: #dbeafe;
-    margin-top: 4px;
-}
-#qp-maker .qp-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-}
-#qp-maker .qp-kpi {
-    border-radius: 12px;
-    padding: 12px 14px;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.14);
-}
-#qp-maker .qp-kpi small { font-size: 11.5px; opacity: 0.9; font-weight: 600; display: block; }
-#qp-maker .qp-kpi strong { font-size: 18px; font-weight: 800; display: block; margin: 2px 0; line-height: 1.25; }
-#qp-maker .qp-kpi span { font-size: 11px; opacity: 0.88; }
-#qp-maker .qp-workspace {
-    display: grid;
-    grid-template-columns: minmax(300px, 34%) minmax(0, 66%);
-    gap: 16px;
-    align-items: start;
-}
-#qp-maker .qp-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-}
-#qp-maker .qp-card-hd {
-    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
-    color: #fff;
-    padding: 10px 14px;
-    font-size: 13.5px;
-    font-weight: 800;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-#qp-maker .qp-card-bd {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-}
-#qp-maker .qp-field { display: flex; flex-direction: column; gap: 4px; }
-#qp-maker .qp-field label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-}
-#qp-maker .qp-cls-btns {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-}
-#qp-maker .qp-cls-btn {
-    padding: 8px 6px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.16s;
-}
-#qp-maker .qp-cls-btn.active {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-    box-shadow: 0 3px 10px rgba(15, 43, 91, 0.25);
-}
-#qp-maker .qp-set-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-}
-#qp-maker .qp-set-btn {
-    padding: 6px 4px;
-    border-radius: 8px;
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.15s;
-}
-#qp-maker .qp-set-btn.active {
-    background: var(--saffron);
-    color: #fff;
-    border-color: var(--saffron-dark);
-}
-#qp-maker .qp-action-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-}
-#qp-maker .qp-layout-btn {
-    padding: 8px 6px;
-    border-radius: 9px;
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-}
-#qp-maker .qp-layout-btn.active {
-    background: #1d4ed8;
-    color: #fff;
-    border-color: #1d4ed8;
-}
-#qp-maker .qp-preview-col {
-    position: sticky;
-    top: 74px;
-}
-#qp-maker .qp-pv-bar {
-    background: #0f172a;
-    color: #fff;
-    border-radius: 12px 12px 0 0;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#qp-maker .qp-pv-stage {
-    background: #cbd5e1;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-    overflow-x: auto;
-}
-body.dark #qp-maker .qp-pv-stage { background: #1e293b; }
-#qp-paper-wrap.mode-portrait {
-    max-width: 794px;
-    margin: 0 auto;
-}
-#qp-paper-wrap.mode-2up {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(360px, 1fr));
-    gap: 12px;
-    max-width: 1120px;
-    margin: 0 auto;
-}
-.qp-sheet {
-    background: #ffffff;
-    color: #000000;
-    padding: 20px 24px;
-    border: 1.5px solid #334155;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.16);
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 12.6px;
-    line-height: 1.52;
-}
-#qp-paper-wrap.mode-2up .qp-sheet {
-    padding: 12px 14px;
-    font-size: 10.6px;
-    line-height: 1.4;
-}
-.qp-sheet-hd {
-    border-bottom: 2px solid #0f172a;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-}
-.qp-sheet-codes {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 700;
-    color: #334155;
-    margin-bottom: 3px;
-}
-.qp-sheet-school {
-    text-align: center;
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #000;
-    margin: 2px 0;
-}
-.qp-sheet-exam {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 2px 0 6px;
-}
-.qp-sheet-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-    border-top: 1px solid #475569;
-    padding-top: 5px;
-    font-size: 12px;
-    font-weight: 800;
-}
-.qp-sheet-student-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 11.8px;
-    font-weight: 700;
-    margin: 6px 0;
-    padding-bottom: 4px;
-    border-bottom: 1px dashed #64748b;
-}
-.qp-inst-box {
-    font-size: 11.5px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 6px 10px;
-    margin-bottom: 10px;
-}
-.qp-sec-bar {
-    text-align: center;
-    font-weight: 800;
-    font-size: 13px;
-    background: #f1f5f9;
-    border-top: 1.5px solid #0f172a;
-    border-bottom: 1.5px solid #0f172a;
-    padding: 4px 8px;
-    margin: 12px 0 8px;
-}
-.qp-q-item {
-    margin-bottom: 7px;
-    page-break-inside: avoid;
-}
-.qp-q-text {
-    font-weight: 700;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-}
-.qp-q-marks {
-    white-space: nowrap;
-    font-weight: 800;
-    color: #0f172a;
-}
-.qp-opts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 14px;
-    padding-left: 18px;
-    margin-top: 2px;
-    font-size: 12px;
-}
-#qp-paper-wrap.mode-2up .qp-opts { font-size: 10.2px; }
-.qp-or-div {
-    text-align: center;
-    font-weight: 800;
-    font-size: 11.5px;
-    margin: 3px 0;
-    color: #334155;
-}
-.qp-sheet-foot {
-    text-align: center;
-    margin-top: 14px;
-    padding-top: 6px;
-    border-top: 1px dashed #64748b;
-    font-size: 11.5px;
-    font-weight: 700;
-}
-@media (max-width: 1020px) {
-    #qp-maker .qp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #qp-maker .qp-workspace { grid-template-columns: 1fr; }
-    #qp-maker .qp-preview-col { position: static; }
-    #qp-paper-wrap.mode-2up { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-    #qp-maker .qp-set-grid { grid-template-columns: repeat(5, 1fr); }
-    .qp-opts { grid-template-columns: 1fr; }
-}
-
-/* ===== प्रश्न पत्र उत्तर कुंजी (Answer Key) स्टाइल ===== */
-#qp-maker .qp-view-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-}
-#qp-maker .qp-view-btn {
-    padding: 7px 5px;
-    border-radius: 9px;
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 11.8px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.15s;
-}
-#qp-maker .qp-view-btn.active {
-    background: #15803d;
-    color: #fff;
-    border-color: #166534;
-}
-.qp-ak-sheet {
-    background: #ffffff;
-    color: #000000;
-    padding: 20px 24px;
-    border: 2px solid #15803d;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.16);
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 12.4px;
-    line-height: 1.52;
-    margin-top: 14px;
-}
-.qp-ak-sheet.standalone { margin-top: 0; }
-.qp-ak-hd {
-    border-bottom: 2px solid #15803d;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    text-align: center;
-}
-.qp-ak-badge {
-    display: inline-block;
-    background: #dcfce7;
-    color: #14532d;
-    border: 1px solid #16a34a;
-    padding: 2px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 4px;
-}
-.qp-ak-tbl {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 8px 0 12px;
-    font-size: 12px;
-    background: #fff;
-    color: #000;
-}
-.qp-ak-tbl th, .qp-ak-tbl td {
-    border: 1px solid #334155;
-    padding: 5px 8px;
-    text-align: left;
-    vertical-align: top;
-    color: #000;
-    background: #fff;
-}
-.qp-ak-tbl th {
-    background: #dcfce7 !important;
-    color: #14532d !important;
-    font-weight: 800;
-    text-align: center;
-}
-.qp-ak-tbl td.c { text-align: center; font-weight: 800; }
-.qp-page-break { page-break-before: always; break-before: page; }
-
 /* ===== Useful Links (उपयोगी लिंक) स्टाइल ===== */
 .ul-admin-box {
     background: var(--bg);
@@ -2111,907 +1430,17 @@ body:not(.admin-logged-in) .home-slide-stage::after {
     background: #fff;
 }
 
-/* ===== आयकर गणना (GA-55A + Tax AUTO FY Engine) सेक्शन स्टाइल ===== */
-#income-tax .itx-card {
-    background: var(--card);
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 15px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-}
-#income-tax .itx-hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    color: #fff;
-    text-align: center;
-    border-bottom: 3px solid var(--saffron);
-}
-#income-tax .itx-hero h2 { margin: 0 0 6px; font-size: 20px; }
-#income-tax .itx-hero p { margin: 4px 0 10px; font-size: 13px; color: #e2e8f0; }
-#income-tax .itx-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
-body.dark #income-tax .itx-card h3 { color: #fbbf24; }
-#income-tax label {
-    font-weight: 700;
-    font-size: 12.5px;
-    display: block;
-    margin-top: 8px;
-    margin-bottom: 4px;
-    color: var(--text-muted);
-}
-#income-tax .itx-hero label { color: #fde68a; }
-#income-tax input, #income-tax select {
-    width: 100%;
-    padding: 9px 10px;
-    border: 2px solid #fbbf24;
-    background: #fffbe6;
-    color: #0f172a;
-    border-radius: 10px;
-    font-weight: 700;
-    font-family: inherit;
-    font-size: 13.5px;
-    outline: none;
-}
-#income-tax input:focus, #income-tax select:focus { border-color: var(--saffron); }
-#income-tax input[readonly] { background: #dcfce7; border-color: #22c55e; color: #14532d; }
-#income-tax .itx-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-#income-tax .itx-kpi {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-#income-tax .itx-kpi > div {
-    padding: 14px;
-    border-radius: 14px;
-    color: #fff;
-}
-#income-tax .itx-kpi h2 { margin: 4px 0; font-size: 22px; }
-#income-tax .itx-actions {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-}
-#income-tax .itx-btn {
-    border: 0;
-    padding: 11px 10px;
-    border-radius: 10px;
-    font-weight: 800;
-    color: #fff;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13.5px;
-    transition: 0.18s;
-}
-#income-tax .itx-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-#income-tax .itx-b1 { background: #ff9800; }
-#income-tax .itx-b2 { background: #22c55e; }
-#income-tax .itx-b3 { background: #7c3aed; }
-#income-tax .itx-b4 { background: #2563eb; }
-#income-tax .itx-autoBadge {
-    background: #22c55e;
-    color: #fff;
-    padding: 3px 9px;
-    border-radius: 20px;
-    font-size: 11.5px;
-    font-weight: 700;
-}
-#income-tax table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-#income-tax th, #income-tax td { border: 1px solid var(--border); padding: 6px; text-align: center; }
-#income-tax th { background: #1e1b4b; color: #fff; }
-#income-tax td[contenteditable] { background: #fffbe6; color: #0f172a; font-weight: 600; cursor: text; }
-#income-tax td[contenteditable]:focus { background: #dbeafe; outline: 2px solid #2563eb; }
-#income-tax td.itx-edited { background: #dcfce7 !important; color: #14532d !important; font-weight: 800; }
-@media (max-width: 720px) {
-    #income-tax .itx-row, #income-tax .itx-kpi { grid-template-columns: 1fr; }
-    #income-tax .itx-actions { grid-template-columns: 1fr 1fr; }
-}
-
-/* ===== A4 Landscape GA-55A (RG Digital Format) स्टाइल ===== */
-#income-tax .ga55-land-head {
-    border: 1.5px solid #0f2b5b;
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    background: var(--bg);
-}
-#income-tax .ga55-land-title {
-    text-align: center;
-    border-bottom: 2px solid #0f2b5b;
-    padding-bottom: 6px;
-    margin-bottom: 8px;
-}
-#income-tax .ga55-land-title h3 {
-    margin: 0;
-    font-size: 15.5px;
-    color: var(--navy);
-}
-#income-tax .ga55-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px 10px;
-    font-size: 12px;
-    text-align: left;
-}
-#income-tax #ga55Table {
-    font-size: 11px;
-    min-width: 1180px;
-}
-#income-tax #ga55Table th, #income-tax #ga55Table td {
-    padding: 4px 5px;
-    text-align: right;
-    white-space: nowrap;
-}
-#income-tax #ga55Table th:first-child, #income-tax #ga55Table td:first-child {
-    text-align: left;
-    font-weight: 700;
-    position: sticky;
-    left: 0;
-    background: var(--card);
-    z-index: 1;
-}
-#income-tax #ga55Table thead th:first-child, #income-tax #ga55Table tfoot th:first-child {
-    background: #1e1b4b;
-    color: #fff;
-}
-#income-tax #ga55Table td:last-child {
-    text-align: left;
-    font-size: 10px;
-    white-space: normal;
-    min-width: 135px;
-}
-#income-tax .ga55-sign-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 18px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border);
-    font-size: 12px;
-    font-weight: 700;
-}
-#income-tax .ga55-summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 12px;
-}
-@media (max-width: 780px) {
-    #income-tax .ga55-meta-grid { grid-template-columns: 1fr 1fr; }
-    #income-tax .ga55-summary-grid { grid-template-columns: 1fr; }
-}
-
-
-/* ===== FORM NO. 124 (A4 Portrait) स्टाइल ===== */
-#income-tax .f124-wrap {
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    color: #0f172a;
-    background: #fff;
-    padding: 14px;
-    border: 1.5px solid #334155;
-    border-radius: 10px;
-}
-#income-tax .f124-wrap h4 {
-    margin: 0 0 4px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 800;
-    color: #0f172a;
-}
-#income-tax .f124-sub {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #1e293b;
-}
-#income-tax .f124-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11.5px;
-    margin-bottom: 10px;
-}
-#income-tax .f124-table th, #income-tax .f124-table td {
-    border: 1px solid #334155;
-    padding: 4px 6px;
-    text-align: left;
-    vertical-align: top;
-    color: #0f172a;
-    background: #fff;
-}
-#income-tax .f124-table th {
-    background: #e2e8f0;
-    font-weight: 800;
-    text-align: center;
-}
-#income-tax .f124-table td.num {
-    text-align: right;
-    white-space: nowrap;
-    font-weight: 600;
-}
-#income-tax .f124-sec-bar {
-    background: #f1f5f9 !important;
-    font-weight: 800;
-    text-align: center !important;
-}
-#income-tax .f124-verif {
-    border: 1px solid #334155;
-    padding: 10px 12px;
-    font-size: 11.5px;
-    margin-top: 8px;
-    background: #fff;
-}
-#income-tax .f124-wrap.f124-pdf-capture {
-    width: 740px !important;
-    max-width: 740px !important;
-    padding: 8px !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-}
-#income-tax .f124-wrap.f124-pdf-capture .f124-page {
-    background: #ffffff !important;
-    color: #000000 !important;
-    padding: 6px 8px !important;
-}
-#income-tax .f124-wrap.f124-pdf-capture .f124-page-break {
-    border-top: none !important;
-    margin-top: 0 !important;
-    padding-top: 6px !important;
-}
-#income-tax .f124-page-break {
-    border-top: 2px dashed #94a3b8;
-    margin: 16px 0;
-    padding-top: 12px;
-}
-
-
-/* ===== सैलरी, ACP व फिक्सेशन एरियर मेकर (Auto Arrear Maker) स्टाइल ===== */
-
-#arrear-maker .ar-emp-toggle {
-    display: inline-flex;
-    background: rgba(255,255,255,0.16);
-    border-radius: 999px;
-    padding: 2px;
-    gap: 2px;
-}
-#arrear-maker .ar-emp-tbtn {
-    border: none;
-    background: transparent;
-    color: #e2e8f0;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: 0.15s;
-}
-#arrear-maker .ar-emp-tbtn.active {
-    background: var(--saffron);
-    color: #fff;
-}
-#arrear-maker .ar-memp-card {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-left: 4px solid var(--saffron);
-    border-radius: 10px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-}
-#arrear-maker .ar-memp-hd {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--navy);
-}
-body.dark #arrear-maker .ar-memp-hd { color: #fde68a; }
-
-#arrear-maker .ar-hero {
-    background: linear-gradient(135deg, #0b1e3f 0%, #1e3a8a 55%, #0f766e 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    border-bottom: 4px solid var(--saffron);
-    box-shadow: 0 8px 24px rgba(9, 26, 58, 0.24);
-}
-#arrear-maker .ar-hero-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-#arrear-maker .ar-hero h2 { margin: 0; font-size: clamp(18px, 2.4vw, 24px); font-weight: 800; color: #fff; }
-#arrear-maker .ar-hero-sub { font-size: 12.5px; color: #dbeafe; margin-top: 4px; }
-#arrear-maker .ar-mode-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 9px;
-    margin-bottom: 14px;
-}
-#arrear-maker .ar-mode-card {
-    background: var(--bg);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 11px;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    color: var(--text);
-    transition: all 0.16s;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-#arrear-maker .ar-mode-card:hover { border-color: var(--saffron); transform: translateY(-2px); }
-#arrear-maker .ar-mode-card.active {
-    background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
-    border-color: var(--saffron);
-    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.22);
-}
-body.dark #arrear-maker .ar-mode-card.active { background: linear-gradient(135deg, #2b1a0a 0%, #1e293b 100%); }
-#arrear-maker .ar-mode-title { font-size: 13px; font-weight: 800; color: var(--navy); }
-body.dark #arrear-maker .ar-mode-title { color: #fde68a; }
-#arrear-maker .ar-mode-desc { font-size: 11px; color: var(--text-muted); line-height: 1.32; }
-#arrear-maker .ar-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-}
-#arrear-maker .ar-kpi {
-    border-radius: 12px;
-    padding: 12px 14px;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.14);
-}
-#arrear-maker .ar-kpi small { font-size: 11.5px; opacity: 0.92; font-weight: 600; display: block; }
-#arrear-maker .ar-kpi strong { font-size: 20px; font-weight: 800; display: block; margin: 2px 0; line-height: 1.2; }
-#arrear-maker .ar-kpi span { font-size: 11px; opacity: 0.88; }
-#arrear-maker .ar-workspace {
-    display: grid;
-    grid-template-columns: minmax(310px, 34%) minmax(0, 66%);
-    gap: 16px;
-    align-items: start;
-}
-#arrear-maker .ar-form-col { display: flex; flex-direction: column; gap: 12px; }
-#arrear-maker .ar-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-}
-#arrear-maker .ar-card-hd {
-    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
-    color: #fff;
-    padding: 9px 13px;
-    font-size: 13px;
-    font-weight: 800;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#arrear-maker .ar-card-hd.teal { background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%); }
-#arrear-maker .ar-card-hd.amber { background: linear-gradient(90deg, #b45309 0%, #d97706 100%); }
-#arrear-maker .ar-card-bd { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
-#arrear-maker .ar-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-#arrear-maker .ar-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-#arrear-maker .ar-field { display: flex; flex-direction: column; gap: 3px; }
-#arrear-maker .ar-field.full { grid-column: 1 / -1; }
-#arrear-maker .ar-field label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
-#arrear-maker .ar-da-mgr {
-    background: var(--card);
-    border: 1.5px dashed var(--saffron);
-    border-radius: 10px;
-    padding: 10px;
-    margin-top: 4px;
-}
-#arrear-maker .ar-da-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
-#arrear-maker .ar-da-tbl th, #arrear-maker .ar-da-tbl td { border: 1px solid var(--border); padding: 4px 6px; text-align: center; }
-#arrear-maker .ar-da-tbl th { background: var(--navy); color: #fff; }
-#arrear-maker .ar-preview-col { position: sticky; top: 74px; }
-#arrear-maker .ar-pv-bar {
-    background: #0f172a;
-    color: #fff;
-    border-radius: 12px 12px 0 0;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#arrear-maker .ar-pv-stage {
-    background: #cbd5e1;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-    overflow-x: auto;
-}
-body.dark #arrear-maker .ar-pv-stage { background: #1e293b; }
-#ar-sheet {
-    background: #ffffff;
-    color: #000000;
-    min-width: 920px;
-    padding: 18px 20px;
-    border: 1.5px solid #334155;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.16);
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 11.5px;
-    line-height: 1.42;
-}
-#ar-sheet .ar-sh-hd { text-align: center; border-bottom: 2px solid #0f2b5b; padding-bottom: 8px; margin-bottom: 8px; }
-#ar-sheet .ar-sh-office { font-size: 16px; font-weight: 800; color: #0f2b5b; }
-#ar-sheet .ar-sh-title {
-    display: inline-block;
-    margin-top: 4px;
-    background: #dcfce7;
-    color: #14532d;
-    border: 1.5px solid #16a34a;
-    padding: 3px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 800;
-}
-#ar-sheet .ar-sh-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 14px;
-    font-size: 11.5px;
-    font-weight: 700;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 6px 10px;
-    margin-bottom: 8px;
-}
-#ar-sheet table.ar-tbl { width: 100%; border-collapse: collapse; font-size: 10.6px; background: #fff; color: #000; }
-#ar-sheet table.ar-tbl th, #ar-sheet table.ar-tbl td {
-    border: 1px solid #334155;
-    padding: 4px 5px;
-    text-align: right;
-    white-space: nowrap;
-}
-#ar-sheet table.ar-tbl th { text-align: center; font-weight: 800; }
-#ar-sheet table.ar-tbl th.th-main { background: #0f2b5b !important; color: #fff !important; }
-#ar-sheet table.ar-tbl th.th-due { background: #1d4ed8 !important; color: #fff !important; }
-#ar-sheet table.ar-tbl th.th-drn { background: #475569 !important; color: #fff !important; }
-#ar-sheet table.ar-tbl th.th-dif { background: #b45309 !important; color: #fff !important; }
-#ar-sheet table.ar-tbl th.th-ded { background: #b91c1c !important; color: #fff !important; }
-#ar-sheet table.ar-tbl th.th-net { background: #15803d !important; color: #fff !important; }
-#ar-sheet table.ar-tbl td.c { text-align: center; }
-#ar-sheet table.ar-tbl td.l { text-align: left; font-weight: 700; }
-#ar-sheet table.ar-tbl td.col-dif { background: #fffbeb; font-weight: 700; }
-#ar-sheet table.ar-tbl td.col-net { background: #f0fdf4; font-weight: 800; color: #14532d; }
-#ar-sheet table.ar-tbl tr.ar-tot-row td {
-    background: #e2e8f0 !important;
-    font-weight: 800;
-    font-size: 11px;
-    border-top: 2px solid #0f172a;
-}
-#ar-sheet .ar-words-box {
-    margin-top: 10px;
-    padding: 8px 10px;
-    background: #f8fafc;
-    border: 1.5px solid #0f2b5b;
-    border-radius: 6px;
-    font-size: 11.8px;
-    font-weight: 700;
-}
-#ar-sheet .ar-sign-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 28px;
-    font-size: 12px;
-    font-weight: 800;
-}
-@media (max-width: 1100px) {
-    #arrear-maker .ar-mode-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #arrear-maker .ar-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #arrear-maker .ar-workspace { grid-template-columns: 1fr; }
-    #arrear-maker .ar-preview-col { position: static; }
-}
-@media (max-width: 600px) {
-    #arrear-maker .ar-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #arrear-maker .ar-grid2, #arrear-maker .ar-grid3 { grid-template-columns: 1fr; }
-}
-
-
-/* ===== एमडीएम कैलकुलेटर (PM POSHAN / MDM Calculator) स्टाइल ===== */
-#mdm-calc .mdm-hero {
-    background: linear-gradient(135deg, #7c2d12 0%, #c2410c 52%, #ea580c 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    border-bottom: 4px solid #fbbf24;
-    box-shadow: 0 8px 22px rgba(194, 65, 12, 0.24);
-}
-#mdm-calc .mdm-hero-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-#mdm-calc .mdm-hero h2 { margin: 0; font-size: clamp(18px, 2.5vw, 24px); font-weight: 800; color: #fff; }
-#mdm-calc .mdm-hero-sub { font-size: 12.5px; color: #ffedd5; margin-top: 4px; }
-#mdm-calc .mdm-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-}
-#mdm-calc .mdm-kpi {
-    border-radius: 12px;
-    padding: 12px 14px;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.14);
-}
-#mdm-calc .mdm-kpi small { font-size: 11.5px; opacity: 0.92; font-weight: 600; display: block; }
-#mdm-calc .mdm-kpi strong { font-size: 20px; font-weight: 800; display: block; margin: 2px 0; line-height: 1.2; }
-#mdm-calc .mdm-kpi span { font-size: 11px; opacity: 0.9; }
-#mdm-calc .mdm-card {
-    background: var(--bg);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 14px;
-}
-#mdm-calc .mdm-card-hd {
-    cursor: pointer;
-    user-select: none;
-    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
-    color: #fff;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 800;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#mdm-calc .mdm-card-hd.orange { background: linear-gradient(90deg, #c2410c 0%, #ea580c 100%); }
-#mdm-calc .mdm-card-hd.green { background: linear-gradient(90deg, #14532d 0%, #15803d 100%); }
-#mdm-calc .mdm-card-hd.teal { background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%); }
-#mdm-calc .mdm-card-bd { padding: 14px; }
-#mdm-calc .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
-#mdm-calc .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
-#mdm-calc .row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
-#mdm-calc .row > div, #mdm-calc .row3 > div, #mdm-calc .row4 > div { min-width: 0; }
-#mdm-calc label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-#mdm-calc .input, #mdm-calc .select { max-width: 100%; box-sizing: border-box; }
-#mdm-calc .mdm-summary-box {
-    background: #fff7ed;
-    border: 1.5px solid #fdba74;
-    color: #0f172a;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 13.5px;
-    line-height: 1.85;
-    margin: 10px 0 12px;
-}
-body.dark #mdm-calc .mdm-summary-box {
-    background: #271a0e;
-    border-color: #ea580c;
-    color: #fef3c7;
-}
-#mdm-calc .mdm-att-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-#mdm-calc .mdm-att-tbl th, #mdm-calc .mdm-att-tbl td { border: 1px solid var(--border); padding: 4px 6px; text-align: center; }
-#mdm-calc .mdm-att-tbl th { background: var(--navy); color: #fff; font-weight: 700; }
-#mdm-calc .mdm-att-tbl tr.sun-row td { background: #fef2f2; color: #b91c1c; }
-#mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #fffbeb; color: #b45309; }
-body.dark #mdm-calc .mdm-att-tbl tr.hol-gaz-row td { background: #2d210a; color: #fcd34d; }
-#mdm-calc .mdm-att-tbl tr.kb-mdm-row td { background: #f0fdf4; color: #166534; }
-body.dark #mdm-calc .mdm-att-tbl tr.kb-mdm-row td { background: #0f291e; color: #86efac; }
-#mdm-calc .mdm-att-tbl tr.kb-donor-row td { background: #fff7ed; color: #9a3412; }
-body.dark #mdm-calc .mdm-att-tbl tr.kb-donor-row td { background: #2b1a0a; color: #fdba74; }
-#mdm-calc .kb-sub-box { margin-top: 4px; padding: 5px 6px; border-radius: 6px; border: 1px dashed var(--saffron); background: rgba(255,255,255,0.75); text-align: left; font-size: 11px; }
-body.dark #mdm-calc .kb-sub-box { background: rgba(15,23,42,0.7); }
-#mdm-calc .kb-mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
-#mdm-calc .kb-mini-in { width: 100%; padding: 2px 4px; font-size: 10.8px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--text); }
-.mdm-uc-page .uc-colnum td { font-size: 8.6px; font-weight: 800; background: #f8fafc !important; padding: 1px 2px; }
-.mdm-uc-page tr.uc-hol-row td.hol-cell { background: #f8fafc !important; font-weight: 700; color: #334155; }
-body.dark #mdm-calc .mdm-att-tbl tr.sun-row td { background: #2c1518; color: #fca5a5; }
-#mdm-calc .mdm-att-in {
-    width: 66px;
-    padding: 4px 5px;
-    text-align: center;
-    border: 1.5px solid var(--border);
-    border-radius: 6px;
-    background: var(--card);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 12.5px;
-}
-#mdm-calc .mdm-print-preview {
-    background: #ffffff;
-    color: #000000;
-    border: 1.5px solid #334155;
-    border-radius: 10px;
-    padding: 16px 18px;
-    overflow-x: auto;
-}
-#mdm-calc .mdm-print-preview table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 12px; background: #fff; color: #000; }
-#mdm-calc .mdm-print-preview th, #mdm-calc .mdm-print-preview td { border: 1px solid #334155; padding: 6px 8px; text-align: center; color: #000; }
-#mdm-calc .mdm-print-preview th { background: #ea580c; color: #fff; font-weight: 800; }
-@media (max-width: 900px) {
-    #mdm-calc .mdm-kpi-grid, #mdm-calc .row4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #mdm-calc .row3 { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-    #mdm-calc .row, #mdm-calc .mdm-kpi-grid, #mdm-calc .row4 { grid-template-columns: 1fr; }
-}
-
 /* ===== ओवरलैप फिक्स (Navbar, Sticky Sidebars & Preview Columns) ===== */
 :root { --nav-h: 112px; }
 .nav-inner { padding: 8px 14px; gap: 10px; }
 .nav-links { gap: 4px 5px; }
 .nav-links a { padding: 6px 9px; font-size: 12.5px; line-height: 1.25; }
-.orders-sidebar, .news-sidebar,
-#pl-maker .pl-preview-col,
-#qp-maker .qp-preview-col,
-#arrear-maker .ar-preview-col {
+.orders-sidebar, .news-sidebar {
     top: calc(var(--nav-h, 112px) + 12px) !important;
     z-index: 10;
 }
 
 
-
-/* ===== MDM Signup / Login - Master Sheet स्टाइल ===== */
-#mdm-calc #authBox {
-    background: var(--bg);
-    border: 2px solid #2563eb;
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 14px;
-    padding: 0;
-}
-#mdm-calc #authBox .mdm-auth-hd {
-    background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
-    color: #fff;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 800;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#mdm-calc #authBox .mdm-auth-bd { padding: 14px; }
-#mdm-calc .btn.blue { background: #2563eb; color: #fff; }
-#mdm-calc .btn.green { background: #16a34a; color: #fff; }
-#mdm-calc #userInfo {
-    background: #f0fdf4;
-    border: 1.5px solid #86efac;
-    color: #14532d;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-}
-body.dark #mdm-calc #userInfo {
-    background: #0f291e;
-    border-color: #16a34a;
-    color: #dcfce7;
-}
-
-
-/* ===== MDM मासिक उपयोगिता प्रमाण पत्र (New-MDM-Monthly-UC A4 2-Page) स्टाइल ===== */
-#mdm-calc .mdm-uc-stage {
-    background: #cbd5e1;
-    padding: 14px;
-    border-radius: 10px;
-    overflow-x: auto;
-}
-body.dark #mdm-calc .mdm-uc-stage { background: #1e293b; }
-.mdm-uc-page {
-    background: #ffffff;
-    color: #000000;
-    width: 794px;
-    min-height: auto;
-    margin: 0 auto 16px;
-    padding: 12px 16px 12px;
-    border: 1.5px solid #000000;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
-    font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
-    font-size: 10px;
-    line-height: 1.26;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-}
-.mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 9.8px; margin-bottom: 0; table-layout: fixed; width: 100%; }
-.mdm-uc-page.uc-p1 .uc-daily-tbl th { padding: 4px 2px; font-size: 9px; line-height: 1.22; white-space: normal !important; word-break: break-word; overflow-wrap: break-word; }
-.mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 4.3px 2px; line-height: 1.2; white-space: normal !important; word-break: break-word; }
-.mdm-uc-page:last-child { margin-bottom: 0; }
-.mdm-uc-page table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    font-size: 9.4px;
-    background: #fff;
-    color: #000;
-    margin-bottom: 6px;
-}
-.mdm-uc-page th, .mdm-uc-page td {
-    border: 1px solid #000;
-    padding: 2.5px 3px;
-    text-align: center;
-    color: #000;
-    background: #fff;
-    vertical-align: middle;
-    white-space: normal !important;
-    word-break: break-word;
-    overflow-wrap: break-word;
-}
-.mdm-uc-page th {
-    background: #f1f5f9 !important;
-    font-weight: 800;
-    color: #000 !important;
-    line-height: 1.2;
-}
-.mdm-uc-page td.l { text-align: left; }
-.mdm-uc-page td.r { text-align: right; }
-.mdm-uc-page .uc-hd-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 9.5px;
-    font-weight: 700;
-    margin-bottom: 2px;
-}
-.mdm-uc-page .uc-title {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 800;
-    margin: 2px 0;
-}
-.mdm-uc-page .uc-sub {
-    text-align: center;
-    font-size: 10.5px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-.mdm-uc-page .uc-sec-hd {
-    font-size: 10.5px;
-    font-weight: 800;
-    margin: 5px 0 3px;
-    text-align: left;
-}
-.mdm-uc-page .uc-cert {
-    font-size: 9.4px;
-    line-height: 1.42;
-    text-align: left;
-    margin-top: 4px;
-}
-.mdm-uc-page .uc-cert p { margin: 2px 0; }
-.mdm-uc-page .uc-sign-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 14px;
-    padding-top: 18px;
-    font-size: 10px;
-    font-weight: 800;
-}
-.mdm-uc-break { page-break-after: always; break-after: page; }
-@media print {
-    #print-root .mdm-uc-page {
-        width: 100% !important;
-        min-height: auto !important;
-        margin: 0 !important;
-        padding: 2mm 3mm !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-    #print-root .mdm-uc-page table { font-size: 8.5px !important; table-layout: fixed !important; width: 100% !important; }
-    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl { font-size: 9.2px !important; }
-    #print-root .mdm-uc-page.uc-p1 .uc-daily-tbl td { padding: 3.2px 2px !important; }
-    #print-root .mdm-uc-page th, #print-root .mdm-uc-page td {
-        border: 1px solid #000 !important;
-        padding: 2px 2.5px !important;
-        color: #000 !important;
-        background: #fff !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-    }
-    #print-root .mdm-uc-page th {
-        background: #f1f5f9 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-}
-
-
-/* ===== MDM-Annual-Format-1 (PM POSHAN School Annual Data Capture Format - ADCF) स्टाइल ===== */
-.adcf-page {
-    background: #ffffff;
-    color: #000000;
-    width: 794px;
-    margin: 0 auto 16px;
-    padding: 14px 18px;
-    border: 1.5px solid #000000;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
-    font-family: 'Inter', 'Noto Sans Devanagari', Arial, sans-serif;
-    font-size: 9.6px;
-    line-height: 1.28;
-    box-sizing: border-box;
-}
-.adcf-page:last-child { margin-bottom: 0; }
-.adcf-title { text-align: center; font-size: 13.5px; font-weight: 800; margin: 0 0 2px; color: #000; }
-.adcf-sub { text-align: center; font-size: 11.5px; font-weight: 800; text-decoration: underline; margin: 0 0 4px; color: #000; }
-.adcf-inst { font-size: 9.2px; font-weight: 700; display: flex; justify-content: space-between; margin-bottom: 5px; border-bottom: 1.5px solid #000; padding-bottom: 3px; }
-.adcf-sec-hd { font-size: 10.2px; font-weight: 800; background: #e2e8f0; border: 1px solid #000; border-bottom: none; padding: 2.5px 6px; text-align: left; color: #000; margin-top: 5px; }
-.adcf-page table { width: 100%; border-collapse: collapse; font-size: 9.1px; background: #fff; color: #000; margin-bottom: 4px; table-layout: fixed; }
-.adcf-page th, .adcf-page td { border: 1px solid #000; padding: 2.5px 4px; text-align: left; color: #000; background: #fff; vertical-align: middle; word-break: break-word; }
-.adcf-page th { background: #f1f5f9 !important; font-weight: 800; text-align: center; }
-.adcf-page td.c { text-align: center; }
-.adcf-page td.r { text-align: right; }
-.adcf-chk { display: inline-block; width: 11px; height: 11px; border: 1px solid #000; text-align: center; line-height: 10px; font-size: 9px; font-weight: 800; margin: 0 3px 0 2px; vertical-align: middle; }
-.adcf-digit-row { display: inline-flex; gap: 2px; vertical-align: middle; }
-.adcf-digit { display: inline-block; width: 15px; height: 15px; border: 1px solid #000; text-align: center; line-height: 14px; font-weight: 800; font-size: 9.5px; }
-.adcf-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; padding-top: 14px; font-size: 10px; font-weight: 800; }
-.adcf-break { page-break-after: always; break-after: page; }
-@media print {
-    #print-root .adcf-page { width: 100% !important; margin: 0 !important; padding: 2mm 3mm !important; border: none !important; box-shadow: none !important; }
-    #print-root .adcf-page th, #print-root .adcf-page td { border: 1px solid #000 !important; padding: 2px 3px !important; font-size: 8.6px !important; color: #000 !important; }
-    #print-root .adcf-page th, #print-root .adcf-sec-hd { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-
-/* ===== डिफ़ॉल्ट बंद (Collapsible) सेक्शन स्टाइल: Income Tax, PL Maker, Arrear Maker ===== */
-#pl-maker .pl-card-hd, #pl-maker .pl-pv-bar,
-#arrear-maker .ar-card-hd, #arrear-maker .ar-pv-bar {
-    cursor: pointer;
-    user-select: none;
-}
-#income-tax .itx-acc-wrap {
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 12px;
-    background: var(--card);
-    box-shadow: var(--shadow);
-}
-#income-tax .itx-acc-hd {
-    cursor: pointer;
-    user-select: none;
-    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
-    color: #fff;
-    padding: 10px 14px;
-    font-size: 13.8px;
-    font-weight: 800;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-#income-tax .itx-acc-hd.green { background: linear-gradient(90deg, #14532d 0%, #16a34a 100%); }
-#income-tax .itx-acc-hd.blue { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%); }
-#income-tax .itx-acc-hd.orange { background: linear-gradient(90deg, #c2410c 0%, #ea580c 100%); }
-#income-tax .itx-acc-hd.purple { background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%); }
-#income-tax .itx-acc-bd > .itx-card {
-    margin-bottom: 0;
-    border: none !important;
-    border-radius: 0;
-    box-shadow: none;
-}
 
 /* ===== निचला सुझाव / समस्या बॉक्स (Footer के ऊपर) ===== */
 .feedback-strip {
@@ -3205,6 +1634,35 @@ body.dark .info-val, body.dark .feedback-card, body.dark table, body.dark .input
 body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 
 
+.nav-app-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+.nav-links a.nav-app-dl {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 19px !important;
+    height: 19px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #16a34a !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    font-size: 10.5px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    transition: transform 0.15s, background 0.15s !important;
+    flex-shrink: 0 !important;
+}
+.nav-links a.nav-app-dl:hover {
+    background: var(--saffron) !important;
+    border-color: #fde047 !important;
+    color: #ffffff !important;
+    transform: scale(1.14) !important;
+}
 </style>
 </head>
 <body>
@@ -3252,17 +1710,17 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             <a href="#schemes">📋 योजनाएं</a>
             <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
             <a href="#block-directory">🏛️ ब्लॉक कार्मिक</a>
-            <a href="incometax.html">🧾 आयकर गणना</a>
+            <span class="nav-app-group"><a href="incometax.html">🧾 आयकर गणना</a><a href="https://gups-tkd.github.io/itax/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="आयकर गणना (Income Tax) — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="आयकर गणना ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
             <a href="pl-order.html">📝 पी. एल. आदेश बनाएं</a>
             <a href="arrear.html">💰 वेतन अन्तर बनाएं</a>
             <a href="question-paper.html">📄 प्रश्न पत्र बनाएं</a>
-            <a href="mdm-calculator.html">🍛 MDM कैलकुलेटर</a>
+            <span class="nav-app-group"><a href="mdm-calculator.html">🍛 MDM कैलकुलेटर</a><a href="https://gups-tkd.github.io/tkd/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="MDM कैलकुलेटर (PM POSHAN) — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="MDM कैलकुलेटर ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
             <a href="si-emi-calculator.html">🏦 SI / EMI कैलकुलेटर</a>
             <a href="seniority-search.html">🏅 Seniority Search</a>
-            <a href="apar-acr.html">📋 ACR/APAR तैयार करें</a>
-            <a href="sessional-marks.html">📊 कक्षा 5 &amp; 8 सत्रांक गणना</a>
-            <a href="circular.html">📢 Circulars &amp; Orders</a>            
-            <a href="https://gups-tkd.github.io/letterhead-pro/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;"><img src="https://gups-tkd.github.io/letterhead-pro/icon-192.png" alt="Logo" style="width:16px;height:16px;border-radius:4px;object-fit:contain;vertical-align:middle;"> लेटर पैड Pro</a>
+            <span class="nav-app-group"><a href="apar-acr.html">📋 ACR/APAR तैयार करें</a><a href="https://gups-tkd.github.io/acr/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="ACR / APAR फॉर्म मेकर — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="ACR/APAR ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
+            <span class="nav-app-group"><a href="sessional-marks.html">📊 कक्षा 5 &amp; 8 सत्रांक गणना</a><a href="https://gups-tkd.github.io/sessional-marks/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="कक्षा 5 &amp; 8 सत्रांक गणना — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="सत्रांक गणना ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
+            <a href="circular.html">📢 Circulars &amp; Orders</a>
+            <span class="nav-app-group"><a href="https://gups-tkd.github.io/letterhead-pro/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;"><img src="https://gups-tkd.github.io/letterhead-pro/icon-192.png" alt="Logo" width="16" height="16" loading="lazy" decoding="async" style="width:16px;height:16px;border-radius:4px;object-fit:contain;vertical-align:middle;"> लेटर पैड Pro</a><a href="https://gups-tkd.github.io/letterhead-pro/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="लेटर पैड एवं आमंत्रण पत्र Pro — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="लेटर पैड Pro ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
             <a href="#useful-links">🔗 Useful Links</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
             <a href="javascript:void(0)" id="nav-live-badge" class="no-print" style="background:#15803d !important;border:1.5px solid #4ade80 !important;color:#ffffff !important;cursor:default;flex:0 0 auto !important;min-width:auto !important;padding:4px 12px !important;" title="वर्तमान में ऑनलाइन यूज़र">🟢 Live&nbsp;<strong id="stat-online" style="color:#fde047;">1</strong></a>
@@ -3703,7 +2161,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 <button type="button" id="btn-pick-from-drive" class="btn btn-sm btn-saffron admin-only">➕ Drive लिंक से गैलरी में जोड़ें</button>
             </div>
         </div>
-        <iframe class="drive-frame" style="height:520px;" src="https://drive.google.com/embeddedfolderview?id=1a8mHcSbzFBlRDOQFm6s9kh3rp99THTMI#grid" title="Google Drive फ़ोटो एल्बम"></iframe>
+        <iframe id="gal-drive-iframe" class="drive-frame" style="height:520px;" data-src="https://drive.google.com/embeddedfolderview?id=1a8mHcSbzFBlRDOQFm6s9kh3rp99THTMI#grid" loading="lazy" title="Google Drive फ़ोटो एल्बम"></iframe>
     </div>
 </section>
 
@@ -3814,7 +2272,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 
     <!-- सीधे वेबसाइट पर ही निर्धारित Google Drive फ़ोल्डर दिखेगा -->
     <h3 style="text-align:center;margin:10px 0 12px;font-size:16px;">📁 विद्यालय दस्तावेज़ फ़ोल्डर — नीचे से ही देखें और डाउनलोड करें</h3>
-    <iframe class="drive-frame" src="https://drive.google.com/embeddedfolderview?id=1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU#list" title="Google Drive विद्यालय दस्तावेज़ फ़ोल्डर"></iframe>
+    <iframe id="dl-drive-iframe" class="drive-frame" data-src="https://drive.google.com/embeddedfolderview?id=1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU#list" loading="lazy" title="Google Drive विद्यालय दस्तावेज़ फ़ोल्डर"></iframe>
 </section>
 
 <!-- ===== 11B. राजस्थान सरकार कैलेंडर एवं शिविरा पंचांग (ऑटो मासिक लाइव) ===== -->
@@ -3905,22 +2363,6 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         </table>
     </div>
 </section>
-
-
-<!-- ===== 13. स्मार्ट आयकर गणना (GA-55A A4 Landscape + IFMS 3.0 PDF Auto-Sync + Tax Engine) ===== -->
-
-
-<!-- ===== 14. उपार्जित अवकाश (PL) आवेदन एवं कार्यालय आदेश मेकर (4-in-1) ===== -->
-
-
-<!-- ===== 15. स्कूल एग्जाम प्रश्न पत्र जनरेटर (RBSE कक्षा 6, 7, 8 हिन्दी माध्यम • 10 रैंडम सेट) ===== -->
-
-
-<!-- ===== 16. सैलरी, ACP व फिक्सेशन एरियर मेकर (Auto Salary, ACP & Fixation Arrear Maker) ===== -->
-
-
-
-<!-- ===== 17. एमडीएम कैलकुलेटर (PM POSHAN — मासिक Conversion Cost, खाद्यान्न एवं व्यय कैलकुलेटर) ===== -->
 
 
 </main>
@@ -4765,10 +3207,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     </div>
 </div>
 
-<!-- ===== Firebase Compat CDN (file://, Preview व Netlify सभी पर 100% सुरक्षित) ===== -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<!-- ===== Firebase Compat CDN (नॉन-ब्लॉकिंग असिंक्रोनस लोडर — पेज तुरंत खुलता है) ===== -->
 
 <script>
 (function () {
@@ -5288,7 +3727,12 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                         state.gallery = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
                             return (Number(b.createdAt || b.id) || 0) - (Number(a.createdAt || a.id) || 0);
                         });
-                        renderGallery();
+                        if (activeTabId === 'gallery') renderGallery();
+                        else {
+                            if ($('photo-count')) $('photo-count').textContent = state.gallery.length;
+                            dirtyTabs.gallery = true;
+                            renderHomeSlideshow();
+                        }
                     }
                 };
             } catch (e) {}
@@ -5605,7 +4049,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         }).join('');
     }
 
-    function renderStaff() {
+    function renderStaff(skipMeta) {
         var q = ($('staff-search').value || '').trim().toLowerCase();
         var list = state.staff.filter(function (s) {
             if (!q) return true;
@@ -5645,11 +4089,10 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             '</tr>';
         }).join('');
         updateStats();
-        renderBirthdays();
-        renderNotices();
+        if (!skipMeta) { renderBirthdays(); renderNotices(); }
     }
 
-    function renderStudents() {
+    function renderStudents(skipMeta) {
         var counts = {};
         state.students.forEach(function (s) { counts[s.cls] = (counts[s.cls] || 0) + 1; });
         var curCls = $('stu-cls-filter').value;
@@ -5705,8 +4148,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             '</tr>';
         }).join('');
         updateStats();
-        renderBirthdays();
-        renderNotices();
+        if (!skipMeta) { renderBirthdays(); renderNotices(); }
     }
 
     function matchesExamClassFilter(entryCls, filterCls) {
@@ -6521,7 +4963,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         root.innerHTML =
             '<div class="home-slide-stage">' +
                 navBtns +
-                '<img src="' + esc(cur.src) + '" alt="' + esc(cur.title) + '" id="home-slide-img" draggable="false" title="बड़ा देखने के लिए क्लिक करें">' +
+                '<img src="' + esc(cur.src) + '" alt="' + esc(cur.title) + '" id="home-slide-img" decoding="async" draggable="false" title="बड़ा देखने के लिए क्लिक करें">' +
                 '<div class="slide-caption">' +
                     '<div><strong style="font-size:15px;">' + esc(cur.title) + '</strong><div style="font-size:12px;color:#e2e8f0;">' + esc(cur.cat) + ' • ' + esc(cur.date) + '</div></div>' +
                     '<span class="badge badge-saffron">' + (homeSlideIdx + 1) + ' / ' + photos.length + '</span>' +
@@ -6576,7 +5018,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         }
         $('gallery-grid').innerHTML = list.map(function (g) {
             return '<div class="gallery-card">' +
-                '<div class="gal-img-wrap" data-pv-gal="' + g.id + '"><img src="' + esc(g.src) + '" alt="' + esc(g.title) + '" draggable="false"></div>' +
+                '<div class="gal-img-wrap" data-pv-gal="' + g.id + '"><img src="' + esc(g.src) + '" alt="' + esc(g.title) + '" loading="lazy" decoding="async" draggable="false"></div>' +
                 '<div class="gallery-body">' +
                     '<div><strong style="font-size:14px;">' + esc(g.title) + '</strong><div style="font-size:12px;color:var(--text-muted);">' + esc(g.cat) + ' • ' + esc(g.date) + '</div></div>' +
                     '<button type="button" class="btn btn-sm btn-danger admin-only" data-del-gal="' + g.id + '">🗑️</button>' +
@@ -6872,9 +5314,39 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     }
 
     /* ===== 9. सिंगल-टैब स्विचर एवं इवेंट बाइंडिंग ===== */
+    var dirtyTabs = {};
+    var activeTabId = 'home';
+
+    function renderTabById(tabId) {
+        if (tabId === 'staff') renderStaff(true);
+        else if (tabId === 'students') renderStudents(true);
+        else if (tabId === 'timetable') renderTimetable();
+        else if (tabId === 'results') {
+            populateResultStudents();
+            populateAdmitExamTypes();
+            populateAdmitStudents();
+            renderTeacherMarksTable();
+        } else if (tabId === 'gallery') {
+            renderGallery();
+            renderVideos();
+        } else if (tabId === 'portals') renderPortals();
+        else if (tabId === 'useful-links') renderUsefulLinks();
+        else if (tabId === 'schemes') renderSchemes();
+        else if (tabId === 'calendar-shivira') renderCalendarShivira();
+        else if (tabId === 'block-directory') renderBlockStaff();
+        else if (tabId === 'downloads') {
+            var dlf = $('dl-drive-iframe');
+            if (dlf && !dlf.getAttribute('src') && dlf.getAttribute('data-src')) {
+                dlf.setAttribute('src', dlf.getAttribute('data-src'));
+            }
+        }
+        delete dirtyTabs[tabId];
+    }
+
     function switchTab(tabId) {
         var target = $(tabId);
         if (!target || !target.classList.contains('tab-section')) return;
+        activeTabId = tabId;
         document.querySelectorAll('.tab-section').forEach(function (sec) {
             sec.classList.toggle('active', sec.id === tabId);
         });
@@ -6882,6 +5354,9 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             a.classList.toggle('active', a.getAttribute('href') === '#' + tabId);
         });
         $('nav-links').classList.remove('open');
+        if (dirtyTabs[tabId] || tabId === 'downloads' || tabId === 'calendar-shivira') {
+            renderTabById(tabId);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -7057,6 +5532,8 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     }
 
     function renderCalendarShivira() {
+        var calSec = $('calendar-shivira');
+        if (calSec && !calSec.classList.contains('active')) return;
         ensureCalendarsState();
         var isShivira = (activeCalType === 'shivira');
         var nowMonth = new Date().getMonth();
@@ -7296,8 +5773,20 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         }).join('');
     }
 
+    var GH_CIRC_CACHE_KEY = 'gups_gh_circ_cache_v1';
+    var GH_CIRC_TTL = 5 * 60 * 1000;
+    try {
+        var cachedCirc = JSON.parse(localStorage.getItem(GH_CIRC_CACHE_KEY) || 'null');
+        if (cachedCirc && Array.isArray(cachedCirc.items) && cachedCirc.items.length) {
+            githubOrdersCache = cachedCirc.items;
+            if ((Date.now() - (cachedCirc.savedAt || 0)) < GH_CIRC_TTL) githubOrdersLoaded = true;
+        }
+    } catch (e) {}
+
     function fetchGithubCircularOrders(force) {
+        var statusEl = $('orders-sync-status');
         if (!force && githubOrdersLoaded && githubOrdersCache.length) {
+            if (statusEl) statusEl.textContent = '🟢 GitHub लाइव (' + githubOrdersCache.length + ')';
             renderOrdersWidget();
             return;
         }
@@ -7308,9 +5797,8 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             if (sv.repo) ghCfg.repo = sv.repo;
             if (sv.branch) ghCfg.branch = sv.branch;
         } catch (e) {}
-        var statusEl = $('orders-sync-status');
-        var rawIdxUrl = 'https://raw.githubusercontent.com/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '/' + encodeURIComponent(ghCfg.branch) + '/circulars/index.json?t=' + Date.now();
-        fetch(rawIdxUrl, { cache: 'no-store' })
+        var rawIdxUrl = 'https://raw.githubusercontent.com/' + encodeURIComponent(ghCfg.owner) + '/' + encodeURIComponent(ghCfg.repo) + '/' + encodeURIComponent(ghCfg.branch) + '/circulars/index.json';
+        fetch(rawIdxUrl, { cache: force ? 'no-cache' : 'default' })
             .then(function (r) {
                 if (!r.ok) throw new Error('no-index');
                 return r.json();
@@ -7318,6 +5806,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             .then(function (data) {
                 githubOrdersCache = Array.isArray(data) ? data : [];
                 githubOrdersLoaded = true;
+                try { localStorage.setItem(GH_CIRC_CACHE_KEY, JSON.stringify({ items: githubOrdersCache, savedAt: Date.now() })); } catch (e) {}
                 if (statusEl && githubOrdersCache.length) {
                     statusEl.textContent = '🟢 GitHub लाइव (' + githubOrdersCache.length + ')';
                 }
@@ -7394,24 +5883,15 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     }
 
 
-    /* ===== 8C. TOP 20 HINDI LIVE NEWS ENGINE (केवल हिन्दी • देश + विदेश + राजस्थान + जोधपुर • Parallel 3-Proxy) ===== */
+    /* ===== 8C. TOP 20 HINDI LIVE NEWS ENGINE (फास्ट ऑप्टिमाइज़्ड • 5 फीड्स • सीक्वेंशियल फॉलबैक • 10 मिनट कैश) ===== */
     var NEWS_LS_KEY = 'gups_tkd_top20_hindi_news_v7';
+    var NEWS_TS_KEY = 'gups_tkd_top20_hindi_news_ts_v7';
+    var NEWS_CACHE_TTL = 10 * 60 * 1000; /* 10 मिनट कैश — बार-बार स्लो नेटवर्क कॉल से बचाव */
     var NEWS_SOURCES = [
-        /* --- देश - सिर्फ हिन्दी --- */
-        { id: 'g-india', name: 'Google हिन्दी - भारत', cat: 'desh', color: '#ea580c', rss: 'https://news.google.com/rss/search?q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4&hl=hi&gl=IN&ceid=IN:hi' },
-        { id: 'g-top', name: 'Google हिन्दी - Top', cat: 'desh', color: '#ea580c', rss: 'https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi' },
-        { id: 'bbc-hindi', name: 'BBC हिन्दी', cat: 'desh', color: '#b91c1c', rss: 'https://feeds.bbci.co.uk/hindi/rss.xml' },
-        { id: 'jagran', name: 'दैनिक जागरण', cat: 'desh', color: '#dc2626', rss: 'https://www.jagran.com/rss/news.xml' },
-        { id: 'amarujala', name: 'अमर उजाला', cat: 'desh', color: '#2563eb', rss: 'https://www.amarujala.com/rss/news.xml' },
-        { id: 'livehind', name: 'लाइव हिन्दुस्तान', cat: 'desh', color: '#059669', rss: 'https://www.livehindustan.com/rss/news.xml' },
-        /* --- विदेश - हिन्दी में --- */
-        { id: 'g-world', name: 'Google हिन्दी - विदेश', cat: 'videsh', color: '#7c3aed', rss: 'https://news.google.com/rss/search?q=%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%A6%E0%A5%81%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi' },
-        { id: 'g-world-top', name: 'अंतरराष्ट्रीय हिन्दी', cat: 'videsh', color: '#6d28d9', rss: 'https://news.google.com/rss/topics/CAAqKAgKIiJDQkFTRXdvTkwyY3ZNVEZ0YVc0a05EQWdNQUFQAQ?hl=hi&gl=IN&ceid=IN:hi' },
-        /* --- राजस्थान - हिन्दी --- */
         { id: 'g-raj', name: 'Google हिन्दी - राजस्थान', cat: 'rajasthan', color: '#059669', rss: 'https://news.google.com/rss/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8&hl=hi&gl=IN&ceid=IN:hi' },
-        { id: 'patrika-raj', name: 'पत्रिका - राजस्थान', cat: 'rajasthan', color: '#2563eb', rss: 'https://www.patrika.com/rss/rajasthan-news/' },
         { id: 'bhaskar-raj', name: 'भास्कर - राजस्थान', cat: 'rajasthan', color: '#dc2626', rss: 'https://www.bhaskar.com/rss-v1--category-1740.xml' },
-        /* --- जोधपुर - हिन्दी --- */
+        { id: 'g-top', name: 'Google हिन्दी - देश', cat: 'desh', color: '#ea580c', rss: 'https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi' },
+        { id: 'g-world', name: 'Google हिन्दी - विदेश', cat: 'videsh', color: '#7c3aed', rss: 'https://news.google.com/rss/search?q=%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%A6%E0%A5%81%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE&hl=hi&gl=IN&ceid=IN:hi' },
         { id: 'g-jodh', name: 'Google हिन्दी - जोधपुर', cat: 'jodhpur', color: '#ea580c', rss: 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A5%8B%E0%A4%A7%E0%A4%AA%E0%A5%81%E0%A4%B0&hl=hi&gl=IN&ceid=IN:hi' }
     ];
 
@@ -7427,10 +5907,11 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             var parsedNews = JSON.parse(savedNewsRaw);
             if (Array.isArray(parsedNews) && parsedNews.length) paperNewsCache = parsedNews;
         }
+        var savedNewsTs = Number(window.localStorage.getItem(NEWS_TS_KEY) || 0);
+        if (savedNewsTs > 0) paperNewsLoadedAt = savedNewsTs;
     } catch (e) {}
 
     function isHindiText(str) {
-        /* केवल देवनागरी (हिन्दी) शीर्षक वाली खबरें ही दिखेंगी */
         return /[\u0900-\u097F]/.test(String(str || ''));
     }
 
@@ -7483,7 +5964,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         try {
             if (!xmlText || xmlText.indexOf('<item') === -1) return [];
             var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-            var nodes = Array.from(doc.querySelectorAll('item')).slice(0, 14);
+            var nodes = Array.from(doc.querySelectorAll('item')).slice(0, 12);
             return nodes.map(function (el) {
                 var t = cleanNewsTitle((el.querySelector('title') && el.querySelector('title').textContent) || '');
                 var l = ((el.querySelector('link') && el.querySelector('link').textContent) || '').trim();
@@ -7511,10 +5992,15 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     function fetchWithTimeout(url, ms) {
         return new Promise(function (resolve, reject) {
             var done = false;
+            var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
             var t = setTimeout(function () {
-                if (!done) { done = true; reject(new Error('timeout')); }
-            }, ms || 5500);
-            fetch(url, { cache: 'no-store' }).then(function (resp) {
+                if (!done) {
+                    done = true;
+                    if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+                    reject(new Error('timeout'));
+                }
+            }, ms || 4200);
+            fetch(url, ctrl ? { cache: 'default', signal: ctrl.signal } : { cache: 'default' }).then(function (resp) {
                 if (!done) {
                     done = true; clearTimeout(t);
                     if (!resp.ok) reject(new Error('HTTP ' + resp.status));
@@ -7526,69 +6012,41 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         });
     }
 
-    function raceFirstValid(promises) {
-        return new Promise(function (resolve) {
-            var pending = promises.length;
-            var settled = false;
-            if (!pending) return resolve([]);
-            promises.forEach(function (p) {
-                Promise.resolve(p).then(function (val) {
-                    if (!settled && Array.isArray(val) && val.length) {
-                        settled = true;
-                        resolve(val);
-                    } else {
-                        pending--;
-                        if (!settled && pending === 0) resolve([]);
-                    }
-                }).catch(function () {
-                    pending--;
-                    if (!settled && pending === 0) resolve([]);
-                });
-            });
-        });
-    }
-
-    /* 3-Proxy Parallel Engine: rss2json + allorigins + codetabs एक साथ */
+    /* हल्का सीक्वेंशियल प्रॉक्सी इंजन: पहले rss2json आज़माएँ, केवल विफल होने पर allorigins फ़ॉलबैक */
     function fetchViaProxies(srcObj) {
         var clean = String(srcObj.rss || '').trim();
-        var bust = (clean.indexOf('?') === -1 ? '?' : '&') + '_t=' + Date.now();
-        var freshUrl = clean + bust;
-
-        var p1 = fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(clean), 5500)
+        return fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(clean), 4200)
             .then(function (r) { return r.json(); })
             .then(function (j) {
-                if (!j || j.status !== 'ok' || !Array.isArray(j.items) || !j.items.length) return [];
-                return j.items.slice(0, 14).map(function (it) {
-                    var dt = new Date(it.pubDate || '');
-                    var imgUrl = it.thumbnail || (it.enclosure && it.enclosure.link) || '';
-                    var t = cleanNewsTitle(it.title);
-                    var dTxt = String(it.description || '').replace(/<[^>]*>/g, '').trim().slice(0, 110);
-                    return {
-                        source: srcObj.id,
-                        sourceLabel: srcObj.name,
-                        cat: srcObj.cat,
-                        color: srcObj.color,
-                        title: t,
-                        desc: dTxt,
-                        link: it.link || '#',
-                        img: imgUrl,
-                        pubDate: it.pubDate || '',
-                        ts: isNaN(dt.getTime()) ? 0 : dt.getTime()
-                    };
-                }).filter(function (x) { return x.title.length > 10 && x.link && isHindiText(x.title); });
-            }).catch(function () { return []; });
-
-        var p2 = fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(freshUrl), 5500)
-            .then(function (r) { return r.text(); })
-            .then(function (xml) { return parseRssXmlItems(xml, srcObj); })
-            .catch(function () { return []; });
-
-        var p3 = fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(freshUrl), 5500)
-            .then(function (r) { return r.text(); })
-            .then(function (xml) { return parseRssXmlItems(xml, srcObj); })
-            .catch(function () { return []; });
-
-        return raceFirstValid([p1, p2, p3]);
+                if (j && j.status === 'ok' && Array.isArray(j.items) && j.items.length) {
+                    var parsed = j.items.slice(0, 12).map(function (it) {
+                        var dt = new Date(it.pubDate || '');
+                        var imgUrl = it.thumbnail || (it.enclosure && it.enclosure.link) || '';
+                        var t = cleanNewsTitle(it.title);
+                        var dTxt = String(it.description || '').replace(/<[^>]*>/g, '').trim().slice(0, 110);
+                        return {
+                            source: srcObj.id,
+                            sourceLabel: srcObj.name,
+                            cat: srcObj.cat,
+                            color: srcObj.color,
+                            title: t,
+                            desc: dTxt,
+                            link: it.link || '#',
+                            img: imgUrl,
+                            pubDate: it.pubDate || '',
+                            ts: isNaN(dt.getTime()) ? 0 : dt.getTime()
+                        };
+                    }).filter(function (x) { return x.title.length > 10 && x.link && isHindiText(x.title); });
+                    if (parsed.length) return parsed;
+                }
+                throw new Error('empty');
+            })
+            .catch(function () {
+                return fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(clean), 4500)
+                    .then(function (r) { return r.text(); })
+                    .then(function (xml) { return parseRssXmlItems(xml, srcObj); })
+                    .catch(function () { return []; });
+            });
     }
 
     function buildBalancedTop20(list) {
@@ -7606,7 +6064,6 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 }
             }
         }
-        /* राजस्थान 7 + देश 8 + विदेश 3 + जोधपुर 2 = संतुलित Top 20 हिन्दी */
         take('rajasthan', 7);
         take('desh', 8);
         take('videsh', 3);
@@ -7659,7 +6116,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             var tagText = it.cat === 'rajasthan' ? '📍 राजस्थान' : (it.cat === 'videsh' ? '🌍 विदेश' : (it.cat === 'jodhpur' ? '🏜️ जोधपुर' : '🇮🇳 देश'));
             var tagColor = it.cat === 'rajasthan' ? '#059669' : (it.cat === 'videsh' ? '#7c3aed' : (it.cat === 'jodhpur' ? '#ea580c' : '#dc2626'));
             var thumbHtml = it.img
-                ? '<img class="news-thumb" src="' + esc(it.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                ? '<img class="news-thumb" src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
                 : '';
             var waHref = 'https://wa.me/?text=' + encodeURIComponent(it.title + ' ' + it.link);
             return '<div class="news-item" style="border-left-color:' + esc(color) + ';">' +
@@ -7678,7 +6135,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         }).join('');
     }
 
-    function mergeAndStoreNews(rawItems, modeTag, doneCount, totalCount) {
+    function mergeAndStoreNews(rawItems, modeTag) {
         var seenT = {};
         var uniq = [];
         (rawItems || []).forEach(function (item) {
@@ -7705,14 +6162,16 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         uniq.sort(function (a, b) { return b.ts - a.ts; });
         var statusEl = $('paper-news-status');
         if (uniq.length) {
-            paperNewsCache = uniq.slice(0, 140);
+            paperNewsCache = uniq.slice(0, 80);
             paperNewsLoadedAt = Date.now();
-            try { window.localStorage.setItem(NEWS_LS_KEY, JSON.stringify(paperNewsCache)); } catch (e) {}
+            try {
+                window.localStorage.setItem(NEWS_LS_KEY, JSON.stringify(paperNewsCache));
+                window.localStorage.setItem(NEWS_TS_KEY, String(paperNewsLoadedAt));
+            } catch (e) {}
             if (statusEl) {
-                var prog = (doneCount && totalCount && doneCount < totalCount) ? (' • ' + doneCount + '/' + totalCount) : '';
-                statusEl.innerHTML = '<span class="news-live-dot">● LIVE</span> Top 20 हिन्दी' + (modeTag ? ' ' + modeTag : '') + ' • ' + formatClockNow() + prog;
+                statusEl.innerHTML = '<span class="news-live-dot">● LIVE</span> Top 20 हिन्दी' + (modeTag ? ' ' + modeTag : '') + ' • ' + formatClockNow();
             }
-        } else if (statusEl && (!doneCount || doneCount >= totalCount)) {
+        } else if (statusEl) {
             statusEl.innerHTML = paperNewsCache.length
                 ? ('<span class="news-live-dot">● LIVE</span> सेव्ड हिन्दी न्यूज़ • ↻ रिफ्रेश करें')
                 : '⚠️ हिन्दी न्यूज़ लोड नहीं हो सकी (↻ दबाएं)';
@@ -7723,7 +6182,9 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     function fetchPaperNews(force) {
         var now = Date.now();
         if (paperNewsInFlight) return;
-        if (!force && paperNewsCache.length && (now - paperNewsLoadedAt) < 60 * 1000) {
+        if (!force && paperNewsCache.length && (now - paperNewsLoadedAt) < NEWS_CACHE_TTL) {
+            var stEl = $('paper-news-status');
+            if (stEl) stEl.innerHTML = '<span class="news-live-dot">● LIVE</span> Top 20 हिन्दी • ' + formatClockNow();
             renderPaperNews();
             return;
         }
@@ -7734,12 +6195,12 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         var gasUrl = String(state.newsScriptUrl || '').trim();
         if (gasUrl) {
             var sep = gasUrl.indexOf('?') === -1 ? '?' : '&';
-            fetchWithTimeout(gasUrl + sep + 't=' + Date.now(), 7500)
+            fetchWithTimeout(gasUrl + sep + 't=' + Date.now(), 6000)
                 .then(function (r) { return r.json(); })
                 .then(function (data) {
                     if (data && Array.isArray(data.items) && data.items.length) {
                         paperNewsInFlight = false;
-                        mergeAndStoreNews(data.items, '✓', 1, 1);
+                        mergeAndStoreNews(data.items, '✓');
                         return;
                     }
                     fetchPaperNewsPublic();
@@ -7753,72 +6214,59 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 
     function fetchPaperNewsPublic() {
         paperNewsInFlight = true;
-        var collected = [];
-        var done = 0;
-        var total = NEWS_SOURCES.length;
-
-        NEWS_SOURCES.forEach(function (srcObj) {
-            fetchViaProxies(srcObj).then(function (items) {
-                done++;
-                if (items && items.length) {
-                    collected = collected.concat(items);
-                    mergeAndStoreNews(collected, '', done, total);
-                } else if (done === total) {
-                    mergeAndStoreNews(collected, '', done, total);
-                }
-                if (done === total) paperNewsInFlight = false;
-            }).catch(function () {
-                done++;
-                if (done === total) {
-                    paperNewsInFlight = false;
-                    mergeAndStoreNews(collected, '', done, total);
-                }
+        Promise.all(NEWS_SOURCES.map(function (srcObj) {
+            return fetchViaProxies(srcObj).catch(function () { return []; });
+        })).then(function (batches) {
+            paperNewsInFlight = false;
+            var collected = [];
+            batches.forEach(function (arr) {
+                if (Array.isArray(arr) && arr.length) collected = collected.concat(arr);
             });
+            mergeAndStoreNews(collected, '');
+        }).catch(function () {
+            paperNewsInFlight = false;
+            mergeAndStoreNews([], '');
         });
     }
 
     function startLiveNewsAutoSync() {
         if (paperNewsTimer) clearInterval(paperNewsTimer);
         paperNewsTimer = setInterval(function () {
-            if (!document.hidden) fetchPaperNews(true);
-        }, 60000);
+            if (!document.hidden) fetchPaperNews(false);
+        }, NEWS_CACHE_TTL);
         document.addEventListener('visibilitychange', function () {
-            if (!document.hidden && (Date.now() - paperNewsLoadedAt) > 45000) {
-                fetchPaperNews(true);
-            }
-        });
-        window.addEventListener('focus', function () {
-            if ((Date.now() - paperNewsLoadedAt) > 45000) {
-                fetchPaperNews(true);
+            if (!document.hidden && (Date.now() - paperNewsLoadedAt) > NEWS_CACHE_TTL) {
+                fetchPaperNews(false);
             }
         });
     }
     startLiveNewsAutoSync();
 
+    var initialNetTriggered = false;
     function renderAll() {
+        updateStats();
         renderBirthdays();
         renderNotices();
         renderLiveLinks();
         renderSchool();
-        renderStaff();
-        renderStudents();
-        renderTimetable();
-        populateResultStudents();
-        populateAdmitExamTypes();
-        populateAdmitStudents();
-        renderTeacherMarksTable();
-        renderGallery();
-        renderVideos();
+        renderHomeSlideshow();
         renderContacts();
-        renderPortals();
-        renderUsefulLinks();
-        renderSchemes();
-        renderCalendarShivira();
-        renderBlockStaff();
         renderOrdersWidget();
-        fetchDriveOrders(false);
         renderPaperNews();
-        fetchPaperNews(false);
+
+        ['staff', 'students', 'timetable', 'results', 'gallery', 'portals', 'useful-links', 'schemes', 'calendar-shivira', 'block-directory', 'downloads'].forEach(function (t) {
+            dirtyTabs[t] = true;
+        });
+        if (activeTabId && activeTabId !== 'home') {
+            renderTabById(activeTabId);
+        }
+        if (!initialNetTriggered) {
+            initialNetTriggered = true;
+            setTimeout(function () {
+                fetchDriveOrders(false);
+                fetchPaperNews(false);
+            }, 350);
+        }
     }
 
         /* शिक्षक / स्टाफ लॉगिन (व्यक्तिगत यूजर आईडी / ईमेल व पासवर्ड) */
@@ -7988,16 +6436,19 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
         }
 
+        var idleTickInterval = null;
         function startIdleTimer() {
             setLoginSessionFlag(true);
             idleWarnShown = false;
             closeModal('modal-idle-warn');
             saveIdleTimestamp(Date.now());
             updateIdleWatchUI(IDLE_LIMIT_SEC, 0);
+            if (!idleTickInterval) idleTickInterval = setInterval(checkIdleTick, 1000);
         }
 
         function stopIdleTimer() {
             idleWarnShown = false;
+            if (idleTickInterval) { clearInterval(idleTickInterval); idleTickInterval = null; }
             closeModal('modal-idle-warn');
             var fw = $('idle-floating-watch');
             if (fw) {
@@ -8005,9 +6456,6 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 fw.classList.remove('danger');
             }
         }
-
-        /* हर 1 सेकंड स्वतः चलने वाला ग्लोबल टाइमर — लॉगिन रहते ही अपने आप काउंटडाउन करेगा */
-        setInterval(checkIdleTick, 1000);
 
         var lastActThrottle = 0;
         function onUserActivity() {
@@ -9274,7 +7722,15 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             activeGalMode = m.getAttribute('data-gmode');
             document.querySelectorAll('#gal-main-tabs .tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-gmode') === activeGalMode); });
             $('gal-photos-pane').style.display = activeGalMode === 'photos' ? 'block' : 'none';
-            if ($('gal-drive-pane')) $('gal-drive-pane').style.display = activeGalMode === 'drive' ? 'block' : 'none';
+            if ($('gal-drive-pane')) {
+                $('gal-drive-pane').style.display = activeGalMode === 'drive' ? 'block' : 'none';
+                if (activeGalMode === 'drive') {
+                    var gdf = $('gal-drive-iframe');
+                    if (gdf && !gdf.getAttribute('src') && gdf.getAttribute('data-src')) {
+                        gdf.setAttribute('src', gdf.getAttribute('data-src'));
+                    }
+                }
+            }
             $('gal-videos-pane').style.display = activeGalMode === 'videos' ? 'block' : 'none';
         });
         $('gal-cats').addEventListener('click', function (e) {
@@ -10100,12 +8556,19 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             try { fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
 
             /* Firestore रीयल-टाइम सिंक (collection: school_portal, doc: main_data) */
+            var lastCloudPayload = '';
+            try { lastCloudPayload = window.localStorage.getItem(LS_KEY) || ''; } catch (e) {}
             fbDb.collection('school_portal').doc('main_data').onSnapshot(function (docSnap) {
                 cloudInitialized = true;
                 if (docSnap.exists) {
                     var data = docSnap.data();
                     if (data && data.updatedAt) updateLastUpdateUI(data.updatedAt);
                     if (data && typeof data.payload === 'string') {
+                        if (data.payload === lastCloudPayload) {
+                            if ($('cloud-sync-badge')) $('cloud-sync-badge').textContent = '☁️ ऑनलाइन लाइव सिंक चालू';
+                            return;
+                        }
+                        lastCloudPayload = data.payload;
                         try {
                             var parsed = JSON.parse(data.payload);
                             if (parsed.school) state.school = Object.assign({}, DEFAULT_SCHOOL, parsed.school);
@@ -10140,13 +8603,15 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             });
 
             /* अलग-अलग गैलरी फ़ोटो डॉक्यूमेंट्स का रीयल-टाइम सिंक (असीमित फ़ोटो, 1MB सीमा नहीं) */
+            var galSavedSig = {};
             fbDb.collection('school_portal').where('type', '==', 'gallery_photo').onSnapshot(function (qs) {
                 var arr = [];
                 qs.forEach(function (doc) {
                     var d = doc.data();
                     if (d && d.src) {
+                        var gid = d.id || doc.id.replace(/^gal_/, '');
                         var item = {
-                            id: d.id || doc.id.replace(/^gal_/, ''),
+                            id: gid,
                             title: d.title || 'विद्यालय गतिविधि',
                             cat: d.cat || 'अन्य',
                             date: d.date || '',
@@ -10154,12 +8619,21 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                             createdAt: d.createdAt || Number(d.id) || 0
                         };
                         arr.push(item);
-                        saveGalleryPhotoToIDB(item);
+                        var sig = String(gid) + '|' + String(item.createdAt);
+                        if (!galSavedSig[sig]) {
+                            galSavedSig[sig] = true;
+                            saveGalleryPhotoToIDB(item);
+                        }
                     }
                 });
                 cloudGalleryDocs = arr;
                 mergeGalleryLists();
-                renderGallery();
+                if (activeTabId === 'gallery') renderGallery();
+                else {
+                    if ($('photo-count')) $('photo-count').textContent = state.gallery.length;
+                    dirtyTabs.gallery = true;
+                    renderHomeSlideshow();
+                }
             }, function () {});
 
             /* शिक्षक Auth स्टेट लिसनर */
@@ -10212,6 +8686,9 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     loadUploadedVideos();
     
     /* ===== 15. विज़िटर, टुडे, टोटल व्यूज़ व एडमिन-ओनली ऑनलाइन काउंटर (रिफ्रेश पर नहीं बढ़ेगा) ===== */
+    var siteStatsCloudBound = false;
+    var siteStatsLocalDone = false;
+    var siteStatsPendingInc = { view: false, visitor: false, today: false };
     function initSiteStatsCounter() {
         var LS_STATS = 'gups_tkd_site_stats_v1';
         var LS_VISITOR = 'gups_tkd_unique_visitor_v1';
@@ -10241,52 +8718,60 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         }
 
         var todayKey = getTodayKey();
-        var reloadFlag = isPageReload();
-        var alreadySessionCounted = false;
-        try { alreadySessionCounted = sessionStorage.getItem(SS_VIEW_COUNTED) === '1'; } catch (e) {}
+        if (!siteStatsLocalDone) {
+            siteStatsLocalDone = true;
+            var reloadFlag = isPageReload();
+            var alreadySessionCounted = false;
+            try { alreadySessionCounted = sessionStorage.getItem(SS_VIEW_COUNTED) === '1'; } catch (e) {}
 
-        var shouldIncView = !alreadySessionCounted && !reloadFlag;
-        var shouldIncVisitor = false;
-        var shouldIncToday = false;
+            siteStatsPendingInc.view = !alreadySessionCounted && !reloadFlag;
+            siteStatsPendingInc.visitor = false;
+            siteStatsPendingInc.today = false;
 
-        try {
-            if (!localStorage.getItem(LS_VISITOR)) {
-                shouldIncVisitor = true;
-                localStorage.setItem(LS_VISITOR, '1');
-            }
-            if (localStorage.getItem(LS_TODAY_DATE) !== todayKey) {
-                shouldIncToday = true;
-                localStorage.setItem(LS_TODAY_DATE, todayKey);
-            }
-            if (shouldIncView) {
-                sessionStorage.setItem(SS_VIEW_COUNTED, '1');
-            }
-        } catch (e) {}
-
-        /* लोकल स्टोरेज फॉलबैक अपडेट */
-        var localStats = { todayDate: todayKey, today: 0, visitors: 0, totalViews: 0, online: 1 };
-        try {
-            var raw = localStorage.getItem(LS_STATS);
-            if (raw) {
-                var p = JSON.parse(raw);
-                if (p && typeof p === 'object') {
-                    localStats.totalViews = Number(p.totalViews) || 0;
-                    localStats.visitors = Number(p.visitors) || 0;
-                    localStats.today = (p.todayDate === todayKey) ? (Number(p.today) || 0) : 0;
+            try {
+                if (!localStorage.getItem(LS_VISITOR)) {
+                    siteStatsPendingInc.visitor = true;
+                    localStorage.setItem(LS_VISITOR, '1');
                 }
-            }
-        } catch (e) {}
+                if (localStorage.getItem(LS_TODAY_DATE) !== todayKey) {
+                    siteStatsPendingInc.today = true;
+                    localStorage.setItem(LS_TODAY_DATE, todayKey);
+                }
+                if (siteStatsPendingInc.view) {
+                    sessionStorage.setItem(SS_VIEW_COUNTED, '1');
+                }
+            } catch (e) {}
 
-        if (shouldIncView) localStats.totalViews += 1;
-        if (shouldIncVisitor) localStats.visitors += 1;
-        if (shouldIncToday) localStats.today += 1;
-        localStats.todayDate = todayKey;
+            /* लोकल स्टोरेज फॉलबैक अपडेट */
+            var localStats = { todayDate: todayKey, today: 0, visitors: 0, totalViews: 0, online: 1 };
+            try {
+                var raw = localStorage.getItem(LS_STATS);
+                if (raw) {
+                    var p = JSON.parse(raw);
+                    if (p && typeof p === 'object') {
+                        localStats.totalViews = Number(p.totalViews) || 0;
+                        localStats.visitors = Number(p.visitors) || 0;
+                        localStats.today = (p.todayDate === todayKey) ? (Number(p.today) || 0) : 0;
+                    }
+                }
+            } catch (e) {}
 
-        try { localStorage.setItem(LS_STATS, JSON.stringify(localStats)); } catch (e) {}
-        renderStatsUI(localStats);
+            if (siteStatsPendingInc.view) localStats.totalViews += 1;
+            if (siteStatsPendingInc.visitor) localStats.visitors += 1;
+            if (siteStatsPendingInc.today) localStats.today += 1;
+            localStats.todayDate = todayKey;
+
+            try { localStorage.setItem(LS_STATS, JSON.stringify(localStats)); } catch (e) {}
+            renderStatsUI(localStats);
+        }
+
+        var shouldIncView = siteStatsPendingInc.view;
+        var shouldIncVisitor = siteStatsPendingInc.visitor;
+        var shouldIncToday = siteStatsPendingInc.today;
 
         /* Firestore क्लाउड सिंक (यदि उपलब्ध हो) */
-        if (!fbDb) return;
+        if (!fbDb || siteStatsCloudBound) return;
+        siteStatsCloudBound = true;
         var statsRef = fbDb.collection('school_portal').doc('site_stats');
         var presenceRef = fbDb.collection('school_portal').doc('online_presence');
 
@@ -10333,12 +8818,13 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 
         /* ऑनलाइन उपस्थिति (हार्टबीट — केवल एडमिन को दिखेगा) */
         function pingPresence() {
+            if (document.hidden) return;
             var obj = {};
             obj[tabId] = Date.now();
             presenceRef.set(obj, { merge: true }).catch(function () {});
         }
         pingPresence();
-        setInterval(pingPresence, 45000);
+        setInterval(pingPresence, 60000);
 
         window.addEventListener('beforeunload', function () {
             try {
@@ -10362,32 +8848,39 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     }
 
     if (document.lastModified) updateLastUpdateUI(document.lastModified);
-    initFirebaseSafely();
     initSiteStatsCounter();
+
+    function loadFirebaseAsync() {
+        if (window.firebase && window.firebase.initializeApp) {
+            initFirebaseSafely();
+            initSiteStatsCounter();
+            return;
+        }
+        var scripts = [
+            'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+            'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js',
+            'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'
+        ];
+        function loadNext(idx) {
+            if (idx >= scripts.length) {
+                initFirebaseSafely();
+                initSiteStatsCounter();
+                return;
+            }
+            var s = document.createElement('script');
+            s.src = scripts[idx];
+            s.async = true;
+            s.onload = function () { loadNext(idx + 1); };
+            s.onerror = function () {
+                if ($('cloud-sync-badge')) $('cloud-sync-badge').textContent = '📴 लोकल मोड सक्रिय';
+            };
+            document.head.appendChild(s);
+        }
+        setTimeout(function () { loadNext(0); }, 60);
+    }
+    loadFirebaseAsync();
 })();
 </script>
-
-<!-- ===== आयकर गणना (GA-55A A4 Landscape + IFMS 3.0 PDF Auto-Sync + Tax Engine) ===== -->
-
-
-
-
-
-
-
-
-<!-- ===== उपार्जित अवकाश (PL) 4-in-1 मेकर जावास्क्रिप्ट इंजन ===== -->
-
-
-
-<!-- ===== स्कूल एग्जाम प्रश्न पत्र जनरेटर (RBSE 6-8 • 10 रैंडम सेट + उत्तर कुंजी) जावास्क्रिप्ट इंजन ===== -->
-
-
-
-
-
-
-<!-- ===== एमडीएम कैलकुलेटर (PM POSHAN / Conversion Cost + History Engine) ===== -->
 
 <script>
 (function(){
@@ -10409,17 +8902,6 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 </script>
 
 
-<!-- ===== MDM SIGNUP / LOGIN & MASTER SHEET CLOUD SYNC LOGIC ===== -->
-
-
-
-<!-- ===== MDM MONTHLY UC (A4 2-PAGE AUTO-FILL) & MASTER SHEET APPS SCRIPT GUIDE ===== -->
-
-
-
-
-
-
 <script>
 (function () {
     if (location.protocol === 'content:' || location.protocol === 'file:') {
@@ -10437,87 +8919,6 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 })();
 </script>
 
-<!-- ===== ऑफलाइन एप्प डाउनलोड पॉपअप ===== -->
-<div id="offline-app-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(9,26,58,0.78);align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#ffffff;color:#0f172a;max-width:430px;width:100%;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.4);border-top:5px solid #ff6b00;text-align:center;font-family:'Noto Sans Devanagari',sans-serif;">
-    <div id="oam-icon" style="font-size:40px;margin-bottom:6px;">📲</div>
-    <h3 id="oam-title" style="margin:0 0 8px;color:#0f2b5b;font-size:18px;font-weight:800;">ऑफलाइन एप्प</h3>
-    <p style="margin:0 0 16px;font-size:13.5px;color:#475569;line-height:1.55;">
-      यह एक <strong>ऑफलाइन एप्प (PWA)</strong> है। आप इसे अपने मोबाइल या कंप्यूटर में इंस्टॉल करके <strong>बिना इंटरनेट</strong> भी उपयोग कर सकते हैं।
-    </p>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <a id="oam-install-btn" href="#" target="_blank" rel="noopener"
-         style="background:#16a34a;color:#ffffff;padding:11px 16px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;display:block;">
-         ⬇️ ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें
-      </a>
-      <a id="oam-open-btn" href="#"
-         style="background:#0f2b5b;color:#ffffff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13.5px;text-decoration:none;display:block;">
-         🌐 सीधे ऑनलाइन पेज खोलें
-      </a>
-      <button type="button" onclick="document.getElementById('offline-app-modal').style.display='none'"
-         style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;">
-         ✖ बंद करें
-      </button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function () {
-  var OFFLINE_APPS = {
-    'mdm-calculator.html': {
-      icon: '🍛',
-      title: 'MDM कैलकुलेटर (PM POSHAN) — ऑफलाइन एप्प',
-      pwaUrl: 'https://gups-tkd.github.io/tkd/?install=1'
-    },
-    'apar-acr.html': {
-      icon: '📋',
-      title: 'ACR / APAR फॉर्म मेकर — ऑफलाइन एप्प',
-      pwaUrl: 'https://gups-tkd.github.io/acr/?install=1'
-    },
-    'incometax.html': {
-      icon: '🧾',
-      title: 'आयकर गणना (Income Tax) — ऑफलाइन एप्प',
-      pwaUrl: 'https://gups-tkd.github.io/itax/?install=1'
-    },
-    'sessional-marks.html': {
-      icon: '📊',
-      title: 'कक्षा 5 & 8 सत्रांक गणना — ऑफलाइन एप्प',
-      pwaUrl: 'https://gups-tkd.github.io/sessional-marks/?install=1'
-    },
-    'https://gups-tkd.github.io/letterhead-pro/': {
-      icon: '📜',
-      title: 'लेटर पैड एवं आमंत्रण पत्र Pro — ऑफलाइन एप्प',
-      pwaUrl: 'https://gups-tkd.github.io/letterhead-pro/?install=1'
-    }
-  };
-  var modal = document.getElementById('offline-app-modal');
-  var iconEl = document.getElementById('oam-icon');
-  var titleEl = document.getElementById('oam-title');
-  var installBtn = document.getElementById('oam-install-btn');
-  var openBtn = document.getElementById('oam-open-btn');
-
-  document.querySelectorAll('#nav-links a').forEach(function (link) {
-    var href = (link.getAttribute('href') || '').trim();
-    if (OFFLINE_APPS[href]) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        var app = OFFLINE_APPS[href];
-        iconEl.textContent = app.icon;
-        titleEl.textContent = app.title;
-        installBtn.href = app.pwaUrl;
-        openBtn.href = href;
-        modal.style.display = 'flex';
-      });
-    }
-  });
-
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) modal.style.display = 'none';
-  });
-})();
-</script>
-<!-- ===== /ऑफलाइन एप्प डाउनलोड पॉपअप ===== -->
 <script>
 (function syncAllReposLastUpdate() {
   const CACHE_KEY = 'gups_tkd_all_repos_last_push';
@@ -10559,6 +8960,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     }
   } catch (e) {}
 
+  setTimeout(function () {
   fetch('https://api.github.com/users/gups-tkd/repos?per_page=100')
     .then(res => (res.ok ? res.json() : null))
     .then(repos => {
@@ -10577,6 +8979,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
       }
     })
     .catch(() => {});
+  }, 1200);
 })();
 </script>
 
