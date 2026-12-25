@@ -1128,7 +1128,7 @@ footer {
 
         <form class="search-form-wrap" id="seniority-form" onsubmit="handleSearchSubmit(event)">
             <div class="dual-input-row">
-                <input type="text" id="in-name" class="input" placeholder="Search by Name (नाम से खोजें — जैसे BHARMAL)" autocomplete="off">
+                <input type="text" id="in-name" class="input" placeholder="Search by Name (English या हिन्दी में खोजें — जैसे FAKARUDEEN / फकरूदीन)" autocomplete="off">
                 <span class="or-badge">OR</span>
                 <input type="text" id="in-empid" class="input" placeholder="Employee ID या वरिष्ठता क्र. (जैसे RJJO... / 26424)" autocomplete="off" style="text-transform:uppercase;">
             </div>
@@ -2113,6 +2113,100 @@ footer {
         refreshCaptcha();
     };
 
+    /* ===== द्विभाषी ध्वन्यात्मक खोज (Hindi ↔ English Smart Transliteration Search) ===== */
+    var DEV_CONS_MAP = {
+        'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n',
+        'च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n',
+        'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+        'त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+        'प':'p','फ':'f','ब':'b','भ':'bh','म':'m',
+        'य':'y','र':'r','ल':'l','ळ':'l','व':'v',
+        'श':'sh','ष':'sh','स':'s','ह':'h',
+        'क़':'k','ख़':'kh','ग़':'g','ज़':'z','ड़':'d','ढ़':'dh','फ़':'f','य़':'y'
+    };
+    var DEV_VOWEL_MAP = {
+        'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri',
+        'ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o','ऍ':'e'
+    };
+    var DEV_MATRA_MAP = {
+        'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri',
+        'े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o','ॅ':'e'
+    };
+
+    function devToLatin(str) {
+        if (!str) return '';
+        if (!/[\u0900-\u097F]/.test(str)) return str;
+        var out = '';
+        var n = str.length;
+        for (var i = 0; i < n; i++) {
+            var ch = str.charAt(i);
+            if (i + 1 < n && str.charAt(i + 1) === '़' && DEV_CONS_MAP[ch + '़']) {
+                ch = ch + '़';
+                i++;
+            }
+            var cVal = DEV_CONS_MAP[ch];
+            if (cVal) {
+                out += cVal;
+                var nxt = i + 1 < n ? str.charAt(i + 1) : '';
+                if (nxt === '्') {
+                    i++;
+                } else if (DEV_MATRA_MAP[nxt]) {
+                    out += DEV_MATRA_MAP[nxt];
+                    i++;
+                } else if (nxt && (DEV_CONS_MAP[nxt] || DEV_VOWEL_MAP[nxt] || nxt === 'ं' || nxt === 'ँ' || nxt === 'ः')) {
+                    out += 'a';
+                }
+            } else if (DEV_VOWEL_MAP[ch]) {
+                out += DEV_VOWEL_MAP[ch];
+            } else if (DEV_MATRA_MAP[ch]) {
+                out += DEV_MATRA_MAP[ch];
+            } else if (ch === 'ं' || ch === 'ँ') {
+                out += 'n';
+            } else if (ch === 'ः') {
+                out += 'h';
+            } else if (ch !== '्' && ch !== '़') {
+                out += ch;
+            }
+        }
+        return out;
+    }
+
+    function phoneticNorm(str) {
+        if (!str) return '';
+        var t = devToLatin(String(str)).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        if (!t) return '';
+        var parts = t.split(' ');
+        var out = [];
+        for (var i = 0; i < parts.length; i++) {
+            var w = parts[i];
+            if (!w) continue;
+            w = w.replace(/ph/g, 'f').replace(/chh/g, 'ch').replace(/sh/g, 's')
+                 .replace(/kh/g, 'k').replace(/gh/g, 'g').replace(/bh/g, 'b')
+                 .replace(/dh/g, 'd').replace(/th/g, 't').replace(/jh/g, 'j')
+                 .replace(/w/g, 'v').replace(/z/g, 'j').replace(/q/g, 'k')
+                 .replace(/c(?!h)/g, 'k')
+                 .replace(/ee+|ii+|ie|ei/g, 'i')
+                 .replace(/oo+|uu+/g, 'u')
+                 .replace(/aa+/g, 'a')
+                 .replace(/ai|ae/g, 'e')
+                 .replace(/au|aw|ou/g, 'o')
+                 .replace(/([a-z])\1+/g, '$1');
+            if (w.length > 2) {
+                w = w.charAt(0) + w.slice(1).replace(/a/g, '');
+            }
+            w = w.replace(/([a-z])\1+/g, '$1');
+            if (w) out.push(w);
+        }
+        return out.join(' ');
+    }
+
+    function ensureRowPhonetic(r) {
+        if (r._p === undefined) {
+            r._p = phoneticNorm(r.name);
+            r._pc = r._p.replace(/\s+/g, '');
+        }
+    }
+
     function executeSearch(qName, qEmp, preDist, preYr, openDirectOnExact) {
         var info = getCadreSourceAndRecords(activeCadreId);
         var rows = info.rows || [];
@@ -2143,16 +2237,22 @@ footer {
                     if (rows[k]._e.indexOf(qEmp) !== -1) { matches.push(rows[k]); }
                 }
             }
-            // यदि Employee ID बॉक्स में नाम लिखा गया हो तो नाम से भी खोजें
+            // यदि Employee ID बॉक्स में नाम लिखा गया हो तो नाम (हिन्दी/अंग्रेज़ी दोनों) से भी खोजें
             if (!matches.length && /[a-z\u0900-\u097f]{3,}/i.test(qEmp) && !/\d{4,}/.test(qEmp)) {
                 var eToks = norm($('in-empid').value).split(' ').filter(Boolean);
+                var ePToks = eToks.map(function (tk) { return phoneticNorm(tk); });
                 for (var f = 0; f < rows.length; f++) {
                     var r0 = rows[f];
                     if (preDist && r0.district !== preDist) continue;
                     if (preYr && r0.selYear !== preYr) continue;
                     var ok0 = true;
                     for (var tt = 0; tt < eToks.length; tt++) {
-                        if (r0._n.indexOf(eToks[tt]) === -1) { ok0 = false; break; }
+                        if (r0._n.indexOf(eToks[tt]) !== -1) continue;
+                        ensureRowPhonetic(r0);
+                        var ept = ePToks[tt];
+                        if (ept && (r0._p.indexOf(ept) !== -1 || (ept.length >= 4 && r0._pc.indexOf(ept) !== -1))) continue;
+                        ok0 = false;
+                        break;
                     }
                     if (ok0) matches.push(r0);
                 }
@@ -2167,6 +2267,8 @@ footer {
             }
         } else {
             var tokens = qName ? qName.split(' ').filter(Boolean) : [];
+            var pTokens = tokens.map(function (tk) { return phoneticNorm(tk); });
+            var qPhonCompact = pTokens.join('').replace(/\s+/g, '');
             for (var m = 0; m < rows.length; m++) {
                 var r = rows[m];
                 if (preDist && r.district !== preDist) continue;
@@ -2174,7 +2276,17 @@ footer {
                 if (tokens.length) {
                     var ok = true;
                     for (var t = 0; t < tokens.length; t++) {
-                        if (r._n.indexOf(tokens[t]) === -1 && r._e.indexOf(tokens[t]) === -1) { ok = false; break; }
+                        var tk = tokens[t];
+                        if (r._n.indexOf(tk) !== -1 || r._e.indexOf(tk) !== -1) continue;
+                        ensureRowPhonetic(r);
+                        var ptk = pTokens[t];
+                        if (ptk && (r._p.indexOf(ptk) !== -1 || (ptk.length >= 4 && r._pc.indexOf(ptk) !== -1))) continue;
+                        ok = false;
+                        break;
+                    }
+                    if (!ok && tokens.length > 1 && qPhonCompact.length >= 5) {
+                        ensureRowPhonetic(r);
+                        if (r._pc.indexOf(qPhonCompact) !== -1) ok = true;
                     }
                     if (ok) matches.push(r);
                 } else {
@@ -2194,7 +2306,7 @@ footer {
                     showSearchMsg('ℹ️ इस संवर्ग की आधिकारिक वरिष्ठता सूची अभी अपडेट नहीं हुई है। कृपया अन्य संवर्ग टैब जाँचें।', 'info');
                 }
             } else {
-                showSearchMsg('No matching records found. (कोई मिलता-जुलता रिकॉर्ड नहीं मिला — कृपया नाम की अंग्रेज़ी वर्तनी, सही Employee ID या संवर्ग टैब जाँचें।)', 'error');
+                showSearchMsg('No matching records found. (कोई मिलता-जुलता रिकॉर्ड नहीं मिला — कृपया नाम की वर्तनी, सही Employee ID या संवर्ग/मण्डल टैब जाँचें।)', 'error');
             }
             return;
         }
