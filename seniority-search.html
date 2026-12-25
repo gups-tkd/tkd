@@ -243,6 +243,252 @@ body.dark .mandal-pill { color: #e2e8f0; }
     box-shadow: 0 2px 8px rgba(15, 43, 91, 0.28);
 }
 
+
+/* ===== जिलावार वरिष्ठता सूची (PDF) सब-मेनू एवं कार्ड लेआउट ===== */
+.dist-sub-bar {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--navy);
+    border-left: 5px solid var(--saffron);
+    border-radius: 12px;
+    padding: 10px 13px;
+    margin: -6px 0 14px;
+    box-shadow: 0 4px 14px rgba(15, 43, 91, 0.12);
+    flex-direction: column;
+    gap: 9px;
+}
+.dist-sub-bar.open { display: flex; }
+.dist-sub-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.dist-sub-search {
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 600;
+    min-width: 210px;
+    max-width: 100%;
+    flex: 1 1 210px;
+}
+.dist-sub-search:focus { outline: none; border-color: var(--saffron); }
+.dist-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 158px;
+    overflow-y: auto;
+    padding: 2px 2px 4px;
+    scrollbar-width: thin;
+}
+.dist-pill {
+    background: var(--bg);
+    color: var(--navy);
+    border: 1.4px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.15s;
+}
+body.dark .dist-pill { color: #e2e8f0; }
+.dist-pill:hover { border-color: var(--saffron); background: var(--amber-bg); }
+.dist-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+    box-shadow: 0 2px 8px rgba(15, 43, 91, 0.28);
+}
+.dist-pill.has-pdf { border-color: #16a34a; }
+.dist-cnt-badge {
+    background: #16a34a;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    line-height: 1.3;
+}
+.dist-pill.active .dist-cnt-badge {
+    background: var(--saffron);
+    color: #fff;
+}
+
+.dpdf-section {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-top: 5px solid var(--saffron);
+    border-radius: 15px;
+    padding: 18px 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(15, 43, 91, 0.10);
+}
+.dpdf-section.open { display: block; }
+.dpdf-head-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1.5px solid var(--border-soft);
+    padding-bottom: 12px;
+    margin-bottom: 13px;
+}
+.dpdf-toolbar {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 0.85fr auto;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+}
+@media (max-width: 820px) {
+    .dpdf-toolbar { grid-template-columns: 1fr 1fr; }
+    .dpdf-toolbar .dpdf-q-in { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+    .dpdf-toolbar { grid-template-columns: 1fr; }
+}
+.dpdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+@media (max-width: 760px) {
+    .dpdf-grid { grid-template-columns: 1fr; }
+}
+.dpdf-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+    transition: 0.18s;
+}
+.dpdf-card:hover {
+    border-color: var(--saffron);
+    box-shadow: 0 5px 16px rgba(15, 43, 91, 0.13);
+}
+.dpdf-card.highlight-pdf {
+    border: 2.5px solid var(--saffron);
+    box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.22);
+}
+.dpdf-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+.dpdf-b-dist {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.dpdf-b-cat {
+    background: rgba(29, 78, 216, 0.12);
+    color: #1d4ed8;
+    border: 1px solid rgba(29, 78, 216, 0.28);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+body.dark .dpdf-b-cat { color: #93c5fd; background: rgba(59, 130, 246, 0.2); }
+.dpdf-b-final {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 10.8px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.dpdf-b-tent {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10.8px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.dpdf-title {
+    margin: 0;
+    font-size: 14.2px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.4;
+}
+body.dark .dpdf-title { color: #fde68a; }
+.dpdf-meta {
+    font-size: 11.8px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    line-height: 1.4;
+}
+.dpdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+}
+.dpdf-empty {
+    text-align: center;
+    padding: 32px 16px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text-muted);
+}
+.dpdf-empty h4 { margin: 0 0 6px; color: var(--navy); font-size: 15px; }
+body.dark .dpdf-empty h4 { color: #fde68a; }
+.dpdf-src-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.dpdf-src-tab {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.dpdf-src-tab.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+}
+@media (max-width: 560px) {
+    .dpdf-modal-row2, .dpdf-modal-row3 { grid-template-columns: 1fr !important; }
+    .dpdf-src-tabs { flex-direction: column; }
+}
+
 /* ===== डेटा स्रोत / लोडिंग सूचना पट्टी ===== */
 .demo-strip {
     background: var(--amber-bg);
@@ -1101,6 +1347,9 @@ footer {
     <!-- 3rd Grade Teachers मण्डलवार सब-मेनू बार -->
     <div class="mandal-sub-bar no-print" id="mandal-sub-bar" role="tablist" aria-label="तृतीय श्रेणी मण्डल चुनें"></div>
 
+    <!-- जिलावार वरिष्ठता सूची (PDF) सब-मेनू बार (राजस्थान के सभी 41 जिले) -->
+    <div class="dist-sub-bar no-print" id="dist-sub-bar" role="tablist" aria-label="राजस्थान जिला चुनें"></div>
+
     <!-- डेटा स्रोत सूचना पट्टी -->
     <div class="demo-strip no-print" id="data-source-strip">
         <span id="data-source-text">⏳ वरिष्ठता सूची डेटा जाँचा जा रहा है...</span>
@@ -1108,7 +1357,7 @@ footer {
     </div>
 
     <!-- मुख्य सर्च बॉक्स कार्ड -->
-    <section class="search-card no-print">
+    <section class="search-card no-print" id="cadre-search-card">
         <h1 class="cadre-heading" id="cadre-title">Final Seniority List of Senior Teacher (2nd Grade) — State Level</h1>
         <p class="cadre-subtitle" id="cadre-subtitle">कार्यालय निदेशक, माध्यमिक शिक्षा राजस्थान, बीकानेर • दिनांक 01.04.2023 की स्थिति के अनुसार मिश्रित राज्य स्तरीय स्थायी वरिष्ठता सूची</p>
         <div class="cadre-meta-row">
@@ -1396,6 +1645,47 @@ footer {
         </div>
     </section>
 
+    <!-- जिलावार वरिष्ठता सूची (PDF) हब — राजस्थान के सभी 41 जिले -->
+    <section class="dpdf-section no-print" id="district-pdf-section" aria-label="राजस्थान जिलावार वरिष्ठता सूचियाँ (PDF)">
+        <div class="dpdf-head-bar">
+            <div>
+                <h1 class="cadre-heading" id="dpdf-heading" style="text-align:left;margin-bottom:4px;">📂 राजस्थान जिलावार वरिष्ठता सूचियाँ (District Seniority PDF)</h1>
+                <p class="cadre-subtitle" id="dpdf-subtitle" style="text-align:left;margin-bottom:8px;">राजस्थान के सभी 41 जिलों की आधिकारिक वरिष्ठता सूचियाँ (PDF) यहाँ से देखें, डाउनलोड करें व WhatsApp पर शेयर करें।</p>
+                <div class="cadre-meta-row" style="justify-content:flex-start;margin-bottom:0;">
+                    <span class="meta-pill" id="dpdf-meta-total">📄 कुल अपलोड PDF: 0</span>
+                    <span class="meta-pill" id="dpdf-meta-dists">🗺️ सक्रिय जिले: 0 / 41</span>
+                    <span class="meta-pill" id="dpdf-meta-status">⏳ क्लाउड जाँचा जा रहा है...</span>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-saffron admin-only" onclick="openDistPdfUploadModal()">➕ नई जिला PDF अपलोड करें</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="loadDistrictPdfsFromCloud(true)">🔄 रीफ्रेश</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="shareDistrictListWhatsApp()">💬 जिला सूची WhatsApp शेयर</button>
+            </div>
+        </div>
+
+        <div class="dpdf-toolbar">
+            <input type="text" id="dpdf-q" class="input dpdf-q-in" placeholder="🔍 सूची का नाम, विषय, आदेश क्र. या वर्ष खोजें..." oninput="renderDistrictPdfList()">
+            <select id="dpdf-flt-cat" class="select" onchange="renderDistrictPdfList()">
+                <option value="">सभी संवर्ग / स्तर</option>
+                <option value="लेवल-1 (L1)">तृतीय श्रेणी — लेवल-1 (L1)</option>
+                <option value="लेवल-2 (L2)">तृतीय श्रेणी — लेवल-2 (L2)</option>
+                <option value="संयुक्त (L1+L2)">तृतीय श्रेणी — संयुक्त (L1+L2)</option>
+                <option value="विशेष शिक्षा">विशेष शिक्षा (Special Ed.)</option>
+                <option value="प्रबोधक / PTI">प्रबोधक / शारीरिक शिक्षक (PTI)</option>
+                <option value="प्रयोगशाला सहायक / अन्य">प्रयोगशाला सहायक / मंत्रालयिक / अन्य</option>
+            </select>
+            <select id="dpdf-flt-type" class="select" onchange="renderDistrictPdfList()">
+                <option value="">सभी प्रकार</option>
+                <option value="स्थाई (Final)">स्थाई (Final)</option>
+                <option value="अस्थाई (Tentative)">अस्थाई (Tentative)</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearDistPdfFilters()">↺ साफ़ करें</button>
+        </div>
+
+        <div id="dpdf-list-wrap"></div>
+    </section>
+
     <!-- Share With Friends (केवल WhatsApp) -->
     <div class="share-box no-print">
         <h4>📢 Share With Friends (शिक्षक साथियों के साथ साझा करें)</h4>
@@ -1527,6 +1817,92 @@ footer {
                 <button type="button" class="btn btn-navy" onclick="exportAllDataJSON()">⬇️ पूरा seniority-data.json डाउनलोड करें</button>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- जिलावार वरिष्ठता PDF अपलोड / संपादन मॉडल (केवल एडमिन लॉगिन पर) -->
+<div class="modal no-print admin-only" id="modal-dist-pdf-upload">
+    <div class="modal-box" style="max-width:600px;">
+        <div class="modal-hd">
+            <h3 id="dpdf-modal-title">📤 जिलावार वरिष्ठता सूची PDF अपलोड (Admin Only)</h3>
+            <button type="button" class="modal-close" onclick="closeModal('modal-dist-pdf-upload')">×</button>
+        </div>
+        <p style="font-size:12.2px;color:var(--text-muted);margin:0 0 11px;line-height:1.5;">
+            केवल <strong>एडमिन</strong> ही राजस्थान के किसी भी जिले की वरिष्ठता सूची (PDF) अपलोड या हटा सकते हैं। अपलोड होते ही सभी शिक्षक/व्यूअर इसे देख, डाउनलोड व WhatsApp पर शेयर कर सकेंगे।
+        </p>
+        <div class="form-err" id="err-dpdf-upload"></div>
+        <form id="dpdf-upload-form" onsubmit="saveDistPdfEntry(event)">
+            <input type="hidden" id="dp-edit-id" value="">
+            <div class="dpdf-modal-row2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="field">
+                    <label for="dp-dist-in">राजस्थान का जिला चुनें (District) *</label>
+                    <select id="dp-dist-in" class="select" required></select>
+                </div>
+                <div class="field">
+                    <label for="dp-cat-in">संवर्ग / स्तर (Level / Cadre) *</label>
+                    <select id="dp-cat-in" class="select" required>
+                        <option value="लेवल-1 (L1)">तृतीय श्रेणी — लेवल-1 (L1)</option>
+                        <option value="लेवल-2 (L2)">तृतीय श्रेणी — लेवल-2 (L2)</option>
+                        <option value="संयुक्त (L1+L2)">तृतीय श्रेणी — संयुक्त (L1+L2)</option>
+                        <option value="विशेष शिक्षा">विशेष शिक्षा (Special Ed.)</option>
+                        <option value="प्रबोधक / PTI">प्रबोधक / शारीरिक शिक्षक (PTI)</option>
+                        <option value="प्रयोगशाला सहायक / अन्य">प्रयोगशाला सहायक / मंत्रालयिक / अन्य</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="dp-title-in">वरिष्ठता सूची का शीर्षक (PDF Title) *</label>
+                <input type="text" id="dp-title-in" class="input" placeholder="उदा.: जोधपुर जिला अध्यापक लेवल-1 स्थाई वरिष्ठता सूची (01.04.2024)" required>
+            </div>
+
+            <div class="dpdf-modal-row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                <div class="field">
+                    <label for="dp-type-in">सूची प्रकार</label>
+                    <select id="dp-type-in" class="select">
+                        <option value="स्थाई (Final)">स्थाई (Final)</option>
+                        <option value="अस्थाई (Tentative)">अस्थाई (Tentative)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="dp-ason-in">आधार तिथि / वर्ष</label>
+                    <input type="text" id="dp-ason-in" class="input" placeholder="01.04.2024">
+                </div>
+                <div class="field">
+                    <label for="dp-order-in">आदेश क्र. (वैकल्पिक)</label>
+                    <input type="text" id="dp-order-in" class="input" placeholder="क्र. 2026/...">
+                </div>
+            </div>
+
+            <div class="field" style="margin-top:6px;">
+                <label>PDF अपलोड माध्यम चुनें *</label>
+                <div class="dpdf-src-tabs">
+                    <button type="button" class="dpdf-src-tab active" id="dp-src-tab-file" onclick="setDistPdfSrcMode('file')">📤 सीधे PDF फ़ाइल अपलोड (15 MB तक)</button>
+                    <button type="button" class="dpdf-src-tab" id="dp-src-tab-url" onclick="setDistPdfSrcMode('url')">🔗 Google Drive / Direct PDF लिंक (बड़ी PDF)</button>
+                </div>
+
+                <div id="dp-pane-file">
+                    <input type="file" id="dp-file-in" class="input" accept="application/pdf,.pdf" style="padding:8px;">
+                    <div id="dp-file-hint" style="font-size:11.6px;color:var(--text-muted);margin-top:4px;">
+                        कंप्यूटर या मोबाइल से सीधे <code>.pdf</code> फ़ाइल चुनें (अधिकतम 15 MB — Firebase क्लाउड पर स्थायी सेव)।
+                    </div>
+                </div>
+
+                <div id="dp-pane-url" style="display:none;">
+                    <input type="url" id="dp-url-in" class="input" placeholder="https://drive.google.com/file/d/.../view या Direct .pdf URL">
+                    <div style="font-size:11.6px;color:var(--text-muted);margin-top:4px;">
+                        15 MB से बड़ी PDF को Google Drive पर "Anyone with the link → Viewer" कर उसका लिंक यहाँ पेस्ट करें (व्यू व डायरेक्ट डाउनलोड स्वतः बन जाएगा)।
+                    </div>
+                </div>
+            </div>
+
+            <div id="dp-upload-progress" style="font-size:12.4px;font-weight:700;color:var(--navy);min-height:18px;margin-bottom:8px;"></div>
+
+            <div class="btn-group" style="justify-content:flex-end;margin-top:10px;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('modal-dist-pdf-upload')">रद्द करें</button>
+                <button type="submit" id="btn-dp-save" class="btn btn-sm btn-saffron">☁️ PDF अपलोड व सेव करें</button>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -1680,6 +2056,7 @@ footer {
         { id: '2nd-grade', tabLabel: '2nd Grade Teachers' },
         { id: '2nd-grade-pet', tabLabel: '2nd Grade PET' },
         { id: '3rd-grade', tabLabel: '3rd Grade Teachers ▾', isGroup: true },
+        { id: 'district-pdf', tabLabel: 'District Seniority (PDF) ▾', isDistPdf: true },
         { id: 'others', tabLabel: 'Others' }
     ];
 
@@ -1942,8 +2319,13 @@ footer {
     }
 
     /* ===== संवर्ग टैब रेंडर ===== */
+    function isDistPdfMode(id) {
+        return id === 'district-pdf';
+    }
+
     function renderCadreBar() {
         var in3rd = is3rdGradeCadre(activeCadreId);
+        var inDistPdf = isDistPdfMode(activeCadreId);
         if (in3rd && activeCadreId !== '3rd-grade') lastSelected3rdMandal = activeCadreId;
         $('cadre-bar').innerHTML = TOP_CADRE_TABS.map(function (c) {
             var isAct = c.isGroup ? in3rd : (c.id === activeCadreId);
@@ -1963,6 +2345,16 @@ footer {
                     }).join('');
             } else {
                 subBar.classList.remove('open');
+            }
+        }
+
+        var dBar = $('dist-sub-bar');
+        if (dBar) {
+            if (inDistPdf) {
+                dBar.classList.add('open');
+                renderDistrictSubBar();
+            } else {
+                dBar.classList.remove('open');
             }
         }
     }
@@ -1994,6 +2386,24 @@ footer {
     }
 
     function updateCadreUI() {
+        var inDistPdf = isDistPdfMode(activeCadreId);
+        var stripEl = $('data-source-strip');
+        var searchCardEl = $('cadre-search-card');
+        var statsEl = $('stats-panel');
+        var resultsEl = $('results-card');
+        var dpdfSecEl = $('district-pdf-section');
+
+        if (dpdfSecEl) dpdfSecEl.classList.toggle('open', inDistPdf);
+        if (stripEl) stripEl.style.display = inDistPdf ? 'none' : '';
+        if (searchCardEl) searchCardEl.style.display = inDistPdf ? 'none' : '';
+        if (inDistPdf) {
+            if (statsEl) statsEl.classList.remove('open');
+            if (resultsEl) resultsEl.classList.remove('show');
+            renderDistrictSubBar();
+            renderDistrictPdfList();
+            return;
+        }
+
         var meta = getCadreMeta(activeCadreId);
         var info = getCadreSourceAndRecords(activeCadreId);
         var isLoading = loadingCadreId === activeCadreId;
@@ -2043,6 +2453,10 @@ footer {
         if (is3rdGradeCadre(cid)) lastSelected3rdMandal = cid;
         renderCadreBar();
         updateCadreUI();
+        if (isDistPdfMode(cid)) {
+            loadDistrictPdfsFromCloud(false);
+            return;
+        }
         hideSearchMsg();
         $('results-card').classList.remove('show');
         lastSearchResults = [];
@@ -2625,6 +3039,10 @@ footer {
         document.body.removeChild(ta);
     }
     window.sharePortal = function () {
+        if (isDistPdfMode(activeCadreId)) {
+            shareDistrictListWhatsApp();
+            return;
+        }
         var meta = getCadreMeta(activeCadreId);
         var url = getDirectShareUrl(null);
         var msg = '🏅 ' + meta.title + ' — नाम या Employee ID से अपनी वरिष्ठता देखें व डाउनलोड करें:\n' + url;
@@ -2663,6 +3081,7 @@ footer {
         } else {
             document.body.classList.remove('admin-logged-in');
             closeModal('modal-dm');
+            closeModal('modal-dist-pdf-upload');
             if (btn) {
                 btn.textContent = '🔐 एडमिन लॉगिन';
                 btn.classList.remove('btn-auth-logged');
@@ -2761,6 +3180,7 @@ footer {
     /* ===== डेटा प्रबंधन / Excel / CSV / JSON / Google Sheet (केवल एडमिन लॉगिन पर) ===== */
     window.openDataManager = function () {
         if (!requireAdmin()) return;
+        if (isDistPdfMode(activeCadreId)) { openDistPdfUploadModal(); return; }
         var cObj = getCadreObj(activeCadreId);
         var meta = getCadreMeta(activeCadreId);
         $('dm-cadre-name').textContent = cObj.hiLabel;
@@ -3212,6 +3632,7 @@ footer {
     }
 
     async function loadCadrePermanentData(cid) {
+        if (isDistPdfMode(cid)) return;
         // 1. पहले ब्राउज़र IndexedDB से तुरंत लोड करें (0.05 सेकंड में — HTML बदलने पर भी सुरक्षित)
         var hasIdb = false;
         if (!((customData[cid] && customData[cid].length) || (remoteData[cid] && remoteData[cid].length))) {
@@ -3574,6 +3995,19 @@ footer {
         var sp = new URLSearchParams(location.search);
         var cid = sp.get('cadre');
         var emp = sp.get('emp');
+        var distParam = sp.get('dist');
+        var pdfParam = sp.get('pdf');
+        if (cid === 'district-pdf' || distParam || pdfParam) {
+            activeCadreId = 'district-pdf';
+            if (distParam && RAJASTHAN_DISTRICTS.some(function (d) { return d.id === distParam; })) {
+                activeDistPdfSlug = distParam;
+            }
+            if (pdfParam) highlightedDistPdfId = pdfParam;
+            renderCadreBar();
+            updateCadreUI();
+            loadDistrictPdfsFromCloud(false);
+            return;
+        }
         if (cid === '3rd-grade') cid = lastSelected3rdMandal || '3rd-grade-jodhpur';
         if (cid && CADRES.some(function (c) { return c.id === cid; })) {
             activeCadreId = cid;
@@ -4645,7 +5079,722 @@ footer {
         window.print();
     };
 
-    initThemeAndNav();
+
+    /* ===== राजस्थान जिलावार वरिष्ठता सूची (PDF) हब — सभी 41 जिले (एडमिन अपलोड + व्यूअर डाउनलोड/WhatsApp शेयर) ===== */
+    var RAJASTHAN_DISTRICTS = [
+        { id: 'ajmer', en: 'Ajmer', hi: 'अजमेर' },
+        { id: 'alwar', en: 'Alwar', hi: 'अलवर' },
+        { id: 'balotra', en: 'Balotra', hi: 'बालोतरा' },
+        { id: 'banswara', en: 'Banswara', hi: 'बांसवाड़ा' },
+        { id: 'baran', en: 'Baran', hi: 'बारां' },
+        { id: 'barmer', en: 'Barmer', hi: 'बाड़मेर' },
+        { id: 'beawar', en: 'Beawar', hi: 'ब्यावर' },
+        { id: 'bharatpur', en: 'Bharatpur', hi: 'भरतपुर' },
+        { id: 'bhilwara', en: 'Bhilwara', hi: 'भीलवाड़ा' },
+        { id: 'bikaner', en: 'Bikaner', hi: 'बीकानेर' },
+        { id: 'bundi', en: 'Bundi', hi: 'बूंदी' },
+        { id: 'chittorgarh', en: 'Chittorgarh', hi: 'चित्तौड़गढ़' },
+        { id: 'churu', en: 'Churu', hi: 'चूरू' },
+        { id: 'dausa', en: 'Dausa', hi: 'दौसा' },
+        { id: 'deeg', en: 'Deeg', hi: 'डीग' },
+        { id: 'dholpur', en: 'Dholpur', hi: 'धौलपुर' },
+        { id: 'didwana-kuchaman', en: 'Didwana-Kuchaman', hi: 'डीडवाना-कुचामन' },
+        { id: 'dungarpur', en: 'Dungarpur', hi: 'डूंगरपुर' },
+        { id: 'hanumangarh', en: 'Hanumangarh', hi: 'हनुमानगढ़' },
+        { id: 'jaipur', en: 'Jaipur', hi: 'जयपुर' },
+        { id: 'jaisalmer', en: 'Jaisalmer', hi: 'जैसलमेर' },
+        { id: 'jalore', en: 'Jalore', hi: 'जालोर' },
+        { id: 'jhalawar', en: 'Jhalawar', hi: 'झालावाड़' },
+        { id: 'jhunjhunu', en: 'Jhunjhunu', hi: 'झुंझुनूं' },
+        { id: 'jodhpur', en: 'Jodhpur', hi: 'जोधपुर' },
+        { id: 'karauli', en: 'Karauli', hi: 'करौली' },
+        { id: 'khairthal-tijara', en: 'Khairthal-Tijara', hi: 'खैरथल-तिजारा' },
+        { id: 'kota', en: 'Kota', hi: 'कोटा' },
+        { id: 'kotputli-behror', en: 'Kotputli-Behror', hi: 'कोटपूतली-बहरोड़' },
+        { id: 'nagaur', en: 'Nagaur', hi: 'नागौर' },
+        { id: 'pali', en: 'Pali', hi: 'पाली' },
+        { id: 'phalodi', en: 'Phalodi', hi: 'फलोदी' },
+        { id: 'pratapgarh', en: 'Pratapgarh', hi: 'प्रतापगढ़' },
+        { id: 'rajsamand', en: 'Rajsamand', hi: 'राजसमंद' },
+        { id: 'salumbar', en: 'Salumbar', hi: 'सलूंबर' },
+        { id: 'sawai-madhopur', en: 'Sawai Madhopur', hi: 'सवाई माधोपुर' },
+        { id: 'sikar', en: 'Sikar', hi: 'सीकर' },
+        { id: 'sirohi', en: 'Sirohi', hi: 'सिरोही' },
+        { id: 'sri-ganganagar', en: 'Sri Ganganagar', hi: 'श्रीगंगानगर' },
+        { id: 'tonk', en: 'Tonk', hi: 'टोंक' },
+        { id: 'udaipur', en: 'Udaipur', hi: 'उदयपुर' }
+    ];
+
+    var DIST_PDF_LS_KEY = 'gups_tkd_dist_pdfs_index_v1';
+    var DIST_PDF_INDEX_DOC = 'sen_dist_pdfs_index';
+    var DIST_PDF_MAX_BYTES = 15 * 1024 * 1024;
+    var districtPdfItems = [];
+    var activeDistPdfSlug = 'all';
+    var distSubSearchQuery = '';
+    var distPdfSrcMode = 'file';
+    var distPdfLoading = false;
+    var highlightedDistPdfId = null;
+
+    function getDistObj(slug) {
+        for (var i = 0; i < RAJASTHAN_DISTRICTS.length; i++) {
+            if (RAJASTHAN_DISTRICTS[i].id === slug) return RAJASTHAN_DISTRICTS[i];
+        }
+        return null;
+    }
+
+    function formatBytes(bytes) {
+        var n = Number(bytes) || 0;
+        if (n <= 0) return '';
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function extractDriveFileId(url) {
+        if (!url) return '';
+        var m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+                String(url).match(/\/d\/([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : '';
+    }
+
+    function getPdfExternalViewUrl(url) {
+        var fid = extractDriveFileId(url);
+        if (fid) return 'https://drive.google.com/file/d/' + fid + '/view';
+        return url;
+    }
+
+    function getPdfExternalDownloadUrl(url) {
+        var fid = extractDriveFileId(url);
+        if (fid) return 'https://drive.google.com/uc?export=download&id=' + fid;
+        return url;
+    }
+
+    function populateDistModalSelect() {
+        var sel = $('dp-dist-in');
+        if (!sel || sel.options.length > 0) return;
+        sel.innerHTML = '<option value="">-- जिला चुनें (Select District) --</option>' +
+            RAJASTHAN_DISTRICTS.map(function (d) {
+                return '<option value="' + esc(d.id) + '">' + esc(d.hi) + ' (' + esc(d.en) + ')</option>';
+            }).join('');
+    }
+
+    function loadDistPdfsLocalCache() {
+        try {
+            var raw = localStorage.getItem(DIST_PDF_LS_KEY);
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) districtPdfItems = parsed;
+            }
+        } catch (e) {}
+    }
+
+    function saveDistPdfsLocalCache() {
+        try {
+            localStorage.setItem(DIST_PDF_LS_KEY, JSON.stringify(districtPdfItems));
+        } catch (e) {}
+    }
+
+    window.loadDistrictPdfsFromCloud = async function (forceToast) {
+        if (distPdfLoading) return;
+        loadDistPdfsLocalCache();
+        if (!fbDb) {
+            if ($('dpdf-meta-status')) $('dpdf-meta-status').textContent = '💾 लोकल कैश (ऑफ़लाइन)';
+            renderDistrictSubBar();
+            renderDistrictPdfList();
+            return;
+        }
+        distPdfLoading = true;
+        if ($('dpdf-meta-status')) $('dpdf-meta-status').textContent = '⏳ क्लाउड से लोड हो रहा है...';
+        try {
+            var snap = await withTimeout(fbDb.collection(CLOUD_COLLECTION).doc(DIST_PDF_INDEX_DOC).get(), 8000, 'dpdf-index');
+            if (snap.exists && snap.data() && Array.isArray(snap.data().items)) {
+                districtPdfItems = snap.data().items;
+                saveDistPdfsLocalCache();
+            } else if (!districtPdfItems.length) {
+                districtPdfItems = [];
+            }
+            if ($('dpdf-meta-status')) $('dpdf-meta-status').textContent = '✅ क्लाउड लाइव सिंक्ड';
+            if (forceToast) showToast('🔄 सभी जिलों की वरिष्ठता सूचियाँ अपडेट हो गईं!');
+        } catch (e) {
+            if ($('dpdf-meta-status')) $('dpdf-meta-status').textContent = districtPdfItems.length ? '💾 कैश डेटा सक्रिय' : '⚠️ क्लाउड कनेक्शन त्रुटि';
+            if (forceToast) showToast('⚠️ क्लाउड रीफ्रेश में त्रुटि आई।');
+        }
+        distPdfLoading = false;
+        renderDistrictSubBar();
+        renderDistrictPdfList();
+    };
+
+    function getDistrictCountsMap() {
+        var counts = {};
+        for (var i = 0; i < districtPdfItems.length; i++) {
+            var d = districtPdfItems[i].district;
+            if (d) counts[d] = (counts[d] || 0) + 1;
+        }
+        return counts;
+    }
+
+    function renderDistrictSubBar() {
+        var bar = $('dist-sub-bar');
+        if (!bar || !isDistPdfMode(activeCadreId)) return;
+        var counts = getDistrictCountsMap();
+        var total = districtPdfItems.length;
+
+        var existingInput = $('dist-sub-search-in');
+        if (!existingInput) {
+            bar.innerHTML =
+                '<div class="dist-sub-top">' +
+                    '<span class="mandal-sub-lbl">🗺️ राजस्थान के सभी 41 जिले चुनें:</span>' +
+                    '<input type="text" id="dist-sub-search-in" class="dist-sub-search" placeholder="🔍 जिला खोजें (जैसे Jodhpur / जोधपुर / Jaipur)..." value="' + esc(distSubSearchQuery) + '" oninput="onDistSubSearch(this.value)">' +
+                    '<button type="button" class="btn btn-sm btn-saffron admin-only" onclick="openDistPdfUploadModal()">➕ PDF अपलोड (Admin)</button>' +
+                '</div>' +
+                '<div class="dist-pills-wrap" id="dist-pills-wrap"></div>';
+        }
+
+        var wrap = $('dist-pills-wrap');
+        if (!wrap) return;
+        var q = (distSubSearchQuery || '').trim().toLowerCase();
+        var pills = [];
+
+        if (!q) {
+            pills.push(
+                '<button type="button" class="dist-pill ' + (activeDistPdfSlug === 'all' ? 'active' : '') + (total > 0 ? ' has-pdf' : '') + '" onclick="selectDistrictPdf(\'all\')">' +
+                    '🏛️ सभी जिले (41)' + (total > 0 ? '<span class="dist-cnt-badge">' + total + '</span>' : '') +
+                '</button>'
+            );
+        }
+
+        RAJASTHAN_DISTRICTS.forEach(function (d) {
+            if (q && d.en.toLowerCase().indexOf(q) === -1 && d.hi.indexOf(q) === -1) return;
+            var cnt = counts[d.id] || 0;
+            pills.push(
+                '<button type="button" class="dist-pill ' + (activeDistPdfSlug === d.id ? 'active' : '') + (cnt > 0 ? ' has-pdf' : '') + '" onclick="selectDistrictPdf(\'' + d.id + '\')">' +
+                    esc(d.hi) + ' (' + esc(d.en) + ')' +
+                    (cnt > 0 ? '<span class="dist-cnt-badge">' + cnt + '</span>' : '') +
+                '</button>'
+            );
+        });
+
+        wrap.innerHTML = pills.length
+            ? pills.join('')
+            : '<span style="font-size:12px;color:var(--text-muted);padding:4px;">कोई जिला नहीं मिला।</span>';
+    }
+
+    window.onDistSubSearch = function (val) {
+        distSubSearchQuery = val || '';
+        renderDistrictSubBar();
+    };
+
+    window.selectDistrictPdf = function (slug) {
+        activeDistPdfSlug = slug || 'all';
+        highlightedDistPdfId = null;
+        renderDistrictSubBar();
+        renderDistrictPdfList();
+    };
+
+    window.clearDistPdfFilters = function () {
+        if ($('dpdf-q')) $('dpdf-q').value = '';
+        if ($('dpdf-flt-cat')) $('dpdf-flt-cat').value = '';
+        if ($('dpdf-flt-type')) $('dpdf-flt-type').value = '';
+        renderDistrictPdfList();
+    };
+
+    window.renderDistrictPdfList = function () {
+        var wrap = $('dpdf-list-wrap');
+        if (!wrap) return;
+
+        var counts = getDistrictCountsMap();
+        var activeDistCount = Object.keys(counts).length;
+        if ($('dpdf-meta-total')) $('dpdf-meta-total').textContent = '📄 कुल अपलोड PDF: ' + districtPdfItems.length;
+        if ($('dpdf-meta-dists')) $('dpdf-meta-dists').textContent = '🗺️ सक्रिय जिले: ' + activeDistCount + ' / ' + RAJASTHAN_DISTRICTS.length;
+
+        var selDist = activeDistPdfSlug !== 'all' ? getDistObj(activeDistPdfSlug) : null;
+        if ($('dpdf-heading')) {
+            $('dpdf-heading').textContent = selDist
+                ? ('📂 ' + selDist.hi + ' (' + selDist.en + ') — जिला स्तरीय वरिष्ठता सूचियाँ (PDF)')
+                : '📂 राजस्थान जिलावार वरिष्ठता सूचियाँ (सभी 41 जिले — PDF)';
+        }
+        if ($('dpdf-subtitle')) {
+            $('dpdf-subtitle').textContent = selDist
+                ? (selDist.hi + ' जिले की अपलोड की गई आधिकारिक वरिष्ठता सूचियाँ (PDF) देखें, डाउनलोड करें व WhatsApp पर शेयर करें।')
+                : 'ऊपर से अपना जिला चुनें या सभी 41 जिलों की अपलोड वरिष्ठता सूचियाँ (PDF) सीधे डाउनलोड व WhatsApp पर शेयर करें।';
+        }
+
+        var q = ($('dpdf-q') ? $('dpdf-q').value : '').trim().toLowerCase();
+        var fCat = $('dpdf-flt-cat') ? $('dpdf-flt-cat').value : '';
+        var fType = $('dpdf-flt-type') ? $('dpdf-flt-type').value : '';
+
+        var list = districtPdfItems.filter(function (item) {
+            if (activeDistPdfSlug !== 'all' && item.district !== activeDistPdfSlug) return false;
+            if (fCat && item.category !== fCat) return false;
+            if (fType && item.listType !== fType) return false;
+            if (q) {
+                var dObj = getDistObj(item.district);
+                var hay = [
+                    item.title, item.category, item.listType, item.asOn, item.orderNo, item.fileName,
+                    dObj ? dObj.hi : '', dObj ? dObj.en : ''
+                ].join(' ').toLowerCase();
+                if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+        });
+
+        list.sort(function (a, b) {
+            return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+        });
+
+        if (!list.length) {
+            var emptyTitle = selDist
+                ? (selDist.hi + ' (' + selDist.en + ') जिले की कोई PDF सूची अभी उपलब्ध नहीं है')
+                : 'अभी कोई जिलावार वरिष्ठता सूची (PDF) उपलब्ध नहीं है';
+            var emptySub = isAdminLoggedIn()
+                ? 'आप एडमिन लॉगिन में हैं — नीचे दिए गए बटन से इस जिले की आधिकारिक वरिष्ठता PDF अभी अपलोड करें।'
+                : 'शीघ्र ही इस जिले की आधिकारिक वरिष्ठता सूची अपलोड की जाएगी। आप ऊपर से अन्य जिला चुन सकते हैं।';
+            wrap.innerHTML =
+                '<div class="dpdf-empty">' +
+                    '<div style="font-size:34px;margin-bottom:6px;">📄</div>' +
+                    '<h4>' + esc(emptyTitle) + '</h4>' +
+                    '<p style="font-size:12.6px;margin:0 0 12px;">' + esc(emptySub) + '</p>' +
+                    '<button type="button" class="btn btn-sm btn-saffron admin-only" onclick="openDistPdfUploadModal()">➕ ' + (selDist ? esc(selDist.hi) + ' की ' : '') + 'नई PDF अपलोड करें</button>' +
+                '</div>';
+            return;
+        }
+
+        wrap.innerHTML = '<div class="dpdf-grid">' + list.map(function (it) {
+            var dObj = getDistObj(it.district);
+            var distLbl = dObj ? (dObj.hi + ' (' + dObj.en + ')') : (it.district || 'राजस्थान');
+            var isFinal = (it.listType || '').indexOf('स्थाई') !== -1 && (it.listType || '').indexOf('अस्थाई') === -1;
+            var upDate = it.updatedAt ? new Date(it.updatedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+            var szTxt = it.fileSize ? formatBytes(it.fileSize) : (it.sourceType === 'url' ? 'Drive / Web PDF' : '');
+            var hiCls = (highlightedDistPdfId && highlightedDistPdfId === it.id) ? ' highlight-pdf' : '';
+
+            return '<article class="dpdf-card' + hiCls + '" id="dpdf-card-' + esc(it.id) + '">' +
+                '<div>' +
+                    '<div class="dpdf-badges" style="margin-bottom:6px;">' +
+                        '<span class="dpdf-b-dist">📍 ' + esc(distLbl) + '</span>' +
+                        (it.category ? '<span class="dpdf-b-cat">' + esc(it.category) + '</span>' : '') +
+                        (it.listType ? '<span class="' + (isFinal ? 'dpdf-b-final' : 'dpdf-b-tent') + '">' + esc(it.listType) + '</span>' : '') +
+                    '</div>' +
+                    '<h3 class="dpdf-title">' + esc(it.title) + '</h3>' +
+                    '<div class="dpdf-meta" style="margin-top:6px;">' +
+                        (it.asOn ? '<span>📅 आधार तिथि: <strong>' + esc(it.asOn) + '</strong></span>' : '') +
+                        (it.orderNo ? '<span>📑 ' + esc(it.orderNo) + '</span>' : '') +
+                        (szTxt ? '<span>📦 ' + esc(szTxt) + '</span>' : '') +
+                        (upDate ? '<span>🕒 अपलोड: ' + esc(upDate) + '</span>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<div class="dpdf-actions">' +
+                    '<button type="button" class="btn btn-sm btn-navy" onclick="viewDistrictPdf(\'' + esc(it.id) + '\')">👁️ PDF देखें</button>' +
+                    '<button type="button" class="btn btn-sm btn-blue" onclick="downloadDistrictPdf(\'' + esc(it.id) + '\')">⬇️ डाउनलोड</button>' +
+                    '<button type="button" class="btn btn-sm btn-success" onclick="shareSingleDistPdfWhatsApp(\'' + esc(it.id) + '\')">💬 WhatsApp शेयर</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline admin-only" onclick="editDistrictPdf(\'' + esc(it.id) + '\')" title="संपादित करें">✏️</button>' +
+                    '<button type="button" class="btn btn-sm btn-danger admin-only" onclick="deleteDistPdfEntry(\'' + esc(it.id) + '\')" title="हटाएँ">🗑️</button>' +
+                '</div>' +
+            '</article>';
+        }).join('') + '</div>';
+
+        if (highlightedDistPdfId) {
+            var hc = $('dpdf-card-' + highlightedDistPdfId);
+            if (hc) {
+                setTimeout(function () {
+                    try { hc.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+                }, 200);
+            }
+        }
+    };
+
+    /* ===== एडमिन-ओनली PDF अपलोड / एडिट / डिलीट ===== */
+    window.setDistPdfSrcMode = function (mode) {
+        distPdfSrcMode = mode === 'url' ? 'url' : 'file';
+        if ($('dp-src-tab-file')) $('dp-src-tab-file').classList.toggle('active', distPdfSrcMode === 'file');
+        if ($('dp-src-tab-url')) $('dp-src-tab-url').classList.toggle('active', distPdfSrcMode === 'url');
+        if ($('dp-pane-file')) $('dp-pane-file').style.display = distPdfSrcMode === 'file' ? 'block' : 'none';
+        if ($('dp-pane-url')) $('dp-pane-url').style.display = distPdfSrcMode === 'url' ? 'block' : 'none';
+    };
+
+    window.openDistPdfUploadModal = function (editItem) {
+        if (!requireAdmin()) return;
+        populateDistModalSelect();
+        if ($('err-dpdf-upload')) $('err-dpdf-upload').textContent = '';
+        if ($('dp-upload-progress')) $('dp-upload-progress').textContent = '';
+        if ($('dp-file-in')) $('dp-file-in').value = '';
+
+        if (editItem) {
+            $('dpdf-modal-title').textContent = '✏️ जिलावार वरिष्ठता PDF संपादित करें (Admin Only)';
+            $('dp-edit-id').value = editItem.id;
+            $('dp-dist-in').value = editItem.district || '';
+            $('dp-cat-in').value = editItem.category || 'लेवल-1 (L1)';
+            $('dp-title-in').value = editItem.title || '';
+            $('dp-type-in').value = editItem.listType || 'स्थाई (Final)';
+            $('dp-ason-in').value = editItem.asOn || '';
+            $('dp-order-in').value = editItem.orderNo || '';
+            $('dp-url-in').value = editItem.pdfUrl || '';
+            setDistPdfSrcMode(editItem.sourceType === 'url' ? 'url' : 'file');
+            $('dp-file-hint').textContent = editItem.sourceType === 'cloud'
+                ? ('वर्तमान PDF: ' + (editItem.fileName || 'अपलोडेड PDF') + ' (' + formatBytes(editItem.fileSize) + ')। बदलने के लिए नई PDF चुनें या खाली छोड़ें।')
+                : 'कंप्यूटर या मोबाइल से सीधे .pdf फ़ाइल चुनें (अधिकतम 15 MB)।';
+            $('btn-dp-save').textContent = '💾 परिवर्तन सेव करें';
+        } else {
+            $('dpdf-modal-title').textContent = '📤 जिलावार वरिष्ठता सूची PDF अपलोड (Admin Only)';
+            $('dp-edit-id').value = '';
+            $('dp-dist-in').value = (activeDistPdfSlug && activeDistPdfSlug !== 'all') ? activeDistPdfSlug : '';
+            $('dp-cat-in').value = 'लेवल-1 (L1)';
+            $('dp-title-in').value = '';
+            $('dp-type-in').value = 'स्थाई (Final)';
+            $('dp-ason-in').value = '';
+            $('dp-order-in').value = '';
+            $('dp-url-in').value = '';
+            setDistPdfSrcMode('file');
+            $('dp-file-hint').textContent = 'कंप्यूटर या मोबाइल से सीधे .pdf फ़ाइल चुनें (अधिकतम 15 MB — Firebase क्लाउड पर स्थायी सेव)।';
+            $('btn-dp-save').textContent = '☁️ PDF अपलोड व सेव करें';
+        }
+        openModal('modal-dist-pdf-upload');
+    };
+
+    window.editDistrictPdf = function (id) {
+        if (!requireAdmin()) return;
+        var found = districtPdfItems.find(function (x) { return x.id === id; });
+        if (found) openDistPdfUploadModal(found);
+    };
+
+    async function compressBytesForCloud(u8) {
+        try {
+            if (typeof CompressionStream !== 'undefined' && typeof Blob !== 'undefined' && typeof Response !== 'undefined') {
+                var stream = new Blob([u8]).stream().pipeThrough(new CompressionStream('gzip'));
+                var buf = await new Response(stream).arrayBuffer();
+                var compU8 = new Uint8Array(buf);
+                if (compU8.length < u8.length * 0.96) {
+                    return { encoding: 'gzip_b64', data: u8ToBase64(compU8) };
+                }
+            }
+        } catch (e) {}
+        return { encoding: 'raw_b64', data: u8ToBase64(u8) };
+    }
+
+    async function decompressBytesFromCloud(encoding, b64) {
+        var u8 = base64ToU8(b64);
+        if (encoding === 'gzip_b64' && typeof DecompressionStream !== 'undefined') {
+            var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+            var buf = await new Response(stream).arrayBuffer();
+            return new Uint8Array(buf);
+        }
+        return u8;
+    }
+
+    window.saveDistPdfEntry = async function (ev) {
+        if (ev) ev.preventDefault();
+        if (!requireAdmin()) return;
+        var errEl = $('err-dpdf-upload');
+        var progEl = $('dp-upload-progress');
+        var btn = $('btn-dp-save');
+        errEl.textContent = '';
+        progEl.textContent = '';
+
+        var editId = $('dp-edit-id').value.trim();
+        var existing = editId ? districtPdfItems.find(function (x) { return x.id === editId; }) : null;
+        var district = $('dp-dist-in').value.trim();
+        var category = $('dp-cat-in').value.trim();
+        var title = $('dp-title-in').value.trim();
+        var listType = $('dp-type-in').value.trim();
+        var asOn = $('dp-ason-in').value.trim();
+        var orderNo = $('dp-order-in').value.trim();
+        var fileInput = $('dp-file-in');
+        var file = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
+        var pdfUrl = ($('dp-url-in') ? $('dp-url-in').value : '').trim();
+
+        if (!district) { errEl.textContent = '⚠️ कृपया राजस्थान का जिला चुनें।'; return; }
+        if (!title) { errEl.textContent = '⚠️ कृपया वरिष्ठता सूची का शीर्षक लिखें।'; return; }
+        if (!fbDb) { errEl.textContent = '⚠️ Firebase क्लाउड उपलब्ध नहीं है। कृपया इंटरनेट जाँचें।'; return; }
+
+        if (distPdfSrcMode === 'file') {
+            if (!file && !(existing && existing.sourceType === 'cloud')) {
+                errEl.textContent = '⚠️ कृपया अपलोड करने हेतु कोई PDF फ़ाइल चुनें।';
+                return;
+            }
+            if (file) {
+                var isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(file.name);
+                if (!isPdf) { errEl.textContent = '⚠️ कृपया केवल PDF (.pdf) फ़ाइल ही चुनें।'; return; }
+                if (file.size > DIST_PDF_MAX_BYTES) {
+                    errEl.textContent = '⚠️ यह PDF ' + formatBytes(file.size) + ' की है (सीधा अपलोड अधिकतम 15 MB तक)। कृपया इसे कंप्रेस करें या "🔗 Google Drive / Direct PDF लिंक" टैब में इसका लिंक पेस्ट करें।';
+                    return;
+                }
+            }
+        } else {
+            if (!pdfUrl || !/^https?:\/\//i.test(pdfUrl)) {
+                errEl.textContent = '⚠️ कृपया मान्य Google Drive या Direct PDF लिंक (https://...) दर्ज करें।';
+                return;
+            }
+        }
+
+        btn.disabled = true;
+        var prevBtnText = btn.textContent;
+        btn.textContent = '⏳ सेव हो रहा है...';
+
+        try {
+            var id = existing ? existing.id : ('dpdf_' + district + '_' + Date.now());
+            var updatedBy = (currentAdmin && currentAdmin.email) || 'admin';
+            var nowIso = new Date().toISOString();
+            var col = fbDb.collection(CLOUD_COLLECTION);
+
+            var entry = {
+                id: id,
+                district: district,
+                category: category,
+                title: title,
+                listType: listType,
+                asOn: asOn,
+                orderNo: orderNo,
+                sourceType: distPdfSrcMode === 'url' ? 'url' : 'cloud',
+                pdfUrl: distPdfSrcMode === 'url' ? pdfUrl : '',
+                fileName: existing ? (existing.fileName || '') : '',
+                fileSize: existing ? (existing.fileSize || 0) : 0,
+                encoding: existing ? (existing.encoding || '') : '',
+                chunkCount: existing ? (existing.chunkCount || 0) : 0,
+                updatedAt: nowIso,
+                updatedBy: updatedBy
+            };
+
+            if (distPdfSrcMode === 'file' && file) {
+                progEl.textContent = '⏳ PDF फ़ाइल तैयार व कंप्रेस की जा रही है...';
+                var arrBuf = await file.arrayBuffer();
+                var u8 = new Uint8Array(arrBuf);
+                var packed = await compressBytesForCloud(u8);
+                var chunkCount = Math.max(1, Math.ceil(packed.data.length / CLOUD_CHUNK_SIZE));
+                var oldChunks = (existing && existing.chunkCount) ? Number(existing.chunkCount) : 0;
+
+                for (var i = 0; i < chunkCount; i++) {
+                    progEl.textContent = '⏳ Firebase क्लाउड पर PDF अपलोड हो रही है... भाग ' + (i + 1) + ' / ' + chunkCount;
+                    var part = packed.data.slice(i * CLOUD_CHUNK_SIZE, (i + 1) * CLOUD_CHUNK_SIZE);
+                    await col.doc('sen_dpdf_chunk_' + id + '_' + i).set({
+                        type: 'seniority_dist_pdf_chunk',
+                        pdfId: id,
+                        district: district,
+                        idx: i,
+                        part: part,
+                        updatedBy: updatedBy
+                    });
+                }
+                if (oldChunks > chunkCount) {
+                    for (var j = chunkCount; j < oldChunks; j++) {
+                        col.doc('sen_dpdf_chunk_' + id + '_' + j).delete().catch(function () {});
+                    }
+                }
+                entry.fileName = file.name;
+                entry.fileSize = file.size;
+                entry.encoding = packed.encoding;
+                entry.chunkCount = chunkCount;
+                entry.pdfUrl = '';
+
+                await idbPutCadre('dpdf_' + id, {
+                    version: Date.now(),
+                    fileName: file.name,
+                    blob: new Blob([u8], { type: 'application/pdf' })
+                });
+            } else if (distPdfSrcMode === 'url') {
+                if (existing && existing.sourceType === 'cloud' && existing.chunkCount) {
+                    for (var k = 0; k < Number(existing.chunkCount); k++) {
+                        col.doc('sen_dpdf_chunk_' + id + '_' + k).delete().catch(function () {});
+                    }
+                }
+                entry.fileName = title.replace(/[^a-zA-Z0-9\u0900-\u097F _-]+/g, '').trim().slice(0, 60) + '.pdf';
+                entry.fileSize = 0;
+                entry.encoding = '';
+                entry.chunkCount = 0;
+            }
+
+            progEl.textContent = '⏳ जिला सूची इंडेक्स अपडेट किया जा रहा है...';
+            try {
+                var latestSnap = await col.doc(DIST_PDF_INDEX_DOC).get();
+                if (latestSnap.exists && latestSnap.data() && Array.isArray(latestSnap.data().items)) {
+                    districtPdfItems = latestSnap.data().items;
+                }
+            } catch (e) {}
+
+            var idxFound = districtPdfItems.findIndex(function (x) { return x.id === id; });
+            if (idxFound >= 0) districtPdfItems[idxFound] = entry;
+            else districtPdfItems.unshift(entry);
+
+            await col.doc(DIST_PDF_INDEX_DOC).set({
+                type: 'seniority_dist_pdfs_index',
+                items: districtPdfItems,
+                updatedAt: nowIso,
+                updatedBy: updatedBy
+            });
+
+            saveDistPdfsLocalCache();
+            activeDistPdfSlug = district;
+            highlightedDistPdfId = id;
+            renderDistrictSubBar();
+            renderDistrictPdfList();
+            closeModal('modal-dist-pdf-upload');
+            showToast('✅ जिला वरिष्ठता सूची PDF सफलतापूर्वक अपलोड हो गई!', 4000);
+        } catch (err) {
+            errEl.textContent = '❌ अपलोड में त्रुटि: ' + (err && err.message ? err.message : 'कृपया इंटरनेट व एडमिन लॉगिन जाँचें।');
+        }
+        btn.disabled = false;
+        btn.textContent = prevBtnText;
+    };
+
+    window.deleteDistPdfEntry = async function (id) {
+        if (!requireAdmin()) return;
+        var item = districtPdfItems.find(function (x) { return x.id === id; });
+        if (!item) return;
+        if (!confirm('क्या आप "' + item.title + '" PDF सूची को स्थायी रूप से हटाना चाहते हैं?')) return;
+
+        try {
+            if (fbDb) {
+                var col = fbDb.collection(CLOUD_COLLECTION);
+                if (item.sourceType === 'cloud' && item.chunkCount) {
+                    for (var i = 0; i < Number(item.chunkCount); i++) {
+                        await col.doc('sen_dpdf_chunk_' + id + '_' + i).delete().catch(function () {});
+                    }
+                }
+                districtPdfItems = districtPdfItems.filter(function (x) { return x.id !== id; });
+                await col.doc(DIST_PDF_INDEX_DOC).set({
+                    type: 'seniority_dist_pdfs_index',
+                    items: districtPdfItems,
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: (currentAdmin && currentAdmin.email) || 'admin'
+                });
+            } else {
+                districtPdfItems = districtPdfItems.filter(function (x) { return x.id !== id; });
+            }
+            await idbDeleteCadre('dpdf_' + id);
+            saveDistPdfsLocalCache();
+            renderDistrictSubBar();
+            renderDistrictPdfList();
+            showToast('🗑️ जिला PDF सूची हटा दी गई।');
+        } catch (err) {
+            showToast('❌ हटाने में त्रुटि: ' + (err && err.message ? err.message : 'नेटवर्क त्रुटि'));
+        }
+    };
+
+    /* ===== व्यूअर: PDF देखें, डाउनलोड करें व WhatsApp पर शेयर करें ===== */
+    async function fetchCloudPdfBlob(item) {
+        var cached = await idbGetCadre('dpdf_' + item.id);
+        if (cached && cached.blob) return cached.blob;
+        if (!fbDb) throw new Error('इंटरनेट / Firebase उपलब्ध नहीं है।');
+
+        var count = Number(item.chunkCount) || 0;
+        if (count <= 0) throw new Error('PDF डेटा क्लाउड पर नहीं मिला।');
+
+        showToast('⏳ PDF डाउनलोड हो रही है (0 / ' + count + ')...', 4000);
+        var col = fbDb.collection(CLOUD_COLLECTION);
+        var parts = new Array(count);
+        var batchSize = 4;
+        for (var start = 0; start < count; start += batchSize) {
+            var batch = [];
+            for (var i = start; i < Math.min(count, start + batchSize); i++) {
+                (function (idx) {
+                    batch.push(col.doc('sen_dpdf_chunk_' + item.id + '_' + idx).get().then(function (s) {
+                        if (!s.exists || !s.data() || !s.data().part) throw new Error('भाग ' + (idx + 1) + ' अधूरा है');
+                        parts[idx] = s.data().part;
+                    }));
+                })(i);
+            }
+            await Promise.all(batch);
+            if (count > batchSize) {
+                showToast('⏳ PDF लोड हो रही है (' + Math.min(count, start + batchSize) + ' / ' + count + ')...', 3000);
+            }
+        }
+        var u8 = await decompressBytesFromCloud(item.encoding || 'raw_b64', parts.join(''));
+        var blob = new Blob([u8], { type: 'application/pdf' });
+        await idbPutCadre('dpdf_' + item.id, {
+            version: Date.now(),
+            fileName: item.fileName || (item.id + '.pdf'),
+            blob: blob
+        });
+        return blob;
+    }
+
+    window.viewDistrictPdf = async function (id) {
+        var item = districtPdfItems.find(function (x) { return x.id === id; });
+        if (!item) return;
+        if (item.sourceType === 'url' && item.pdfUrl) {
+            window.open(getPdfExternalViewUrl(item.pdfUrl), '_blank', 'noopener');
+            return;
+        }
+        try {
+            var blob = await fetchCloudPdfBlob(item);
+            var url = URL.createObjectURL(blob);
+            var w = window.open(url, '_blank', 'noopener');
+            if (!w) {
+                var a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.click();
+            }
+            setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 120000);
+        } catch (err) {
+            showToast('❌ PDF खोलने में त्रुटि: ' + (err && err.message ? err.message : 'कृपया पुनः प्रयास करें'));
+        }
+    };
+
+    window.downloadDistrictPdf = async function (id) {
+        var item = districtPdfItems.find(function (x) { return x.id === id; });
+        if (!item) return;
+        if (item.sourceType === 'url' && item.pdfUrl) {
+            window.open(getPdfExternalDownloadUrl(item.pdfUrl), '_blank', 'noopener');
+            showToast('⬇️ PDF डाउनलोड प्रारंभ हो गया!');
+            return;
+        }
+        try {
+            var blob = await fetchCloudPdfBlob(item);
+            var dObj = getDistObj(item.district);
+            var safeName = (item.fileName && /\.pdf$/i.test(item.fileName))
+                ? item.fileName
+                : ((dObj ? dObj.en : item.district) + '_' + (item.title || 'Seniority_List').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_').slice(0, 50) + '.pdf');
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = safeName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+            showToast('✅ PDF डाउनलोड हो गई!');
+        } catch (err) {
+            showToast('❌ डाउनलोड में त्रुटि: ' + (err && err.message ? err.message : 'कृपया पुनः प्रयास करें'));
+        }
+    };
+
+    function getDistrictShareUrl(distSlug, pdfId) {
+        var base = location.href.split('?')[0].split('#')[0];
+        var q = '?cadre=district-pdf';
+        if (distSlug && distSlug !== 'all') q += '&dist=' + encodeURIComponent(distSlug);
+        if (pdfId) q += '&pdf=' + encodeURIComponent(pdfId);
+        return base + q;
+    }
+
+    window.shareSingleDistPdfWhatsApp = function (id) {
+        var item = districtPdfItems.find(function (x) { return x.id === id; });
+        if (!item) return;
+        var dObj = getDistObj(item.district);
+        var distLbl = dObj ? (dObj.hi + ' (' + dObj.en + ')') : item.district;
+        var portalLink = getDistrictShareUrl(item.district, item.id);
+        var txt = '📄 *राजस्थान जिलावार वरिष्ठता सूची (PDF)*\n' +
+            '📍 जिला: *' + distLbl + '*\n' +
+            '📋 सूची: *' + item.title + '*\n' +
+            (item.category ? '🏷️ स्तर: ' + item.category + (item.listType ? ' • ' + item.listType : '') + '\n' : '') +
+            (item.asOn ? '📅 आधार तिथि: ' + item.asOn + '\n' : '') +
+            (item.orderNo ? '📑 आदेश क्र.: ' + item.orderNo + '\n' : '') +
+            '\n⬇️ देखें व PDF डाउनलोड करें:\n' + portalLink +
+            ((item.sourceType === 'url' && item.pdfUrl) ? ('\n\n🔗 डायरेक्ट PDF लिंक:\n' + getPdfExternalDownloadUrl(item.pdfUrl)) : '');
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
+
+    window.shareDistrictListWhatsApp = function () {
+        var dObj = activeDistPdfSlug !== 'all' ? getDistObj(activeDistPdfSlug) : null;
+        var url = getDistrictShareUrl(activeDistPdfSlug, null);
+        var txt = dObj
+            ? ('📂 *' + dObj.hi + ' (' + dObj.en + ') जिला वरिष्ठता सूचियाँ (PDF)*\nसभी आधिकारिक जिला स्तरीय वरिष्ठता सूचियाँ यहाँ से देखें व डाउनलोड करें:\n' + url)
+            : ('📂 *राजस्थान के सभी 41 जिलों की वरिष्ठता सूचियाँ (PDF)*\nअपने जिले की आधिकारिक वरिष्ठता सूची देखें, डाउनलोड करें व शेयर करें:\n' + url);
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
+
+    loadDistPdfsLocalCache();
+
+        initThemeAndNav();
     initAdminAuth();
     loadSavedLocal();
     renderCadreBar();
@@ -4654,6 +5803,7 @@ footer {
     checkUrlParams();
     loadCadrePermanentData(activeCadreId);
     tryFetchCombinedJSON();
+    loadDistrictPdfsFromCloud(false);
 })();
 </script>
 </body>
