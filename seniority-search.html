@@ -791,6 +791,79 @@ body.dark .sr-badge { color: #fde047; background: rgba(255,255,255,0.09); }
     vertical-align: middle;
 }
 body.dark .tag-abled { background: #431407; color: #fdba74; border-color: #9a3412; }
+table.res-tbl tbody tr.row-age60 {
+    background: #fee2e2 !important;
+    box-shadow: inset 4px 0 0 #dc2626;
+}
+table.res-tbl tbody tr.row-age60:hover {
+    background: #fecaca !important;
+}
+table.res-tbl tbody tr.row-age60 td.name-cell {
+    color: #991b1b;
+    font-weight: 800;
+}
+body.dark table.res-tbl tbody tr.row-age60 {
+    background: rgba(220, 38, 38, 0.24) !important;
+    box-shadow: inset 4px 0 0 #f87171;
+}
+body.dark table.res-tbl tbody tr.row-age60:hover {
+    background: rgba(220, 38, 38, 0.34) !important;
+}
+body.dark table.res-tbl tbody tr.row-age60 td.name-cell {
+    color: #fecaca;
+}
+.tag-age60 {
+    display: inline-block;
+    font-size: 10.4px;
+    font-weight: 800;
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #b91c1c;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+body.dark .tag-age60 {
+    background: #ef4444;
+    border-color: #fca5a5;
+    color: #ffffff;
+}
+.age60-legend-bar {
+    display: none;
+    padding: 7px 14px;
+    background: #fef2f2;
+    border-bottom: 1.5px solid #fecaca;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.age60-legend-bar.show { display: flex; }
+body.dark .age60-legend-bar {
+    background: rgba(153, 27, 27, 0.24);
+    border-bottom-color: rgba(248, 113, 113, 0.35);
+    color: #fecaca;
+}
+.pf-row-age60 td {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+.pf-age60-pill {
+    display: inline-block;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
 .pagination-bar {
     padding: 10px 14px;
     background: var(--bg);
@@ -1279,6 +1352,8 @@ footer {
     #print-root th, #print-root td { border: 1px solid #334155; padding: 5px 7px; }
     #print-root th { background: #0f2b5b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     #print-root .pf-hero-badge { background: #0f2b5b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root tr.row-age60, #print-root tr.pf-row-age60 td { background: #fee2e2 !important; color: #991b1b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-root .pf-age60-pill { background: #dc2626 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* ===== रिस्पॉन्सिव (मोबाइल) ===== */
@@ -1616,7 +1691,15 @@ footer {
                 <option value="">सभी (विशेष योग्यजन)</option>
                 <option value="YES">केवल विशेष योग्यजन</option>
             </select>
+            <select id="flt-age60" class="select" onchange="applyResultFilters()" style="display:none;">
+                <option value="">सभी आयु (All Ages)</option>
+                <option value="YES">🔴 केवल 60+ वर्ष पूर्ण (आज तक)</option>
+                <option value="NO">✅ 60 वर्ष से कम (कार्यरत)</option>
+            </select>
             <span id="flt-count-lbl" style="margin-left:auto;font-size:12px;font-weight:700;color:var(--navy);"></span>
+        </div>
+        <div class="age60-legend-bar no-print" id="age60-legend-bar">
+            <span id="age60-legend-text"></span>
         </div>
         <div class="table-wrap">
             <table class="res-tbl">
@@ -2212,6 +2295,102 @@ footer {
     }
 
     /* रिकॉर्ड को इंडेक्स सहित तैयार करना (63,175+ रिकॉर्ड में 15ms खोज के लिए) */
+    /* ===== जन्म तिथि (DOB) से आज की तिथि (Till Date) तक 60+ आयु गणना (सभी संवर्ग / श्रेणियों हेतु) ===== */
+    var AGE_MONTH_MAP = {
+        jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+        jul: 7, jil: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12
+    };
+
+    function getTodayDateParts() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = now.getMonth() + 1;
+        var d = now.getDate();
+        var key = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        var disp = String(d).padStart(2, '0') + '-' + String(m).padStart(2, '0') + '-' + y;
+        return { y: y, m: m, d: d, key: key, disp: disp };
+    }
+
+    function parseDobToYMD(raw, curYear) {
+        if (!raw) return null;
+        var s = String(raw).trim();
+        if (!s || s.charAt(0) === '#') return null;
+        s = s.replace(/ध्/g, '/').replace(/[&\\@*]+/g, '/').replace(/\/+/g, '/');
+        var yrCut = (curYear % 100) - 14;
+
+        // Excel 5-digit serial date (e.g. 22290)
+        if (/^\d{5}$/.test(s)) {
+            var serial = parseInt(s, 10);
+            if (serial >= 15000 && serial <= 50000) {
+                var dt = new Date(Date.UTC(1899, 11, 30) + serial * 86400000);
+                var sy = dt.getUTCFullYear();
+                if (sy >= 1935 && sy <= curYear - 15) {
+                    return { y: sy, m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+                }
+            }
+            return null;
+        }
+
+        // DD-Mon-YY(YY) e.g. 29-Dec-68, 1-Jul-66
+        var mMon = s.match(/(\d{1,2})\s*[-/.\s]\s*([A-Za-z]{3,4})\s*[-/.\s]\s*(\d{2,4})/);
+        if (mMon) {
+            var dm = parseInt(mMon[1], 10);
+            var mo = AGE_MONTH_MAP[mMon[2].toLowerCase()];
+            var ym = parseInt(mMon[3], 10);
+            if (mo) {
+                if (ym < 100) ym = (ym <= yrCut) ? (2000 + ym) : (1900 + ym);
+                if (ym >= 1935 && ym <= curYear - 15 && dm >= 1 && dm <= 31) {
+                    return { y: ym, m: mo, d: dm };
+                }
+            }
+        }
+
+        // YYYY-MM-DD
+        var mIso = s.match(/(\d{4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})/);
+        if (mIso) {
+            var yi = parseInt(mIso[1], 10), mi = parseInt(mIso[2], 10), di = parseInt(mIso[3], 10);
+            if (yi >= 1935 && yi <= curYear - 15 && mi >= 1 && mi <= 12 && di >= 1 && di <= 31) {
+                return { y: yi, m: mi, d: di };
+            }
+        }
+
+        // DD-MM-YYYY / DD/MM/YY / M/D/YYYY
+        var mNum = s.match(/(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{2,4})/);
+        if (mNum) {
+            var a = parseInt(mNum[1], 10), b = parseInt(mNum[2], 10), y = parseInt(mNum[3], 10);
+            if (y < 100) y = (y <= yrCut) ? (2000 + y) : (1900 + y);
+            if (y < 1935 || y > curYear - 15) return null;
+            var d, m;
+            if (a > 12 && b <= 12) { d = a; m = b; }
+            else if (b > 12 && a <= 12) { m = a; d = b; }
+            else if (a >= 1 && a <= 31 && b >= 1 && b <= 12) { d = a; m = b; }
+            else return null;
+            if (m >= 1 && m <= 12 && d >= 1 && d <= 31) return { y: y, m: m, d: d };
+        }
+        return null;
+    }
+
+    function getRowAgeInfo(r) {
+        var td = getTodayDateParts();
+        if (r && r._ageInfo && r._ageInfo.key === td.key) return r._ageInfo;
+        var res = { key: td.key, todayDisp: td.disp, valid: false, years: null, months: null, is60Plus: false };
+        if (r && r.dob) {
+            var dob = parseDobToYMD(r.dob, td.y);
+            if (dob) {
+                var yrs = td.y - dob.y;
+                var mos = td.m - dob.m;
+                if (td.d < dob.d) mos--;
+                if (mos < 0) { yrs--; mos += 12; }
+                res.valid = true;
+                res.years = yrs;
+                res.months = mos;
+                res.is60Plus = yrs >= 60;
+            }
+        }
+        if (r) r._ageInfo = res;
+        return res;
+    }
+
     function indexRecord(r) {
         if (!r._indexed) {
             r.srNo = r.srNo == null ? '' : String(r.srNo).trim();
@@ -2789,6 +2968,10 @@ footer {
         $('th-dob').style.display = hasDob ? '' : 'none';
         $('flt-abled').style.display = hasAbled ? 'inline-block' : 'none';
         $('flt-abled').value = '';
+        if ($('flt-age60')) {
+            $('flt-age60').style.display = hasDob ? 'inline-block' : 'none';
+            $('flt-age60').value = '';
+        }
     }
 
     window.applyResultFilters = function () {
@@ -2797,6 +2980,7 @@ footer {
         var y = $('flt-year').value;
         var s = $('flt-subject').value;
         var ab = $('flt-abled').value;
+        var age60Flt = $('flt-age60') ? $('flt-age60').value : '';
         var is3rd = is3rdGradeCadre(activeCadreId);
         filteredResults = lastSearchResults.filter(function (r) {
             if (d && r.district !== d) return false;
@@ -2811,6 +2995,11 @@ footer {
                 }
             }
             if (ab === 'YES' && !r.abled) return false;
+            if (age60Flt) {
+                var ai = getRowAgeInfo(r);
+                if (age60Flt === 'YES' && !ai.is60Plus) return false;
+                if (age60Flt === 'NO' && ai.is60Plus) return false;
+            }
             return true;
         });
         currentPage = 1;
@@ -2830,8 +3019,23 @@ footer {
         var colCount = 6 + (showSub ? 1 : 0) + (showDist ? 1 : 0) + (showDob ? 1 : 0);
 
         var total = filteredResults.length;
+        var cnt60 = 0;
+        for (var ci = 0; ci < total; ci++) {
+            if (getRowAgeInfo(filteredResults[ci]).is60Plus) cnt60++;
+        }
+        var tdInfo = getTodayDateParts();
         $('results-heading').textContent = 'Matching Results — ' + total.toLocaleString('en-IN') + ' परिणाम';
-        $('flt-count-lbl').textContent = 'दिखाए गए: ' + total.toLocaleString('en-IN');
+        $('flt-count-lbl').textContent = 'दिखाए गए: ' + total.toLocaleString('en-IN') + (cnt60 > 0 ? (' • 🔴 60+ आयु: ' + cnt60.toLocaleString('en-IN')) : '');
+
+        var legBar = $('age60-legend-bar');
+        if (legBar) {
+            if (cnt60 > 0) {
+                legBar.classList.add('show');
+                $('age60-legend-text').textContent = '🔴 लाल हाइलाइट पंक्ति = आज की तिथि (' + tdInfo.disp + ') तक DOB के अनुसार 60 वर्ष या अधिक आयु पूर्ण (' + cnt60.toLocaleString('en-IN') + ' कार्मिक)';
+            } else {
+                legBar.classList.remove('show');
+            }
+        }
 
         if (!total) {
             $('results-tbody').innerHTML = '<tr><td colspan="' + colCount + '" style="padding:18px;color:var(--text-muted);">चयनित फ़िल्टर के अनुसार कोई परिणाम नहीं है।</td></tr>';
@@ -2845,11 +3049,16 @@ footer {
 
         $('results-tbody').innerHTML = slice.map(function (r, idx) {
             var absIdx = start + idx;
+            var ai = getRowAgeInfo(r);
+            var rowCls = ai.is60Plus ? ' class="row-age60"' : '';
+            var ageBadge = ai.is60Plus
+                ? '<span class="tag-age60" title="आज की तिथि (' + esc(ai.todayDisp) + ') तक आयु: ' + ai.years + ' वर्ष ' + ai.months + ' माह">🔴 60+ (' + ai.years + ' वर्ष)</span>'
+                : '';
             var abBadge = r.abled ? '<span class="tag-abled" title="' + esc(r.abled) + '">♿ दिव्यांग</span>' : '';
-            return '<tr>' +
+            return '<tr' + rowCls + '>' +
                 '<td><span class="sr-badge">' + esc(r.srNo || '-') + '</span></td>' +
                 '<td style="font-family:Inter,monospace;font-weight:700;white-space:nowrap;">' + esc(r.empId || '-') + '</td>' +
-                '<td class="name-cell">' + esc(r.name || '-') + abBadge + '</td>' +
+                '<td class="name-cell">' + esc(r.name || '-') + ageBadge + abBadge + '</td>' +
                 '<td>' + esc(r.caste || '-') + '</td>' +
                 (showDob ? '<td style="white-space:nowrap;">' + esc(r.dob || '-') + '</td>' : '') +
                 '<td style="white-space:nowrap;">' + esc(r.selYear || '-') + '</td>' +
@@ -2886,7 +3095,14 @@ footer {
         if (activeCadreId === '2nd-grade' || r.abled) {
             rows.push(['विशेष योग्यजन श्रेणी (Specially Abled)', r.abled || 'Not Applicable']);
         }
-        if (r.dob) rows.push(['जन्म दिनांक (Date of Birth)', r.dob]);
+        var ageInfo = getRowAgeInfo(r);
+        if (r.dob) {
+            rows.push(['जन्म दिनांक (Date of Birth)', r.dob]);
+            if (ageInfo.valid) {
+                var ageStr = ageInfo.years + ' वर्ष ' + ageInfo.months + ' माह (आज की तिथि ' + ageInfo.todayDisp + ' तक)' + (ageInfo.is60Plus ? ' — 🔴 60 वर्ष पूर्ण (सेवानिवृत्ति आयु पूर्ण)' : '');
+                rows.push(['वर्तमान आयु (Age Till Date)', ageStr, ageInfo.is60Plus]);
+            }
+        }
         rows.push(['चयन वर्ष (Selection Year)', r.selYear || '-']);
         var is3rd = is3rdGradeCadre(activeCadreId);
         ensureRowParsedSubjects(r, activeCadreId);
@@ -2916,13 +3132,14 @@ footer {
                 '<h2>' + esc(meta.title) + '</h2>' +
                 '<p>' + esc(meta.subtitle) + '</p>' +
             '</div>' +
-            '<div class="pf-hero-badge">' +
-                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + '</strong><small>ID: ' + esc(r.empId || '-') + (r.district ? (' • ' + (is3rd ? 'जिला: ' : 'संभाग: ') + esc(r.district)) : '') + (is3rd && cObj && cObj.mandalHi ? (' • ' + esc(cObj.mandalHi)) : '') + '</small></div>' +
+            '<div class="pf-hero-badge"' + (ageInfo.is60Plus ? ' style="background:linear-gradient(135deg,#7f1d1d,#dc2626);"' : '') + '>' +
+                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + (ageInfo.is60Plus ? '<span class="pf-age60-pill">🔴 60+ आयु (' + ageInfo.years + ' वर्ष)</span>' : '') + '</strong><small>ID: ' + esc(r.empId || '-') + (r.district ? (' • ' + (is3rd ? 'जिला: ' : 'संभाग: ') + esc(r.district)) : '') + (is3rd && cObj && cObj.mandalHi ? (' • ' + esc(cObj.mandalHi)) : '') + '</small></div>' +
                 '<div style="text-align:right;"><small>वरिष्ठता क्रमांक</small><strong>#' + esc(r.srNo || '-') + '</strong><small>चयन वर्ष: ' + esc(r.selYear || '-') + '</small></div>' +
             '</div>' +
             '<table class="pf-tbl"><tbody>' +
                 rows.map(function (kv) {
-                    return '<tr><td class="lbl">' + esc(kv[0]) + '</td><td><strong>' + esc(kv[1]) + '</strong></td></tr>';
+                    var hlRow = (kv[2] === true || (ageInfo.is60Plus && kv[0].indexOf('कार्मिक का नाम') === 0)) ? ' class="pf-row-age60"' : '';
+                    return '<tr' + hlRow + '><td class="lbl">' + esc(kv[0]) + '</td><td><strong>' + esc(kv[1]) + '</strong></td></tr>';
                 }).join('') +
             '</tbody></table>' +
             buildProfileSeniorRankHTML(r) +
@@ -3029,10 +3246,14 @@ footer {
     /* ===== परिणाम सूची CSV / Print ===== */
     window.downloadResultsCSV = function () {
         if (!filteredResults.length) { showToast('⚠️ डाउनलोड हेतु कोई परिणाम नहीं है।'); return; }
-        var headers = ['Seniority No.', 'Employee ID', 'Name', 'Caste', 'Specially Abled', 'DOB', 'Selection Year', 'Range / District', 'Subject', 'Qualifications'];
+        var tdInfo = getTodayDateParts();
+        var headers = ['Seniority No.', 'Employee ID', 'Name', 'Caste', 'Specially Abled', 'DOB', 'Age (Till ' + tdInfo.disp + ')', '60+ Status', 'Selection Year', 'Range / District', 'Subject', 'Qualifications'];
         var csv = [headers.join(',')];
         filteredResults.forEach(function (r) {
-            csv.push([r.srNo, r.empId, r.name, r.caste, r.abled || 'Not Applicable', r.dob, r.selYear, r.district, r.subject, r.qual].map(function (v) {
+            var ai = getRowAgeInfo(r);
+            var ageTxt = ai.valid ? (ai.years + 'Y ' + ai.months + 'M') : '';
+            var st60 = ai.is60Plus ? '60+ Completed' : (ai.valid ? 'Below 60' : '');
+            csv.push([r.srNo, r.empId, r.name, r.caste, r.abled || 'Not Applicable', r.dob, ageTxt, st60, r.selYear, r.district, r.subject, r.qual].map(function (v) {
                 return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
             }).join(','));
         });
@@ -3047,10 +3268,14 @@ footer {
     window.printResultsList = function () {
         if (!filteredResults.length) { showToast('⚠️ प्रिंट हेतु कोई परिणाम नहीं है।'); return; }
         var meta = getCadreMeta(activeCadreId);
+        var tdInfo = getTodayDateParts();
         var rowsHtml = filteredResults.slice(0, 500).map(function (r) {
-            return '<tr><td style="text-align:center;"><strong>' + esc(r.srNo || '-') + '</strong></td>' +
+            var ai = getRowAgeInfo(r);
+            var cls = ai.is60Plus ? ' class="row-age60"' : '';
+            var tag = ai.is60Plus ? ' <span style="color:#b91c1c;font-weight:800;">[60+ आयु: ' + ai.years + ' वर्ष]</span>' : '';
+            return '<tr' + cls + '><td style="text-align:center;"><strong>' + esc(r.srNo || '-') + '</strong></td>' +
                 '<td>' + esc(r.empId || '-') + '</td>' +
-                '<td><strong>' + esc(r.name || '-') + '</strong></td>' +
+                '<td><strong>' + esc(r.name || '-') + '</strong>' + tag + '</td>' +
                 '<td style="text-align:center;">' + esc(r.caste || '-') + '</td>' +
                 '<td style="text-align:center;">' + esc(r.dob || '-') + '</td>' +
                 '<td style="text-align:center;">' + esc(r.selYear || '-') + '</td>' +
@@ -3059,7 +3284,8 @@ footer {
         $('print-root').innerHTML =
             '<div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:7px;margin-bottom:10px;">' +
             '<h2 style="margin:0;color:#0f2b5b;font-size:15px;">' + esc(meta.title) + '</h2>' +
-            '<div style="font-size:10.5px;color:#475569;">' + esc(meta.subtitle) + '</div></div>' +
+            '<div style="font-size:10.5px;color:#475569;">' + esc(meta.subtitle) + '</div>' +
+            '<div style="font-size:10px;color:#991b1b;font-weight:700;margin-top:3px;">🔴 लाल हाइलाइट = आज की तिथि (' + esc(tdInfo.disp) + ') तक DOB के अनुसार 60 वर्ष या अधिक आयु पूर्ण</div></div>' +
             '<table><thead><tr><th>Seniority No.</th><th>Employee ID</th><th>Name</th><th>Caste</th><th>DOB</th><th>Selection Year</th><th>Range / Subject</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
             (filteredResults.length > 500 ? '<p style="font-size:10px;margin-top:6px;">नोट: प्रिंट में प्रथम 500 रिकॉर्ड दिखाए गए हैं। संपूर्ण सूची के लिए Excel (CSV) डाउनलोड करें।</p>' : '');
         window.print();
@@ -4560,13 +4786,14 @@ footer {
     }
 
     function makeCasteObj() {
-        return { total: 0, GEN: 0, OBC: 0, SC: 0, ST: 0, MBC: 0, OTH: 0, abled: 0, pg: 0 };
+        return { total: 0, GEN: 0, OBC: 0, SC: 0, ST: 0, MBC: 0, OTH: 0, abled: 0, pg: 0, age60: 0 };
     }
 
     function addRowToBucket(b, r, hasPg) {
         b.total++;
         b[bucketCaste(r._casteNorm)]++;
         if (r.abled) b.abled++;
+        if (getRowAgeInfo(r).is60Plus) b.age60++;
         if (hasPg) b.pg++;
     }
 
@@ -4704,7 +4931,7 @@ footer {
 
         var scoped = [];
         var casteExact = {};
-        var totalAbled = 0, withQual = 0, multiQual = 0, withoutQual = 0;
+        var totalAbled = 0, totalAge60 = 0, withQual = 0, multiQual = 0, withoutQual = 0;
         var subMap = {};
 
         for (var i = 0; i < rows.length; i++) {
@@ -4716,6 +4943,7 @@ footer {
             var cKey = r._casteNorm || 'GEN';
             casteExact[cKey] = (casteExact[cKey] || 0) + 1;
             if (r.abled) totalAbled++;
+            if (getRowAgeInfo(r).is60Plus) totalAge60++;
 
             var subs = qualMode ? (mode === 'ug' ? r._ugSubs : r._pgSubs) : r._pgSubs;
             if (subs && subs.length) {
@@ -4777,7 +5005,7 @@ footer {
         }
 
         // Caste strip (exact categories)
-        $('st-caste-subtitle').textContent = 'कुल: ' + tot.toLocaleString('en-IN') + ' • दिव्यांग: ' + totalAbled.toLocaleString('en-IN');
+        $('st-caste-subtitle').textContent = 'कुल: ' + tot.toLocaleString('en-IN') + ' • दिव्यांग: ' + totalAbled.toLocaleString('en-IN') + (totalAge60 > 0 ? (' • 🔴 60+ आयु: ' + totalAge60.toLocaleString('en-IN')) : '');
         var casteOrder = ['OBC', 'GEN', 'SC', 'ST', 'SBC', 'MBC', 'EWS'];
         var extraCastes = Object.keys(casteExact).filter(function (c) { return casteOrder.indexOf(c) === -1; }).sort();
         var allCastes = casteOrder.concat(extraCastes).filter(function (c) { return (casteExact[c] || 0) > 0; });
@@ -4794,6 +5022,12 @@ footer {
                 '<div class="cc-name">♿ दिव्यांग</div>' +
                 '<div class="cc-val">' + totalAbled.toLocaleString('en-IN') + '</div>' +
                 '<div class="cc-pct">' + pct(totalAbled) + '</div></div>';
+        }
+        if (totalAge60 > 0) {
+            cHtml += '<div class="caste-chip" style="border-top-color:#dc2626;background:rgba(220,38,38,0.06);" onclick="viewFilteredListByStats(\'age60\',\'YES\')" title="आज की तिथि तक 60+ वर्ष आयु पूर्ण कार्मिकों की सूची देखें">' +
+                '<div class="cc-name" style="color:#b91c1c;">🔴 60+ आयु (आज तक)</div>' +
+                '<div class="cc-val" style="color:#dc2626;">' + totalAge60.toLocaleString('en-IN') + '</div>' +
+                '<div class="cc-pct">' + pct(totalAge60) + '</div></div>';
         }
         $('stats-caste-strip').innerHTML = cHtml || '<div style="font-size:12px;color:var(--text-muted);">कोई डेटा उपलब्ध नहीं</div>';
 
@@ -4951,6 +5185,8 @@ footer {
                 if (r._casteNorm !== val) continue;
             } else if (kind === 'abled') {
                 if (!r.abled) continue;
+            } else if (kind === 'age60') {
+                if (!getRowAgeInfo(r).is60Plus) continue;
             } else if (kind === 'range') {
                 if ((r.district || 'अनिर्दिष्ट') !== val) continue;
             } else if (kind === 'year') {
@@ -5026,6 +5262,9 @@ footer {
         }).join('');
         if (stObj.abled) {
             htmlP += '<span class="sr-cpill">♿ दिव्यांग: ' + stObj.abled.toLocaleString('en-IN') + '</span>';
+        }
+        if (stObj.age60) {
+            htmlP += '<span class="sr-cpill" style="background:#fee2e2;border-color:#dc2626;color:#991b1b;">🔴 60+ आयु: ' + stObj.age60.toLocaleString('en-IN') + '</span>';
         }
         return htmlP;
     }
