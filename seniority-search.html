@@ -864,6 +864,172 @@ body.dark .age60-legend-bar {
     margin-left: 6px;
     vertical-align: middle;
 }
+/* 2nd Grade PG विषय संयोजन सांख्यिकी व दूसरा विषय फ़िल्टर */
+.pg-combo-bar {
+    display: none;
+    padding: 11px 14px;
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    border-bottom: 1.5px solid #bfdbfe;
+    border-left: 4px solid var(--navy);
+}
+.pg-combo-bar.show { display: block; }
+body.dark .pg-combo-bar {
+    background: linear-gradient(180deg, rgba(29, 78, 216, 0.16) 0%, rgba(15, 43, 91, 0.22) 100%);
+    border-bottom-color: rgba(147, 197, 253, 0.25);
+    border-left-color: var(--saffron);
+}
+.pg-combo-hd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.pg-combo-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+}
+body.dark .pg-combo-title { color: #fde68a; }
+.pg-combo-self-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.4px;
+    font-weight: 800;
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+body.dark .pg-combo-self-badge {
+    background: rgba(255, 107, 0, 0.2);
+    color: #fed7aa;
+    border-color: #fb923c;
+}
+.pg-combo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.pg-combo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--card);
+    color: var(--navy);
+    border: 1.4px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+}
+body.dark .pg-combo-chip { color: #e2e8f0; }
+.pg-combo-chip:hover {
+    border-color: var(--saffron);
+    background: var(--amber-bg);
+}
+.pg-combo-chip.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+    box-shadow: 0 2px 8px rgba(15, 43, 91, 0.25);
+}
+.pg-combo-cnt {
+    background: rgba(29, 78, 216, 0.12);
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+}
+body.dark .pg-combo-cnt { background: rgba(147, 197, 253, 0.2); color: #bfdbfe; }
+.pg-combo-chip.active .pg-combo-cnt {
+    background: var(--saffron);
+    color: #fff;
+}
+.pg-sub-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-start;
+    align-items: center;
+}
+.pg-sub-pill {
+    display: inline-block;
+    font-size: 11.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(15, 43, 91, 0.08);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+}
+body.dark .pg-sub-pill {
+    background: rgba(148, 163, 184, 0.14);
+    color: #e2e8f0;
+}
+.pg-sub-pill.primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+}
+body.dark .pg-sub-pill.primary {
+    background: var(--saffron);
+    border-color: var(--saffron-dark);
+    color: #fff;
+}
+.pg-plus-sep {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--saffron-dark);
+}
+.sc-pg-combo-card {
+    background: var(--bg);
+    border: 1.5px solid #93c5fd;
+    border-left: 5px solid var(--btn-blue);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+body.dark .sc-pg-combo-card {
+    border-color: rgba(147, 197, 253, 0.3);
+    border-left-color: var(--saffron);
+}
+.sc-pg-combo-card h4 {
+    margin: 0 0 8px;
+    font-size: 13.6px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+body.dark .sc-pg-combo-card h4 { color: #fde68a; }
+.sc-co-inline-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+}
+.sc-co-inline-bar .select {
+    width: auto;
+    min-width: 220px;
+    padding: 6px 10px;
+    font-size: 12.4px;
+}
 .pagination-bar {
     padding: 10px 14px;
     background: var(--bg);
@@ -1684,8 +1850,11 @@ footer {
             <select id="flt-year" class="select" onchange="applyResultFilters()">
                 <option value="">सभी चयन वर्ष</option>
             </select>
-            <select id="flt-subject" class="select" onchange="applyResultFilters()" style="display:none;">
+            <select id="flt-subject" class="select" onchange="onPrimarySubjectFilterChange()" style="display:none;">
                 <option value="">सभी विषय</option>
+            </select>
+            <select id="flt-cosubject" class="select" onchange="onCoSubjectSelectChange()" style="display:none;">
+                <option value="">+ दूसरा विषय (सभी)</option>
             </select>
             <select id="flt-abled" class="select" onchange="applyResultFilters()" style="display:none;">
                 <option value="">सभी (विशेष योग्यजन)</option>
@@ -1698,6 +1867,7 @@ footer {
             </select>
             <span id="flt-count-lbl" style="margin-left:auto;font-size:12px;font-weight:700;color:var(--navy);"></span>
         </div>
+        <div class="pg-combo-bar no-print" id="pg-combo-bar"></div>
         <div class="age60-legend-bar no-print" id="age60-legend-bar">
             <span id="age60-legend-text"></span>
         </div>
@@ -2249,6 +2419,8 @@ footer {
     var filteredResults = [];
     var currentPage = 1;
     var activeProfileRec = null;
+    var activePgListCtx = null;
+    var activePgExactCombo = '';
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -2641,6 +2813,8 @@ footer {
         $('results-card').classList.remove('show');
         lastSearchResults = [];
         filteredResults = [];
+        activePgListCtx = null;
+        activePgExactCombo = '';
         refreshCaptcha();
         loadCadrePermanentData(cid);
         var meta = getCadreMeta(cid);
@@ -2678,6 +2852,8 @@ footer {
         $('results-card').classList.remove('show');
         lastSearchResults = [];
         filteredResults = [];
+        activePgListCtx = null;
+        activePgExactCombo = '';
         refreshCaptcha();
     };
 
@@ -2852,6 +3028,8 @@ footer {
                 }
             }
             if (openDirectOnExact && matches.length === 1) {
+                activePgListCtx = null;
+                activePgExactCombo = '';
                 lastSearchResults = matches;
                 populateFilterDropdowns(matches);
                 applyResultFilters();
@@ -2905,6 +3083,8 @@ footer {
             return;
         }
 
+        activePgListCtx = null;
+        activePgExactCombo = '';
         lastSearchResults = matches;
         currentPage = 1;
         populateFilterDropdowns(matches);
@@ -2916,13 +3096,19 @@ footer {
     function populateFilterDropdowns(rows) {
         var cMap = {}, yMap = {}, sMap = {}, dMap = {};
         var hasDob = false, hasAbled = false;
-        var is3rd = is3rdGradeCadre(activeCadreId);
-        if (is3rd) ensureAllRowsParsed(rows, activeCadreId);
+        var cid = activeCadreId;
+        var is3rd = is3rdGradeCadre(cid);
+        var isQual = isQualCadre(cid);
+        var qualMode = (activePgListCtx && activePgListCtx.mode) ? activePgListCtx.mode : 'pg';
+        if (is3rd || isQual) ensureAllRowsParsed(rows, cid);
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
             if (r.caste) cMap[r.caste] = true;
             if (r.selYear) yMap[r.selYear] = true;
-            if (is3rd && r._eligSubs && r._eligSubs.length) {
+            if (isQual) {
+                var qSubs = getQualRowSubs(r, qualMode);
+                for (var qs = 0; qs < qSubs.length; qs++) sMap[qSubs[qs]] = true;
+            } else if (is3rd && r._eligSubs && r._eligSubs.length) {
                 for (var es = 0; es < r._eligSubs.length; es++) sMap[r._eligSubs[es]] = true;
             } else if (r.subject) {
                 sMap[r.subject] = true;
@@ -2933,9 +3119,11 @@ footer {
         }
         var castes = Object.keys(cMap).sort();
         var years = Object.keys(yMap).sort();
-        var subs = is3rd
-            ? THIRD_GRADE_SUBJECT_DEFS.map(function (d) { return d.k; }).filter(function (k) { return !!sMap[k]; })
-            : Object.keys(sMap).sort();
+        var subs = isQual
+            ? PG_SUBJECT_DEFS.map(function (d) { return d.k; }).filter(function (k) { return !!sMap[k]; })
+            : (is3rd
+                ? THIRD_GRADE_SUBJECT_DEFS.map(function (d) { return d.k; }).filter(function (k) { return !!sMap[k]; })
+                : Object.keys(sMap).sort());
         var dists = Object.keys(dMap).sort();
 
         $('flt-caste').innerHTML = '<option value="">सभी वर्ग (All Caste)</option>' + castes.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
@@ -2952,9 +3140,22 @@ footer {
             $('th-district').style.display = 'none';
         }
 
-        if (subs.length) {
+        if (isQual) {
+            var qSubLbl = qualMode === 'ug' ? 'सभी स्नातक विषय (UG)' : 'सभी अधिस्नातक विषय (PG)';
+            $('flt-subject').innerHTML = '<option value="">' + qSubLbl + '</option>' + subs.map(function (v) {
+                return '<option value="' + esc(v) + '">' + esc(getSubjectLabel(v, cid)) + '</option>';
+            }).join('');
+            $('flt-subject').style.display = subs.length ? 'inline-block' : 'none';
+            if (activePgListCtx && activePgListCtx.primarySub && sMap[activePgListCtx.primarySub]) {
+                $('flt-subject').value = activePgListCtx.primarySub;
+            } else {
+                $('flt-subject').value = '';
+            }
+            $('th-subject').innerHTML = qualMode === 'ug' ? 'स्नातक विषय<br>(UG Subjects)' : 'अधिस्नातक विषय<br>(PG Subjects)';
+            $('th-subject').style.display = '';
+        } else if (subs.length) {
             $('flt-subject').innerHTML = '<option value="">' + (is3rd ? 'सभी पात्र विषय (स्नातक आधार)' : 'सभी विषय') + '</option>' + subs.map(function (v) {
-                return '<option value="' + esc(v) + '">' + esc(is3rd ? getSubjectLabel(v, activeCadreId) : v) + '</option>';
+                return '<option value="' + esc(v) + '">' + esc(is3rd ? getSubjectLabel(v, cid) : v) + '</option>';
             }).join('');
             $('flt-subject').style.display = 'inline-block';
             $('th-subject').innerHTML = is3rd ? 'Eligible Subjects<br>(पात्र विषय)' : 'Subject<br>(विषय)';
@@ -2963,6 +3164,15 @@ footer {
             $('flt-subject').style.display = 'none';
             $('flt-subject').value = '';
             $('th-subject').style.display = 'none';
+        }
+
+        if ($('flt-cosubject')) {
+            $('flt-cosubject').style.display = 'none';
+            $('flt-cosubject').value = '';
+        }
+        if ($('pg-combo-bar')) {
+            $('pg-combo-bar').classList.remove('show');
+            $('pg-combo-bar').innerHTML = '';
         }
 
         $('th-dob').style.display = hasDob ? '' : 'none';
@@ -2974,6 +3184,37 @@ footer {
         }
     }
 
+    window.onPrimarySubjectFilterChange = function () {
+        activePgExactCombo = '';
+        if ($('flt-cosubject')) $('flt-cosubject').value = '';
+        applyResultFilters();
+    };
+
+    window.onCoSubjectSelectChange = function () {
+        var val = $('flt-cosubject') ? $('flt-cosubject').value : '';
+        if (val === '__only__') activePgExactCombo = '__only__';
+        else activePgExactCombo = '';
+        applyResultFilters();
+    };
+
+    window.selectPgCoFilter = function (val) {
+        var coSel = $('flt-cosubject');
+        if (!val) {
+            activePgExactCombo = '';
+            if (coSel) coSel.value = '';
+        } else if (val === '__only__') {
+            activePgExactCombo = (activePgExactCombo === '__only__') ? '' : '__only__';
+            if (coSel) coSel.value = activePgExactCombo === '__only__' ? '__only__' : '';
+        } else if (val.indexOf('__combo__') === 0 || val === '__other_combos__') {
+            activePgExactCombo = (activePgExactCombo === val) ? '' : val;
+            if (coSel) coSel.value = '';
+        } else {
+            activePgExactCombo = '';
+            if (coSel) coSel.value = val;
+        }
+        applyResultFilters();
+    };
+
     window.applyResultFilters = function () {
         var d = $('flt-district').value;
         var c = $('flt-caste').value;
@@ -2981,14 +3222,22 @@ footer {
         var s = $('flt-subject').value;
         var ab = $('flt-abled').value;
         var age60Flt = $('flt-age60') ? $('flt-age60').value : '';
-        var is3rd = is3rdGradeCadre(activeCadreId);
-        filteredResults = lastSearchResults.filter(function (r) {
+        var cid = activeCadreId;
+        var is3rd = is3rdGradeCadre(cid);
+        var isQual = isQualCadre(cid);
+        var qualMode = (activePgListCtx && activePgListCtx.mode) ? activePgListCtx.mode : 'pg';
+
+        var baseList = lastSearchResults.filter(function (r) {
             if (d && r.district !== d) return false;
             if (c && r.caste !== c) return false;
             if (y && r.selYear !== y) return false;
             if (s) {
-                if (is3rd) {
-                    ensureRowParsedSubjects(r, activeCadreId);
+                if (isQual) {
+                    ensureRowParsedSubjects(r, cid);
+                    var qs = getQualRowSubs(r, qualMode);
+                    if (!qs || qs.indexOf(s) === -1) return false;
+                } else if (is3rd) {
+                    ensureRowParsedSubjects(r, cid);
                     if ((!r._eligSubs || r._eligSubs.indexOf(s) === -1) && r.subject !== s) return false;
                 } else if (r.subject !== s) {
                     return false;
@@ -3002,6 +3251,46 @@ footer {
             }
             return true;
         });
+
+        var primarySub = isQual ? (s || (activePgListCtx ? activePgListCtx.primarySub : '')) : '';
+        if (isQual && primarySub) {
+            var comboStats = renderPgComboBarInResults(baseList, primarySub, qualMode);
+            var coVal = $('flt-cosubject') ? $('flt-cosubject').value : '';
+            if (activePgExactCombo === '__only__' || coVal === '__only__') {
+                filteredResults = baseList.filter(function (r) {
+                    var qs = getQualRowSubs(r, qualMode);
+                    return qs.length === 1 && qs[0] === primarySub;
+                });
+            } else if (activePgExactCombo && activePgExactCombo.indexOf('__combo__') === 0) {
+                var reqKey = activePgExactCombo;
+                filteredResults = baseList.filter(function (r) {
+                    return getExactComboKeyForRow(r, primarySub, qualMode) === reqKey;
+                });
+            } else if (activePgExactCombo === '__other_combos__' && comboStats && comboStats.otherComboKeyMap) {
+                filteredResults = baseList.filter(function (r) {
+                    return !!comboStats.otherComboKeyMap[getExactComboKeyForRow(r, primarySub, qualMode)];
+                });
+            } else if (coVal) {
+                filteredResults = baseList.filter(function (r) {
+                    var qs = getQualRowSubs(r, qualMode);
+                    return qs.indexOf(primarySub) !== -1 && qs.indexOf(coVal) !== -1;
+                });
+            } else {
+                filteredResults = baseList;
+            }
+        } else {
+            if ($('flt-cosubject')) {
+                $('flt-cosubject').style.display = 'none';
+                $('flt-cosubject').value = '';
+            }
+            if ($('pg-combo-bar')) {
+                $('pg-combo-bar').classList.remove('show');
+                $('pg-combo-bar').innerHTML = '';
+            }
+            activePgExactCombo = '';
+            filteredResults = baseList;
+        }
+
         currentPage = 1;
         renderResultsPage();
     };
@@ -3063,7 +3352,7 @@ footer {
                 (showDob ? '<td style="white-space:nowrap;">' + esc(r.dob || '-') + '</td>' : '') +
                 '<td style="white-space:nowrap;">' + esc(r.selYear || '-') + '</td>' +
                 (showDist ? '<td style="white-space:nowrap;font-weight:600;">' + esc(r.district || '-') + '</td>' : '') +
-                (showSub ? '<td>' + esc(is3rdGradeCadre(activeCadreId) && r._eligSubs && r._eligSubs.length ? r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(' + ') : (r.subject || '-')) + '</td>' : '') +
+                (showSub ? '<td style="text-align:left;">' + (isQualCadre(activeCadreId) ? formatQualSubsHTML(r, ($('flt-subject') ? $('flt-subject').value : '') || (activePgListCtx ? activePgListCtx.primarySub : ''), (activePgListCtx && activePgListCtx.mode) ? activePgListCtx.mode : 'pg') : esc(is3rdGradeCadre(activeCadreId) && r._eligSubs && r._eligSubs.length ? r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(' + ') : (r.subject || '-'))) + '</td>' : '') +
                 '<td style="white-space:nowrap;"><button type="button" class="btn btn-sm btn-blue" onclick="openProfileByIdx(' + absIdx + ')">👁️ View</button></td>' +
             '</tr>';
         }).join('');
@@ -3113,6 +3402,12 @@ footer {
                 rows.push(['पात्र विषय — स्नातक नियम (Eligible Subjects)', r._eligSubs.map(function (sk) { return getSubjectLabel(sk, activeCadreId); }).join(', ')]);
             }
             if (r.subject) rows.push(['मूल सूची में दर्ज विषय / वर्ग', r.subject]);
+        } else if (isQualCadre(activeCadreId)) {
+            if (r.district) rows.push(['संभाग / मण्डल (Range / District)', r.district]);
+            if (r._pgSubs && r._pgSubs.length) {
+                rows.push(['अधिस्नातक विषय — व्याख्याता पात्रता (PG Subjects)', formatQualSubsText(r, '', 'pg')]);
+            }
+            if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
         } else {
             if (r.district) rows.push(['संभाग / मण्डल (Range / District)', r.district]);
             if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
@@ -3221,9 +3516,11 @@ footer {
         var cObj = getCadreObj(activeCadreId);
         var is3rd = is3rdGradeCadre(activeCadreId);
         ensureRowParsedSubjects(r, activeCadreId);
-        var subLine = is3rd && r._eligSubs && r._eligSubs.length
-            ? ('पात्र विषय: ' + r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(', ') + '\n')
-            : (r.subject ? 'विषय: ' + r.subject + '\n' : '');
+        var subLine = isQualCadre(activeCadreId) && r._pgSubs && r._pgSubs.length
+            ? ('अधिस्नातक विषय (PG): ' + formatQualSubsText(r, '', 'pg') + '\n')
+            : (is3rd && r._eligSubs && r._eligSubs.length
+                ? ('पात्र विषय: ' + r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(', ') + '\n')
+                : (r.subject ? 'विषय: ' + r.subject + '\n' : ''));
         var txt = '🏅 *वरिष्ठता विवरण — ' + cObj.hiLabel + '*\n' +
             'वरिष्ठता क्र.: *' + (r.srNo || '-') + '*\n' +
             'नाम: *' + (r.name || '-') + '*\n' +
@@ -3253,7 +3550,8 @@ footer {
             var ai = getRowAgeInfo(r);
             var ageTxt = ai.valid ? (ai.years + 'Y ' + ai.months + 'M') : '';
             var st60 = ai.is60Plus ? '60+ Completed' : (ai.valid ? 'Below 60' : '');
-            csv.push([r.srNo, r.empId, r.name, r.caste, r.abled || 'Not Applicable', r.dob, ageTxt, st60, r.selYear, r.district, r.subject, r.qual].map(function (v) {
+            var subExp = isQualCadre(activeCadreId) ? formatQualSubsText(r, ($('flt-subject') ? $('flt-subject').value : '') || (activePgListCtx ? activePgListCtx.primarySub : ''), (activePgListCtx && activePgListCtx.mode) ? activePgListCtx.mode : 'pg') : (is3rdGradeCadre(activeCadreId) && r._eligSubs && r._eligSubs.length ? r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(' + ') : r.subject);
+            csv.push([r.srNo, r.empId, r.name, r.caste, r.abled || 'Not Applicable', r.dob, ageTxt, st60, r.selYear, r.district, subExp, r.qual].map(function (v) {
                 return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
             }).join(','));
         });
@@ -3269,24 +3567,29 @@ footer {
         if (!filteredResults.length) { showToast('⚠️ प्रिंट हेतु कोई परिणाम नहीं है।'); return; }
         var meta = getCadreMeta(activeCadreId);
         var tdInfo = getTodayDateParts();
+        var isQualPr = isQualCadre(activeCadreId);
+        var prPrimSub = isQualPr ? (($('flt-subject') ? $('flt-subject').value : '') || (activePgListCtx ? activePgListCtx.primarySub : '')) : '';
+        var prQualMode = (activePgListCtx && activePgListCtx.mode) ? activePgListCtx.mode : 'pg';
         var rowsHtml = filteredResults.slice(0, 500).map(function (r) {
             var ai = getRowAgeInfo(r);
             var cls = ai.is60Plus ? ' class="row-age60"' : '';
             var tag = ai.is60Plus ? ' <span style="color:#b91c1c;font-weight:800;">[60+ आयु: ' + ai.years + ' वर्ष]</span>' : '';
+            var subCol = isQualPr ? ('<td>' + esc(formatQualSubsText(r, prPrimSub, prQualMode) || '-') + '</td>') : '';
             return '<tr' + cls + '><td style="text-align:center;"><strong>' + esc(r.srNo || '-') + '</strong></td>' +
                 '<td>' + esc(r.empId || '-') + '</td>' +
                 '<td><strong>' + esc(r.name || '-') + '</strong>' + tag + '</td>' +
                 '<td style="text-align:center;">' + esc(r.caste || '-') + '</td>' +
                 '<td style="text-align:center;">' + esc(r.dob || '-') + '</td>' +
                 '<td style="text-align:center;">' + esc(r.selYear || '-') + '</td>' +
-                '<td style="text-align:center;">' + esc(r.district || r.subject || '-') + '</td></tr>';
+                '<td style="text-align:center;">' + esc(r.district || r.subject || '-') + '</td>' +
+                subCol + '</tr>';
         }).join('');
         $('print-root').innerHTML =
             '<div style="text-align:center;border-bottom:2px solid #0f2b5b;padding-bottom:7px;margin-bottom:10px;">' +
             '<h2 style="margin:0;color:#0f2b5b;font-size:15px;">' + esc(meta.title) + '</h2>' +
             '<div style="font-size:10.5px;color:#475569;">' + esc(meta.subtitle) + '</div>' +
             '<div style="font-size:10px;color:#991b1b;font-weight:700;margin-top:3px;">🔴 लाल हाइलाइट = आज की तिथि (' + esc(tdInfo.disp) + ') तक DOB के अनुसार 60 वर्ष या अधिक आयु पूर्ण</div></div>' +
-            '<table><thead><tr><th>Seniority No.</th><th>Employee ID</th><th>Name</th><th>Caste</th><th>DOB</th><th>Selection Year</th><th>Range / Subject</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+            '<table><thead><tr><th>Seniority No.</th><th>Employee ID</th><th>Name</th><th>Caste</th><th>DOB</th><th>Selection Year</th><th>Range / District</th>' + (isQualPr ? '<th>अधिस्नातक विषय (PG)</th>' : '') + '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
             (filteredResults.length > 500 ? '<p style="font-size:10px;margin-top:6px;">नोट: प्रिंट में प्रथम 500 रिकॉर्ड दिखाए गए हैं। संपूर्ण सूची के लिए Excel (CSV) डाउनलोड करें।</p>' : '');
         window.print();
     };
@@ -4292,44 +4595,44 @@ footer {
 
     /* ===== विषयवार, वर्गवार सांख्यिकी एवं "मुझसे सीनियर कितने?" विश्लेषण इंजन ===== */
     var PG_SUBJECT_DEFS = [
-        { k: 'hindi', hi: 'हिन्दी', en: 'Hindi', pats: [/\bhindi(?:\s*lit(?:erature|\.)?)?\b/i, /\bhindi\s*sahitya\b/i, /\bhidni\b/i] },
-        { k: 'political_science', hi: 'राजनीति विज्ञान', en: 'Political Science', pats: [/\bpol(?:itical|\.?)\s*sci(?:e(?:nce)?)?\.?\b/i, /\bpoltical\s*sci(?:ence)?\b/i, /\bpoliticalscience\b/i] },
-        { k: 'history', hi: 'इतिहास', en: 'History', pats: [/\bhist(?:ory|\.)\b/i, /\bindian\s*history\b/i, /\bancient\s*history\b/i] },
-        { k: 'geography', hi: 'भूगोल', en: 'Geography', pats: [/\bgeog(?:raphy|\.)\b/i, /\bgeogrphy\b/i] },
+        { k: 'hindi', hi: 'हिन्दी', en: 'Hindi', pats: [/\bhindi(?:\s*lit(?:erature|\.)?)?\b/i, /\bhindi\s*sahitya\b/i, /\bhidni\b/i, /हिन्दी|हिंदी/] },
+        { k: 'political_science', hi: 'राजनीति विज्ञान', en: 'Political Science', pats: [/\bpol(?:itical|\.?)\s*sci(?:e(?:nce)?)?\.?\b/i, /\bpoltical\s*sci(?:ence)?\b/i, /\bpoliticalscience\b/i, /राजनीति\s*विज्ञान|राजनैतिक\s*विज्ञान|राज\.?\s*वि\.?/] },
+        { k: 'history', hi: 'इतिहास', en: 'History', pats: [/\bhist(?:ory|\.)\b/i, /\bindian\s*history\b/i, /\bancient\s*history\b/i, /इतिहास/] },
+        { k: 'geography', hi: 'भूगोल', en: 'Geography', pats: [/\bgeog(?:raphy|\.)\b/i, /\bgeogrphy\b/i, /भूगोल|भुगोल/] },
         { k: 'sanskrit', hi: 'संस्कृत', en: 'Sanskrit', pats: [
             /\bsanskrit(?:\s*lit(?:erature|\.)?)?\b/i, /\bsasnkrit\b/i, /\bsanskirt\b/i, /\bsansrit\b/i,
             /\bsahityam?\b/i, /\b(?:navya|prachin[a]?|prachy[a]?)?\s*vyakar(?:an|n)(?:am)?\b/i,
             /\b(?:phalit|ganit|siddhant)?\s*jyotish(?:am)?\b/i, /\bdharm[a]?shastr(?:a|am)?\b/i,
             /\b(?:rig|sam|yajur|shukla\s*yajur|krishna\s*yajur|atharva)?\s*ved(?:a|am|ant[a]?)?\b/i,
             /\bdarshan(?:am)?\b/i, /\bpuran(?:a|am|etihas|itihas)?\b/i, /\bnyay(?:a|am)?\b/i,
-            /\bmimansa\b/i, /\bvangmaya\b/i, /\bacharya\b/i
+            /\bmimansa\b/i, /\bvangmaya\b/i, /\bacharya\b/i, /संस्कृत|आचार्य|व्याकरण|साहित्यम्|ज्योतिष|धर्मशास्त्र|वांगमय/
         ] },
-        { k: 'english', hi: 'अंग्रेजी', en: 'English', pats: [/\benglish(?:\s*lit(?:erature|\.)?)?\b/i, /\benglsih\b/i] },
-        { k: 'mathematics', hi: 'गणित', en: 'Mathematics', pats: [/\bmath(?:s|ematics|e\s*matics)?\b/i] },
-        { k: 'chemistry', hi: 'रसायन विज्ञान', en: 'Chemistry', pats: [/\bchem(?:istry|i\s*stry)?\b/i] },
+        { k: 'english', hi: 'अंग्रेजी', en: 'English', pats: [/\benglish(?:\s*lit(?:erature|\.)?)?\b/i, /\benglsih\b/i, /अंग्रेजी|अंगेजी|अग्रेंजी/] },
+        { k: 'mathematics', hi: 'गणित', en: 'Mathematics', pats: [/\bmath(?:s|ematics|e\s*matics)?\b/i, /गणित/] },
+        { k: 'chemistry', hi: 'रसायन विज्ञान', en: 'Chemistry', pats: [/\bchem(?:istry|i\s*stry)?\b/i, /रसायन/] },
         { k: 'biology', hi: 'जीव विज्ञान', en: 'Biology (Botany/Zoology)', pats: [/\bbiology\b/i, /\bbotany\b/i, /\bzoology\b/i, /\blife\s*science\b/i, /\bbio[\s\-]*tech(?:nology)?\b/i, /\bmicro[\s\-]*biology\b/i, /\bbiochem(?:istry)?\b/i] },
-        { k: 'economics', hi: 'अर्थशास्त्र', en: 'Economics', pats: [/\beconomics?\b/i, /\becono\s*mics\b/i, /\beconomi\s*cs\b/i] },
-        { k: 'sociology', hi: 'समाजशास्त्र', en: 'Sociology', pats: [/\bsociology\b/i, /\bsocilogy\b/i, /\bsociolgy\b/i] },
-        { k: 'public_admin', hi: 'लोक प्रशासन', en: 'Public Administration', pats: [/\bpub(?:lic|\.)\s*adm(?:in(?:istration)?)?\.?\b/i, /\bpublic\s*admn\.?\b/i] },
+        { k: 'economics', hi: 'अर्थशास्त्र', en: 'Economics', pats: [/\beconomics?\b/i, /\becono\s*mics\b/i, /\beconomi\s*cs\b/i, /अर्थशास्त्र/] },
+        { k: 'sociology', hi: 'समाजशास्त्र', en: 'Sociology', pats: [/\bsociology\b/i, /\bsocilogy\b/i, /\bsociolgy\b/i, /समाज\s*शास्त्र|समाजशा/] },
+        { k: 'public_admin', hi: 'लोक प्रशासन', en: 'Public Administration', pats: [/\bpub(?:lic|\.)\s*adm(?:in(?:istration)?)?\.?\b/i, /\bpublic\s*admn\.?\b/i, /लोक\s*प्रशासन/] },
         { k: 'commerce', hi: 'वाणिज्य', en: 'Commerce (ABST/EAFM/BADM)', pats: [
             /\bm\.?\s*com\.?\b/i, /\bcommerce\b/i, /\babst\b/i, /\beafm\b/i, /\bbadm\b/i,
             /\baccountancy\b/i, /\baccounting\b/i, /\bbusiness\s*admin(?:istration)?\b/i,
             /\beconomic\s*admn\.?\b/i, /\bfinancial\s*m(?:g|a)m?t\b/i, /\bbanking\b/i,
             /\bbook[\s\-]*keeping\b/i, /\bbusiness\s*economics\b/i
         ] },
-        { k: 'urdu', hi: 'उर्दू', en: 'Urdu', pats: [/\burdu(?:\s*lit(?:erature|\.)?)?\b/i] },
-        { k: 'physics', hi: 'भौतिक विज्ञान', en: 'Physics', pats: [/\bphysic(?:s)?\b/i] },
+        { k: 'urdu', hi: 'उर्दू', en: 'Urdu', pats: [/\burdu(?:\s*lit(?:erature|\.)?)?\b/i, /उर्दू|उर्दु/] },
+        { k: 'physics', hi: 'भौतिक विज्ञान', en: 'Physics', pats: [/\bphysic(?:s)?\b/i, /भौतिक/] },
         { k: 'punjabi', hi: 'पंजाबी', en: 'Punjabi', pats: [/\bpunjabi(?:\s*lit(?:erature|\.)?)?\b/i] },
         { k: 'rajasthani', hi: 'राजस्थानी', en: 'Rajasthani', pats: [/\brajasthani(?:\s*lit(?:erature|\.)?)?\b/i] },
-        { k: 'philosophy', hi: 'दर्शनशास्त्र', en: 'Philosophy', pats: [/\bphilosophy\b/i] },
+        { k: 'philosophy', hi: 'दर्शनशास्त्र', en: 'Philosophy', pats: [/\bphilosophy\b/i, /दर्शन\s*शास्त्र|दर्शनशा/] },
         { k: 'psychology', hi: 'मनोविज्ञान', en: 'Psychology', pats: [/\bpsychology\b/i] },
         { k: 'geology', hi: 'भूविज्ञान', en: 'Geology', pats: [/\bgeology\b/i] },
         { k: 'computer', hi: 'कंप्यूटर विज्ञान', en: 'Computer Science / MCA', pats: [/\bm\.?\s*c\.?\s*a\.?\b/i, /\bcomputer\s*sci(?:ence)?\b/i, /\bcomputer\s*app(?:lication)?s?\b/i, /\binformation\s*tech(?:nology)?\b/i] },
-        { k: 'drawing', hi: 'चित्रकला', en: 'Drawing & Painting', pats: [/\bdrawing(?:\s*(?:&|and)\s*painting)?\b/i, /\bpainting\b/i, /\bfine\s*arts?\b/i, /\bvisual\s*arts?\b/i] },
+        { k: 'drawing', hi: 'चित्रकला', en: 'Drawing & Painting', pats: [/\bdrawing(?:\s*(?:&|and)\s*painting)?\b/i, /\bpainting\b/i, /\bfine\s*arts?\b/i, /\bvisual\s*arts?\b/i, /चित्रकला/] },
         { k: 'home_science', hi: 'गृह विज्ञान', en: 'Home Science', pats: [/\bhome\s*sci(?:ence|\.)?\b/i, /\bhomescience\b/i] },
         { k: 'statistics', hi: 'सांख्यिकी', en: 'Statistics', pats: [/\bstatistics\b/i] },
         { k: 'agriculture', hi: 'कृषि विज्ञान', en: 'Agriculture', pats: [/\bagriculture\b/i, /\bagronomy\b/i, /\bhorticulture\b/i, /\bm\.?\s*sc\.?\s*\(?ag\.?\)?\b/i] },
-        { k: 'sindhi', hi: 'सिन्धी', en: 'Sindhi', pats: [/\bsindhi\b/i] },
+        { k: 'sindhi', hi: 'सिन्धी', en: 'Sindhi', pats: [/\bsindhi\b/i, /सिन्धी|सिंधी/] },
         { k: 'music', hi: 'संगीत', en: 'Music', pats: [/\bmusic\b/i, /\bsangeet\b/i] },
         { k: 'gujarati', hi: 'गुजराती', en: 'Gujarati', pats: [/\bgujarati\b/i] },
         { k: 'physical_ed', hi: 'शारीरिक शिक्षा', en: 'Physical Education', pats: [/\bm\.?\s*p\.?\s*ed\.?\b/i, /\bphysical\s*edu(?:cation)?\b/i] }
@@ -4726,6 +5029,261 @@ footer {
         return out;
     }
 
+    /* ===== 2nd Grade अधिस्नातक (PG) बहु-विषय संयोजन सांख्यिकी एवं को-सब्जेक्ट फ़िल्टर इंजन ===== */
+    var PG_SUB_ORDER_IDX = {};
+    PG_SUBJECT_DEFS.forEach(function (d, idx) { PG_SUB_ORDER_IDX[d.k] = idx; });
+
+    function getQualRowSubs(r, mode) {
+        if (!r) return [];
+        ensureRowParsedSubjects(r, activeCadreId);
+        var arr = (mode === 'ug') ? (r._ugSubs || []) : (r._pgSubs || []);
+        return arr;
+    }
+
+    function orderQualSubs(subs, primarySub) {
+        if (!subs || !subs.length) return [];
+        var uniq = [];
+        for (var i = 0; i < subs.length; i++) {
+            if (uniq.indexOf(subs[i]) === -1) uniq.push(subs[i]);
+        }
+        uniq.sort(function (a, b) {
+            if (primarySub) {
+                if (a === primarySub && b !== primarySub) return -1;
+                if (b === primarySub && a !== primarySub) return 1;
+            }
+            var ia = PG_SUB_ORDER_IDX[a] != null ? PG_SUB_ORDER_IDX[a] : 999;
+            var ib = PG_SUB_ORDER_IDX[b] != null ? PG_SUB_ORDER_IDX[b] : 999;
+            return ia - ib;
+        });
+        return uniq;
+    }
+
+    function getExactComboKeyForRow(r, primarySub, mode) {
+        var subs = orderQualSubs(getQualRowSubs(r, mode), primarySub);
+        var others = subs.filter(function (k) { return k !== primarySub; });
+        if (!others.length) return '__only__';
+        return '__combo__' + others.join('|');
+    }
+
+    function formatQualSubsText(r, primarySub, mode) {
+        var subs = orderQualSubs(getQualRowSubs(r, mode), primarySub);
+        if (!subs.length) return '';
+        return subs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(' + ');
+    }
+
+    function formatQualSubsHTML(r, primarySub, mode) {
+        var subs = orderQualSubs(getQualRowSubs(r, mode), primarySub);
+        if (!subs.length) return '<span style="color:var(--text-muted);font-size:11.5px;">बिना PG</span>';
+        return '<div class="pg-sub-pills">' + subs.map(function (sk, idx) {
+            var isPrim = primarySub ? (sk === primarySub) : (idx === 0 && subs.length === 1);
+            var pill = '<span class="pg-sub-pill' + (isPrim ? ' primary' : '') + '">' + esc(getSubjectShortHi(sk, activeCadreId)) + '</span>';
+            return (idx > 0 ? '<span class="pg-plus-sep">+</span>' : '') + pill;
+        }).join('') + '</div>';
+    }
+
+    function computePgComboStats(rows, primarySub, mode) {
+        var primHi = getSubjectShortHi(primarySub, activeCadreId);
+        var total = 0;
+        var onlyCount = 0;
+        var exactMap = {};
+        var coSubjectCounts = {};
+
+        for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            var subs = orderQualSubs(getQualRowSubs(r, mode), primarySub);
+            if (subs.indexOf(primarySub) === -1) continue;
+            total++;
+            var others = subs.filter(function (k) { return k !== primarySub; });
+            if (!others.length) {
+                onlyCount++;
+            } else {
+                var eKey = '__combo__' + others.join('|');
+                if (!exactMap[eKey]) {
+                    exactMap[eKey] = {
+                        key: eKey,
+                        others: others,
+                        label: primHi + ' + ' + others.map(function (k) { return getSubjectShortHi(k, activeCadreId); }).join(' + '),
+                        count: 0
+                    };
+                }
+                exactMap[eKey].count++;
+                for (var j = 0; j < others.length; j++) {
+                    coSubjectCounts[others[j]] = (coSubjectCounts[others[j]] || 0) + 1;
+                }
+            }
+        }
+
+        var exactList = Object.keys(exactMap).map(function (k) { return exactMap[k]; })
+            .sort(function (a, b) {
+                if (b.count !== a.count) return b.count - a.count;
+                return a.others.length - b.others.length;
+            });
+
+        var MAX_TOP_COMBOS = 7;
+        var topCombos = exactList.slice(0, MAX_TOP_COMBOS);
+        var otherCombos = exactList.slice(MAX_TOP_COMBOS);
+        var otherCount = 0;
+        var otherComboKeyMap = {};
+        for (var oc = 0; oc < otherCombos.length; oc++) {
+            otherCount += otherCombos[oc].count;
+            otherComboKeyMap[otherCombos[oc].key] = true;
+        }
+
+        var coList = Object.keys(coSubjectCounts).map(function (k) {
+            return { key: k, hi: getSubjectShortHi(k, activeCadreId), label: getSubjectLabel(k, activeCadreId), count: coSubjectCounts[k] };
+        }).sort(function (a, b) { return b.count - a.count; });
+
+        return {
+            primarySub: primarySub,
+            primHi: primHi,
+            total: total,
+            onlyCount: onlyCount,
+            topCombos: topCombos,
+            otherCount: otherCount,
+            otherComboKeyMap: otherComboKeyMap,
+            coList: coList
+        };
+    }
+
+    function renderPgComboBarInResults(baseRows, primarySub, mode) {
+        var bar = $('pg-combo-bar');
+        var coSel = $('flt-cosubject');
+        var stats = computePgComboStats(baseRows, primarySub, mode);
+
+        // 1. Update #flt-cosubject dropdown (दूसरा विषय फ़िल्टर)
+        if (coSel) {
+            var prevVal = coSel.value;
+            var opts = '<option value="">' + esc(stats.primHi) + ' + सभी (' + stats.total.toLocaleString('en-IN') + ')</option>' +
+                '<option value="__only__">केवल ' + esc(stats.primHi) + ' — अन्य विषय नहीं (' + stats.onlyCount.toLocaleString('en-IN') + ')</option>' +
+                stats.coList.map(function (it) {
+                    return '<option value="' + esc(it.key) + '">' + esc(stats.primHi) + ' + ' + esc(it.hi) + ' (' + it.count.toLocaleString('en-IN') + ')</option>';
+                }).join('');
+            coSel.innerHTML = opts;
+            if (prevVal && coSel.querySelector('option[value="' + prevVal.replace(/"/g, '\\"') + '"]')) {
+                coSel.value = prevVal;
+            } else if (activePgExactCombo === '__only__') {
+                coSel.value = '__only__';
+            } else {
+                coSel.value = '';
+            }
+            coSel.style.display = stats.total > 0 ? 'inline-block' : 'none';
+        }
+
+        if (!bar) return stats;
+        if (!stats.total) {
+            bar.classList.remove('show');
+            bar.innerHTML = '';
+            return stats;
+        }
+
+        var curCo = coSel ? coSel.value : '';
+        var isAllActive = !activePgExactCombo && !curCo;
+        var isOnlyActive = activePgExactCombo === '__only__' || curCo === '__only__';
+
+        var modeTitle = (mode === 'ug') ? 'स्नातक (UG)' : 'अधिस्नातक (PG)';
+        var titlePrefix = (activePgListCtx && activePgListCtx.isSeniorList && activePgListCtx.primarySub === primarySub)
+            ? ('🎯 ' + esc(stats.primHi) + ' में मुझसे सीनियर कुल: ' + stats.total.toLocaleString('en-IN') + (activePgListCtx.scopeLabel ? (' (' + esc(activePgListCtx.scopeLabel) + ')') : ''))
+            : ('📚 ' + esc(stats.primHi) + ' (' + modeTitle + ') कुल पात्र: ' + stats.total.toLocaleString('en-IN') + ' — साथ में अन्य ' + modeTitle + ' विषय संयोजन');
+
+        var selfBadge = '';
+        if (activePgListCtx && activePgListCtx.isSeniorList && activePgListCtx.targetEmp) {
+            var te = activePgListCtx.targetEmp;
+            var mySubsTxt = formatQualSubsText(te, primarySub, mode) || 'अनिर्दिष्ट';
+            selfBadge = '<span class="pg-combo-self-badge">⭐ आप: #' + esc(te.srNo) + ' ' + esc(te.name) + ' (' + esc(mySubsTxt) + ')</span>';
+        }
+
+        var chips = [];
+        chips.push(
+            '<button type="button" class="pg-combo-chip' + (isAllActive ? ' active' : '') + '" onclick="selectPgCoFilter(\'\')">' +
+                'सभी ' + esc(stats.primHi) + '<span class="pg-combo-cnt">' + stats.total.toLocaleString('en-IN') + '</span>' +
+            '</button>'
+        );
+        chips.push(
+            '<button type="button" class="pg-combo-chip' + (isOnlyActive ? ' active' : '') + '" onclick="selectPgCoFilter(\'__only__\')">' +
+                'केवल ' + esc(stats.primHi) + '<span class="pg-combo-cnt">' + stats.onlyCount.toLocaleString('en-IN') + '</span>' +
+            '</button>'
+        );
+        stats.topCombos.forEach(function (cb) {
+            var act = activePgExactCombo === cb.key;
+            chips.push(
+                '<button type="button" class="pg-combo-chip' + (act ? ' active' : '') + '" onclick="selectPgCoFilter(\'' + esc(cb.key) + '\')">' +
+                    esc(cb.label) + '<span class="pg-combo-cnt">' + cb.count.toLocaleString('en-IN') + '</span>' +
+                '</button>'
+            );
+        });
+        if (stats.otherCount > 0) {
+            var actOth = activePgExactCombo === '__other_combos__';
+            chips.push(
+                '<button type="button" class="pg-combo-chip' + (actOth ? ' active' : '') + '" onclick="selectPgCoFilter(\'__other_combos__\')">' +
+                    esc(stats.primHi) + ' + अन्य विषय<span class="pg-combo-cnt">' + stats.otherCount.toLocaleString('en-IN') + '</span>' +
+                '</button>'
+            );
+        }
+
+        bar.innerHTML =
+            '<div class="pg-combo-hd">' +
+                '<span class="pg-combo-title">' + titlePrefix + '</span>' +
+                selfBadge +
+            '</div>' +
+            '<div class="pg-combo-chips">' + chips.join('') + '</div>';
+        bar.classList.add('show');
+        return stats;
+    }
+
+    function buildSeniorPgComboCardHTML(list, primarySub, mode, scopeLabel, scopeKey, targetEmp) {
+        if (!list || !list.length || !primarySub || primarySub === '__all__') return '';
+        var stats = computePgComboStats(list, primarySub, mode);
+        if (!stats.total) return '';
+        var modeLbl = (mode === 'ug') ? 'स्नातक (UG)' : 'अधिस्नातक (PG)';
+        var selfInfo = '';
+        if (targetEmp) {
+            var mySubsTxt = formatQualSubsText(targetEmp, primarySub, mode);
+            if (mySubsTxt) selfInfo = '<span class="pg-combo-self-badge">⭐ आपके विषय: ' + esc(mySubsTxt) + '</span>';
+        }
+        var chips = [];
+        chips.push(
+            '<button type="button" class="pg-combo-chip" onclick="viewSeniorCalcList(\'' + esc(scopeKey) + '\',null,\'__only__\')">' +
+                'केवल ' + esc(stats.primHi) + '<span class="pg-combo-cnt">' + stats.onlyCount.toLocaleString('en-IN') + '</span>' +
+            '</button>'
+        );
+        stats.topCombos.forEach(function (cb) {
+            chips.push(
+                '<button type="button" class="pg-combo-chip" onclick="viewSeniorCalcList(\'' + esc(scopeKey) + '\',null,\'' + esc(cb.key) + '\')">' +
+                    esc(cb.label) + '<span class="pg-combo-cnt">' + cb.count.toLocaleString('en-IN') + '</span>' +
+                '</button>'
+            );
+        });
+        if (stats.otherCount > 0) {
+            chips.push(
+                '<button type="button" class="pg-combo-chip" onclick="viewSeniorCalcList(\'' + esc(scopeKey) + '\',null,\'__other_combos__\')">' +
+                    esc(stats.primHi) + ' + अन्य विषय<span class="pg-combo-cnt">' + stats.otherCount.toLocaleString('en-IN') + '</span>' +
+                '</button>'
+            );
+        }
+
+        var coSelOpts = '<option value="">' + esc(stats.primHi) + ' + सभी (' + stats.total.toLocaleString('en-IN') + ')</option>' +
+            '<option value="__only__">केवल ' + esc(stats.primHi) + ' (' + stats.onlyCount.toLocaleString('en-IN') + ')</option>' +
+            stats.coList.map(function (it) {
+                return '<option value="' + esc(it.key) + '">' + esc(stats.primHi) + ' + ' + esc(it.hi) + ' (' + it.count.toLocaleString('en-IN') + ')</option>';
+            }).join('');
+
+        return '<div class="sc-pg-combo-card">' +
+            '<h4><span>📚 ' + esc(stats.primHi) + ' में मुझसे सीनियर कुल: ' + stats.total.toLocaleString('en-IN') + ' (' + esc(scopeLabel) + ' — साथ में अन्य ' + modeLbl + ' विषय सांख्यिकी)</span>' + selfInfo + '</h4>' +
+            '<div class="pg-combo-chips">' + chips.join('') + '</div>' +
+            '<div class="sc-co-inline-bar">' +
+                '<span style="font-size:12px;font-weight:800;color:var(--navy);">🔍 दूसरे विषय का फ़िल्टर:</span>' +
+                '<select id="sc-co-sub-sel" class="select">' + coSelOpts + '</select>' +
+                '<button type="button" class="btn btn-sm btn-blue" onclick="openSeniorListWithCoSub(\'' + esc(scopeKey) + '\')">👁️ फ़िल्टर सूची देखें</button>' +
+            '</div>' +
+        '</div>';
+    }
+
+    window.openSeniorListWithCoSub = function (scopeKey) {
+        var sel = $('sc-co-sub-sel');
+        var v = sel ? sel.value : '';
+        viewSeniorCalcList(scopeKey || 'state', null, v);
+    };
+
     function isQualCadre(cid) {
         return cid === '2nd-grade';
     }
@@ -4973,7 +5531,7 @@ footer {
             $('st-sub-table-title').textContent = mode === 'ug'
                 ? '📚 स्नातक (UG) विषयवार एवं वर्गवार सांख्यिकी'
                 : '📚 व्याख्याता पद हेतु विषयवार एवं वर्गवार सांख्यिकी (PG योग्यताधारी)';
-            $('st-subject-footnote').innerHTML = '<strong>नोट:</strong> जिन वरिष्ठ अध्यापकों के पास एक से अधिक (2+) विषयों में स्नातकोत्तर (PG) डिग्री है, वे उन सभी संबंधित विषयों की व्याख्याता पात्रता में शामिल हैं। किसी भी विषय या वर्ग पर क्लिक करके संबंधित कार्मिकों की पूरी सूची देखी व डाउनलोड की जा सकती है।';
+            $('st-subject-footnote').innerHTML = '<strong>व्याख्याता हेतु विषय निर्धारण (अधिस्नातक / PG नियम):</strong> यदि कार्मिक ने 2 या 2 से अधिक विषयों में अधिस्नातक (PG) किया है तो वह उन सभी विषयों की पात्रता सूची में योग्य होगा (जैसे संस्कृत, हिन्दी तथा अंग्रेजी होने पर तीनों सूचियों में शामिल)। किसी भी विषय पर <strong>👁️ देखें</strong> क्लिक करने पर प्रत्येक कार्मिक के <strong>सभी अधिस्नातक विषय</strong>, उस विषय के साथ अन्य विषयों के <strong>संयोजन की सांख्यिकी</strong> तथा <strong>दूसरे विषय का फ़िल्टर</strong> स्वतः दिखाई देगा।';
             $('st-subject-footnote').style.display = 'block';
         } else if (is3rdGradeCadre(cid)) {
             var scp3 = getScopeLabels(cid);
@@ -5199,6 +5757,19 @@ footer {
             showToast('⚠️ इस चयन में कोई रिकॉर्ड नहीं मिला।');
             return;
         }
+        if (qualMode && kind === 'subject') {
+            activePgListCtx = {
+                primarySub: val,
+                mode: mode,
+                isSeniorList: false,
+                targetEmp: null,
+                targetSr: null,
+                scopeLabel: fRange || 'राज्य स्तर'
+            };
+        } else {
+            activePgListCtx = null;
+        }
+        activePgExactCombo = '';
         lastSearchResults = matches;
         currentPage = 1;
         populateFilterDropdowns(matches);
@@ -5480,7 +6051,10 @@ footer {
             '</div>';
         }
 
-        $('sc-output').innerHTML = bannerHtml + cardsHtml + tblHtml;
+        var pgComboCardHtml = (qualMode && chosenSub !== '__all__' && calc.stateList.length)
+            ? buildSeniorPgComboCardHTML(calc.stateList, chosenSub, mode, 'राज्य स्तर', 'state', empRec)
+            : '';
+        $('sc-output').innerHTML = bannerHtml + cardsHtml + pgComboCardHtml + tblHtml;
     };
 
     window.quickSwitchSeniorSub = function (subKey) {
@@ -5488,24 +6062,55 @@ footer {
         runSeniorCalculator();
     };
 
-    window.viewSeniorCalcList = function (scope, specRange) {
+    window.viewSeniorCalcList = function (scope, specRange, coFilterVal) {
         if (!lastSeniorCalcState) return;
         var list = [];
-        if (scope === 'state') list = lastSeniorCalcState.calc.stateList;
-        else if (scope === 'range') list = lastSeniorCalcState.calc.rangeList;
-        else if (scope === 'specific_range') {
+        var scpLbl = '';
+        if (scope === 'state') {
+            list = lastSeniorCalcState.calc.stateList;
+            scpLbl = getScopeLabels(activeCadreId).topLevel;
+        } else if (scope === 'range') {
+            list = lastSeniorCalcState.calc.rangeList;
+            scpLbl = lastSeniorCalcState.chosenRange || getScopeLabels(activeCadreId).subLevel;
+        } else if (scope === 'specific_range') {
             list = lastSeniorCalcState.calc.stateList.filter(function (r) {
                 return (r.district || 'अनिर्दिष्ट') === specRange;
             });
+            scpLbl = specRange || '';
         }
         if (!list.length) { showToast('⚠️ कोई सीनियर रिकॉर्ड नहीं मिला।'); return; }
+
+        if (isQualCadre(activeCadreId) && lastSeniorCalcState.chosenSub && lastSeniorCalcState.chosenSub !== '__all__') {
+            activePgListCtx = {
+                primarySub: lastSeniorCalcState.chosenSub,
+                mode: lastSeniorCalcState.mode || 'pg',
+                isSeniorList: true,
+                targetEmp: lastSeniorCalcState.empRec || null,
+                targetSr: lastSeniorCalcState.targetSr,
+                scopeLabel: scpLbl
+            };
+        } else {
+            activePgListCtx = null;
+        }
+        activePgExactCombo = '';
         lastSearchResults = list;
         currentPage = 1;
         populateFilterDropdowns(list);
+        if (coFilterVal) {
+            if (coFilterVal === '__only__' || coFilterVal.indexOf('__combo__') === 0 || coFilterVal === '__other_combos__') {
+                activePgExactCombo = coFilterVal;
+            } else if ($('flt-cosubject')) {
+                // Populate co-subject options first via applyResultFilters, then select coFilterVal
+                applyResultFilters();
+                if ($('flt-cosubject').querySelector('option[value="' + coFilterVal.replace(/"/g, '\"') + '"]')) {
+                    $('flt-cosubject').value = coFilterVal;
+                }
+            }
+        }
         applyResultFilters();
         $('results-card').classList.add('show');
         $('results-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast('✅ Sr. #' + lastSeniorCalcState.targetSr + ' से पहले के ' + list.length.toLocaleString('en-IN') + ' सीनियर रिकॉर्ड लोड हुए!');
+        showToast('✅ Sr. #' + lastSeniorCalcState.targetSr + ' से पहले के ' + filteredResults.length.toLocaleString('en-IN') + ' सीनियर रिकॉर्ड लोड हुए!');
     };
 
     window.openSeniorCalcForActiveProfile = function () {
