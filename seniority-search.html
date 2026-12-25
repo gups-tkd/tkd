@@ -198,6 +198,51 @@ body.dark .btn-outline { color: #f1f5f9; }
     box-shadow: 0 3px 10px rgba(255, 107, 0, 0.42);
 }
 
+/* ===== तृतीय श्रेणी अध्यापक मण्डलवार सब-मेनू बार ===== */
+.mandal-sub-bar {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--navy);
+    border-left: 5px solid var(--saffron);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin: -6px 0 14px;
+    box-shadow: 0 4px 14px rgba(15, 43, 91, 0.12);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.mandal-sub-bar.open { display: flex; }
+.mandal-sub-lbl {
+    font-size: 12.2px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-right: 4px;
+    white-space: nowrap;
+}
+body.dark .mandal-sub-lbl { color: #fde68a; }
+.mandal-pill {
+    background: var(--bg);
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.15s;
+}
+body.dark .mandal-pill { color: #e2e8f0; }
+.mandal-pill:hover { border-color: var(--saffron); background: var(--amber-bg); }
+.mandal-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+    box-shadow: 0 2px 8px rgba(15, 43, 91, 0.28);
+}
+
 /* ===== डेटा स्रोत / लोडिंग सूचना पट्टी ===== */
 .demo-strip {
     background: var(--amber-bg);
@@ -1053,6 +1098,9 @@ footer {
     <!-- संवर्ग (Cadre) टैब बार -->
     <div class="cadre-bar no-print" id="cadre-bar" role="tablist" aria-label="वरिष्ठता संवर्ग चुनें"></div>
 
+    <!-- 3rd Grade Teachers मण्डलवार सब-मेनू बार -->
+    <div class="mandal-sub-bar no-print" id="mandal-sub-bar" role="tablist" aria-label="तृतीय श्रेणी मण्डल चुनें"></div>
+
     <!-- डेटा स्रोत सूचना पट्टी -->
     <div class="demo-strip no-print" id="data-source-strip">
         <span id="data-source-text">⏳ वरिष्ठता सूची डेटा जाँचा जा रहा है...</span>
@@ -1130,7 +1178,7 @@ footer {
             <div class="stats-sub-tabs" role="tablist">
                 <button type="button" class="st-tab active" data-sttab="subjects" onclick="switchStatsTab('subjects')">📊 विषयवार व वर्गवार सांख्यिकी</button>
                 <button type="button" class="st-tab" data-sttab="senior" onclick="switchStatsTab('senior')">🎯 मुझसे सीनियर कितने? (राज्य व संभाग)</button>
-                <button type="button" class="st-tab" data-sttab="ranges" onclick="switchStatsTab('ranges')">🗺️ संभागवार व चयन वर्षवार</button>
+                <button type="button" class="st-tab" data-sttab="ranges" id="st-tab-ranges-btn" onclick="switchStatsTab('ranges')">🗺️ संभागवार व चयन वर्षवार</button>
             </div>
 
             <!-- TAB 1: विषयवार व वर्गवार सांख्यिकी -->
@@ -1471,7 +1519,7 @@ footer {
         <div id="dm-pane-export" style="display:none;">
             <div class="dm-help">
                 <strong>सभी शिक्षक साथियों</strong> को अपनी वेबसाइट पर लाइव डेटा दिखाने के दो आसान तरीके हैं:<br>
-                1. <strong>अलग-अलग संवर्ग फ़ाइल (सबसे तेज़ — 63,000+ रिकॉर्ड के लिए श्रेष्ठ):</strong> GitHub पर <strong><code>gups-tkd/tkd</code></strong> में सीधे रूट पर <strong><code>2nd-grade.json</code></strong> (या <code>principal.json</code>, <code>lecturer.json</code>, <code>3rd-grade.json</code> आदि) अपलोड करें। यह पेज खुलते ही अपने-आप उस संवर्ग की JSON फ़ाइल लोड कर लेगा!<br>
+                1. <strong>अलग-अलग संवर्ग / मण्डल फ़ाइल (सबसे तेज़):</strong> GitHub पर <strong><code>gups-tkd/tkd</code></strong> में सीधे रूट पर <strong><code>2nd-grade.json</code></strong>, <code>principal.json</code>, <code>3rd-grade-jodhpur.json</code>, <code>3rd-grade-jaipur.json</code>, <code>3rd-grade-bikaner.json</code> आदि अपलोड करें। यह पेज खुलते ही अपने-आप उस संवर्ग की JSON फ़ाइल लोड कर लेगा!<br>
                 2. <strong>संयुक्त फ़ाइल:</strong> छोटे संवर्गों के लिए <code>seniority-data/seniority-data.json</code> भी स्वतः सपोर्टेड है।
             </div>
             <div class="btn-group">
@@ -1521,8 +1569,121 @@ footer {
     var loadedCloudVersion = {};
     var cloudSourceFlag = {};
 
-    /* 7 संवर्ग */
-    var CADRES = [
+    /* 9 शिक्षा मण्डल (3rd Grade Teachers सब-मेनू हेतु) */
+    var THIRD_GRADE_MANDALS = [
+        {
+            id: '3rd-grade-jodhpur',
+            parent: '3rd-grade',
+            mandalHi: 'जोधपुर मण्डल',
+            mandalEn: 'Jodhpur',
+            tabLabel: '3rd Grade — Jodhpur',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — जोधपुर मण्डल',
+            title: 'Seniority / Eligibility List of 3rd Grade Teachers — Jodhpur Mandal (जोधपुर संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक (स्कूल शिक्षा) जोधपुर संभाग, जोधपुर • मण्डल स्तरीय तृतीय वेतन श्रृंखला अध्यापकों की वरिष्ठता / पात्रता सूची (जोधपुर, बाड़मेर, जैसलमेर)',
+            asOn: '01.04.2020'
+        },
+        {
+            id: '3rd-grade-jaipur',
+            parent: '3rd-grade',
+            mandalHi: 'जयपुर मण्डल',
+            mandalEn: 'Jaipur',
+            tabLabel: '3rd Grade — Jaipur',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — जयपुर मण्डल',
+            title: 'Tentative Seniority List of 3rd Grade Teachers — Jaipur Mandal (जयपुर संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, जयपुर संभाग, जयपुर • अध्यापक ग्रेड तृतीय / पात्र प्रयोगशाला सहायक (दिनांक 01.04.2022 की स्थिति के अनुसार संशोधित अस्थाई मण्डल स्तरीय वरिष्ठता सूची)',
+            asOn: '01.04.2022'
+        },
+        {
+            id: '3rd-grade-bikaner',
+            parent: '3rd-grade',
+            mandalHi: 'बीकानेर मण्डल',
+            mandalEn: 'Bikaner',
+            tabLabel: '3rd Grade — Bikaner',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — बीकानेर मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Bikaner Mandal (बीकानेर संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, बीकानेर संभाग, बीकानेर • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade-ajmer',
+            parent: '3rd-grade',
+            mandalHi: 'अजमेर मण्डल',
+            mandalEn: 'Ajmer',
+            tabLabel: '3rd Grade — Ajmer',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — अजमेर मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Ajmer Mandal (अजमेर संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, अजमेर संभाग, अजमेर • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade-udaipur',
+            parent: '3rd-grade',
+            mandalHi: 'उदयपुर मण्डल',
+            mandalEn: 'Udaipur',
+            tabLabel: '3rd Grade — Udaipur',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — उदयपुर मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Udaipur Mandal (उदयपुर संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, उदयपुर संभाग, उदयपुर • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade-kota',
+            parent: '3rd-grade',
+            mandalHi: 'कोटा मण्डल',
+            mandalEn: 'Kota',
+            tabLabel: '3rd Grade — Kota',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — कोटा मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Kota Mandal (कोटा संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, कोटा संभाग, कोटा • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade-bharatpur',
+            parent: '3rd-grade',
+            mandalHi: 'भरतपुर मण्डल',
+            mandalEn: 'Bharatpur',
+            tabLabel: '3rd Grade — Bharatpur',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — भरतपुर मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Bharatpur Mandal (भरतपुर संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, भरतपुर संभाग, भरतपुर • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade-churu',
+            parent: '3rd-grade',
+            mandalHi: 'चूरू मण्डल',
+            mandalEn: 'Churu',
+            tabLabel: '3rd Grade — Churu',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — चूरू मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Churu Mandal (चूरू संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, चूरू संभाग, चूरू • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        },
+        {
+            id: '3rd-grade-pali',
+            parent: '3rd-grade',
+            mandalHi: 'पाली मण्डल',
+            mandalEn: 'Pali',
+            tabLabel: '3rd Grade — Pali',
+            hiLabel: 'अध्यापक (तृतीय श्रेणी) — पाली मण्डल',
+            title: 'Seniority List of 3rd Grade Teachers — Pali Mandal (पाली संभाग)',
+            subtitle: 'कार्यालय संयुक्त निदेशक, स्कूल शिक्षा, पाली संभाग, पाली • मण्डल स्तरीय तृतीय श्रेणी अध्यापक वरिष्ठता सूची',
+            asOn: '01.04.2025'
+        }
+    ];
+
+    /* मुख्य 7 संवर्ग टैब (3rd Grade Teachers पर क्लिक करने पर ऊपर 9 मण्डलों का सब-मेनू खुलेगा) */
+    var TOP_CADRE_TABS = [
+        { id: 'principal', tabLabel: 'Principal' },
+        { id: 'vice-principal', tabLabel: 'Vice Principal' },
+        { id: 'lecturer', tabLabel: 'Lecturers Seniority' },
+        { id: '2nd-grade', tabLabel: '2nd Grade Teachers' },
+        { id: '2nd-grade-pet', tabLabel: '2nd Grade PET' },
+        { id: '3rd-grade', tabLabel: '3rd Grade Teachers ▾', isGroup: true },
+        { id: 'others', tabLabel: 'Others' }
+    ];
+
+    var BASE_CADRES = [
         {
             id: 'principal',
             tabLabel: 'Principal',
@@ -1567,14 +1728,6 @@ footer {
             asOn: '01.04.2025'
         },
         {
-            id: '3rd-grade',
-            tabLabel: '3rd Grade Teachers',
-            hiLabel: 'अध्यापक (तृतीय श्रेणी)',
-            title: 'Final Seniority List of Teacher Grade III (Level-1 & Level-2)',
-            subtitle: 'अध्यापक (तृतीय श्रेणी) संवर्ग की स्थिति के अनुसार वरिष्ठता सूची (Final Seniority List)',
-            asOn: '01.04.2025'
-        },
-        {
             id: 'others',
             tabLabel: 'Others',
             hiLabel: 'अन्य संवर्ग',
@@ -1583,6 +1736,12 @@ footer {
             asOn: '01.04.2025'
         }
     ];
+    var CADRES = BASE_CADRES.concat(THIRD_GRADE_MANDALS);
+    var lastSelected3rdMandal = '3rd-grade-jodhpur';
+
+    function is3rdGradeCadre(id) {
+        return id === '3rd-grade' || String(id || '').indexOf('3rd-grade-') === 0;
+    }
 
     /* सैंपल डेमो डेटा (यदि किसी संवर्ग की लाइव JSON फ़ाइल उपलब्ध न हो) */
     var DEMO_RECORDS = {
@@ -1605,8 +1764,11 @@ footer {
         '2nd-grade-pet': [
             { srNo: '89', empId: 'DEMOPET401', name: 'Vikram Singh / विक्रम सिंह (डेमो)', caste: 'OBC', selYear: '2013-14', subject: 'शारीरिक शिक्षा', dob: '15-03-1985', district: 'Churu', orderNo: 'DEMO/PET/2014/31' }
         ],
-        '3rd-grade': [
-            { srNo: '204', empId: 'DEMO3G5001', name: 'Dinesh Kumar Jangid / दिनेश कुमार जांगिड़ (डेमो)', caste: 'OBC', selYear: '2018-19', subject: 'लेवल-2 संस्कृत', dob: '07-04-1988', district: 'Jodhpur', orderNo: 'DEMO/3G/2019/155' }
+        '3rd-grade-jodhpur': [
+            { srNo: '1', empId: 'DEMO3GJD01', name: 'दिनेश कुमार जांगिड़ (डेमो — जोधपुर मण्डल)', caste: 'OBC', selYear: '2018-19', subject: 'संस्कृत', dob: '07-04-1988', district: 'जोधपुर' }
+        ],
+        '3rd-grade-jaipur': [
+            { srNo: '1', empId: 'DEMO3GJP01', name: 'रमेश कुमार शर्मा (डेमो — जयपुर मण्डल)', caste: 'GEN', selYear: '2018-19', subject: 'हिन्दी (Hindi)', dob: '12-05-1987', district: 'Jaipur' }
         ],
         'others': [
             { srNo: '17', empId: 'DEMOOT6001', name: 'Mahesh Kumar Paliwal / महेश कुमार पालीवाल (डेमो)', caste: 'GEN', selYear: '2016-17', subject: 'पुस्तकालयाध्यक्ष', dob: '30-10-1986', district: 'Jodhpur', orderNo: 'DEMO/OT/2017/19' }
@@ -1781,10 +1943,28 @@ footer {
 
     /* ===== संवर्ग टैब रेंडर ===== */
     function renderCadreBar() {
-        $('cadre-bar').innerHTML = CADRES.map(function (c) {
-            return '<button type="button" class="cadre-tab ' + (c.id === activeCadreId ? 'active' : '') + '" data-cadre="' + c.id + '" onclick="selectCadre(\'' + c.id + '\')">' +
+        var in3rd = is3rdGradeCadre(activeCadreId);
+        if (in3rd && activeCadreId !== '3rd-grade') lastSelected3rdMandal = activeCadreId;
+        $('cadre-bar').innerHTML = TOP_CADRE_TABS.map(function (c) {
+            var isAct = c.isGroup ? in3rd : (c.id === activeCadreId);
+            return '<button type="button" class="cadre-tab ' + (isAct ? 'active' : '') + '" data-cadre="' + c.id + '" onclick="selectCadre(\'' + c.id + '\')">' +
                 esc(c.tabLabel) + '</button>';
         }).join('');
+
+        var subBar = $('mandal-sub-bar');
+        if (subBar) {
+            if (in3rd) {
+                subBar.classList.add('open');
+                subBar.innerHTML = '<span class="mandal-sub-lbl">🗺️ तृतीय श्रेणी मण्डल चुनें:</span>' +
+                    THIRD_GRADE_MANDALS.map(function (m) {
+                        var mAct = m.id === activeCadreId;
+                        return '<button type="button" class="mandal-pill ' + (mAct ? 'active' : '') + '" data-mandal="' + m.id + '" onclick="selectCadre(\'' + m.id + '\')">' +
+                            esc(m.mandalHi) + ' (' + esc(m.mandalEn) + ')</button>';
+                    }).join('');
+            } else {
+                subBar.classList.remove('open');
+            }
+        }
     }
 
     function updatePreFilters(rows) {
@@ -1858,7 +2038,9 @@ footer {
     }
 
     window.selectCadre = function (cid) {
+        if (cid === '3rd-grade') cid = lastSelected3rdMandal || '3rd-grade-jodhpur';
         activeCadreId = cid;
+        if (is3rdGradeCadre(cid)) lastSelected3rdMandal = cid;
         renderCadreBar();
         updateCadreUI();
         hideSearchMsg();
@@ -3280,6 +3462,7 @@ footer {
         var sp = new URLSearchParams(location.search);
         var cid = sp.get('cadre');
         var emp = sp.get('emp');
+        if (cid === '3rd-grade') cid = lastSelected3rdMandal || '3rd-grade-jodhpur';
         if (cid && CADRES.some(function (c) { return c.id === cid; })) {
             activeCadreId = cid;
             renderCadreBar();
@@ -3635,6 +3818,8 @@ footer {
         var info = getCadreSourceAndRecords(activeCadreId);
         var cObj = getCadreObj(activeCadreId);
         $('stats-main-title').textContent = '📊 सांख्यिकी एवं सीनियर गणना — ' + cObj.hiLabel + ' (' + info.rows.length.toLocaleString('en-IN') + ' रिकॉर्ड)';
+        var rngTabBtn = $('st-tab-ranges-btn');
+        if (rngTabBtn) rngTabBtn.textContent = is3rdGradeCadre(activeCadreId) ? '🗺️ जिलेवार व वर्षवार' : '🗺️ संभागवार व चयन वर्षवार';
         populateStatsDropdowns(info.rows, activeCadreId);
         if (statsPanelOpen) renderActiveStatsTab();
     }
