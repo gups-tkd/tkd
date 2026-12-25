@@ -1426,7 +1426,7 @@ footer {
         <div id="stats-collapsible">
             <div class="stats-sub-tabs" role="tablist">
                 <button type="button" class="st-tab active" data-sttab="subjects" onclick="switchStatsTab('subjects')">📊 विषयवार व वर्गवार सांख्यिकी</button>
-                <button type="button" class="st-tab" data-sttab="senior" onclick="switchStatsTab('senior')">🎯 मुझसे सीनियर कितने? (राज्य व संभाग)</button>
+                <button type="button" class="st-tab" data-sttab="senior" id="st-tab-senior-btn" onclick="switchStatsTab('senior')">🎯 मुझसे सीनियर कितने? (राज्य व संभाग)</button>
                 <button type="button" class="st-tab" data-sttab="ranges" id="st-tab-ranges-btn" onclick="switchStatsTab('ranges')">🗺️ संभागवार व चयन वर्षवार</button>
             </div>
 
@@ -1501,7 +1501,7 @@ footer {
                         </select>
                     </div>
                     <div class="field">
-                        <label for="sc-range">संभाग चुनें (Range)</label>
+                        <label for="sc-range" id="sc-range-lbl">संभाग चुनें (Range)</label>
                         <select id="sc-range" class="select">
                             <option value="__auto__">स्वतः (कार्मिक का संभाग)</option>
                         </select>
@@ -1529,7 +1529,7 @@ footer {
             <!-- TAB 3: संभागवार एवं चयन वर्षवार सांख्यिकी -->
             <div class="stats-body" id="st-pane-ranges" style="display:none;">
                 <div class="sec-mini-hd" style="margin-top:0;">
-                    <span>🗺️ संभागवार एवं वर्गवार सांख्यिकी (Range-Wise Breakdown)</span>
+                    <span id="st-range-sec-title">🗺️ संभागवार एवं वर्गवार सांख्यिकी (Range-Wise Breakdown)</span>
                     <div class="btn-group">
                         <button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV('ranges')">📊 Excel (CSV)</button>
                         <button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport('ranges')">🖨️ A4 प्रिंट</button>
@@ -1540,7 +1540,7 @@ footer {
                         <thead>
                             <tr>
                                 <th>क्र.सं.</th>
-                                <th style="text-align:left;">संभाग / मण्डल (Range)</th>
+                                <th style="text-align:left;" id="st-range-col-th">संभाग / मण्डल (Range)</th>
                                 <th>कुल कार्मिक</th>
                                 <th id="st-rng-pg-th">PG पात्र</th>
                                 <th>GEN</th>
@@ -1650,10 +1650,10 @@ footer {
         <div class="dpdf-head-bar">
             <div>
                 <h1 class="cadre-heading" id="dpdf-heading" style="text-align:left;margin-bottom:4px;">📂 राजस्थान जिलावार वरिष्ठता सूचियाँ (District Seniority PDF)</h1>
-                <p class="cadre-subtitle" id="dpdf-subtitle" style="text-align:left;margin-bottom:8px;">राजस्थान के सभी 41 जिलों की आधिकारिक वरिष्ठता सूचियाँ (PDF) यहाँ से देखें, डाउनलोड करें व WhatsApp पर शेयर करें।</p>
+                <p class="cadre-subtitle" id="dpdf-subtitle" style="text-align:left;margin-bottom:8px;">अपलोड की गई जिलावार आधिकारिक वरिष्ठता सूचियाँ (PDF) यहाँ से देखें, डाउनलोड करें व WhatsApp पर शेयर करें।</p>
                 <div class="cadre-meta-row" style="justify-content:flex-start;margin-bottom:0;">
                     <span class="meta-pill" id="dpdf-meta-total">📄 कुल अपलोड PDF: 0</span>
-                    <span class="meta-pill" id="dpdf-meta-dists">🗺️ सक्रिय जिले: 0 / 41</span>
+                    <span class="meta-pill" id="dpdf-meta-dists">🗺️ उपलब्ध जिले: 0</span>
                     <span class="meta-pill" id="dpdf-meta-status">⏳ क्लाउड जाँचा जा रहा है...</span>
                 </div>
             </div>
@@ -2285,7 +2285,7 @@ footer {
             };
         }
         if (Array.isArray(remoteData[id]) && remoteData[id].length) {
-            var lbl = cloudSourceFlag[id] ? '☁️ क्लाउड स्थायी लाइव डेटा' : 'आधिकारिक लाइव राज्य स्तरीय डेटा';
+            var lbl = cloudSourceFlag[id] ? '☁️ क्लाउड स्थायी लाइव डेटा' : (is3rdGradeCadre(id) ? 'आधिकारिक लाइव संभाग स्तरीय डेटा' : 'आधिकारिक लाइव राज्य स्तरीय डेटा');
             return { source: 'live', label: lbl, rows: remoteData[id] };
         }
         var demo = DEMO_RECORDS[id] || [];
@@ -2375,7 +2375,8 @@ footer {
         var dists = Object.keys(distMap).sort();
         var yrs = Object.keys(yrMap).sort();
         if (dists.length || yrs.length) {
-            $('pre-district').innerHTML = '<option value="">सभी संभाग / जिला (' + dists.length + ')</option>' +
+            var preDistLbl = is3rdGradeCadre(activeCadreId) ? ('सभी जिले — संभाग स्तर (' + dists.length + ')') : ('सभी संभाग / जिला (' + dists.length + ')');
+            $('pre-district').innerHTML = '<option value="">' + preDistLbl + '</option>' +
                 dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
             $('pre-year').innerHTML = '<option value="">सभी चयन वर्ष (' + yrs.length + ')</option>' +
                 yrs.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
@@ -2736,26 +2737,35 @@ footer {
     function populateFilterDropdowns(rows) {
         var cMap = {}, yMap = {}, sMap = {}, dMap = {};
         var hasDob = false, hasAbled = false;
+        var is3rd = is3rdGradeCadre(activeCadreId);
+        if (is3rd) ensureAllRowsParsed(rows, activeCadreId);
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
             if (r.caste) cMap[r.caste] = true;
             if (r.selYear) yMap[r.selYear] = true;
-            if (r.subject) sMap[r.subject] = true;
+            if (is3rd && r._eligSubs && r._eligSubs.length) {
+                for (var es = 0; es < r._eligSubs.length; es++) sMap[r._eligSubs[es]] = true;
+            } else if (r.subject) {
+                sMap[r.subject] = true;
+            }
             if (r.district) dMap[r.district] = true;
             if (r.dob) hasDob = true;
             if (r.abled) hasAbled = true;
         }
         var castes = Object.keys(cMap).sort();
         var years = Object.keys(yMap).sort();
-        var subs = Object.keys(sMap).sort();
+        var subs = is3rd
+            ? THIRD_GRADE_SUBJECT_DEFS.map(function (d) { return d.k; }).filter(function (k) { return !!sMap[k]; })
+            : Object.keys(sMap).sort();
         var dists = Object.keys(dMap).sort();
 
         $('flt-caste').innerHTML = '<option value="">सभी वर्ग (All Caste)</option>' + castes.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
         $('flt-year').innerHTML = '<option value="">सभी चयन वर्ष</option>' + years.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
 
         if (dists.length) {
-            $('flt-district').innerHTML = '<option value="">सभी संभाग/जिला</option>' + dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            $('flt-district').innerHTML = '<option value="">' + (is3rd ? 'सभी जिले (संभाग स्तर)' : 'सभी संभाग/जिला') + '</option>' + dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
             $('flt-district').style.display = 'inline-block';
+            $('th-district').innerHTML = is3rd ? 'District<br>(जिला)' : 'Range / District<br>(संभाग / जिला)';
             $('th-district').style.display = '';
         } else {
             $('flt-district').style.display = 'none';
@@ -2764,8 +2774,11 @@ footer {
         }
 
         if (subs.length) {
-            $('flt-subject').innerHTML = '<option value="">सभी विषय</option>' + subs.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            $('flt-subject').innerHTML = '<option value="">' + (is3rd ? 'सभी पात्र विषय (स्नातक आधार)' : 'सभी विषय') + '</option>' + subs.map(function (v) {
+                return '<option value="' + esc(v) + '">' + esc(is3rd ? getSubjectLabel(v, activeCadreId) : v) + '</option>';
+            }).join('');
             $('flt-subject').style.display = 'inline-block';
+            $('th-subject').innerHTML = is3rd ? 'Eligible Subjects<br>(पात्र विषय)' : 'Subject<br>(विषय)';
             $('th-subject').style.display = '';
         } else {
             $('flt-subject').style.display = 'none';
@@ -2784,11 +2797,19 @@ footer {
         var y = $('flt-year').value;
         var s = $('flt-subject').value;
         var ab = $('flt-abled').value;
+        var is3rd = is3rdGradeCadre(activeCadreId);
         filteredResults = lastSearchResults.filter(function (r) {
             if (d && r.district !== d) return false;
             if (c && r.caste !== c) return false;
             if (y && r.selYear !== y) return false;
-            if (s && r.subject !== s) return false;
+            if (s) {
+                if (is3rd) {
+                    ensureRowParsedSubjects(r, activeCadreId);
+                    if ((!r._eligSubs || r._eligSubs.indexOf(s) === -1) && r.subject !== s) return false;
+                } else if (r.subject !== s) {
+                    return false;
+                }
+            }
             if (ab === 'YES' && !r.abled) return false;
             return true;
         });
@@ -2833,7 +2854,7 @@ footer {
                 (showDob ? '<td style="white-space:nowrap;">' + esc(r.dob || '-') + '</td>' : '') +
                 '<td style="white-space:nowrap;">' + esc(r.selYear || '-') + '</td>' +
                 (showDist ? '<td style="white-space:nowrap;font-weight:600;">' + esc(r.district || '-') + '</td>' : '') +
-                (showSub ? '<td>' + esc(r.subject || '-') + '</td>' : '') +
+                (showSub ? '<td>' + esc(is3rdGradeCadre(activeCadreId) && r._eligSubs && r._eligSubs.length ? r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(' + ') : (r.subject || '-')) + '</td>' : '') +
                 '<td style="white-space:nowrap;"><button type="button" class="btn btn-sm btn-blue" onclick="openProfileByIdx(' + absIdx + ')">👁️ View</button></td>' +
             '</tr>';
         }).join('');
@@ -2867,8 +2888,19 @@ footer {
         }
         if (r.dob) rows.push(['जन्म दिनांक (Date of Birth)', r.dob]);
         rows.push(['चयन वर्ष (Selection Year)', r.selYear || '-']);
-        if (r.district) rows.push(['संभाग / मण्डल (Range / District)', r.district]);
-        if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
+        var is3rd = is3rdGradeCadre(activeCadreId);
+        ensureRowParsedSubjects(r, activeCadreId);
+        if (is3rd) {
+            if (cObj && cObj.mandalHi) rows.push(['संभाग / मण्डल (Division)', cObj.mandalHi]);
+            if (r.district) rows.push(['जिला (District)', r.district]);
+            if (r._eligSubs && r._eligSubs.length) {
+                rows.push(['पात्र विषय — स्नातक नियम (Eligible Subjects)', r._eligSubs.map(function (sk) { return getSubjectLabel(sk, activeCadreId); }).join(', ')]);
+            }
+            if (r.subject) rows.push(['मूल सूची में दर्ज विषय / वर्ग', r.subject]);
+        } else {
+            if (r.district) rows.push(['संभाग / मण्डल (Range / District)', r.district]);
+            if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
+        }
         if (r.fatherName) rows.push(['पिता / पति का नाम', r.fatherName]);
         if (r.qual) rows.push(['शैक्षणिक एवं प्रशैक्षणिक योग्यता (Academic & Professional)', r.qual]);
         if (r.joiningDate) rows.push(['कार्यग्रहण दिनांक (Joining Date)', r.joiningDate]);
@@ -2885,7 +2917,7 @@ footer {
                 '<p>' + esc(meta.subtitle) + '</p>' +
             '</div>' +
             '<div class="pf-hero-badge">' +
-                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + '</strong><small>ID: ' + esc(r.empId || '-') + (r.district ? ' • संभाग: ' + esc(r.district) : '') + '</small></div>' +
+                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + '</strong><small>ID: ' + esc(r.empId || '-') + (r.district ? (' • ' + (is3rd ? 'जिला: ' : 'संभाग: ') + esc(r.district)) : '') + (is3rd && cObj && cObj.mandalHi ? (' • ' + esc(cObj.mandalHi)) : '') + '</small></div>' +
                 '<div style="text-align:right;"><small>वरिष्ठता क्रमांक</small><strong>#' + esc(r.srNo || '-') + '</strong><small>चयन वर्ष: ' + esc(r.selYear || '-') + '</small></div>' +
             '</div>' +
             '<table class="pf-tbl"><tbody>' +
@@ -2894,7 +2926,7 @@ footer {
                 }).join('') +
             '</tbody></table>' +
             buildProfileSeniorRankHTML(r) +
-            '<div class="pf-note"><strong>अस्वीकरण:</strong> यह विवरण पत्रक शिक्षक साथियों की सुविधा हेतु (' + dtStr + ') को जनरेट किया गया है। अंतिम आधिकारिक पुष्टि के लिए कार्यालय निदेशक, माध्यमिक शिक्षा राजस्थान, बीकानेर द्वारा जारी मूल वरिष्ठता आदेश देखें।</div>' +
+            '<div class="pf-note"><strong>अस्वीकरण:</strong> यह विवरण पत्रक शिक्षक साथियों की सुविधा हेतु (' + dtStr + ') को जनरेट किया गया है। अंतिम आधिकारिक पुष्टि के लिए ' + (is3rd ? 'कार्यालय संयुक्त निदेशक (स्कूल शिक्षा), संबंधित संभाग' : 'कार्यालय निदेशक, माध्यमिक शिक्षा राजस्थान, बीकानेर') + ' द्वारा जारी मूल वरिष्ठता आदेश देखें।</div>' +
         '</div>';
     }
 
@@ -2970,6 +3002,11 @@ footer {
         if (!activeProfileRec) return;
         var r = activeProfileRec;
         var cObj = getCadreObj(activeCadreId);
+        var is3rd = is3rdGradeCadre(activeCadreId);
+        ensureRowParsedSubjects(r, activeCadreId);
+        var subLine = is3rd && r._eligSubs && r._eligSubs.length
+            ? ('पात्र विषय: ' + r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(', ') + '\n')
+            : (r.subject ? 'विषय: ' + r.subject + '\n' : '');
         var txt = '🏅 *वरिष्ठता विवरण — ' + cObj.hiLabel + '*\n' +
             'वरिष्ठता क्र.: *' + (r.srNo || '-') + '*\n' +
             'नाम: *' + (r.name || '-') + '*\n' +
@@ -2977,8 +3014,9 @@ footer {
             'वर्ग: ' + (r.caste || '-') + '\n' +
             (r.dob ? 'जन्म दिनांक: ' + r.dob + '\n' : '') +
             'चयन वर्ष: ' + (r.selYear || '-') + '\n' +
-            (r.district ? 'संभाग: ' + r.district + '\n' : '') +
-            (r.subject ? 'विषय: ' + r.subject + '\n' : '') +
+            (is3rd && cObj && cObj.mandalHi ? 'संभाग: ' + cObj.mandalHi + '\n' : '') +
+            (r.district ? ((is3rd ? 'जिला: ' : 'संभाग: ') + r.district + '\n') : '') +
+            subLine +
             'देखें व डाउनलोड करें: ' + getDirectShareUrl(r);
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     };
@@ -4222,13 +4260,256 @@ footer {
         return { ug: preProf, pg: '' };
     }
 
+    /* ===== तृतीय श्रेणी अध्यापक (3rd Grade) स्नातक विषय पात्रता एवं संभाग/जिला स्तर नियम ===== */
+    var THIRD_GRADE_SUBJECT_DEFS = [
+        { k: 'hindi', hi: 'हिन्दी', en: 'Hindi' },
+        { k: 'english', hi: 'अंग्रेजी', en: 'English' },
+        { k: 'sanskrit', hi: 'संस्कृत', en: 'Sanskrit' },
+        { k: 'urdu', hi: 'उर्दू', en: 'Urdu' },
+        { k: 'sindhi', hi: 'सिन्धी', en: 'Sindhi' },
+        { k: 'maths', hi: 'गणित', en: 'Mathematics' },
+        { k: 'sst', hi: 'सामाजिक विज्ञान', en: 'Social Science' },
+        { k: 'science', hi: 'विज्ञान', en: 'Science' },
+        { k: 'general', hi: 'सामान्य', en: 'General / Commerce & Others' },
+        { k: 'pti', hi: 'शारीरिक शिक्षक', en: 'PTI' },
+        { k: 'level1', hi: 'लेवल-1 (अस्नातक / BSTC)', en: 'Level-1 Non-Graduate' },
+        { k: 'lab_asst', hi: 'प्रयोगशाला सहायक', en: 'Lab Assistant' },
+        { k: 'special_ed', hi: 'विशेष शिक्षा', en: 'Special Education' }
+    ];
+    var THIRD_GRADE_SUB_MAP = {};
+    THIRD_GRADE_SUBJECT_DEFS.forEach(function (d) { THIRD_GRADE_SUB_MAP[d.k] = d; });
+
+    function getScopeLabels(cid) {
+        if (is3rdGradeCadre(cid)) {
+            var cObj = getCadreObj(cid);
+            var mName = (cObj && cObj.mandalHi) ? cObj.mandalHi : 'संभाग';
+            return {
+                is3rd: true,
+                mandalName: mName,
+                topLevel: 'संभाग स्तर',
+                topLevelEn: 'Division Level',
+                topLevelFull: mName + ' (संभाग स्तर)',
+                topAllOpt: 'सभी जिले (संभाग स्तर)',
+                subLevel: 'जिला स्तर',
+                subLevelEn: 'District Level',
+                subSingular: 'जिला',
+                subPlural: 'जिले',
+                subChoose: 'जिला चुनें (District)',
+                subAutoOpt: 'स्वतः (कार्मिक का जिला)',
+                subWiseTitle: '🗺️ जिलावार एवं वर्गवार सांख्यिकी (District-Wise Breakdown)',
+                subColHdr: 'जिला (District)',
+                pairText: 'संभाग व जिला',
+                pairTextLong: 'संभाग स्तरीय तथा जिला स्तर',
+                totalTopLabel: 'कुल योग (संभाग स्तर)'
+            };
+        }
+        return {
+            is3rd: false,
+            mandalName: '',
+            topLevel: 'राज्य स्तर',
+            topLevelEn: 'State Level',
+            topLevelFull: 'संपूर्ण राजस्थान',
+            topAllOpt: 'सभी संभाग (राज्य स्तर)',
+            subLevel: 'संभाग स्तर',
+            subLevelEn: 'Range Level',
+            subSingular: 'संभाग',
+            subPlural: 'संभाग',
+            subChoose: 'संभाग चुनें (Range)',
+            subAutoOpt: 'स्वतः (कार्मिक का संभाग)',
+            subWiseTitle: '🗺️ संभागवार एवं वर्गवार सांख्यिकी (Range-Wise Breakdown)',
+            subColHdr: 'संभाग / मण्डल (Range)',
+            pairText: 'राज्य व संभाग',
+            pairTextLong: 'राज्य स्तर व संभाग स्तर',
+            totalTopLabel: 'कुल योग (राज्य स्तर)'
+        };
+    }
+
+    // ES5-safe degree marker scanner for isolating UG graduation text (excludes PG/School/Prof, keeps BA Additional)
+    var RE_3G_DEG_SPLIT = /(?:^|[^A-Za-z\u0900-\u097F])(M\.?\s*A\.?(?![A-Za-z])|M\.?\s*S\.?\s*c\.?(?![A-Za-z])|M\.?\s*Com\.?(?![A-Za-z])|M\.?\s*Ed\.?(?![A-Za-z])|M\.?\s*C\.?\s*A\.?(?![A-Za-z])|M\.?\s*B\.?\s*A\.?(?![A-Za-z])|M\.?\s*Phil\.?(?![A-Za-z])|M\.?\s*P\.?\s*Ed\.?(?![A-Za-z])|Ph\.?\s*D\.?(?![A-Za-z])|Acharya(?![A-Za-z])|B\.?\s*A\.?(?![A-Za-z])|B\.?\s*S\.?\s*c\.?(?![A-Za-z])|B\.?\s*Com\.?(?![A-Za-z])|B\.?\s*B\.?\s*A\.?(?![A-Za-z])|B\.?\s*C\.?\s*A\.?(?![A-Za-z])|B\.?\s*Tech\.?(?![A-Za-z])|B\.?\s*Ed\.?(?![A-Za-z])|B\.?\s*P\.?\s*Ed\.?(?![A-Za-z])|C\.?\s*P\.?\s*Ed\.?(?![A-Za-z])|D\.?\s*P\.?\s*Ed\.?(?![A-Za-z])|B\.?\s*S\.?\s*T\.?\s*C\.?(?![A-Za-z])|S\.?\s*T\.?\s*C\.?(?![A-Za-z])|D\.?\s*El\.?\s*Ed\.?(?![A-Za-z])|Shastri(?![A-Za-z])|Sr\.?\s*Sec(?:ondary)?\.?(?![A-Za-z])|Hr\.?\s*Sec(?:ondary)?\.?(?![A-Za-z])|Senior\s*Sec(?:ondary)?(?![A-Za-z])|Higher\s*Sec(?:ondary)?(?![A-Za-z])|Secondary(?![A-Za-z])|10TH(?![A-Za-z])|12TH(?![A-Za-z])|एम\.?\s*एड\.?|एम\.?\s*पी\.?\s*एड\.?|एम\.?\s*एस\.?\s*सी\.?|एम\.?\s*क[ाॉँो]म\.?|एम\.?\s*ए\.?|एम\.?\s*ऐ\.?|आचार्य|बी\.?\s*एड\.?|वी\.?\s*एड\.?|बी\.?\s*पी\.?\s*एड\.?|सी\.?\s*पी\.?\s*एड\.?|डी\.?\s*पी\.?\s*एड\.?|बी\.?\s*एस\.?\s*टी\.?\s*सी\.?|एस\.?\s*टी\.?\s*सी\.?|शिक्षा\s*शास्त्री|बी\.?\s*एस\.?\s*सी\.?|बी\.?\s*एसी|वी\.?\s*एस\.?\s*सी\.?|बी\.?\s*क[ाॉँो][मँ]\.?|वी\.?\s*क[ाॉँो]म\.?|बी\.?\s*ए\.?|वी\.?\s*ए\.?|शास्त्री|स्नातक|सीनियर\s*सै[क\u0900-\u097F]*|हायर\s*सै[क\u0900-\u097F]*|सी\.?\s*हा\.?\s*सै\.?|सी\.?\s*सै\.?|हा\.?\s*सै\.?|हासै)/gi;
+    var RE_3G_PG_TOK = /^(?:M\.?\s*(?:A|S\.?c|Com|Ed|CA|BA|Phil|PEd)|Ph\.?\s*D|Acharya|एम|आचार्य)/i;
+    var RE_3G_PROF_TOK = /^(?:B\.?\s*Ed|B\.?\s*P\.?\s*Ed|C\.?\s*P\.?\s*Ed|D\.?\s*P\.?\s*Ed|B\.?\s*S\.?\s*T\.?\s*C|S\.?\s*T\.?\s*C|D\.?\s*El\.?\s*Ed|बी\.?\s*एड|वी\.?\s*एड|बी\.?\s*पी|सी\.?\s*पी|डी\.?\s*पी|बी\.?\s*एस\.?\s*टी|एस\.?\s*टी|शिक्षा)/i;
+    var RE_3G_SCH_TOK = /^(?:Sr|Hr|Senior|Higher|Secondary|10TH|12TH|सीनियर|हायर|सी\.?\s*हा|सी\.?\s*सै|हा\.?\s*सै|हासै)/i;
+    var RE_3G_HAS_GRAD = /(?:^|[^A-Za-z])(?:B\.?\s*(?:A|Sc|S\.?c|Com|BA|CA|Tech|E)|Shastri)(?![A-Za-z])|(?:बी\.?\s*(?:ए(?!ड)|एस|क)|बी\.?\s*एसी|वी\.?\s*(?:ए(?!ड)|एस|क)|शास्त्री|स्नातक|बीकाम|बीकॉम|बीकाँम|बीकोम|बीएससी)/i;
+    var RE_3G_ONLY_SCH = /(?:10TH|12TH|SR\.?\s*SEC|HR\.?\s*SEC|SENIOR\s*SEC|HIGHER\s*SEC|हा\.?\s*सै|सी\.?\s*सै|हासै|सैकण्डरी)/i;
+
+    function extractUgOnly3rd(qual) {
+        if (!qual) return '';
+        var segs = String(qual).split('|');
+        var kept = [];
+        for (var i = 0; i < segs.length; i++) {
+            var seg = segs[i].trim();
+            if (!seg) continue;
+            if (/^(?:पदस्थापन|पात्रता|जिला क्र|मण्डल|लिंग|व\.शा\.शि|PG\s*:|पीजी\s*:)/i.test(seg)) break;
+            if (/^(?:B\.?\s*Ed|BED\b|B\.?\s*P\.?\s*Ed|C\.?\s*P\.?\s*Ed|D\.?\s*P\.?\s*Ed|M\.?\s*P\.?\s*Ed|S\.?\s*T\.?\s*C|B\.?\s*S\.?\s*T\.?\s*C|D\.?\s*El\.?\s*Ed|D,?ED|बी\.?\s*एड|वी\.?\s*एड|बी\.?\s*पी\.?\s*एड|सी\.?\s*पी\.?\s*एड|डी\.?\s*पी\.?\s*एड|एस\.?\s*टी\.?\s*सी|बी\.?\s*एस\.?\s*टी\.?\s*सी|शिक्षा\s*शास्त्री|शिशा|\d{2}\s+B\.?\s*Ed)/i.test(seg)) continue;
+            if (/^(?:M\.?\s*(?:A|Sc|Com|Ed)|एम\.?\s*(?:ए|ऐ|एस|क|काम|कॉम|काँम|कोम))/i.test(seg) && !/(?:B\.?\s*(?:A|Sc|Com)|बी\.?\s*(?:ए|एस|क)|वी\.?\s*(?:ए|एस|क)|अति\.|अतिरिक्त|Addl)/i.test(seg)) continue;
+            kept.push(seg);
+        }
+        var acad = kept.join(' ');
+        if (!acad) return '';
+        acad = acad.replace(/(बी\.?\s*ए\.?\s*[,\/&]\s*)(?:एम\.?\s*ए\.?)(?=\s+[^\d])/g, '$1');
+
+        RE_3G_DEG_SPLIT.lastIndex = 0;
+        var matches = [];
+        var m;
+        while ((m = RE_3G_DEG_SPLIT.exec(acad)) !== null) {
+            var full = m[0];
+            var tok = m[1];
+            var tokIdx = m.index + (full.length - tok.length);
+            matches.push({ idx: tokIdx, tok: tok.trim() });
+        }
+        if (!matches.length) return acad;
+
+        var ugChunks = [];
+        var pre = acad.slice(0, matches[0].idx).trim();
+        if (pre && !RE_3G_PG_TOK.test(pre) && !RE_3G_SCH_TOK.test(pre)) {
+            ugChunks.push(pre);
+        }
+        for (var j = 0; j < matches.length; j++) {
+            var cur = matches[j];
+            var nextIdx = (j + 1 < matches.length) ? matches[j + 1].idx : acad.length;
+            if (RE_3G_PG_TOK.test(cur.tok) || RE_3G_PROF_TOK.test(cur.tok) || RE_3G_SCH_TOK.test(cur.tok)) continue;
+            ugChunks.push(acad.slice(cur.idx, nextIdx).trim());
+        }
+        return ugChunks.join(' ').trim();
+    }
+
+    function normalizeUgText3rd(txt) {
+        var t = String(txt || '')
+            .replace(/(?:jagadguru\s+ramanandacharya\s+)?raj(?:asthan|\.)?\s+sanskrit\s+uni(?:v(?:ersity|\.)?)?/gi, ' ')
+            .replace(/sanskrit\s+uni(?:v(?:ersity|\.)?)?/gi, ' ')
+            .replace(/संस्कृत\s*विश्वविद्यालय|संस्कृत\s*वि\.?वि\.?/g, ' ')
+            .replace(/शिक्षा\s*शास्त्री|shiksha\s*shastri/gi, ' ');
+        t = t.replace(/\(([^)]+)\)/g, function (_m, inner) {
+            var items = inner.split(',');
+            var fixed = items.map(function (it) {
+                var s = it.trim();
+                var comp = s.replace(/\s+/g, '');
+                if (/^(?:history|geography|economics|politicalscience|publicadministration|sociology|philosophy|hindi|hindiliterature|english|englishliterature|sanskrit|sanskritliterature|urdu|sindhi|mathematics|maths|physics|chemistry|zoology|botany|biology|microbiology|biotechnology|biochemistry|homescience|agriculture|commerce|accountancy|businessadmin|drawing|music|psychology|civics)$/i.test(comp)) {
+                    return comp;
+                }
+                return s
+                    .replace(/\bHisto\s+ry\b|\bHist\s+ory\b/gi, 'History')
+                    .replace(/\bEcon\s+omics\b|\bEcono\s+mics\b|\bEconomi\s+cs\b/gi, 'Economics')
+                    .replace(/\bPoli\s*tica\s*l\s*Scie\s*nce\b|\bPoliti\s*cal\s*Scien\s*ce\b|\bPolit\s*ical\s*Sci\s*ence\b/gi, 'Political Science')
+                    .replace(/\bSoc\s*iolo\s*gy\b|\bSocio\s*logy\b|\bSociol\s*ogy\b/gi, 'Sociology')
+                    .replace(/\bGeog\s*raphy\b|\bGeogra\s*phy\b|\bGeo\s*graphy\b/gi, 'Geography')
+                    .replace(/\bPub\s*lic\s*Ad\s*min[a-z\s]*/gi, 'Public Administration')
+                    .replace(/\bPhil\s*oso\s*phy\b|\bPhilo\s*sophy\b/gi, 'Philosophy')
+                    .replace(/\bPhysi\s*cs\b|\bPhy\s*sics\b/gi, 'Physics')
+                    .replace(/\bChe\s*mistr\s*y\b|\bChemi\s*stry\b|\bChem\s*istry\b/gi, 'Chemistry')
+                    .replace(/\bMat\s*hem\s*atic\s*s\b|\bMathe\s*matics\b|\bMath\s*ematics\b/gi, 'Mathematics')
+                    .replace(/\bZoo\s*logy\b|\bZ\s*oology\b/gi, 'Zoology')
+                    .replace(/\bBot\s*any\b|\bBo\s*tany\b/gi, 'Botany')
+                    .replace(/\bBio\s*logy\b/gi, 'Biology')
+                    .replace(/\bEngl\s*ish\b|\bEng\s*lish\b/gi, 'English')
+                    .replace(/\bSans\s*krit\b|\bSan\s*skrit\b/gi, 'Sanskrit')
+                    .replace(/\bHin\s*di\b/gi, 'Hindi');
+            });
+            return '(' + fixed.join(', ') + ')';
+        });
+        return t
+            .replace(/अ र्थशास्त्र/g, 'अर्थशास्त्र')
+            .replace(/इि त\./g, 'इति.')
+            .replace(/स,शा/g, 'स.शा.')
+            .replace(/रा,शा/g, 'रा.शा.')
+            .replace(/राज \.शा\./g, 'राज.शा.')
+            .replace(/रसावन/g, 'रसा, वन');
+    }
+
+    // Rule 4: भाषा (हिन्दी, अंग्रेजी, संस्कृत, उर्दू, सिन्धी) व गणित (BA सहित)
+    var RE_3G_HINDI = /(?:\bhindi(?:literature)?\b|\bhin\.?(?![a-z])|हिन्दी|हिंदी|हिनदी|हिंदि|(?:^|[^\u0900-\u097F])हि\.?(?=\s|,|\.|\)|$|\d|स|सं|रा|इ|भू|अ|लो|ना|द|गृ))/i;
+    var RE_3G_ENGLISH = /(?:\benglish(?:literature)?\b|\beng(?:l|lsih|ish)?\.?(?![a-z])|अंग्रेजी|अंगेजी|अग्रेंजी|अंग्रजी|अंग्रे\.|अ्रं्रग्रेजी|इंग्लिश|इंग्ग्लश|(?:^|[^\u0900-\u097F])अं\.?(?=\s|,|\.|\)|$|\d|सं|हि|रा|इ|भू|स|व्या))/i;
+    var RE_3G_SANSKRIT = /(?:\bsanskrit(?:literature)?\b|\bsans?\.?(?![a-z])|\bsns\b|\bshastri\b|\bvyakaran|\bsahitya\b|\bjyotish|\bdharmashastra|\bvangmaya|संस्कृत|सस्कृत|संस्कत|संस्\.|शास्त्री|व्याकरण|साहित्यम्|ज्योतिष|धर्मशास्त्र|वांगमय|(?:^|[^\u0900-\u097F])सं\.?(?=\s|,|\.|\)|$|\d|हि|रा|इ|भू|अ|लो|स|अं))/i;
+    var RE_3G_URDU = /(?:\burdu\b|उर्दू|उर्दु|उदू)/i;
+    var RE_3G_SINDHI = /(?:\bsindhi\b|सिन्धी|सिंधी)/i;
+    var RE_3G_MATHS = /(?:\bmath(?:s|ematics)?\.?(?![a-z])|गणित|गणि\.|मैथ्स|मैथ)/i;
+
+    // Rule 5: सामाजिक विज्ञान हेतु 7 विषय (कम से कम 2; भाषाएँ गिनती में नहीं)
+    var RE_3G_SST_7 = [
+        /(?:\bhist(?:ory)?\.?(?![a-z])|\bhis\.?(?![a-z])|इतिहास|इति\.|(?:^|[^\u0900-\u097F])इति(?![\u0900-\u097F])|(?:^|[^\u0900-\u097F])इ\.(?=\s*रा))/i,
+        /(?:\bgeog(?:raphy)?\.?(?![a-z])|\bgeo\.?(?![a-z])|भूगोल|भुगोल|भूगो\.|(?:^|[^\u0900-\u097F])भू\.?(?=\s|,|\.|\)|$|\d|अ|रा|इ|स|सं|हि|लो))/i,
+        /(?:\becon(?:omics|o)?\.?(?![a-z])|\beco\.?(?![a-z])|अर्थशास्त्र|अर्थ\s*शा\.?|अर्थश\.|अर्थ\.|अर्ध\.?\s*शा|अशा\.?|(?:^|[^\u0900-\u097F])अ\.?\s*शा\.?)/i,
+        /(?:\bpol(?:itical|tical)?\.?\s*(?:sci(?:ence)?)?\.?(?![a-z])|\bpoliticalscience\b|\bcivics\b|\bps\b|राजनीति|राजनैतिक|राज\.?\s*वि\.?|रा\.?\s*वि\.?|राज\.?\s*शा\.?|रा\.?\s*शा\.?|रावि|राशा|राश(?=\s|,|\.|$)|राज\.(?=\s|,|$)|नागरिक\s*शास्त्र|ना\.?\s*शा\.?|नाग\.?\s*शा\.?)/i,
+        /(?:\bsociol(?:ogy)?\b|\bsoc(?:ilogy|iology|logy|logi)?\.?(?![a-z])|\bsos\.?(?![a-z])|समाज\s*शास्त्र|समाजशा|समाज(?=\s|,|\.|$)|समा\.?\s*शा\.?|स\.?\s*शा\.?|सशा|सा\.?\s*शा\.?)/i,
+        /(?:\bpub(?:lic)?\.?\s*adm(?:in(?:istration)?|n)?\.?(?![a-z])|\bpublicadministration\b|\bpub\.?\s*ad\.?|\bpab\.?\s*add|लोक\s*प्रशासन|लोक\.?\s*प्रशा|लो\.?\s*प्र\.?|लोप्र|(?:^|[^\u0900-\u097F])लो(?=,|\s*अंग्रे))/i,
+        /(?:\bphil(?:osophy)?\.?(?![a-z])|दर्शन\s*शास्त्र|दर्शनशा|दर्श\.?\s*शा\.?|द\.?\s*शा\.?|दशा(?![\u0900-\u097F]))/i
+    ];
+
+    // Rule 6: विज्ञान हेतु 7 विषय (कम से कम 2; गणित इस गिनती में नहीं)
+    var RE_3G_SCI_7 = [
+        /(?:\bphys(?:ics)?\.?(?![a-z])|\bphy\.?(?![a-z])|भौतिक|भौ\.?\s*वि\.?|भौति\.|(?:^|[^\u0900-\u097F])भौ\.?(?=\s|,|\.|$)|(?:^|[^\u0900-\u097F])भो(?=,|\s*रसा))/i,
+        /(?:\bchem(?:istry)?\.?(?![a-z])|रसायन|रासायन|रसा\.?|रस\.|र\.?\s*वि\.?)/i,
+        /(?:\bzool(?:ogy)?\.?(?![a-z])|\bzoo\.?(?![a-z])|\bbiol(?:ogy)?\.?(?![a-z])|\bbio\.?(?![a-z])|प्राणी|प्राणि|प्रावि|जन्तु|जंतु|जीव\s*विज्ञान|जी\.?\s*वि\.?|जीव(?=\s|,|\.|\-|$|र|व))/i,
+        /(?:\bbot(?:any)?\.?(?![a-z])|वनस्पति|वनस्प\.?|वनस्|वनवि|वन\.?\s*वि\.?|(?:^|[^\u0900-\u097F])वन\.?(?=\s|,|\.|\-|$|\d|रसा|प्रा|जीव))/i,
+        /(?:\bmicro[\s\-]*biol(?:ogy)?\b|सूक्ष्म\s*जीव)/i,
+        /(?:\bbio[\s\-]*tech(?:nology)?\b|जैव\s*प्रौद्योगि)/i,
+        /(?:\bbio[\s\-]*chem(?:istry)?\b|जैव\s*रसायन)/i
+    ];
+
+    function compute3rdGradeEligibleSubjects(r) {
+        var srStr = String(r.srNo || '');
+        var qual = String(r.qual || '');
+        var origSub = String(r.subject || '');
+        var origSubL = origSub.toLowerCase();
+
+        if (srStr.indexOf('PTI-') === 0 || origSub.indexOf('शारीरिक') !== -1 || /\bpti\b/.test(origSubL)) return ['pti'];
+        if (origSub.indexOf('प्रयोगशाला') !== -1 || origSubL.indexOf('lab asst') !== -1) return ['lab_asst'];
+        if (origSub.indexOf('विशेष शिक्षा') !== -1 || origSubL.indexOf('special') !== -1) return ['special_ed'];
+
+        var ug = normalizeUgText3rd(extractUgOnly3rd(qual));
+        if (!ug) {
+            if (RE_3G_ONLY_SCH.test(qual) && !RE_3G_HAS_GRAD.test(qual)) return ['level1'];
+            ug = origSub;
+        }
+
+        // वाणिज्य / कृषि के उप-विषयों को SST की गिनती से बाहर रखें
+        var ugForSst = ug
+            .replace(/Economic\s+Admn\.?(?:\s*(?:&|and)\s*Financial\s+M(?:g|a)m?t\.?)?/gi, ' EAFM ')
+            .replace(/Business\s+Economics/gi, ' BusEco ')
+            .replace(/Business\s+Admin(?:istration)?/gi, ' BADM ')
+            .replace(/Commercial\s+Geo(?:g|gra)[a-z\s]*/gi, ' CommGeo ')
+            .replace(/कृषि\s*,?\s*अर्थ(?:शास्त्र)?/g, ' AgriEco ');
+
+        var out = [];
+        if (RE_3G_HINDI.test(ug)) out.push('hindi');
+        if (RE_3G_ENGLISH.test(ug)) out.push('english');
+        if (RE_3G_SANSKRIT.test(ug)) out.push('sanskrit');
+        if (RE_3G_URDU.test(ug)) out.push('urdu');
+        if (RE_3G_SINDHI.test(ug)) out.push('sindhi');
+        if (RE_3G_MATHS.test(ug)) out.push('maths');
+
+        var sstCnt = 0;
+        for (var i = 0; i < RE_3G_SST_7.length; i++) {
+            if (RE_3G_SST_7[i].test(ugForSst)) sstCnt++;
+        }
+        if (sstCnt >= 2) out.push('sst');
+
+        var sciCnt = 0;
+        for (var j = 0; j < RE_3G_SCI_7.length; j++) {
+            if (RE_3G_SCI_7[j].test(ug)) sciCnt++;
+        }
+        if (sciCnt >= 2) out.push('science');
+
+        // Rule 7: सामान्य तभी मिलेगा जब उपरोक्त किसी भी विषय में पात्रता न मिले (और कार्मिक स्नातक हो)
+        if (!out.length) {
+            if (!RE_3G_HAS_GRAD.test(qual) && (RE_3G_ONLY_SCH.test(qual) || origSub.indexOf('लेवल-1') !== -1)) {
+                return ['level1'];
+            }
+            return ['general'];
+        }
+        return out;
+    }
+
     function isQualCadre(cid) {
         return cid === '2nd-grade';
     }
 
     function ensureRowParsedSubjects(r, cid) {
         if (r._subParsedCid === cid) return;
-        r._srInt = parseInt(String(r.srNo || '').replace(/[^\d]/g, ''), 10);
+        var srRaw = String(r.srNo || '').trim().toUpperCase();
+        var pm = srRaw.match(/^([A-Z]+-)/);
+        r._srPrefix = pm ? pm[1] : '';
+        r._srInt = parseInt(srRaw.replace(/[^\d]/g, ''), 10);
         if (isNaN(r._srInt)) r._srInt = 9999999;
         var cRaw = String(r.caste || '').trim().toUpperCase();
         r._casteNorm = cRaw || 'GEN';
@@ -4236,9 +4517,15 @@ footer {
             var parts = splitUgPgFromQual(r.qual, r.district);
             r._pgSubs = parts.pg ? detectSubjectsInText(parts.pg) : [];
             r._ugSubs = parts.ug ? detectSubjectsInText(parts.ug) : [];
+            r._eligSubs = r._pgSubs;
+        } else if (is3rdGradeCadre(cid)) {
+            r._eligSubs = compute3rdGradeEligibleSubjects(r);
+            r._pgSubs = r._eligSubs;
+            r._ugSubs = r._eligSubs;
         } else {
             r._pgSubs = r.subject ? [r.subject] : [];
             r._ugSubs = r._pgSubs;
+            r._eligSubs = r._pgSubs;
         }
         r._subParsedCid = cid;
     }
@@ -4251,11 +4538,15 @@ footer {
         if (isQualCadre(cid) && PG_SUB_MAP[k]) {
             return PG_SUB_MAP[k].hi + ' (' + PG_SUB_MAP[k].en + ')';
         }
+        if (is3rdGradeCadre(cid) && THIRD_GRADE_SUB_MAP[k]) {
+            return THIRD_GRADE_SUB_MAP[k].hi + ' (' + THIRD_GRADE_SUB_MAP[k].en + ')';
+        }
         return k || 'अन्य';
     }
 
     function getSubjectShortHi(k, cid) {
         if (isQualCadre(cid) && PG_SUB_MAP[k]) return PG_SUB_MAP[k].hi;
+        if (is3rdGradeCadre(cid) && THIRD_GRADE_SUB_MAP[k]) return THIRD_GRADE_SUB_MAP[k].hi;
         return k || 'अन्य';
     }
 
@@ -4314,19 +4605,26 @@ footer {
     };
 
     function populateStatsDropdowns(rows, cid) {
+        var scp = getScopeLabels(cid);
+        var is3rd = scp.is3rd;
+        if (is3rd) ensureAllRowsParsed(rows, cid);
         var rMap = {}, yMap = {}, subMap = {};
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
             if (r.district) rMap[r.district] = true;
             if (r.selYear) yMap[r.selYear] = true;
-            if (!isQualCadre(cid) && r.subject) subMap[r.subject] = true;
+            if (is3rd && r._eligSubs) {
+                for (var sIdx = 0; sIdx < r._eligSubs.length; sIdx++) subMap[r._eligSubs[sIdx]] = true;
+            } else if (!isQualCadre(cid) && r.subject) {
+                subMap[r.subject] = true;
+            }
         }
         var ranges = Object.keys(rMap).sort();
         var years = Object.keys(yMap).sort();
 
         var curR = $('st-flt-range').value;
         var curY = $('st-flt-year').value;
-        $('st-flt-range').innerHTML = '<option value="">सभी संभाग (राज्य स्तर)</option>' +
+        $('st-flt-range').innerHTML = '<option value="">' + esc(scp.topAllOpt) + '</option>' +
             ranges.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
         $('st-flt-year').innerHTML = '<option value="">सभी चयन वर्ष</option>' +
             years.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
@@ -4344,6 +4642,10 @@ footer {
             subOpts += PG_SUBJECT_DEFS.map(function (d) {
                 return '<option value="' + esc(d.k) + '">' + esc(d.hi + ' (' + d.en + ')') + '</option>';
             }).join('');
+        } else if (is3rd) {
+            subOpts += THIRD_GRADE_SUBJECT_DEFS.filter(function (d) { return !!subMap[d.k]; }).map(function (d) {
+                return '<option value="' + esc(d.k) + '">' + esc(d.hi + ' (' + d.en + ')') + '</option>';
+            }).join('');
         } else {
             subOpts += Object.keys(subMap).sort().map(function (s) {
                 return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
@@ -4354,7 +4656,8 @@ footer {
             $('sc-subject').value = curScSub;
         }
 
-        $('sc-range').innerHTML = '<option value="__auto__">स्वतः (कार्मिक का संभाग)</option>' +
+        if ($('sc-range-lbl')) $('sc-range-lbl').textContent = scp.subChoose;
+        $('sc-range').innerHTML = '<option value="__auto__">' + esc(scp.subAutoOpt) + '</option>' +
             ranges.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
         if (curScRng && (curScRng === '__auto__' || rMap[curScRng])) $('sc-range').value = curScRng;
         $('sc-mode-wrap').style.display = isQualCadre(cid) ? 'block' : 'none';
@@ -4363,9 +4666,21 @@ footer {
     function refreshStatsPanelUI() {
         var info = getCadreSourceAndRecords(activeCadreId);
         var cObj = getCadreObj(activeCadreId);
+        var scp = getScopeLabels(activeCadreId);
         $('stats-main-title').textContent = '📊 सांख्यिकी एवं सीनियर गणना — ' + cObj.hiLabel + ' (' + info.rows.length.toLocaleString('en-IN') + ' रिकॉर्ड)';
+        var srTabBtn = $('st-tab-senior-btn');
+        if (srTabBtn) srTabBtn.textContent = '🎯 मुझसे सीनियर कितने? (' + scp.pairText + ')';
         var rngTabBtn = $('st-tab-ranges-btn');
-        if (rngTabBtn) rngTabBtn.textContent = is3rdGradeCadre(activeCadreId) ? '🗺️ जिलेवार व वर्षवार' : '🗺️ संभागवार व चयन वर्षवार';
+        if (rngTabBtn) rngTabBtn.textContent = scp.is3rd ? '🗺️ जिलावार व चयन वर्षवार' : '🗺️ संभागवार व चयन वर्षवार';
+        if ($('st-range-sec-title')) $('st-range-sec-title').textContent = scp.subWiseTitle;
+        if ($('st-range-col-th')) $('st-range-col-th').textContent = scp.subColHdr;
+        if ($('sc-query')) $('sc-query').placeholder = scp.is3rd ? 'उदा. 150 या मण्डल क्र. / Employee ID' : 'उदा. 4009 या RJJO199925001255';
+        if (!lastSeniorCalcState || lastSeniorCalcState._cid !== activeCadreId) {
+            lastSeniorCalcState = null;
+            if ($('sc-output')) {
+                $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 <strong>उदाहरण:</strong> ऊपर बॉक्स में अपना वरिष्ठता क्रमांक या Employee ID लिखें और विषय (या <strong>स्वतः</strong>) चुनकर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — आपको <strong>' + esc(scp.pairTextLong) + '</strong> दोनों पर आपसे पहले कितने कार्मिक हैं (वर्गवार GEN/OBC/SC/ST/MBC/SBC सहित) तुरंत दिख जाएगा।</div>';
+            }
+        }
         populateStatsDropdowns(info.rows, activeCadreId);
         if (statsPanelOpen) renderActiveStatsTab();
     }
@@ -4430,6 +4745,23 @@ footer {
             $('st-sub-table-title').textContent = mode === 'ug'
                 ? '📚 स्नातक (UG) विषयवार एवं वर्गवार सांख्यिकी'
                 : '📚 व्याख्याता पद हेतु विषयवार एवं वर्गवार सांख्यिकी (PG योग्यताधारी)';
+            $('st-subject-footnote').innerHTML = '<strong>नोट:</strong> जिन वरिष्ठ अध्यापकों के पास एक से अधिक (2+) विषयों में स्नातकोत्तर (PG) डिग्री है, वे उन सभी संबंधित विषयों की व्याख्याता पात्रता में शामिल हैं। किसी भी विषय या वर्ग पर क्लिक करके संबंधित कार्मिकों की पूरी सूची देखी व डाउनलोड की जा सकती है।';
+            $('st-subject-footnote').style.display = 'block';
+        } else if (is3rdGradeCadre(cid)) {
+            var scp3 = getScopeLabels(cid);
+            var genCnt = subMap.general ? subMap.general.total : 0;
+            var ugEligCnt = 0;
+            for (var ui = 0; ui < scoped.length; ui++) {
+                var sArr = scoped[ui]._eligSubs || [];
+                if (sArr.length && sArr[0] !== 'level1' && sArr[0] !== 'pti' && sArr[0] !== 'lab_asst' && sArr[0] !== 'special_ed') ugEligCnt++;
+            }
+            $('stats-kpi-grid').innerHTML =
+                '<div class="kpi-box"><div class="kpi-lbl">कुल तृतीय श्रेणी कार्मिक</div><div class="kpi-val">' + tot.toLocaleString('en-IN') + '</div><div class="kpi-sub">' + esc(fRange ? (fRange + ' जिला') : scp3.topLevelFull) + (fYear ? ' • ' + esc(fYear) : '') + '</div></div>' +
+                '<div class="kpi-box green"><div class="kpi-lbl">स्नातक विषय पात्र कार्मिक</div><div class="kpi-val">' + ugEligCnt.toLocaleString('en-IN') + '</div><div class="kpi-sub">' + pct(ugEligCnt) + ' कार्मिक</div></div>' +
+                '<div class="kpi-box accent"><div class="kpi-lbl">बहु-विषय पात्र (2+ विषय)</div><div class="kpi-val">' + multiQual.toLocaleString('en-IN') + '</div><div class="kpi-sub">' + pct(multiQual) + ' कार्मिक</div></div>' +
+                '<div class="kpi-box blue"><div class="kpi-lbl">सामान्य श्रेणी (वाणिज्य व अन्य)</div><div class="kpi-val">' + genCnt.toLocaleString('en-IN') + '</div><div class="kpi-sub">' + pct(genCnt) + ' कार्मिक</div></div>';
+            $('st-sub-table-title').textContent = '📚 वरिष्ठ अध्यापक डीपीसी हेतु स्नातक (UG) विषयवार एवं वर्गवार पात्रता सांख्यिकी (' + (fRange ? (fRange + ' — जिला स्तर') : scp3.topLevelFull) + ')';
+            $('st-subject-footnote').innerHTML = '<strong>विषय निर्धारण नियम (स्नातक स्तर):</strong> (1) <strong>भाषा एवं गणित:</strong> संस्कृत, हिन्दी, अंग्रेजी, उर्दू, सिन्धी व गणित (BA गणित सहित) व्यक्तिगत विषय पर पात्र; एक से अधिक विषय होने पर सभी में पात्र। (2) <strong>सामाजिक विज्ञान:</strong> इतिहास, भूगोल, अर्थशास्त्र, राजनीति विज्ञान/नागरिक शास्त्र, समाजशास्त्र, लोक प्रशासन, दर्शनशास्त्र (7 में से कम से कम 2 विषय; भाषाएँ गिनती में नहीं)। (3) <strong>विज्ञान:</strong> भौतिक, रसायन, प्राणी/जीव, वनस्पति, सूक्ष्म जीव, जैव प्रौद्योगिकी, जैव रसायन (7 में से कम से कम 2 विषय; गणित अलग — PCM वालों को गणित + विज्ञान दोनों)। (4) <strong>सामान्य:</strong> वाणिज्य, कृषि, गृह विज्ञान, चित्रकला, संगीत, उद्योग आदि या उपरोक्त किसी भी विषय में अपात्र स्नातक (तभी जब कोई अन्य विषय न मिले)।';
             $('st-subject-footnote').style.display = 'block';
         } else {
             var subCnt = Object.keys(subMap).length;
@@ -4560,7 +4892,7 @@ footer {
                 '<td><button type="button" class="btn btn-sm btn-blue" onclick="viewFilteredListByStats(\'range\',\'' + esc(it.key) + '\')">👁️ देखें</button></td>' +
             '</tr>';
         }).join('');
-        $('st-range-tfoot').innerHTML = '<tr><td colspan="2" style="text-align:left;">कुल योग (राज्य स्तर)</td>' +
+        $('st-range-tfoot').innerHTML = '<tr><td colspan="2" style="text-align:left;">' + esc(getScopeLabels(cid).totalTopLabel) + '</td>' +
             '<td>' + rTot.total.toLocaleString('en-IN') + '</td>' +
             (qualMode ? '<td>' + rTot.pg.toLocaleString('en-IN') + '</td>' : '') +
             '<td>' + rTot.GEN.toLocaleString('en-IN') + '</td><td>' + rTot.OBC.toLocaleString('en-IN') + '</td>' +
@@ -4641,8 +4973,9 @@ footer {
     };
 
     /* ===== "मुझसे सीनियर कितने?" गणना इंजन (State + Range + Caste-Wise) ===== */
-    function computeSeniorsBefore(rows, cid, targetSrInt, subKey, rangeName, mode) {
+    function computeSeniorsBefore(rows, cid, targetSrInt, subKey, rangeName, mode, targetPrefix) {
         var qualMode = isQualCadre(cid);
+        var reqPref = targetPrefix == null ? '' : String(targetPrefix);
         var stateStats = makeCasteObj();
         var rangeStats = makeCasteObj();
         var allRanges = {};
@@ -4651,6 +4984,7 @@ footer {
 
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
+            if ((r._srPrefix || '') !== reqPref) continue;
             if (r._srInt >= targetSrInt) continue;
             if (subKey && subKey !== '__all__') {
                 var subs = qualMode ? (mode === 'ug' ? r._ugSubs : r._pgSubs) : r._pgSubs;
@@ -4697,12 +5031,13 @@ footer {
     }
 
     window.resetSeniorCalculator = function () {
+        var scp = getScopeLabels(activeCadreId);
         $('sc-query').value = '';
         $('sc-subject').value = '__auto__';
         $('sc-range').value = '__auto__';
         $('sc-mode').value = 'pg';
         lastSeniorCalcState = null;
-        $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 वरिष्ठता क्र. (जैसे <code>4009</code>) या Employee ID दर्ज कर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ।</div>';
+        $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 वरिष्ठता क्र. या Employee ID दर्ज कर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — <strong>' + esc(scp.pairTextLong) + '</strong> दोनों पर आपसे सीनियर कार्मिकों की वर्गवार संख्या दिखेगी।</div>';
     };
 
     window.runSeniorCalculator = function (ev) {
@@ -4723,21 +5058,30 @@ footer {
         var empRec = null;
         var targetSr = NaN;
 
+        var targetPref = '';
         if (/^\d{1,6}$/.test(qComp)) {
             targetSr = parseInt(qComp, 10);
             for (var i = 0; i < rows.length; i++) {
-                if (rows[i]._srInt === targetSr) { empRec = rows[i]; break; }
+                if ((rows[i]._srPrefix || '') === '' && rows[i]._srInt === targetSr) { empRec = rows[i]; break; }
             }
         } else {
-            for (var j = 0; j < rows.length; j++) {
-                if (rows[j]._e === qComp) { empRec = rows[j]; break; }
+            for (var j0 = 0; j0 < rows.length; j0++) {
+                if (rows[j0]._s === qComp) { empRec = rows[j0]; break; }
+            }
+            if (!empRec) {
+                for (var j = 0; j < rows.length; j++) {
+                    if (rows[j]._e === qComp) { empRec = rows[j]; break; }
+                }
             }
             if (!empRec) {
                 for (var k = 0; k < rows.length; k++) {
                     if (rows[k]._e.indexOf(qComp) !== -1) { empRec = rows[k]; break; }
                 }
             }
-            if (empRec) targetSr = empRec._srInt;
+            if (empRec) {
+                targetSr = empRec._srInt;
+                targetPref = empRec._srPrefix || '';
+            }
         }
 
         if (isNaN(targetSr) || targetSr <= 0) {
@@ -4763,8 +5107,11 @@ footer {
         var myCasteDisp = empRec ? (empRec._casteNorm || 'GEN') : '';
         var subDisp = (chosenSub === '__all__') ? 'सभी विषय (समग्र वरिष्ठता)' : getSubjectLabel(chosenSub, cid);
 
-        var calc = computeSeniorsBefore(rows, cid, targetSr, chosenSub, chosenRange, mode);
+        var scp = getScopeLabels(cid);
+        var is3rd = scp.is3rd;
+        var calc = computeSeniorsBefore(rows, cid, targetSr, chosenSub, chosenRange, mode, targetPref);
         lastSeniorCalcState = {
+            _cid: cid,
             targetSr: targetSr,
             empRec: empRec,
             chosenSub: chosenSub,
@@ -4777,13 +5124,13 @@ footer {
         // Employee identity banner
         var bannerHtml = '';
         if (empRec) {
-            var empPgList = qualMode ? (empRec._pgSubs || []) : (empRec._pgSubs || []);
-            var pgStr = empPgList.length ? empPgList.map(function (s) { return getSubjectShortHi(s, cid); }).join(', ') : 'कोई PG दर्ज नहीं';
+            var empSubList = empRec._pgSubs || [];
+            var subStr = empSubList.length ? empSubList.map(function (s) { return getSubjectShortHi(s, cid); }).join(', ') : (qualMode ? 'कोई PG दर्ज नहीं' : 'अनिर्दिष्ट');
             var quickBtns = '';
-            if (empPgList.length > 1) {
+            if (empSubList.length > 1) {
                 quickBtns = '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;">' +
-                    '<span style="font-size:11px;opacity:0.9;">कार्मिक के अन्य विषय देखें:</span>' +
-                    empPgList.map(function (s) {
+                    '<span style="font-size:11px;opacity:0.9;">कार्मिक के अन्य पात्र विषय देखें:</span>' +
+                    empSubList.map(function (s) {
                         var activeCls = s === chosenSub ? 'btn-saffron' : 'btn-ghost';
                         return '<button type="button" class="btn btn-sm ' + activeCls + '" onclick="quickSwitchSeniorSub(\'' + esc(s) + '\')">' + esc(getSubjectShortHi(s, cid)) + '</button>';
                     }).join('') + '</div>';
@@ -4792,9 +5139,10 @@ footer {
                 '<div>' +
                     '<h4>#' + esc(empRec.srNo) + ' — ' + esc(empRec.name) + '</h4>' +
                     '<p>ID: <strong>' + esc(empRec.empId || '-') + '</strong> • वर्ग: <strong>' + esc(myCasteDisp) + '</strong>' +
-                    (empRec.district ? ' • संभाग: <strong>' + esc(empRec.district) + '</strong>' : '') +
+                    (is3rd && scp.mandalName ? (' • संभाग: <strong>' + esc(scp.mandalName) + '</strong>') : '') +
+                    (empRec.district ? (' • ' + esc(scp.subSingular) + ': <strong>' + esc(empRec.district) + '</strong>') : '') +
                     ' • चयन वर्ष: <strong>' + esc(empRec.selYear || '-') + '</strong></p>' +
-                    '<p style="margin-top:2px;">' + (qualMode ? 'दर्ज PG विषय: ' : 'पूर्व पद/विषय: ') + '<strong>' + esc(pgStr) + '</strong></p>' +
+                    '<p style="margin-top:2px;">' + (qualMode ? 'दर्ज PG विषय: ' : (is3rd ? 'पात्र विषय (स्नातक आधार): ' : 'पूर्व पद/विषय: ')) + '<strong>' + esc(subStr) + '</strong></p>' +
                     quickBtns +
                 '</div>' +
                 '<div style="text-align:right;">' +
@@ -4806,64 +5154,65 @@ footer {
         } else {
             bannerHtml = '<div class="sr-emp-banner">' +
                 '<div><h4>वरिष्ठता क्रमांक #' + targetSr + ' से पहले के सीनियर कार्मिक</h4>' +
-                '<p>विषय: <strong>' + esc(subDisp) + '</strong>' + (chosenRange ? ' • चयनित संभाग: <strong>' + esc(chosenRange) + '</strong>' : '') + '</p></div>' +
+                '<p>विषय: <strong>' + esc(subDisp) + '</strong>' + (chosenRange ? (' • चयनित ' + esc(scp.subSingular) + ': <strong>' + esc(chosenRange) + '</strong>') : '') + '</p></div>' +
             '</div>';
         }
 
-        // State card + Range card
+        // Top Level (State or Division) card + Sub Level (Range or District) card
         var stS = calc.stateStats;
         var rgS = calc.rangeStats;
         var stateSameCaste = myCasteBucket ? stS[myCasteBucket] : null;
         var rangeSameCaste = myCasteBucket ? rgS[myCasteBucket] : null;
+        var topCardTitle = is3rd ? ('🏛️ ' + esc(scp.topLevelFull)) : ('🏛️ ' + esc(scp.topLevel) + ' (' + esc(scp.topLevelEn) + ')');
 
         var cardsHtml = '<div class="sr-compare-grid">' +
             '<div class="sr-level-card">' +
-                '<h4><span>🏛️ राज्य स्तर (State Level)</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
+                '<h4><span>' + topCardTitle + '</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
                 '<div class="sr-big-row">' +
-                    '<div class="sr-big-stat"><div class="num">' + stS.total.toLocaleString('en-IN') + '</div><div class="lbl">कुल सीनियर (' + esc(chosenSub === '__all__' ? 'सभी विषय' : getSubjectShortHi(chosenSub, cid)) + ')</div></div>' +
+                    '<div class="sr-big-stat"><div class="num">' + stS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(scp.topLevel) + ' सीनियर (' + esc(chosenSub === '__all__' ? 'सभी विषय' : getSubjectShortHi(chosenSub, cid)) + ')</div></div>' +
                     '<div class="sr-big-stat"><div class="num orange">' + (stateSameCaste !== null ? stateSameCaste.toLocaleString('en-IN') : ('#' + (stS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (stateSameCaste !== null ? ('आपकी श्रेणी (' + esc(myCasteDisp) + ') में सीनियर') : 'इस विषय में संभावित क्रम') + '</div></div>' +
                 '</div>' +
                 '<div class="sr-caste-pills">' + renderCastePills(stS, myCasteBucket) + '</div>' +
                 '<div class="btn-group">' +
-                    '<button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'state\')" ' + (!stS.total ? 'disabled' : '') + '>👁️ राज्य स्तर सीनियर सूची (' + stS.total.toLocaleString('en-IN') + ')</button>' +
+                    '<button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'state\')" ' + (!stS.total ? 'disabled' : '') + '>👁️ ' + esc(scp.topLevel) + ' सीनियर सूची (' + stS.total.toLocaleString('en-IN') + ')</button>' +
                 '</div>' +
             '</div>';
 
         if (chosenRange) {
             cardsHtml += '<div class="sr-level-card range-card">' +
-                '<h4><span>📍 संभाग स्तर (' + esc(chosenRange) + ')</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
+                '<h4><span>📍 ' + esc(scp.subLevel) + ' (' + esc(chosenRange) + ')</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
                 '<div class="sr-big-row">' +
-                    '<div class="sr-big-stat"><div class="num">' + rgS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(chosenRange) + ' संभाग में सीनियर</div></div>' +
-                    '<div class="sr-big-stat"><div class="num orange">' + (rangeSameCaste !== null ? rangeSameCaste.toLocaleString('en-IN') : ('#' + (rgS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (rangeSameCaste !== null ? ('संभाग में ' + esc(myCasteDisp) + ' सीनियर') : 'संभाग में संभावित क्रम') + '</div></div>' +
+                    '<div class="sr-big-stat"><div class="num">' + rgS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(chosenRange) + ' ' + esc(scp.subSingular) + ' में सीनियर</div></div>' +
+                    '<div class="sr-big-stat"><div class="num orange">' + (rangeSameCaste !== null ? rangeSameCaste.toLocaleString('en-IN') : ('#' + (rgS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (rangeSameCaste !== null ? (esc(scp.subSingular) + ' में ' + esc(myCasteDisp) + ' सीनियर') : (esc(scp.subSingular) + ' में संभावित क्रम')) + '</div></div>' +
                 '</div>' +
                 '<div class="sr-caste-pills">' + renderCastePills(rgS, myCasteBucket) + '</div>' +
                 '<div class="btn-group">' +
-                    '<button type="button" class="btn btn-sm btn-saffron" onclick="viewSeniorCalcList(\'range\')" ' + (!rgS.total ? 'disabled' : '') + '>👁️ ' + esc(chosenRange) + ' संभाग सूची (' + rgS.total.toLocaleString('en-IN') + ')</button>' +
+                    '<button type="button" class="btn btn-sm btn-saffron" onclick="viewSeniorCalcList(\'range\')" ' + (!rgS.total ? 'disabled' : '') + '>👁️ ' + esc(chosenRange) + ' ' + esc(scp.subSingular) + ' सूची (' + rgS.total.toLocaleString('en-IN') + ')</button>' +
                 '</div>' +
             '</div>';
         } else {
             cardsHtml += '<div class="sr-level-card range-card">' +
-                '<h4><span>📍 संभाग स्तर (Range Level)</span></h4>' +
-                '<p style="font-size:12.4px;color:var(--text-muted);margin:6px 0 10px;">इस सूची में किसी विशिष्ट संभाग का चयन नहीं है। यदि संभाग उपलब्ध हो तो ऊपर <strong>संभाग चुनें</strong> ड्रॉपडाउन से चुनें या नीचे संभागवार तालिका देखें।</p>' +
+                '<h4><span>📍 ' + esc(scp.subLevel) + ' (' + esc(scp.subLevelEn) + ')</span></h4>' +
+                '<p style="font-size:12.4px;color:var(--text-muted);margin:6px 0 10px;">इस सूची में किसी विशिष्ट ' + esc(scp.subSingular) + ' का चयन नहीं है। ऊपर <strong>' + esc(scp.subChoose) + '</strong> ड्रॉपडाउन से चुनें या नीचे ' + esc(scp.subSingular) + 'वार तालिका देखें।</p>' +
             '</div>';
         }
         cardsHtml += '</div>';
 
-        // All Ranges Breakdown Table before targetSr
+        // All Sub-Units (Ranges or Districts) Breakdown Table before targetSr
         var rngKeys = Object.keys(calc.allRanges).sort(function (a, b) {
             return calc.allRanges[b].total - calc.allRanges[a].total;
         });
         var tblHtml = '';
         if (rngKeys.length && !(rngKeys.length === 1 && rngKeys[0] === 'अनिर्दिष्ट')) {
             tblHtml = '<div class="sec-mini-hd">' +
-                '<span>🗺️ Sr. #' + targetSr + ' से पहले ' + esc(chosenSub === '__all__' ? 'सभी विषयों' : getSubjectShortHi(chosenSub, cid)) + ' के सीनियर — संभागवार व वर्गवार वितरण</span>' +
+                '<span>🗺️ Sr. #' + targetSr + ' से पहले ' + esc(chosenSub === '__all__' ? 'सभी विषयों' : getSubjectShortHi(chosenSub, cid)) + ' के सीनियर — ' + esc(scp.subSingular) + 'वार व वर्गवार वितरण</span>' +
                 '<div class="btn-group">' +
                     '<button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV(\'senior\')">📊 Excel (CSV)</button>' +
                     '<button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport(\'senior\')">🖨️ A4 प्रिंट</button>' +
                 '</div>' +
             '</div>' +
             '<div class="table-wrap"><table class="st-tbl">' +
-                '<thead><tr><th>क्र.सं.</th><th style="text-align:left;">संभाग (Range)</th><th>कुल सीनियर</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th><th>सूची</th></tr></thead>' +
+                '<thead><tr><th>क्र.सं.</th><th style="text-align:left;">' + esc(scp.subColHdr) + '</th><th>कुल सीनियर</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th><th>सूची</th></tr></thead>' +
                 '<tbody>' + rngKeys.map(function (rk, idx) {
                     var d = calc.allRanges[rk];
                     var hl = (rk === chosenRange) ? ' style="background:rgba(255,107,0,0.12);"' : '';
@@ -4879,7 +5228,7 @@ footer {
                         '<td><button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'specific_range\',\'' + esc(rk) + '\')">👁️ देखें</button></td>' +
                     '</tr>';
                 }).join('') + '</tbody>' +
-                '<tfoot><tr><td colspan="2" style="text-align:left;">कुल योग (राज्य स्तर)</td>' +
+                '<tfoot><tr><td colspan="2" style="text-align:left;">' + esc(scp.totalTopLabel) + '</td>' +
                     '<td>' + stS.total.toLocaleString('en-IN') + '</td><td>' + stS.GEN.toLocaleString('en-IN') + '</td>' +
                     '<td>' + stS.OBC.toLocaleString('en-IN') + '</td><td>' + stS.SC.toLocaleString('en-IN') + '</td>' +
                     '<td>' + stS.ST.toLocaleString('en-IN') + '</td><td>' + stS.MBC.toLocaleString('en-IN') + '</td>' +
@@ -4943,25 +5292,29 @@ footer {
         if (!targetSr || targetSr >= 9999999) return '';
 
         var qualMode = isQualCadre(cid);
+        var scp = getScopeLabels(cid);
+        var is3rd = scp.is3rd;
         var myRange = r.district || '';
         var myBucket = bucketCaste(r._casteNorm);
         var myCasteDisp = r._casteNorm || 'GEN';
 
-        var ov = computeSeniorsBefore(rows, cid, targetSr, '__all__', myRange, 'pg');
+        var myPref = r._srPrefix || '';
+        var ov = computeSeniorsBefore(rows, cid, targetSr, '__all__', myRange, 'pg', myPref);
         var subs = r._pgSubs || [];
+        var topShort = is3rd ? 'संभाग' : 'राज्य';
 
         var subRowsHtml = '';
         if (subs.length) {
             subRowsHtml = '<table class="pf-rank-tbl">' +
                 '<thead><tr>' +
-                    '<th>' + (qualMode ? 'PG विषय (व्याख्याता पात्रता)' : 'पूर्व पद / विषय') + '</th>' +
-                    '<th>राज्य स्तर सीनियर (कुल)</th>' +
-                    '<th>राज्य: GEN / OBC / SC / ST / MBC</th>' +
-                    '<th>राज्य (' + esc(myCasteDisp) + ')</th>' +
-                    (myRange ? '<th>' + esc(myRange) + ' संभाग (कुल / ' + esc(myCasteDisp) + ')</th>' : '') +
+                    '<th>' + (qualMode ? 'PG विषय (व्याख्याता पात्रता)' : (is3rd ? 'पात्र विषय (स्नातक नियम)' : 'पूर्व पद / विषय')) + '</th>' +
+                    '<th>' + esc(scp.topLevel) + ' सीनियर (कुल)</th>' +
+                    '<th>' + topShort + ': GEN / OBC / SC / ST / MBC</th>' +
+                    '<th>' + topShort + ' (' + esc(myCasteDisp) + ')</th>' +
+                    (myRange ? '<th>' + esc(myRange) + ' ' + esc(scp.subSingular) + ' (कुल / ' + esc(myCasteDisp) + ')</th>' : '') +
                 '</tr></thead><tbody>' +
                 subs.map(function (sk) {
-                    var sc = computeSeniorsBefore(rows, cid, targetSr, sk, myRange, 'pg');
+                    var sc = computeSeniorsBefore(rows, cid, targetSr, sk, myRange, 'pg', myPref);
                     var st = sc.stateStats, rg = sc.rangeStats;
                     return '<tr>' +
                         '<td style="text-align:left;font-weight:700;">' + esc(getSubjectLabel(sk, cid)) + '</td>' +
@@ -4977,10 +5330,10 @@ footer {
         }
 
         return '<div class="pf-rank-box">' +
-            '<div class="pf-rank-hd">📈 आपसे सीनियर कार्मिकों की संख्या (Sr. #' + esc(r.srNo) + ' से पहले — राज्य व संभाग स्तर)</div>' +
+            '<div class="pf-rank-hd">📈 आपसे सीनियर कार्मिकों की संख्या (Sr. #' + esc(r.srNo) + ' से पहले — ' + esc(scp.pairTextLong) + ')</div>' +
             '<div class="pf-rank-body">' +
-                '<div><strong>समग्र वरिष्ठता (सभी विषय):</strong> राज्य स्तर पर आपसे सीनियर <strong>' + ov.stateStats.total.toLocaleString('en-IN') + '</strong> (आपकी ' + esc(myCasteDisp) + ' श्रेणी में <strong>' + ov.stateStats[myBucket].toLocaleString('en-IN') + '</strong>)' +
-                (myRange ? (' • <strong>' + esc(myRange) + ' संभाग</strong> में सीनियर <strong>' + ov.rangeStats.total.toLocaleString('en-IN') + '</strong> (' + esc(myCasteDisp) + ' श्रेणी में <strong>' + ov.rangeStats[myBucket].toLocaleString('en-IN') + '</strong>)') : '') +
+                '<div><strong>समग्र वरिष्ठता (सभी विषय):</strong> ' + esc(scp.topLevel) + ' पर आपसे सीनियर <strong>' + ov.stateStats.total.toLocaleString('en-IN') + '</strong> (आपकी ' + esc(myCasteDisp) + ' श्रेणी में <strong>' + ov.stateStats[myBucket].toLocaleString('en-IN') + '</strong>)' +
+                (myRange ? (' • <strong>' + esc(myRange) + ' ' + esc(scp.subSingular) + '</strong> में सीनियर <strong>' + ov.rangeStats.total.toLocaleString('en-IN') + '</strong> (' + esc(myCasteDisp) + ' श्रेणी में <strong>' + ov.rangeStats[myBucket].toLocaleString('en-IN') + '</strong>)') : '') +
                 '</div>' +
                 subRowsHtml +
             '</div>' +
@@ -5023,7 +5376,7 @@ footer {
                 csv.push(['"' + rk.replace(/"/g, '""') + '"', d.total, d.GEN, d.OBC, d.SC, d.ST, d.MBC, d.abled].join(','));
             });
             var ts = st.calc.stateStats;
-            csv.push(['"TOTAL (STATE LEVEL)"', ts.total, ts.GEN, ts.OBC, ts.SC, ts.ST, ts.MBC, ts.abled].join(','));
+            csv.push(['"TOTAL (' + (is3rdGradeCadre(cid) ? 'DIVISION LEVEL' : 'STATE LEVEL') + ')"', ts.total, ts.GEN, ts.OBC, ts.SC, ts.ST, ts.MBC, ts.abled].join(','));
         }
         var blob = new Blob(['\uFEFF' + csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
         var a = document.createElement('a');
@@ -5039,39 +5392,41 @@ footer {
             '<h2 style="margin:0;color:#0f2b5b;font-size:15px;">' + esc(meta.title) + '</h2>' +
             '<div style="font-size:10.5px;color:#475569;">' + esc(meta.subtitle) + '</div></div>';
         var body = '';
+        var scp = getScopeLabels(activeCadreId);
+        var showPgCol = isQualCadre(activeCadreId);
         if (which === 'subjects') {
-            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">' + esc($('st-sub-table-title').textContent) + ' (' + esc($('st-flt-range').value || 'राज्य स्तर') + ')</h3>' +
+            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">' + esc($('st-sub-table-title').textContent) + ' (' + esc($('st-flt-range').value || scp.topLevel) + ')</h3>' +
                 '<table><thead><tr><th>क्र.सं.</th><th>विषय / पद</th><th>कुल</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
                 lastStatsSubjectRows.map(function (it, idx) {
                     var d = it.data;
                     return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td><strong>' + esc(it.label) + '</strong></td><td style="text-align:center;"><strong>' + d.total.toLocaleString('en-IN') + '</strong></td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.OBC + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.MBC + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
                 }).join('') + '</tbody></table>';
         } else if (which === 'ranges') {
-            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">संभागवार एवं वर्गवार सांख्यिकी</h3>' +
-                '<table><thead><tr><th>क्र.सं.</th><th>संभाग</th><th>कुल</th><th>PG पात्र</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
+            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">' + esc(scp.subSingular) + 'वार एवं वर्गवार सांख्यिकी</h3>' +
+                '<table><thead><tr><th>क्र.सं.</th><th>' + esc(scp.subSingular) + '</th><th>कुल</th>' + (showPgCol ? '<th>PG पात्र</th>' : '') + '<th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
                 lastStatsRangeRows.map(function (it, idx) {
                     var d = it.data;
-                    return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td><strong>' + esc(it.key) + '</strong></td><td style="text-align:center;"><strong>' + d.total.toLocaleString('en-IN') + '</strong></td><td style="text-align:center;">' + d.pg + '</td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.OBC + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.MBC + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
+                    return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td><strong>' + esc(it.key) + '</strong></td><td style="text-align:center;"><strong>' + d.total.toLocaleString('en-IN') + '</strong></td>' + (showPgCol ? '<td style="text-align:center;">' + d.pg + '</td>' : '') + '<td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.OBC + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.MBC + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
                 }).join('') + '</tbody></table>';
         } else if (which === 'years') {
             body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">चयन वर्षवार एवं वर्गवार सांख्यिकी</h3>' +
-                '<table><thead><tr><th>क्र.सं.</th><th>चयन वर्ष</th><th>कुल</th><th>PG पात्र</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
+                '<table><thead><tr><th>क्र.सं.</th><th>चयन वर्ष</th><th>कुल</th>' + (showPgCol ? '<th>PG पात्र</th>' : '') + '<th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
                 lastStatsYearRows.map(function (it, idx) {
                     var d = it.data;
-                    return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td style="text-align:center;"><strong>' + esc(it.key) + '</strong></td><td style="text-align:center;"><strong>' + d.total.toLocaleString('en-IN') + '</strong></td><td style="text-align:center;">' + d.pg + '</td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.OBC + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.MBC + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
+                    return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td style="text-align:center;"><strong>' + esc(it.key) + '</strong></td><td style="text-align:center;"><strong>' + d.total.toLocaleString('en-IN') + '</strong></td>' + (showPgCol ? '<td style="text-align:center;">' + d.pg + '</td>' : '') + '<td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.OBC + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.MBC + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
                 }).join('') + '</tbody></table>';
         } else if (which === 'senior' && lastSeniorCalcState) {
             var st = lastSeniorCalcState;
             var ts = st.calc.stateStats;
             var rngKeys = Object.keys(st.calc.allRanges).sort(function (a, b) { return st.calc.allRanges[b].total - st.calc.allRanges[a].total; });
-            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">Sr. #' + st.targetSr + ' से पहले ' + esc(st.subDisp) + ' के सीनियर कार्मिक (राज्य व संभाग स्तर)</h3>' +
-                (st.empRec ? '<p style="font-size:11px;margin:0 0 8px;"><strong>कार्मिक:</strong> ' + esc(st.empRec.name) + ' (ID: ' + esc(st.empRec.empId) + ', वर्ग: ' + esc(st.empRec._casteNorm) + ', संभाग: ' + esc(st.empRec.district || '-') + ')</p>' : '') +
-                '<table><thead><tr><th>क्र.सं.</th><th>संभाग (Range)</th><th>कुल सीनियर</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
+            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">Sr. #' + st.targetSr + ' से पहले ' + esc(st.subDisp) + ' के सीनियर कार्मिक (' + esc(scp.pairTextLong) + ')</h3>' +
+                (st.empRec ? '<p style="font-size:11px;margin:0 0 8px;"><strong>कार्मिक:</strong> ' + esc(st.empRec.name) + ' (ID: ' + esc(st.empRec.empId) + ', वर्ग: ' + esc(st.empRec._casteNorm) + ', ' + esc(scp.subSingular) + ': ' + esc(st.empRec.district || '-') + ')</p>' : '') +
+                '<table><thead><tr><th>क्र.सं.</th><th>' + esc(scp.subColHdr) + '</th><th>कुल सीनियर</th><th>GEN</th><th>OBC</th><th>SC</th><th>ST</th><th>MBC/SBC</th><th>दिव्यांग</th></tr></thead><tbody>' +
                 rngKeys.map(function (rk, idx) {
                     var d = st.calc.allRanges[rk];
                     return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td><strong>' + esc(rk) + '</strong></td><td style="text-align:center;"><strong>' + d.total + '</strong></td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.OBC + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.MBC + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
                 }).join('') +
-                '<tr style="font-weight:800;background:#e2e8f0;"><td colspan="2">कुल योग (राज्य स्तर)</td><td style="text-align:center;">' + ts.total + '</td><td style="text-align:center;">' + ts.GEN + '</td><td style="text-align:center;">' + ts.OBC + '</td><td style="text-align:center;">' + ts.SC + '</td><td style="text-align:center;">' + ts.ST + '</td><td style="text-align:center;">' + ts.MBC + '</td><td style="text-align:center;">' + ts.abled + '</td></tr>' +
+                '<tr style="font-weight:800;background:#e2e8f0;"><td colspan="2">' + esc(scp.totalTopLabel) + '</td><td style="text-align:center;">' + ts.total + '</td><td style="text-align:center;">' + ts.GEN + '</td><td style="text-align:center;">' + ts.OBC + '</td><td style="text-align:center;">' + ts.SC + '</td><td style="text-align:center;">' + ts.ST + '</td><td style="text-align:center;">' + ts.MBC + '</td><td style="text-align:center;">' + ts.abled + '</td></tr>' +
                 '</tbody></table>';
         }
         if (!body) return;
@@ -5237,18 +5592,37 @@ footer {
     function renderDistrictSubBar() {
         var bar = $('dist-sub-bar');
         if (!bar || !isDistPdfMode(activeCadreId)) return;
+        var isAdmin = isAdminLoggedIn();
         var counts = getDistrictCountsMap();
         var total = districtPdfItems.length;
+        var uploadedDists = RAJASTHAN_DISTRICTS.filter(function (d) { return (counts[d.id] || 0) > 0; });
+        var visibleDists = isAdmin ? RAJASTHAN_DISTRICTS : uploadedDists;
+
+        // व्यूअर मोड में यदि चुना गया जिला अपलोड सूची में नहीं है तो 'all' पर रीसेट करें
+        if (!isAdmin && activeDistPdfSlug !== 'all' && !(counts[activeDistPdfSlug] > 0)) {
+            activeDistPdfSlug = 'all';
+        }
 
         var existingInput = $('dist-sub-search-in');
         if (!existingInput) {
             bar.innerHTML =
                 '<div class="dist-sub-top">' +
-                    '<span class="mandal-sub-lbl">🗺️ राजस्थान के सभी 41 जिले चुनें:</span>' +
+                    '<span class="mandal-sub-lbl" id="dist-sub-lbl"></span>' +
                     '<input type="text" id="dist-sub-search-in" class="dist-sub-search" placeholder="🔍 जिला खोजें (जैसे Jodhpur / जोधपुर / Jaipur)..." value="' + esc(distSubSearchQuery) + '" oninput="onDistSubSearch(this.value)">' +
                     '<button type="button" class="btn btn-sm btn-saffron admin-only" onclick="openDistPdfUploadModal()">➕ PDF अपलोड (Admin)</button>' +
                 '</div>' +
                 '<div class="dist-pills-wrap" id="dist-pills-wrap"></div>';
+        }
+
+        var lblEl = $('dist-sub-lbl');
+        if (lblEl) {
+            lblEl.textContent = isAdmin
+                ? '🗺️ राजस्थान के सभी 41 जिले चुनें (Admin):'
+                : ('🗺️ उपलब्ध जिले चुनें (अपलोड की गई PDF — ' + uploadedDists.length + ' जिले):');
+        }
+        var searchIn = $('dist-sub-search-in');
+        if (searchIn) {
+            searchIn.style.display = (isAdmin || uploadedDists.length > 0) ? '' : 'none';
         }
 
         var wrap = $('dist-pills-wrap');
@@ -5256,15 +5630,23 @@ footer {
         var q = (distSubSearchQuery || '').trim().toLowerCase();
         var pills = [];
 
+        if (!isAdmin && uploadedDists.length === 0) {
+            wrap.innerHTML = '<span style="font-size:12px;color:var(--text-muted);padding:4px;">अभी किसी भी जिले की वरिष्ठता PDF अपलोड नहीं हुई है। अपलोड होते ही उन जिलों की सूची यहाँ दिखाई देगी।</span>';
+            return;
+        }
+
         if (!q) {
+            var allLbl = isAdmin
+                ? ('🏛️ सभी जिले (' + RAJASTHAN_DISTRICTS.length + ')')
+                : ('🏛️ सभी उपलब्ध जिले (' + uploadedDists.length + ')');
             pills.push(
                 '<button type="button" class="dist-pill ' + (activeDistPdfSlug === 'all' ? 'active' : '') + (total > 0 ? ' has-pdf' : '') + '" onclick="selectDistrictPdf(\'all\')">' +
-                    '🏛️ सभी जिले (41)' + (total > 0 ? '<span class="dist-cnt-badge">' + total + '</span>' : '') +
+                    allLbl + (total > 0 ? '<span class="dist-cnt-badge">' + total + '</span>' : '') +
                 '</button>'
             );
         }
 
-        RAJASTHAN_DISTRICTS.forEach(function (d) {
+        visibleDists.forEach(function (d) {
             if (q && d.en.toLowerCase().indexOf(q) === -1 && d.hi.indexOf(q) === -1) return;
             var cnt = counts[d.id] || 0;
             pills.push(
@@ -5303,21 +5685,28 @@ footer {
         var wrap = $('dpdf-list-wrap');
         if (!wrap) return;
 
+        var isAdmin = isAdminLoggedIn();
         var counts = getDistrictCountsMap();
         var activeDistCount = Object.keys(counts).length;
         if ($('dpdf-meta-total')) $('dpdf-meta-total').textContent = '📄 कुल अपलोड PDF: ' + districtPdfItems.length;
-        if ($('dpdf-meta-dists')) $('dpdf-meta-dists').textContent = '🗺️ सक्रिय जिले: ' + activeDistCount + ' / ' + RAJASTHAN_DISTRICTS.length;
+        if ($('dpdf-meta-dists')) {
+            $('dpdf-meta-dists').textContent = isAdmin
+                ? ('🗺️ सक्रिय जिले: ' + activeDistCount + ' / ' + RAJASTHAN_DISTRICTS.length)
+                : ('🗺️ उपलब्ध जिले: ' + activeDistCount);
+        }
 
         var selDist = activeDistPdfSlug !== 'all' ? getDistObj(activeDistPdfSlug) : null;
         if ($('dpdf-heading')) {
             $('dpdf-heading').textContent = selDist
                 ? ('📂 ' + selDist.hi + ' (' + selDist.en + ') — जिला स्तरीय वरिष्ठता सूचियाँ (PDF)')
-                : '📂 राजस्थान जिलावार वरिष्ठता सूचियाँ (सभी 41 जिले — PDF)';
+                : (isAdmin ? '📂 राजस्थान जिलावार वरिष्ठता सूचियाँ (सभी 41 जिले — Admin)' : ('📂 राजस्थान जिलावार वरिष्ठता सूचियाँ (' + activeDistCount + ' उपलब्ध जिले — PDF)'));
         }
         if ($('dpdf-subtitle')) {
             $('dpdf-subtitle').textContent = selDist
                 ? (selDist.hi + ' जिले की अपलोड की गई आधिकारिक वरिष्ठता सूचियाँ (PDF) देखें, डाउनलोड करें व WhatsApp पर शेयर करें।')
-                : 'ऊपर से अपना जिला चुनें या सभी 41 जिलों की अपलोड वरिष्ठता सूचियाँ (PDF) सीधे डाउनलोड व WhatsApp पर शेयर करें।';
+                : (isAdmin
+                    ? 'एडमिन मोड — ऊपर से राजस्थान के किसी भी 41 जिले को चुनकर PDF अपलोड, संपादित या प्रबंधित करें।'
+                    : 'ऊपर से उपलब्ध जिला चुनें व अपलोड की गई आधिकारिक वरिष्ठता सूचियाँ (PDF) सीधे देखें, डाउनलोड व WhatsApp पर शेयर करें।');
         }
 
         var q = ($('dpdf-q') ? $('dpdf-q').value : '').trim().toLowerCase();
@@ -5788,7 +6177,7 @@ footer {
         var url = getDistrictShareUrl(activeDistPdfSlug, null);
         var txt = dObj
             ? ('📂 *' + dObj.hi + ' (' + dObj.en + ') जिला वरिष्ठता सूचियाँ (PDF)*\nसभी आधिकारिक जिला स्तरीय वरिष्ठता सूचियाँ यहाँ से देखें व डाउनलोड करें:\n' + url)
-            : ('📂 *राजस्थान के सभी 41 जिलों की वरिष्ठता सूचियाँ (PDF)*\nअपने जिले की आधिकारिक वरिष्ठता सूची देखें, डाउनलोड करें व शेयर करें:\n' + url);
+            : ('📂 *राजस्थान जिलावार वरिष्ठता सूचियाँ (PDF)*\nअपलोड की गई जिला स्तरीय आधिकारिक वरिष्ठता सूचियाँ देखें, डाउनलोड करें व शेयर करें:\n' + url);
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     };
 
