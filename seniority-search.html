@@ -2389,15 +2389,15 @@ footer {
         var inDistPdf = isDistPdfMode(activeCadreId);
         var stripEl = $('data-source-strip');
         var searchCardEl = $('cadre-search-card');
-        var statsEl = $('stats-panel');
+        var statsEl = $('stats-card');
         var resultsEl = $('results-card');
         var dpdfSecEl = $('district-pdf-section');
 
         if (dpdfSecEl) dpdfSecEl.classList.toggle('open', inDistPdf);
         if (stripEl) stripEl.style.display = inDistPdf ? 'none' : '';
         if (searchCardEl) searchCardEl.style.display = inDistPdf ? 'none' : '';
+        if (statsEl) statsEl.style.display = inDistPdf ? 'none' : '';
         if (inDistPdf) {
-            if (statsEl) statsEl.classList.remove('open');
             if (resultsEl) resultsEl.classList.remove('show');
             renderDistrictSubBar();
             renderDistrictPdfList();
