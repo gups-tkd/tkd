@@ -1194,6 +1194,10 @@ table.st-tbl tfoot td {
 body.dark table.st-tbl tfoot td { background: rgba(255,255,255,0.09); color: #fde047; }
 
 /* सीनियर गणना कैलकुलेटर */
+.sr-calc-form.state-only-form {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+}
 .sr-calc-form {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1666,7 +1670,7 @@ footer {
         </div>
         <div id="stats-collapsible">
             <div class="stats-sub-tabs" role="tablist">
-                <button type="button" class="st-tab active" data-sttab="subjects" onclick="switchStatsTab('subjects')">📊 विषयवार व वर्गवार सांख्यिकी</button>
+                <button type="button" class="st-tab active" data-sttab="subjects" id="st-tab-subjects-btn" onclick="switchStatsTab('subjects')">📊 विषयवार व वर्गवार सांख्यिकी</button>
                 <button type="button" class="st-tab" data-sttab="senior" id="st-tab-senior-btn" onclick="switchStatsTab('senior')">🎯 मुझसे सीनियर कितने? (राज्य व संभाग)</button>
                 <button type="button" class="st-tab" data-sttab="ranges" id="st-tab-ranges-btn" onclick="switchStatsTab('ranges')">🗺️ संभागवार व चयन वर्षवार</button>
             </div>
@@ -1735,14 +1739,14 @@ footer {
                         <label for="sc-query">वरिष्ठता क्र. या Employee ID *</label>
                         <input type="text" id="sc-query" class="input" placeholder="उदा. 4009 या RJJO199925001255" autocomplete="off">
                     </div>
-                    <div class="field">
+                    <div class="field" id="sc-subject-wrap">
                         <label for="sc-subject">विषय चुनें (Subject)</label>
                         <select id="sc-subject" class="select">
                             <option value="__auto__">स्वतः (कार्मिक का विषय)</option>
                             <option value="__all__">सभी विषय (समग्र वरिष्ठता)</option>
                         </select>
                     </div>
-                    <div class="field">
+                    <div class="field" id="sc-range-wrap">
                         <label for="sc-range" id="sc-range-lbl">संभाग चुनें (Range)</label>
                         <select id="sc-range" class="select">
                             <option value="__auto__">स्वतः (कार्मिक का संभाग)</option>
@@ -1770,6 +1774,7 @@ footer {
 
             <!-- TAB 3: संभागवार एवं चयन वर्षवार सांख्यिकी -->
             <div class="stats-body" id="st-pane-ranges" style="display:none;">
+                <div id="st-range-block">
                 <div class="sec-mini-hd" style="margin-top:0;">
                     <span id="st-range-sec-title">🗺️ संभागवार एवं वर्गवार सांख्यिकी (Range-Wise Breakdown)</span>
                     <div class="btn-group">
@@ -1795,6 +1800,7 @@ footer {
                         <tbody id="st-range-tbody"></tbody>
                         <tfoot id="st-range-tfoot"></tfoot>
                     </table>
+                </div>
                 </div>
 
                 <div class="sec-mini-hd">
@@ -1872,7 +1878,7 @@ footer {
             <table class="res-tbl">
                 <thead>
                     <tr>
-                        <th>Seniority No.<br>(वरिष्ठता क्र.)</th>
+                        <th id="th-srno">Seniority No.<br>(वरिष्ठता क्र.)</th>
                         <th>Employee ID</th>
                         <th>Name<br>(नाम)</th>
                         <th>Caste<br>(वर्ग)</th>
@@ -2370,6 +2376,11 @@ footer {
         return id === '3rd-grade' || String(id || '').indexOf('3rd-grade-') === 0;
     }
 
+    /* प्राचार्य (Principal), उप प्राचार्य (Vice Principal) एवं व्याख्याता (Lecturer) — केवल राज्य स्तरीय समग्र वरिष्ठता (संभागवार व विषयवार वरिष्ठता नहीं बनती) */
+    function isStateOnlyCadre(id) {
+        return id === 'principal' || id === 'vice-principal' || id === 'lecturer';
+    }
+
     /* सैंपल डेमो डेटा (यदि किसी संवर्ग की लाइव JSON फ़ाइल उपलब्ध न हो) */
     var DEMO_RECORDS = {
         'principal': [
@@ -2723,7 +2734,11 @@ footer {
         var dists = Object.keys(distMap).sort();
         var yrs = Object.keys(yrMap).sort();
         if (dists.length || yrs.length) {
-            var preDistLbl = is3rdGradeCadre(activeCadreId) ? ('सभी जिले — संभाग स्तर (' + dists.length + ')') : ('सभी संभाग / जिला (' + dists.length + ')');
+            var preDistLbl = is3rdGradeCadre(activeCadreId)
+                ? ('सभी जिले — संभाग स्तर (' + dists.length + ')')
+                : (isStateOnlyCadre(activeCadreId)
+                    ? ('सभी जिले — केवल जानकारी (' + dists.length + ')')
+                    : ('सभी संभाग / जिला (' + dists.length + ')'));
             $('pre-district').innerHTML = '<option value="">' + preDistLbl + '</option>' +
                 dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
             $('pre-year').innerHTML = '<option value="">सभी चयन वर्ष (' + yrs.length + ')</option>' +
@@ -3096,8 +3111,14 @@ footer {
         var cid = activeCadreId;
         var is3rd = is3rdGradeCadre(cid);
         var isQual = isQualCadre(cid);
+        var isStateOnly = isStateOnlyCadre(cid);
         var qualMode = (activePgListCtx && activePgListCtx.mode) ? activePgListCtx.mode : 'pg';
         if (is3rd || isQual) ensureAllRowsParsed(rows, cid);
+        if ($('th-srno')) {
+            $('th-srno').innerHTML = isStateOnly
+                ? 'राज्य स्तरीय वरिष्ठता क्र.<br>(State Seniority No.)'
+                : 'Seniority No.<br>(वरिष्ठता क्र.)';
+        }
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
             cMap[promoCaste(r.caste)] = true;
@@ -3127,9 +3148,10 @@ footer {
         $('flt-year').innerHTML = '<option value="">सभी चयन वर्ष</option>' + years.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
 
         if (dists.length) {
-            $('flt-district').innerHTML = '<option value="">' + (is3rd ? 'सभी जिले (संभाग स्तर)' : 'सभी संभाग/जिला') + '</option>' + dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+            var fltDistLbl = is3rd ? 'सभी जिले (संभाग स्तर)' : (isStateOnly ? 'सभी जिले (जानकारी)' : 'सभी संभाग/जिला');
+            $('flt-district').innerHTML = '<option value="">' + fltDistLbl + '</option>' + dists.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
             $('flt-district').style.display = 'inline-block';
-            $('th-district').innerHTML = is3rd ? 'District<br>(जिला)' : 'Range / District<br>(संभाग / जिला)';
+            $('th-district').innerHTML = is3rd ? 'District<br>(जिला)' : (isStateOnly ? 'District Info<br>(जिला — जानकारी)' : 'Range / District<br>(संभाग / जिला)');
             $('th-district').style.display = '';
         } else {
             $('flt-district').style.display = 'none';
@@ -3151,11 +3173,16 @@ footer {
             $('th-subject').innerHTML = qualMode === 'ug' ? 'स्नातक विषय<br>(UG Subjects)' : 'अधिस्नातक विषय<br>(PG Subjects)';
             $('th-subject').style.display = '';
         } else if (subs.length) {
-            $('flt-subject').innerHTML = '<option value="">' + (is3rd ? 'सभी पात्र विषय (स्नातक आधार)' : 'सभी विषय') + '</option>' + subs.map(function (v) {
+            var fltSubLbl = is3rd ? 'सभी पात्र विषय (स्नातक आधार)' : (cid === 'lecturer' ? 'सभी विषय (कार्मिक जानकारी)' : (isStateOnly ? 'सभी पद' : 'सभी विषय'));
+            $('flt-subject').innerHTML = '<option value="">' + fltSubLbl + '</option>' + subs.map(function (v) {
                 return '<option value="' + esc(v) + '">' + esc(is3rd ? getSubjectLabel(v, cid) : v) + '</option>';
             }).join('');
             $('flt-subject').style.display = 'inline-block';
-            $('th-subject').innerHTML = is3rd ? 'Eligible Subjects<br>(पात्र विषय)' : 'Subject<br>(विषय)';
+            $('th-subject').innerHTML = is3rd
+                ? 'Eligible Subjects<br>(पात्र विषय)'
+                : (cid === 'lecturer'
+                    ? 'विषय (जानकारी)<br>(Employee Subject)'
+                    : (isStateOnly ? 'पद<br>(Post)' : 'Subject<br>(विषय)'));
             $('th-subject').style.display = '';
         } else {
             $('flt-subject').style.display = 'none';
@@ -3371,13 +3398,22 @@ footer {
         var today = new Date();
         var dtStr = String(today.getDate()).padStart(2, '0') + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + today.getFullYear();
 
+        var isStateOnly = isStateOnlyCadre(activeCadreId);
         var rows = [
             ['संवर्ग (Cadre)', cObj.hiLabel + ' (' + cObj.tabLabel + ')'],
-            ['वरिष्ठता क्रमांक (Seniority No.)', r.srNo || '-'],
+            [isStateOnly ? 'राज्य स्तरीय वरिष्ठता क्रमांक (State Seniority No.)' : 'वरिष्ठता क्रमांक (Seniority No.)', r.srNo || '-'],
             ['Employee ID', r.empId || '-'],
             ['कार्मिक का नाम (Name)', r.name || '-'],
             ['पदोन्नति वर्ग / श्रेणी (Seniority Category)', formatCasteWithOrig(r)]
         ];
+        if (isStateOnly) {
+            rows.push([
+                'वरिष्ठता स्तर (Seniority Basis)',
+                activeCadreId === 'lecturer'
+                    ? 'राज्य स्तरीय समग्र वरिष्ठता (सभी विषयों में संयुक्त — विषयवार / संभागवार नहीं)'
+                    : 'राज्य स्तरीय समग्र वरिष्ठता (संपूर्ण राजस्थान — संभागवार नहीं)'
+            ]);
+        }
         if (activeCadreId === '2nd-grade' || r.abled) {
             rows.push(['विशेष योग्यजन श्रेणी (Specially Abled)', r.abled || 'Not Applicable']);
         }
@@ -3405,6 +3441,14 @@ footer {
                 rows.push(['अधिस्नातक विषय — व्याख्याता पात्रता (PG Subjects)', formatQualSubsText(r, '', 'pg')]);
             }
             if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
+        } else if (isStateOnly) {
+            if (r.subject) {
+                rows.push([
+                    activeCadreId === 'lecturer' ? 'विषय — कार्मिक जानकारी (Employee Subject Info)' : 'पद (Post)',
+                    r.subject
+                ]);
+            }
+            if (r.district) rows.push(['जिला — EmpID आधार (केवल जानकारी)', r.district]);
         } else {
             if (r.district) rows.push(['संभाग / मण्डल (Range / District)', r.district]);
             if (r.subject) rows.push(['विषय / लेवल (Subject)', r.subject]);
@@ -3425,8 +3469,8 @@ footer {
                 '<p>' + esc(meta.subtitle) + '</p>' +
             '</div>' +
             '<div class="pf-hero-badge"' + (ageInfo.is60Plus ? ' style="background:linear-gradient(135deg,#7f1d1d,#dc2626);"' : '') + '>' +
-                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + (ageInfo.is60Plus ? '<span class="pf-age60-pill">🔴 60+ आयु (' + ageInfo.years + ' वर्ष)</span>' : '') + '</strong><small>ID: ' + esc(r.empId || '-') + (r.district ? (' • ' + (is3rd ? 'जिला: ' : 'संभाग: ') + esc(r.district)) : '') + (is3rd && cObj && cObj.mandalHi ? (' • ' + esc(cObj.mandalHi)) : '') + '</small></div>' +
-                '<div style="text-align:right;"><small>वरिष्ठता क्रमांक</small><strong>#' + esc(r.srNo || '-') + '</strong><small>चयन वर्ष: ' + esc(r.selYear || '-') + '</small></div>' +
+                '<div><small>कार्मिक नाम</small><strong style="color:#fff;">' + esc(r.name || '-') + (ageInfo.is60Plus ? '<span class="pf-age60-pill">🔴 60+ आयु (' + ageInfo.years + ' वर्ष)</span>' : '') + '</strong><small>ID: ' + esc(r.empId || '-') + (isStateOnly ? (activeCadreId === 'lecturer' && r.subject ? (' • विषय (जानकारी): ' + esc(r.subject)) : (r.district ? (' • जिला: ' + esc(r.district)) : '')) : ((r.district ? (' • ' + (is3rd ? 'जिला: ' : 'संभाग: ') + esc(r.district)) : '') + (is3rd && cObj && cObj.mandalHi ? (' • ' + esc(cObj.mandalHi)) : ''))) + '</small></div>' +
+                '<div style="text-align:right;"><small>' + (isStateOnly ? 'राज्य स्तरीय वरिष्ठता क्र.' : 'वरिष्ठता क्रमांक') + '</small><strong>#' + esc(r.srNo || '-') + '</strong><small>चयन वर्ष: ' + esc(r.selYear || '-') + '</small></div>' +
             '</div>' +
             '<table class="pf-tbl"><tbody>' +
                 rows.map(function (kv) {
@@ -3518,16 +3562,18 @@ footer {
             : (is3rd && r._eligSubs && r._eligSubs.length
                 ? ('पात्र विषय: ' + r._eligSubs.map(function (sk) { return getSubjectShortHi(sk, activeCadreId); }).join(', ') + '\n')
                 : (r.subject ? 'विषय: ' + r.subject + '\n' : ''));
+        var isStateOnlyWa = isStateOnlyCadre(activeCadreId);
         var txt = '🏅 *वरिष्ठता विवरण — ' + cObj.hiLabel + '*\n' +
-            'वरिष्ठता क्र.: *' + (r.srNo || '-') + '*\n' +
+            (isStateOnlyWa ? 'राज्य स्तरीय वरिष्ठता क्र.: *' : 'वरिष्ठता क्र.: *') + (r.srNo || '-') + '*\n' +
             'नाम: *' + (r.name || '-') + '*\n' +
             'Employee ID: ' + (r.empId || '-') + '\n' +
             'पदोन्नति वर्ग: ' + formatCasteWithOrig(r) + '\n' +
             (r.dob ? 'जन्म दिनांक: ' + r.dob + '\n' : '') +
             'चयन वर्ष: ' + (r.selYear || '-') + '\n' +
             (is3rd && cObj && cObj.mandalHi ? 'संभाग: ' + cObj.mandalHi + '\n' : '') +
-            (r.district ? ((is3rd ? 'जिला: ' : 'संभाग: ') + r.district + '\n') : '') +
-            subLine +
+            (isStateOnlyWa
+                ? (activeCadreId === 'lecturer' && r.subject ? 'विषय (कार्मिक जानकारी): ' + r.subject + '\n' : '') + 'वरिष्ठता स्तर: राज्य स्तरीय समग्र\n'
+                : ((r.district ? ((is3rd ? 'जिला: ' : 'संभाग: ') + r.district + '\n') : '') + subLine)) +
             'देखें व डाउनलोड करें: ' + getDirectShareUrl(r);
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     };
@@ -4806,6 +4852,28 @@ footer {
     THIRD_GRADE_SUBJECT_DEFS.forEach(function (d) { THIRD_GRADE_SUB_MAP[d.k] = d; });
 
     function getScopeLabels(cid) {
+        if (isStateOnlyCadre(cid)) {
+            return {
+                is3rd: false,
+                isStateOnly: true,
+                mandalName: '',
+                topLevel: 'राज्य स्तर',
+                topLevelEn: 'State Level Overall',
+                topLevelFull: 'संपूर्ण राजस्थान (राज्य स्तरीय समग्र वरिष्ठता)',
+                topAllOpt: 'संपूर्ण राजस्थान (राज्य स्तर)',
+                subLevel: 'चयन वर्षवार',
+                subLevelEn: 'Selection Year-Wise',
+                subSingular: 'चयन वर्ष',
+                subPlural: 'चयन वर्ष',
+                subChoose: 'चयन वर्ष (Selection Year)',
+                subAutoOpt: 'सभी चयन वर्ष',
+                subWiseTitle: '📅 चयन वर्षवार एवं वर्गवार सांख्यिकी (राज्य स्तरीय)',
+                subColHdr: 'चयन वर्ष (Selection Year)',
+                pairText: 'राज्य स्तरीय समग्र',
+                pairTextLong: 'संपूर्ण राज्य स्तर (समग्र वरिष्ठता)',
+                totalTopLabel: 'कुल योग (राज्य स्तर)'
+            };
+        }
         if (is3rdGradeCadre(cid)) {
             var cObj = getCadreObj(cid);
             var mName = (cObj && cObj.mandalHi) ? cObj.mandalHi : 'संभाग';
@@ -5445,7 +5513,13 @@ footer {
         if (rMap[curR]) $('st-flt-range').value = curR;
         if (yMap[curY]) $('st-flt-year').value = curY;
 
-        $('st-flt-range').style.display = ranges.length ? 'inline-block' : 'none';
+        var isStateOnly = !!scp.isStateOnly;
+        if (isStateOnly) {
+            $('st-flt-range').value = '';
+            $('st-flt-range').style.display = 'none';
+        } else {
+            $('st-flt-range').style.display = ranges.length ? 'inline-block' : 'none';
+        }
         $('st-flt-mode').style.display = isQualCadre(cid) ? 'inline-block' : 'none';
 
         // Senior calculator dropdowns
@@ -5460,21 +5534,31 @@ footer {
             subOpts += THIRD_GRADE_SUBJECT_DEFS.filter(function (d) { return !!subMap[d.k]; }).map(function (d) {
                 return '<option value="' + esc(d.k) + '">' + esc(d.hi + ' (' + d.en + ')') + '</option>';
             }).join('');
-        } else {
+        } else if (!isStateOnly) {
             subOpts += Object.keys(subMap).sort().map(function (s) {
                 return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
             }).join('');
         }
         $('sc-subject').innerHTML = subOpts;
-        if (curScSub && $('sc-subject').querySelector('option[value="' + curScSub.replace(/"/g, '\\"') + '"]')) {
+        if (isStateOnly) {
+            $('sc-subject').value = '__all__';
+        } else if (curScSub && $('sc-subject').querySelector('option[value="' + curScSub.replace(/"/g, '\\"') + '"]')) {
             $('sc-subject').value = curScSub;
         }
 
         if ($('sc-range-lbl')) $('sc-range-lbl').textContent = scp.subChoose;
         $('sc-range').innerHTML = '<option value="__auto__">' + esc(scp.subAutoOpt) + '</option>' +
             ranges.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
-        if (curScRng && (curScRng === '__auto__' || rMap[curScRng])) $('sc-range').value = curScRng;
+        if (isStateOnly) {
+            $('sc-range').value = '__auto__';
+        } else if (curScRng && (curScRng === '__auto__' || rMap[curScRng])) {
+            $('sc-range').value = curScRng;
+        }
+
+        if ($('sc-subject-wrap')) $('sc-subject-wrap').style.display = isStateOnly ? 'none' : 'block';
+        if ($('sc-range-wrap')) $('sc-range-wrap').style.display = isStateOnly ? 'none' : 'block';
         $('sc-mode-wrap').style.display = isQualCadre(cid) ? 'block' : 'none';
+        if ($('senior-calc-form')) $('senior-calc-form').classList.toggle('state-only-form', isStateOnly);
     }
 
     function refreshStatsPanelUI() {
@@ -5482,17 +5566,38 @@ footer {
         var cObj = getCadreObj(activeCadreId);
         var scp = getScopeLabels(activeCadreId);
         $('stats-main-title').textContent = '📊 सांख्यिकी एवं सीनियर गणना — ' + cObj.hiLabel + ' (' + info.rows.length.toLocaleString('en-IN') + ' रिकॉर्ड)';
+        var subTabBtn = $('st-tab-subjects-btn');
+        if (subTabBtn) {
+            subTabBtn.textContent = activeCadreId === 'lecturer'
+                ? '📊 राज्य स्तरीय वर्गवार व विषय जानकारी'
+                : (scp.isStateOnly ? '📊 राज्य स्तरीय वर्गवार सांख्यिकी' : '📊 विषयवार व वर्गवार सांख्यिकी');
+        }
         var srTabBtn = $('st-tab-senior-btn');
         if (srTabBtn) srTabBtn.textContent = '🎯 मुझसे सीनियर कितने? (' + scp.pairText + ')';
         var rngTabBtn = $('st-tab-ranges-btn');
-        if (rngTabBtn) rngTabBtn.textContent = scp.is3rd ? '🗺️ जिलावार व चयन वर्षवार' : '🗺️ संभागवार व चयन वर्षवार';
+        if (rngTabBtn) {
+            rngTabBtn.textContent = scp.isStateOnly
+                ? '📅 चयन वर्षवार सांख्यिकी (राज्य स्तर)'
+                : (scp.is3rd ? '🗺️ जिलावार व चयन वर्षवार' : '🗺️ संभागवार व चयन वर्षवार');
+        }
         if ($('st-range-sec-title')) $('st-range-sec-title').textContent = scp.subWiseTitle;
         if ($('st-range-col-th')) $('st-range-col-th').textContent = scp.subColHdr;
-        if ($('sc-query')) $('sc-query').placeholder = scp.is3rd ? 'उदा. 150 या मण्डल क्र. / Employee ID' : 'उदा. 4009 या RJJO199925001255';
+        if ($('sc-query')) {
+            $('sc-query').placeholder = scp.is3rd
+                ? 'उदा. 150 या मण्डल क्र. / Employee ID'
+                : (scp.isStateOnly ? 'राज्य स्तरीय वरिष्ठता क्र. या Employee ID दर्ज करें' : 'उदा. 4009 या RJJO199925001255');
+        }
         if (!lastSeniorCalcState || lastSeniorCalcState._cid !== activeCadreId) {
             lastSeniorCalcState = null;
             if ($('sc-output')) {
-                $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 <strong>उदाहरण:</strong> ऊपर बॉक्स में अपना वरिष्ठता क्रमांक या Employee ID लिखें और विषय (या <strong>स्वतः</strong>) चुनकर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — आपको <strong>' + esc(scp.pairTextLong) + '</strong> दोनों पर आपसे पहले कितने कार्मिक हैं (पदोन्नति वर्गवार General (UR) / SC / ST सहित) तुरंत दिख जाएगा।</div>';
+                if (scp.isStateOnly) {
+                    var ruleHint = activeCadreId === 'lecturer'
+                        ? '💡 <strong>राज्य स्तरीय समग्र वरिष्ठता नियम (व्याख्याता / Lecturer):</strong> व्याख्याता की वरिष्ठता <strong>विषयवार या संभागवार न होकर संपूर्ण राज्य स्तर पर सभी विषयों में संयुक्त (Overall)</strong> बनती है। ऊपर बॉक्स में राज्य स्तरीय वरिष्ठता क्रमांक या Employee ID लिखकर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — आपसे पहले राज्य स्तर पर कुल सीनियर (General (UR) / SC / ST व चयन वर्षवार) तुरंत दिख जाएँगे; कार्मिक का विषय अलग से जानकारी के रूप में दिखेगा।'
+                        : '💡 <strong>राज्य स्तरीय समग्र वरिष्ठता नियम (' + esc(cObj.hiLabel) + '):</strong> प्राचार्य, उप प्राचार्य एवं व्याख्याता की वरिष्ठता <strong>संभागवार न होकर केवल राज्य स्तर पर समग्र</strong> बनती है। ऊपर बॉक्स में राज्य स्तरीय वरिष्ठता क्रमांक या Employee ID लिखकर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — आपसे पहले राज्य स्तर पर कुल सीनियर (General (UR) / SC / ST व चयन वर्षवार) तुरंत दिख जाएँगे।';
+                    $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">' + ruleHint + '</div>';
+                } else {
+                    $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 <strong>उदाहरण:</strong> ऊपर बॉक्स में अपना वरिष्ठता क्रमांक या Employee ID लिखें और विषय (या <strong>स्वतः</strong>) चुनकर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — आपको <strong>' + esc(scp.pairTextLong) + '</strong> दोनों पर आपसे पहले कितने कार्मिक हैं (पदोन्नति वर्गवार General (UR) / SC / ST सहित) तुरंत दिख जाएगा।</div>';
+                }
             }
         }
         populateStatsDropdowns(info.rows, activeCadreId);
@@ -5512,7 +5617,8 @@ footer {
         var qualMode = isQualCadre(cid);
         ensureAllRowsParsed(rows, cid);
 
-        var fRange = $('st-flt-range').value;
+        var isStateOnly = isStateOnlyCadre(cid);
+        var fRange = isStateOnly ? '' : $('st-flt-range').value;
         var fYear = $('st-flt-year').value;
         var mode = qualMode ? $('st-flt-mode').value : 'post';
 
@@ -5577,6 +5683,25 @@ footer {
                 '<div class="kpi-box blue"><div class="kpi-lbl">सामान्य श्रेणी (वाणिज्य व अन्य)</div><div class="kpi-val">' + genCnt.toLocaleString('en-IN') + '</div><div class="kpi-sub">' + pct(genCnt) + ' कार्मिक</div></div>';
             $('st-sub-table-title').textContent = '📚 वरिष्ठ अध्यापक डीपीसी हेतु स्नातक (UG) विषयवार एवं वर्गवार पात्रता सांख्यिकी (' + (fRange ? (fRange + ' — जिला स्तर') : scp3.topLevelFull) + ')';
             $('st-subject-footnote').innerHTML = '<strong>विषय निर्धारण नियम (स्नातक स्तर):</strong> (1) <strong>भाषा एवं गणित:</strong> संस्कृत, हिन्दी, अंग्रेजी, उर्दू, सिन्धी व गणित (BA गणित सहित) व्यक्तिगत विषय पर पात्र; एक से अधिक विषय होने पर सभी में पात्र। (2) <strong>सामाजिक विज्ञान:</strong> इतिहास, भूगोल, अर्थशास्त्र, राजनीति विज्ञान/नागरिक शास्त्र, समाजशास्त्र, लोक प्रशासन, दर्शनशास्त्र (7 में से कम से कम 2 विषय; भाषाएँ गिनती में नहीं)। (3) <strong>विज्ञान:</strong> भौतिक, रसायन, प्राणी/जीव, वनस्पति, सूक्ष्म जीव, जैव प्रौद्योगिकी, जैव रसायन (7 में से कम से कम 2 विषय; गणित अलग — PCM वालों को गणित + विज्ञान दोनों)। (4) <strong>सामान्य:</strong> वाणिज्य, कृषि, गृह विज्ञान, चित्रकला, संगीत, उद्योग आदि या उपरोक्त किसी भी विषय में अपात्र स्नातक (तभी जब कोई अन्य विषय न मिले)।';
+            $('st-subject-footnote').style.display = 'block';
+        } else if (isStateOnly) {
+            var subCntS = Object.keys(subMap).length;
+            var yrCntS = {};
+            for (var yis = 0; yis < scoped.length; yis++) if (scoped[yis].selYear) yrCntS[scoped[yis].selYear] = true;
+            var isLect = cid === 'lecturer';
+            $('stats-kpi-grid').innerHTML =
+                '<div class="kpi-box"><div class="kpi-lbl">कुल ' + esc(getCadreObj(cid).hiLabel) + ' (राज्य स्तर)</div><div class="kpi-val">' + tot.toLocaleString('en-IN') + '</div><div class="kpi-sub">संपूर्ण राजस्थान • समग्र वरिष्ठता</div></div>' +
+                (isLect
+                    ? '<div class="kpi-box green"><div class="kpi-lbl">कुल विषय (जानकारी हेतु)</div><div class="kpi-val">' + subCntS.toLocaleString('en-IN') + '</div><div class="kpi-sub">वरिष्ठता ओवरऑल राज्य स्तर पर</div></div>'
+                    : '<div class="kpi-box green"><div class="kpi-lbl">वरिष्ठता स्तर</div><div class="kpi-val" style="font-size:16px;">केवल राज्य स्तर</div><div class="kpi-sub">संभागवार वरिष्ठता नहीं</div></div>') +
+                '<div class="kpi-box accent"><div class="kpi-lbl">विशेष योग्यजन (दिव्यांग)</div><div class="kpi-val">' + totalAbled.toLocaleString('en-IN') + '</div><div class="kpi-sub">' + pct(totalAbled) + ' कार्मिक</div></div>' +
+                '<div class="kpi-box blue"><div class="kpi-lbl">चयन वर्षों की संख्या</div><div class="kpi-val">' + Object.keys(yrCntS).length + '</div><div class="kpi-sub">चयन वर्षवार टैब देखें</div></div>';
+            $('st-sub-table-title').textContent = isLect
+                ? '📚 व्याख्याता विषयवार संख्या (केवल कार्मिक जानकारी हेतु — वरिष्ठता समग्र राज्य स्तर पर)'
+                : '📋 राज्य स्तरीय समग्र पद संख्या (केवल राज्य स्तर)';
+            $('st-subject-footnote').innerHTML = isLect
+                ? '<strong>राज्य स्तरीय वरिष्ठता नियम (व्याख्याता / Lecturer):</strong> व्याख्याता संवर्ग की वरिष्ठता <strong>विषयवार या संभागवार नहीं</strong> बनती है, बल्कि <strong>संपूर्ण राज्य स्तर पर सभी विषयों में समग्र (Overall)</strong> बनती है। उपरोक्त विषयवार तालिका केवल कार्मिक की विषय जानकारी व फ़िल्टर सुविधा हेतु है।'
+                : '<strong>राज्य स्तरीय वरिष्ठता नियम (' + esc(getCadreObj(cid).hiLabel) + '):</strong> प्राचार्य (Principal), उप प्राचार्य (Vice Principal) एवं व्याख्याता (Lecturer) संवर्ग की वरिष्ठता <strong>संभागवार न होकर केवल राज्य स्तर पर समग्र</strong> बनती है।';
             $('st-subject-footnote').style.display = 'block';
         } else {
             var subCnt = Object.keys(subMap).length;
@@ -5668,6 +5793,8 @@ footer {
         var qualMode = isQualCadre(cid);
         ensureAllRowsParsed(rows, cid);
 
+        var isStateOnly = isStateOnlyCadre(cid);
+        if ($('st-range-block')) $('st-range-block').style.display = isStateOnly ? 'none' : 'block';
         $('st-rng-pg-th').style.display = qualMode ? '' : 'none';
         $('st-yr-pg-th').style.display = qualMode ? '' : 'none';
 
@@ -5805,6 +5932,7 @@ footer {
         var stateStats = makeCasteObj();
         var rangeStats = makeCasteObj();
         var allRanges = {};
+        var allYears = {};
         var stateList = [];
         var rangeList = [];
 
@@ -5823,6 +5951,10 @@ footer {
             if (!allRanges[rk]) allRanges[rk] = makeCasteObj();
             addRowToBucket(allRanges[rk], r, true);
 
+            var yk = r.selYear || 'अनिर्दिष्ट';
+            if (!allYears[yk]) allYears[yk] = makeCasteObj();
+            addRowToBucket(allYears[yk], r, true);
+
             if (rangeName && r.district === rangeName) {
                 addRowToBucket(rangeStats, r, true);
                 rangeList.push(r);
@@ -5832,6 +5964,7 @@ footer {
             stateStats: stateStats,
             rangeStats: rangeStats,
             allRanges: allRanges,
+            allYears: allYears,
             stateList: stateList,
             rangeList: rangeList
         };
@@ -5859,11 +5992,15 @@ footer {
     window.resetSeniorCalculator = function () {
         var scp = getScopeLabels(activeCadreId);
         $('sc-query').value = '';
-        $('sc-subject').value = '__auto__';
+        $('sc-subject').value = scp.isStateOnly ? '__all__' : '__auto__';
         $('sc-range').value = '__auto__';
         $('sc-mode').value = 'pg';
         lastSeniorCalcState = null;
-        $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 वरिष्ठता क्र. या Employee ID दर्ज कर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — <strong>' + esc(scp.pairTextLong) + '</strong> दोनों पर आपसे सीनियर कार्मिकों की वर्गवार संख्या दिखेगी।</div>';
+        if (scp.isStateOnly) {
+            $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 राज्य स्तरीय वरिष्ठता क्र. या Employee ID दर्ज कर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — <strong>संपूर्ण राज्य स्तर पर समग्र वरिष्ठता</strong> (General (UR) / SC / ST व चयन वर्षवार) तुरंत दिखेगी।</div>';
+        } else {
+            $('sc-output').innerHTML = '<div class="stats-note-sm" style="margin-top:0;">💡 वरिष्ठता क्र. या Employee ID दर्ज कर <strong>"🎯 सीनियर संख्या निकालें"</strong> दबाएँ — <strong>' + esc(scp.pairTextLong) + '</strong> दोनों पर आपसे सीनियर कार्मिकों की वर्गवार संख्या दिखेगी।</div>';
+        }
     };
 
     window.runSeniorCalculator = function (ev) {
@@ -5915,12 +6052,15 @@ footer {
             return;
         }
 
+        var scp = getScopeLabels(cid);
+        var is3rd = scp.is3rd;
+        var isStateOnly = !!scp.isStateOnly;
         var mode = qualMode ? $('sc-mode').value : 'post';
-        var subSel = $('sc-subject').value;
-        var rngSel = $('sc-range').value;
+        var subSel = isStateOnly ? '__all__' : $('sc-subject').value;
+        var rngSel = isStateOnly ? '' : $('sc-range').value;
 
         var chosenSub = subSel;
-        if (subSel === '__auto__') {
+        if (!isStateOnly && subSel === '__auto__') {
             if (empRec) {
                 var eSubs = qualMode ? (mode === 'ug' ? empRec._ugSubs : empRec._pgSubs) : empRec._pgSubs;
                 chosenSub = (eSubs && eSubs.length) ? eSubs[0] : '__all__';
@@ -5928,14 +6068,14 @@ footer {
                 chosenSub = '__all__';
             }
         }
-        var chosenRange = (rngSel === '__auto__') ? (empRec ? (empRec.district || '') : '') : rngSel;
+        var chosenRange = isStateOnly ? '' : ((rngSel === '__auto__') ? (empRec ? (empRec.district || '') : '') : rngSel);
         var myCasteBucket = empRec ? bucketCaste(empRec._casteNorm) : '';
         var myCasteDisp = empRec ? promoCasteLabel(myCasteBucket) : '';
         var myCasteBannerDisp = empRec ? formatCasteWithOrig(empRec) : '';
-        var subDisp = (chosenSub === '__all__') ? 'सभी विषय (समग्र वरिष्ठता)' : getSubjectLabel(chosenSub, cid);
+        var subDisp = isStateOnly
+            ? (cid === 'lecturer' ? 'राज्य स्तरीय समग्र (सभी विषय संयुक्त)' : 'राज्य स्तरीय समग्र वरिष्ठता')
+            : ((chosenSub === '__all__') ? 'सभी विषय (समग्र वरिष्ठता)' : getSubjectLabel(chosenSub, cid));
 
-        var scp = getScopeLabels(cid);
-        var is3rd = scp.is3rd;
         var calc = computeSeniorsBefore(rows, cid, targetSr, chosenSub, chosenRange, mode, targetPref);
         lastSeniorCalcState = {
             _cid: cid,
@@ -5964,18 +6104,20 @@ footer {
             }
             bannerHtml = '<div class="sr-emp-banner">' +
                 '<div>' +
-                    '<h4>#' + esc(empRec.srNo) + ' — ' + esc(empRec.name) + '</h4>' +
+                    '<h4>' + (isStateOnly ? 'State Sr. #' : '#') + esc(empRec.srNo) + ' — ' + esc(empRec.name) + '</h4>' +
                     '<p>ID: <strong>' + esc(empRec.empId || '-') + '</strong> • पदोन्नति वर्ग: <strong>' + esc(myCasteBannerDisp) + '</strong>' +
                     (is3rd && scp.mandalName ? (' • संभाग: <strong>' + esc(scp.mandalName) + '</strong>') : '') +
-                    (empRec.district ? (' • ' + esc(scp.subSingular) + ': <strong>' + esc(empRec.district) + '</strong>') : '') +
+                    (!isStateOnly && empRec.district ? (' • ' + esc(scp.subSingular) + ': <strong>' + esc(empRec.district) + '</strong>') : '') +
+                    (isStateOnly && empRec.district ? (' • जिला (जानकारी): <strong>' + esc(empRec.district) + '</strong>') : '') +
                     ' • चयन वर्ष: <strong>' + esc(empRec.selYear || '-') + '</strong></p>' +
-                    '<p style="margin-top:2px;">' + (qualMode ? 'दर्ज PG विषय: ' : (is3rd ? 'पात्र विषय (स्नातक आधार): ' : 'पूर्व पद/विषय: ')) + '<strong>' + esc(subStr) + '</strong></p>' +
-                    quickBtns +
+                    (isStateOnly
+                        ? ('<p style="margin-top:2px;">' + (cid === 'lecturer' ? 'विषय (कार्मिक जानकारी): ' : 'पद: ') + '<strong>' + esc(empRec.subject || '-') + '</strong> • वरिष्ठता आधार: <strong>राज्य स्तरीय समग्र (Overall)</strong></p>')
+                        : ('<p style="margin-top:2px;">' + (qualMode ? 'दर्ज PG विषय: ' : (is3rd ? 'पात्र विषय (स्नातक आधार): ' : 'पूर्व पद/विषय: ')) + '<strong>' + esc(subStr) + '</strong></p>' + quickBtns)) +
                 '</div>' +
                 '<div style="text-align:right;">' +
-                    '<div style="font-size:11px;opacity:0.88;">विश्लेषित विषय</div>' +
+                    '<div style="font-size:11px;opacity:0.88;">' + (isStateOnly ? 'वरिष्ठता आधार' : 'विश्लेषित विषय') + '</div>' +
                     '<div style="font-size:15px;font-weight:800;color:#fde047;">' + esc(subDisp) + '</div>' +
-                    '<div style="font-size:11px;opacity:0.9;">Sr. #' + targetSr + ' से पहले के सीनियर</div>' +
+                    '<div style="font-size:11px;opacity:0.9;">' + (isStateOnly ? 'State Sr. #' : 'Sr. #') + targetSr + ' से पहले के सीनियर</div>' +
                 '</div>' +
             '</div>';
         } else {
@@ -5992,77 +6134,137 @@ footer {
         var rangeSameCaste = myCasteBucket ? rgS[myCasteBucket] : null;
         var topCardTitle = is3rd ? ('🏛️ ' + esc(scp.topLevelFull)) : ('🏛️ ' + esc(scp.topLevel) + ' (' + esc(scp.topLevelEn) + ')');
 
-        var cardsHtml = '<div class="sr-compare-grid">' +
-            '<div class="sr-level-card">' +
-                '<h4><span>' + topCardTitle + '</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
-                '<div class="sr-big-row">' +
-                    '<div class="sr-big-stat"><div class="num">' + stS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(scp.topLevel) + ' सीनियर (' + esc(chosenSub === '__all__' ? 'सभी विषय' : getSubjectShortHi(chosenSub, cid)) + ')</div></div>' +
-                    '<div class="sr-big-stat"><div class="num orange">' + (stateSameCaste !== null ? stateSameCaste.toLocaleString('en-IN') : ('#' + (stS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (stateSameCaste !== null ? ('आपकी श्रेणी (' + esc(myCasteDisp) + ') में सीनियर') : 'इस विषय में संभावित क्रम') + '</div></div>' +
-                '</div>' +
-                '<div class="sr-caste-pills">' + renderCastePills(stS, myCasteBucket) + '</div>' +
-                '<div class="btn-group">' +
-                    '<button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'state\')" ' + (!stS.total ? 'disabled' : '') + '>👁️ ' + esc(scp.topLevel) + ' सीनियर सूची (' + stS.total.toLocaleString('en-IN') + ')</button>' +
-                '</div>' +
-            '</div>';
-
-        if (chosenRange) {
-            cardsHtml += '<div class="sr-level-card range-card">' +
-                '<h4><span>📍 ' + esc(scp.subLevel) + ' (' + esc(chosenRange) + ')</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
-                '<div class="sr-big-row">' +
-                    '<div class="sr-big-stat"><div class="num">' + rgS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(chosenRange) + ' ' + esc(scp.subSingular) + ' में सीनियर</div></div>' +
-                    '<div class="sr-big-stat"><div class="num orange">' + (rangeSameCaste !== null ? rangeSameCaste.toLocaleString('en-IN') : ('#' + (rgS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (rangeSameCaste !== null ? (esc(scp.subSingular) + ' में ' + esc(myCasteDisp) + ' सीनियर') : (esc(scp.subSingular) + ' में संभावित क्रम')) + '</div></div>' +
-                '</div>' +
-                '<div class="sr-caste-pills">' + renderCastePills(rgS, myCasteBucket) + '</div>' +
-                '<div class="btn-group">' +
-                    '<button type="button" class="btn btn-sm btn-saffron" onclick="viewSeniorCalcList(\'range\')" ' + (!rgS.total ? 'disabled' : '') + '>👁️ ' + esc(chosenRange) + ' ' + esc(scp.subSingular) + ' सूची (' + rgS.total.toLocaleString('en-IN') + ')</button>' +
+        var cardsHtml = '';
+        if (isStateOnly) {
+            var stateNoteTxt = cid === 'lecturer'
+                ? 'नोट: व्याख्याता (Lecturer) की वरिष्ठता विषयवार या संभागवार न होकर राज्य स्तर पर सभी विषयों में संयुक्त (Overall) बनती है।'
+                : 'नोट: प्राचार्य / उप प्राचार्य की वरिष्ठता संभागवार न होकर केवल राज्य स्तर पर समग्र बनती है।';
+            cardsHtml = '<div class="sr-compare-grid" style="grid-template-columns:1fr;">' +
+                '<div class="sr-level-card">' +
+                    '<h4><span>🏛️ ' + esc(scp.topLevelFull) + '</span><span style="font-size:11.5px;color:var(--text-muted);">State Sr. #' + targetSr + ' से पहले</span></h4>' +
+                    '<div class="sr-big-row">' +
+                        '<div class="sr-big-stat"><div class="num">' + stS.total.toLocaleString('en-IN') + '</div><div class="lbl">राज्य स्तरीय कुल सीनियर (' + (cid === 'lecturer' ? 'समग्र — सभी विषय' : 'समग्र') + ')</div></div>' +
+                        '<div class="sr-big-stat"><div class="num orange">' + (stateSameCaste !== null ? stateSameCaste.toLocaleString('en-IN') : ('#' + (stS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (stateSameCaste !== null ? ('आपकी श्रेणी (' + esc(myCasteDisp) + ') में राज्य स्तरीय सीनियर') : 'राज्य स्तर पर संभावित क्रम') + '</div></div>' +
+                    '</div>' +
+                    '<div class="sr-caste-pills">' + renderCastePills(stS, myCasteBucket) + '</div>' +
+                    '<div class="btn-group">' +
+                        '<button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'state\')" ' + (!stS.total ? 'disabled' : '') + '>👁️ राज्य स्तरीय सीनियर सूची (' + stS.total.toLocaleString('en-IN') + ')</button>' +
+                    '</div>' +
+                    '<div class="stats-note-sm" style="margin-top:8px;">' + stateNoteTxt + '</div>' +
                 '</div>' +
             '</div>';
         } else {
-            cardsHtml += '<div class="sr-level-card range-card">' +
-                '<h4><span>📍 ' + esc(scp.subLevel) + ' (' + esc(scp.subLevelEn) + ')</span></h4>' +
-                '<p style="font-size:12.4px;color:var(--text-muted);margin:6px 0 10px;">इस सूची में किसी विशिष्ट ' + esc(scp.subSingular) + ' का चयन नहीं है। ऊपर <strong>' + esc(scp.subChoose) + '</strong> ड्रॉपडाउन से चुनें या नीचे ' + esc(scp.subSingular) + 'वार तालिका देखें।</p>' +
-            '</div>';
-        }
-        cardsHtml += '</div>';
+            cardsHtml = '<div class="sr-compare-grid">' +
+                '<div class="sr-level-card">' +
+                    '<h4><span>' + topCardTitle + '</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
+                    '<div class="sr-big-row">' +
+                        '<div class="sr-big-stat"><div class="num">' + stS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(scp.topLevel) + ' सीनियर (' + esc(chosenSub === '__all__' ? 'सभी विषय' : getSubjectShortHi(chosenSub, cid)) + ')</div></div>' +
+                        '<div class="sr-big-stat"><div class="num orange">' + (stateSameCaste !== null ? stateSameCaste.toLocaleString('en-IN') : ('#' + (stS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (stateSameCaste !== null ? ('आपकी श्रेणी (' + esc(myCasteDisp) + ') में सीनियर') : 'इस विषय में संभावित क्रम') + '</div></div>' +
+                    '</div>' +
+                    '<div class="sr-caste-pills">' + renderCastePills(stS, myCasteBucket) + '</div>' +
+                    '<div class="btn-group">' +
+                        '<button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'state\')" ' + (!stS.total ? 'disabled' : '') + '>👁️ ' + esc(scp.topLevel) + ' सीनियर सूची (' + stS.total.toLocaleString('en-IN') + ')</button>' +
+                    '</div>' +
+                '</div>';
 
-        // All Sub-Units (Ranges or Districts) Breakdown Table before targetSr
-        var rngKeys = Object.keys(calc.allRanges).sort(function (a, b) {
-            return calc.allRanges[b].total - calc.allRanges[a].total;
-        });
+            if (chosenRange) {
+                cardsHtml += '<div class="sr-level-card range-card">' +
+                    '<h4><span>📍 ' + esc(scp.subLevel) + ' (' + esc(chosenRange) + ')</span><span style="font-size:11.5px;color:var(--text-muted);">Sr. #' + targetSr + ' से पहले</span></h4>' +
+                    '<div class="sr-big-row">' +
+                        '<div class="sr-big-stat"><div class="num">' + rgS.total.toLocaleString('en-IN') + '</div><div class="lbl">' + esc(chosenRange) + ' ' + esc(scp.subSingular) + ' में सीनियर</div></div>' +
+                        '<div class="sr-big-stat"><div class="num orange">' + (rangeSameCaste !== null ? rangeSameCaste.toLocaleString('en-IN') : ('#' + (rgS.total + 1).toLocaleString('en-IN'))) + '</div><div class="lbl">' + (rangeSameCaste !== null ? (esc(scp.subSingular) + ' में ' + esc(myCasteDisp) + ' सीनियर') : (esc(scp.subSingular) + ' में संभावित क्रम')) + '</div></div>' +
+                    '</div>' +
+                    '<div class="sr-caste-pills">' + renderCastePills(rgS, myCasteBucket) + '</div>' +
+                    '<div class="btn-group">' +
+                        '<button type="button" class="btn btn-sm btn-saffron" onclick="viewSeniorCalcList(\'range\')" ' + (!rgS.total ? 'disabled' : '') + '>👁️ ' + esc(chosenRange) + ' ' + esc(scp.subSingular) + ' सूची (' + rgS.total.toLocaleString('en-IN') + ')</button>' +
+                    '</div>' +
+                '</div>';
+            } else {
+                cardsHtml += '<div class="sr-level-card range-card">' +
+                    '<h4><span>📍 ' + esc(scp.subLevel) + ' (' + esc(scp.subLevelEn) + ')</span></h4>' +
+                    '<p style="font-size:12.4px;color:var(--text-muted);margin:6px 0 10px;">इस सूची में किसी विशिष्ट ' + esc(scp.subSingular) + ' का चयन नहीं है। ऊपर <strong>' + esc(scp.subChoose) + '</strong> ड्रॉपडाउन से चुनें या नीचे ' + esc(scp.subSingular) + 'वार तालिका देखें।</p>' +
+                '</div>';
+            }
+            cardsHtml += '</div>';
+        }
+
+        // Breakdown Table before targetSr: Selection-Year-wise for State-Only cadres, Range/District-wise for others
         var tblHtml = '';
-        if (rngKeys.length && !(rngKeys.length === 1 && rngKeys[0] === 'अनिर्दिष्ट')) {
-            tblHtml = '<div class="sec-mini-hd">' +
-                '<span>🗺️ Sr. #' + targetSr + ' से पहले ' + esc(chosenSub === '__all__' ? 'सभी विषयों' : getSubjectShortHi(chosenSub, cid)) + ' के सीनियर — ' + esc(scp.subSingular) + 'वार व वर्गवार वितरण</span>' +
-                '<div class="btn-group">' +
+        if (isStateOnly) {
+            var yrKeys = Object.keys(calc.allYears || {}).sort(function (a, b) { return a.localeCompare(b); });
+            if (yrKeys.length) {
+                var myYr = empRec ? (empRec.selYear || '') : '';
+                tblHtml = '<div class="sec-mini-hd">' +
+                    '<span>📅 State Sr. #' + targetSr + ' से पहले के सीनियर — चयन वर्षवार एवं वर्गवार वितरण (राज्य स्तर)</span>' +
+                    '<div class="btn-group">' +
+                        '<button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV(\'senior\')">📊 Excel (CSV)</button>' +
+                        '<button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport(\'senior\')">🖨️ A4 प्रिंट</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="table-wrap"><table class="st-tbl">' +
+                    '<thead><tr><th>क्र.सं.</th><th>चयन वर्ष (Selection Year)</th><th>कुल सीनियर</th><th>General (UR)</th><th>SC</th><th>ST</th><th>दिव्यांग</th><th>सूची</th></tr></thead>' +
+                    '<tbody>' + yrKeys.map(function (yk, idx) {
+                        var d = calc.allYears[yk];
+                        var hl = (yk === myYr) ? ' style="background:rgba(255,107,0,0.12);"' : '';
+                        return '<tr' + hl + '><td>' + (idx + 1) + '</td>' +
+                            '<td><strong>' + esc(yk) + (yk === myYr ? ' ⭐' : '') + '</strong></td>' +
+                            '<td><strong>' + d.total.toLocaleString('en-IN') + '</strong></td>' +
+                            '<td>' + d.GEN.toLocaleString('en-IN') + '</td>' +
+                            '<td>' + d.SC.toLocaleString('en-IN') + '</td>' +
+                            '<td>' + d.ST.toLocaleString('en-IN') + '</td>' +
+                            '<td>' + d.abled.toLocaleString('en-IN') + '</td>' +
+                            '<td><button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'specific_year\',\'' + esc(yk) + '\')">👁️ देखें</button></td>' +
+                        '</tr>';
+                    }).join('') + '</tbody>' +
+                    '<tfoot><tr><td colspan="2" style="text-align:left;">' + esc(scp.totalTopLabel) + '</td>' +
+                        '<td>' + stS.total.toLocaleString('en-IN') + '</td><td>' + stS.GEN.toLocaleString('en-IN') + '</td>' +
+                        '<td>' + stS.SC.toLocaleString('en-IN') + '</td><td>' + stS.ST.toLocaleString('en-IN') + '</td>' +
+                        '<td>' + stS.abled.toLocaleString('en-IN') + '</td><td>-</td></tr></tfoot>' +
+                '</table></div>';
+            } else {
+                tblHtml = '<div class="btn-group" style="justify-content:flex-end;">' +
                     '<button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV(\'senior\')">📊 Excel (CSV)</button>' +
                     '<button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport(\'senior\')">🖨️ A4 प्रिंट</button>' +
-                '</div>' +
-            '</div>' +
-            '<div class="table-wrap"><table class="st-tbl">' +
-                '<thead><tr><th>क्र.सं.</th><th style="text-align:left;">' + esc(scp.subColHdr) + '</th><th>कुल सीनियर</th><th>General (UR)</th><th>SC</th><th>ST</th><th>दिव्यांग</th><th>सूची</th></tr></thead>' +
-                '<tbody>' + rngKeys.map(function (rk, idx) {
-                    var d = calc.allRanges[rk];
-                    var hl = (rk === chosenRange) ? ' style="background:rgba(255,107,0,0.12);"' : '';
-                    return '<tr' + hl + '><td>' + (idx + 1) + '</td>' +
-                        '<td class="left-cell">' + esc(rk) + (rk === chosenRange ? ' ⭐' : '') + '</td>' +
-                        '<td><strong>' + d.total.toLocaleString('en-IN') + '</strong></td>' +
-                        '<td>' + d.GEN.toLocaleString('en-IN') + '</td>' +
-                        '<td>' + d.SC.toLocaleString('en-IN') + '</td>' +
-                        '<td>' + d.ST.toLocaleString('en-IN') + '</td>' +
-                        '<td>' + d.abled.toLocaleString('en-IN') + '</td>' +
-                        '<td><button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'specific_range\',\'' + esc(rk) + '\')">👁️ देखें</button></td>' +
-                    '</tr>';
-                }).join('') + '</tbody>' +
-                '<tfoot><tr><td colspan="2" style="text-align:left;">' + esc(scp.totalTopLabel) + '</td>' +
-                    '<td>' + stS.total.toLocaleString('en-IN') + '</td><td>' + stS.GEN.toLocaleString('en-IN') + '</td>' +
-                    '<td>' + stS.SC.toLocaleString('en-IN') + '</td><td>' + stS.ST.toLocaleString('en-IN') + '</td>' +
-                    '<td>' + stS.abled.toLocaleString('en-IN') + '</td><td>-</td></tr></tfoot>' +
-            '</table></div>';
+                '</div>';
+            }
         } else {
-            tblHtml = '<div class="btn-group" style="justify-content:flex-end;">' +
-                '<button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV(\'senior\')">📊 Excel (CSV)</button>' +
-                '<button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport(\'senior\')">🖨️ A4 प्रिंट</button>' +
-            '</div>';
+            var rngKeys = Object.keys(calc.allRanges).sort(function (a, b) {
+                return calc.allRanges[b].total - calc.allRanges[a].total;
+            });
+            if (rngKeys.length && !(rngKeys.length === 1 && rngKeys[0] === 'अनिर्दिष्ट')) {
+                tblHtml = '<div class="sec-mini-hd">' +
+                    '<span>🗺️ Sr. #' + targetSr + ' से पहले ' + esc(chosenSub === '__all__' ? 'सभी विषयों' : getSubjectShortHi(chosenSub, cid)) + ' के सीनियर — ' + esc(scp.subSingular) + 'वार व वर्गवार वितरण</span>' +
+                    '<div class="btn-group">' +
+                        '<button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV(\'senior\')">📊 Excel (CSV)</button>' +
+                        '<button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport(\'senior\')">🖨️ A4 प्रिंट</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="table-wrap"><table class="st-tbl">' +
+                    '<thead><tr><th>क्र.सं.</th><th style="text-align:left;">' + esc(scp.subColHdr) + '</th><th>कुल सीनियर</th><th>General (UR)</th><th>SC</th><th>ST</th><th>दिव्यांग</th><th>सूची</th></tr></thead>' +
+                    '<tbody>' + rngKeys.map(function (rk, idx) {
+                        var d = calc.allRanges[rk];
+                        var hl = (rk === chosenRange) ? ' style="background:rgba(255,107,0,0.12);"' : '';
+                        return '<tr' + hl + '><td>' + (idx + 1) + '</td>' +
+                            '<td class="left-cell">' + esc(rk) + (rk === chosenRange ? ' ⭐' : '') + '</td>' +
+                            '<td><strong>' + d.total.toLocaleString('en-IN') + '</strong></td>' +
+                            '<td>' + d.GEN.toLocaleString('en-IN') + '</td>' +
+                            '<td>' + d.SC.toLocaleString('en-IN') + '</td>' +
+                            '<td>' + d.ST.toLocaleString('en-IN') + '</td>' +
+                            '<td>' + d.abled.toLocaleString('en-IN') + '</td>' +
+                            '<td><button type="button" class="btn btn-sm btn-blue" onclick="viewSeniorCalcList(\'specific_range\',\'' + esc(rk) + '\')">👁️ देखें</button></td>' +
+                        '</tr>';
+                    }).join('') + '</tbody>' +
+                    '<tfoot><tr><td colspan="2" style="text-align:left;">' + esc(scp.totalTopLabel) + '</td>' +
+                        '<td>' + stS.total.toLocaleString('en-IN') + '</td><td>' + stS.GEN.toLocaleString('en-IN') + '</td>' +
+                        '<td>' + stS.SC.toLocaleString('en-IN') + '</td><td>' + stS.ST.toLocaleString('en-IN') + '</td>' +
+                        '<td>' + stS.abled.toLocaleString('en-IN') + '</td><td>-</td></tr></tfoot>' +
+                '</table></div>';
+            } else {
+                tblHtml = '<div class="btn-group" style="justify-content:flex-end;">' +
+                    '<button type="button" class="btn btn-sm btn-success" onclick="exportStatsCSV(\'senior\')">📊 Excel (CSV)</button>' +
+                    '<button type="button" class="btn btn-sm btn-saffron" onclick="printStatsReport(\'senior\')">🖨️ A4 प्रिंट</button>' +
+                '</div>';
+            }
         }
 
         var pgComboCardHtml = (qualMode && chosenSub !== '__all__' && calc.stateList.length)
@@ -6091,6 +6293,11 @@ footer {
                 return (r.district || 'अनिर्दिष्ट') === specRange;
             });
             scpLbl = specRange || '';
+        } else if (scope === 'specific_year') {
+            list = lastSeniorCalcState.calc.stateList.filter(function (r) {
+                return (r.selYear || 'अनिर्दिष्ट') === specRange;
+            });
+            scpLbl = 'चयन वर्ष ' + (specRange || '');
         }
         if (!list.length) { showToast('⚠️ कोई सीनियर रिकॉर्ड नहीं मिला।'); return; }
 
@@ -6152,12 +6359,29 @@ footer {
         var qualMode = isQualCadre(cid);
         var scp = getScopeLabels(cid);
         var is3rd = scp.is3rd;
-        var myRange = r.district || '';
+        var isStateOnly = !!scp.isStateOnly;
+        var myRange = isStateOnly ? '' : (r.district || '');
         var myBucket = bucketCaste(r._casteNorm);
         var myCasteDisp = promoCasteLabel(myBucket);
 
         var myPref = r._srPrefix || '';
         var ov = computeSeniorsBefore(rows, cid, targetSr, '__all__', myRange, 'pg', myPref);
+        if (isStateOnly) {
+            var stOv = ov.stateStats;
+            var ruleNote = cid === 'lecturer'
+                ? 'नोट: व्याख्याता (Lecturer) की वरिष्ठता विषयवार या संभागवार न होकर राज्य स्तर पर समग्र (सभी विषयों में संयुक्त) बनती है। कार्मिक का विषय (' + esc(r.subject || '-') + ') केवल सूचनात्मक जानकारी है।'
+                : 'नोट: ' + esc(getCadreObj(cid).hiLabel) + ' की वरिष्ठता संभागवार न होकर केवल राज्य स्तर पर समग्र बनती है।';
+            return '<div class="pf-rank-box">' +
+                '<div class="pf-rank-hd">📈 राज्य स्तरीय समग्र वरिष्ठता स्थिति (State Sr. #' + esc(r.srNo) + ' से पहले — केवल राज्य स्तर)</div>' +
+                '<div class="pf-rank-body">' +
+                    '<div><strong>राज्य स्तरीय समग्र वरिष्ठता' + (cid === 'lecturer' ? ' (सभी विषय संयुक्त)' : '') + ':</strong> आपसे सीनियर कुल <strong>' + stOv.total.toLocaleString('en-IN') + '</strong> • ' +
+                    'General (UR): <strong>' + stOv.GEN.toLocaleString('en-IN') + '</strong> | SC: <strong>' + stOv.SC.toLocaleString('en-IN') + '</strong> | ST: <strong>' + stOv.ST.toLocaleString('en-IN') + '</strong>' +
+                    (stOv.abled ? (' | दिव्यांग: <strong>' + stOv.abled.toLocaleString('en-IN') + '</strong>') : '') + '</div>' +
+                    '<div style="margin-top:4px;">आपकी पदोन्नति श्रेणी (<strong>' + esc(myCasteDisp) + '</strong>) में राज्य स्तरीय सीनियर: <strong style="color:#ea580c;">' + stOv[myBucket].toLocaleString('en-IN') + '</strong></div>' +
+                    '<div style="margin-top:5px;color:#475569;font-size:11px;">' + ruleNote + '</div>' +
+                '</div>' +
+            '</div>';
+        }
         var subs = r._pgSubs || [];
         var topShort = is3rd ? 'संभाग' : 'राज्य';
 
@@ -6228,13 +6452,22 @@ footer {
             if (!lastSeniorCalcState) { showToast('⚠️ पहले सीनियर संख्या निकालें।'); return; }
             var st = lastSeniorCalcState;
             fname = 'Seniors_Before_' + st.targetSr + '_' + cid + '.csv';
-            csv.push('Range,Total_Seniors_Before_' + st.targetSr + ',General_UR,SC,ST,Specially_Abled');
-            Object.keys(st.calc.allRanges).sort(function (a, b) { return st.calc.allRanges[b].total - st.calc.allRanges[a].total; }).forEach(function (rk) {
-                var d = st.calc.allRanges[rk];
-                csv.push(['"' + rk.replace(/"/g, '""') + '"', d.total, d.GEN, d.SC, d.ST, d.abled].join(','));
-            });
             var ts = st.calc.stateStats;
-            csv.push(['"TOTAL (' + (is3rdGradeCadre(cid) ? 'DIVISION LEVEL' : 'STATE LEVEL') + ')"', ts.total, ts.GEN, ts.SC, ts.ST, ts.abled].join(','));
+            if (isStateOnlyCadre(cid)) {
+                csv.push('Selection_Year,Total_State_Seniors_Before_' + st.targetSr + ',General_UR,SC,ST,Specially_Abled');
+                Object.keys(st.calc.allYears || {}).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (yk) {
+                    var d = st.calc.allYears[yk];
+                    csv.push(['"' + yk.replace(/"/g, '""') + '"', d.total, d.GEN, d.SC, d.ST, d.abled].join(','));
+                });
+                csv.push(['"TOTAL (STATE LEVEL OVERALL)"', ts.total, ts.GEN, ts.SC, ts.ST, ts.abled].join(','));
+            } else {
+                csv.push('Range,Total_Seniors_Before_' + st.targetSr + ',General_UR,SC,ST,Specially_Abled');
+                Object.keys(st.calc.allRanges).sort(function (a, b) { return st.calc.allRanges[b].total - st.calc.allRanges[a].total; }).forEach(function (rk) {
+                    var d = st.calc.allRanges[rk];
+                    csv.push(['"' + rk.replace(/"/g, '""') + '"', d.total, d.GEN, d.SC, d.ST, d.abled].join(','));
+                });
+                csv.push(['"TOTAL (' + (is3rdGradeCadre(cid) ? 'DIVISION LEVEL' : 'STATE LEVEL') + ')"', ts.total, ts.GEN, ts.SC, ts.ST, ts.abled].join(','));
+            }
         }
         var blob = new Blob(['\uFEFF' + csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
         var a = document.createElement('a');
@@ -6276,16 +6509,29 @@ footer {
         } else if (which === 'senior' && lastSeniorCalcState) {
             var st = lastSeniorCalcState;
             var ts = st.calc.stateStats;
-            var rngKeys = Object.keys(st.calc.allRanges).sort(function (a, b) { return st.calc.allRanges[b].total - st.calc.allRanges[a].total; });
-            body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">Sr. #' + st.targetSr + ' से पहले ' + esc(st.subDisp) + ' के सीनियर कार्मिक (' + esc(scp.pairTextLong) + ')</h3>' +
-                (st.empRec ? '<p style="font-size:11px;margin:0 0 8px;"><strong>कार्मिक:</strong> ' + esc(st.empRec.name) + ' (ID: ' + esc(st.empRec.empId) + ', पदोन्नति वर्ग: ' + esc(formatCasteWithOrig(st.empRec)) + ', ' + esc(scp.subSingular) + ': ' + esc(st.empRec.district || '-') + ')</p>' : '') +
-                '<table><thead><tr><th>क्र.सं.</th><th>' + esc(scp.subColHdr) + '</th><th>कुल सीनियर</th><th>General (UR)</th><th>SC</th><th>ST</th><th>दिव्यांग</th></tr></thead><tbody>' +
-                rngKeys.map(function (rk, idx) {
-                    var d = st.calc.allRanges[rk];
-                    return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td><strong>' + esc(rk) + '</strong></td><td style="text-align:center;"><strong>' + d.total + '</strong></td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
-                }).join('') +
-                '<tr style="font-weight:800;background:#e2e8f0;"><td colspan="2">' + esc(scp.totalTopLabel) + '</td><td style="text-align:center;">' + ts.total + '</td><td style="text-align:center;">' + ts.GEN + '</td><td style="text-align:center;">' + ts.SC + '</td><td style="text-align:center;">' + ts.ST + '</td><td style="text-align:center;">' + ts.abled + '</td></tr>' +
-                '</tbody></table>';
+            if (scp.isStateOnly) {
+                var yKeys = Object.keys(st.calc.allYears || {}).sort(function (a, b) { return a.localeCompare(b); });
+                body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">State Sr. #' + st.targetSr + ' से पहले के सीनियर कार्मिक — राज्य स्तरीय समग्र वरिष्ठता</h3>' +
+                    (st.empRec ? '<p style="font-size:11px;margin:0 0 8px;"><strong>कार्मिक:</strong> ' + esc(st.empRec.name) + ' (ID: ' + esc(st.empRec.empId) + ', पदोन्नति वर्ग: ' + esc(formatCasteWithOrig(st.empRec)) + (activeCadreId === 'lecturer' && st.empRec.subject ? ', विषय (जानकारी): ' + esc(st.empRec.subject) : '') + ', चयन वर्ष: ' + esc(st.empRec.selYear || '-') + ')</p>' : '') +
+                    '<table><thead><tr><th>क्र.सं.</th><th>चयन वर्ष (Selection Year)</th><th>कुल सीनियर</th><th>General (UR)</th><th>SC</th><th>ST</th><th>दिव्यांग</th></tr></thead><tbody>' +
+                    yKeys.map(function (yk, idx) {
+                        var d = st.calc.allYears[yk];
+                        return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td style="text-align:center;"><strong>' + esc(yk) + '</strong></td><td style="text-align:center;"><strong>' + d.total + '</strong></td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
+                    }).join('') +
+                    '<tr style="font-weight:800;background:#e2e8f0;"><td colspan="2">' + esc(scp.totalTopLabel) + '</td><td style="text-align:center;">' + ts.total + '</td><td style="text-align:center;">' + ts.GEN + '</td><td style="text-align:center;">' + ts.SC + '</td><td style="text-align:center;">' + ts.ST + '</td><td style="text-align:center;">' + ts.abled + '</td></tr>' +
+                    '</tbody></table>';
+            } else {
+                var rngKeys = Object.keys(st.calc.allRanges).sort(function (a, b) { return st.calc.allRanges[b].total - st.calc.allRanges[a].total; });
+                body = '<h3 style="margin:0 0 8px;font-size:13px;color:#0f2b5b;">Sr. #' + st.targetSr + ' से पहले ' + esc(st.subDisp) + ' के सीनियर कार्मिक (' + esc(scp.pairTextLong) + ')</h3>' +
+                    (st.empRec ? '<p style="font-size:11px;margin:0 0 8px;"><strong>कार्मिक:</strong> ' + esc(st.empRec.name) + ' (ID: ' + esc(st.empRec.empId) + ', पदोन्नति वर्ग: ' + esc(formatCasteWithOrig(st.empRec)) + ', ' + esc(scp.subSingular) + ': ' + esc(st.empRec.district || '-') + ')</p>' : '') +
+                    '<table><thead><tr><th>क्र.सं.</th><th>' + esc(scp.subColHdr) + '</th><th>कुल सीनियर</th><th>General (UR)</th><th>SC</th><th>ST</th><th>दिव्यांग</th></tr></thead><tbody>' +
+                    rngKeys.map(function (rk, idx) {
+                        var d = st.calc.allRanges[rk];
+                        return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td><strong>' + esc(rk) + '</strong></td><td style="text-align:center;"><strong>' + d.total + '</strong></td><td style="text-align:center;">' + d.GEN + '</td><td style="text-align:center;">' + d.SC + '</td><td style="text-align:center;">' + d.ST + '</td><td style="text-align:center;">' + d.abled + '</td></tr>';
+                    }).join('') +
+                    '<tr style="font-weight:800;background:#e2e8f0;"><td colspan="2">' + esc(scp.totalTopLabel) + '</td><td style="text-align:center;">' + ts.total + '</td><td style="text-align:center;">' + ts.GEN + '</td><td style="text-align:center;">' + ts.SC + '</td><td style="text-align:center;">' + ts.ST + '</td><td style="text-align:center;">' + ts.abled + '</td></tr>' +
+                    '</tbody></table>';
+            }
         }
         if (!body) return;
         $('print-root').innerHTML = head + body;
