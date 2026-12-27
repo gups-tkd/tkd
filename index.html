@@ -2263,7 +2263,6 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
             <a href="#results">🏆 परिणाम</a>
             <a href="#gallery">🖼️ गैलरी</a>
             <a href="#downloads">📥 डाउनलोड</a>
-            <a href="#portals">🌐 पोर्टल</a>
             <a href="#schemes">📋 योजनाएं</a>
             <a href="#calendar-shivira">📅 शिविरा</a>
             <a href="#block-directory">🏛️ ब्लॉक</a>
@@ -2827,17 +2826,6 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
 
 <!-- ===== 8. संपर्क करें ===== -->
 
-
-<!-- ===== 9. विभागीय पोर्टल (12 आधिकारिक पोर्टल) ===== -->
-<section class="tab-section panel" id="portals">
-    <div class="sec-head">
-        <div>
-            <h2 class="sec-title">🌐 महत्वपूर्ण विभागीय ऑनलाइन पोर्टल</h2>
-            <div class="sec-sub">शाला दर्पण स्कूल व स्टाफ लॉगिन, UDISE+, SSO, IFMS, DIKSHA आदि सीधे लिंक</div>
-        </div>
-    </div>
-    <div class="cards-grid" id="portals-grid"></div>
-</section>
 
 <!-- ===== 9B. उपयोगी लिंक (Useful Links — 6 श्रेणियों में व्यवस्थित आधिकारिक पोर्टल) ===== -->
 <section class="tab-section panel" id="useful-links">
@@ -4309,21 +4297,6 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         { id: 3, examType: 'अर्द्धवार्षिक परीक्षा', date: '19-12-2026', time: 'शनिवार • 10:00 AM – 01:00 PM', cls: 'कक्षा 1 से 8', sub: 'गणित' },
         { id: 4, examType: 'अर्द्धवार्षिक परीक्षा', date: '21-12-2026', time: 'सोमवार • 10:00 AM – 01:00 PM', cls: 'कक्षा 3 से 8', sub: 'विज्ञान / पर्यावरण' },
         { id: 5, examType: 'अर्द्धवार्षिक परीक्षा', date: '23-12-2026', time: 'बुधवार • 10:00 AM – 01:00 PM', cls: 'कक्षा 6 से 8', sub: 'सामाजिक विज्ञान एवं संस्कृत' }
-    ];
-
-    var PORTALS = [
-        { name: 'शाला दर्पण (स्कूल लॉगिन)', desc: 'विद्यालय प्रोफाइल, छात्र नामांकन, उपस्थिति, परीक्षा एवं प्रमाण-पत्र प्रबंधन।', url: 'https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Public2/Default.aspx' },
-        { name: 'शाला दर्पण (स्टाफ लॉगिन)', desc: 'कार्मिक अवकाश आवेदन, APAR, सेवा विवरण एवं प्रशिक्षण मॉड्यूल।', url: 'https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Staff/StaffLogin.aspx' },
-        { name: 'UDISE+ पोर्टल', desc: 'भारत सरकार का एकीकृत जिला शिक्षा सूचना प्रणाली पोर्टल।', url: 'https://udiseplus.gov.in/' },
-        { name: 'राजस्थान SSO पोर्टल', desc: 'सिंगल साइन-ऑन द्वारा समस्त राजकीय ऑनलाइन सेवाएं एवं SIPF।', url: 'https://sso.rajasthan.gov.in/' },
-        { name: 'IFMS 3.0 राजस्थान', desc: 'वेतन बिल, पे-स्लिप एवं वित्तीय प्रबंधन पोर्टल।', url: 'https://ifms.rajasthan.gov.in/' },
-        { name: 'दीक्षा (DIKSHA) पोर्टल', desc: 'शिक्षक प्रशिक्षण एवं छात्रों के लिए डिजिटल ई-कंटेंट।', url: 'https://diksha.gov.in/' },
-        { name: 'पीएम पोषण (MDM) पोर्टल', desc: 'मिड-डे मील दैनिक रिपोर्टिंग एवं खाद्यान्न प्रबंधन।', url: 'https://pmposhan.education.gov.in/' },
-        { name: 'माध्यमिक शिक्षा बोर्ड (RBSE)', desc: 'अजमेर बोर्ड पाठ्यक्रम, मॉडल पेपर एवं परिणाम।', url: 'https://rajeduboard.rajasthan.gov.in/' },
-        { name: 'राजस्थान शिक्षा विभाग', desc: 'विभागीय आदेश, परिपत्र एवं शैक्षिक पंचांग।', url: 'https://education.rajasthan.gov.in/' },
-        { name: 'जन आधार पोर्टल', desc: 'छात्रवृत्ति व डीबीटी हेतु जन आधार प्रमाणीकरण।', url: 'https://janaadhaar.rajasthan.gov.in/' },
-        { name: 'नेशनल स्कॉलरशिप पोर्टल (NSP)', desc: 'केंद्रीय एवं राज्य छात्रवृत्ति आवेदन व सत्यापन।', url: 'https://scholarships.gov.in/' },
-        { name: 'NCERT ई-पाठशाला', desc: 'कक्षा 1 से 8 की निःशुल्क डिजिटल पाठ्यपुस्तकें।', url: 'https://epathshala.nic.in/' }
     ];
 
     var SCHEMES_SCHEMA_VER = '2026-27';
@@ -7077,13 +7050,6 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         }).join('') : '<tr><td colspan="6" style="text-align:center;padding:12px;">अभी कोई संदेश नहीं है।</td></tr>';
     }
 
-    function renderPortals() {
-        $('portals-grid').innerHTML = PORTALS.map(function (p) {
-            return '<div class="portal-card"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p></div>' +
-                '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" class="btn btn-sm btn-navy">पोर्टल खोलें ↗</a></div>';
-        }).join('');
-    }
-
     function normalizeWebUrl(rawUrl) {
         var u = String(rawUrl || '').trim();
         if (!u) return '';
@@ -7520,8 +7486,7 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         } else if (tabId === 'gallery') {
             renderGallery();
             renderVideos();
-        } else if (tabId === 'portals') renderPortals();
-        else if (tabId === 'useful-links') renderUsefulLinks();
+        } else if (tabId === 'useful-links') renderUsefulLinks();
         else if (tabId === 'schemes') renderSchemes();
         else if (tabId === 'calendar-shivira') renderCalendarShivira();
         else if (tabId === 'block-directory') renderBlockStaff();
@@ -7535,6 +7500,7 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
     }
 
     function switchTab(tabId) {
+        if (tabId === 'portals') tabId = 'useful-links';
         var target = $(tabId);
         if (!target || !target.classList.contains('tab-section')) return;
         activeTabId = tabId;
@@ -8445,7 +8411,7 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         renderOrdersWidget();
         renderPaperNews();
 
-        ['staff', 'students', 'timetable', 'results', 'gallery', 'portals', 'useful-links', 'schemes', 'calendar-shivira', 'block-directory', 'downloads'].forEach(function (t) {
+        ['staff', 'students', 'timetable', 'results', 'gallery', 'useful-links', 'schemes', 'calendar-shivira', 'block-directory', 'downloads'].forEach(function (t) {
             dirtyTabs[t] = true;
         });
         if (activeTabId && activeTabId !== 'home') {
