@@ -605,8 +605,14 @@ footer {
                                 <select id="sel-arts-3" class="select"></select>
                             </div>
                             <div class="field">
-                                <label for="sel-arts-4">चतुर्थ ऐच्छिक (केवल विशेष स्वीकृत — 3.7/3.8)</label>
+                                <label for="sel-arts-4">चतुर्थ ऐच्छिक (केवल बिन्दु 3.7 / 3.8 शर्त पर)</label>
                                 <select id="sel-arts-4" class="select"></select>
+                            </div>
+                            <div class="field full" id="wrap-arts4-cond" style="display:none;">
+                                <label class="chk-row">
+                                    <input type="checkbox" id="chk-arts4-perm">
+                                    <span><strong>बिन्दु 3.7 शर्त पूर्ण:</strong> कक्षा 11 में इस अतिरिक्त विषय में &gt;20 विद्यार्थी हैं एवं राज्य सरकार से पूर्वानुमति प्राप्त है (या बिन्दु 3.8 अल्पभाषा/संगीत अपवाद)</span>
+                                </label>
                             </div>
                             <div class="field full">
                                 <label for="in-e-arts">कला संकाय (कक्षा 11–12) कुल नामांकन (आधार सीमा 120; 141+ व 181+ अतिरिक्त)</label>
@@ -730,10 +736,10 @@ footer {
                         </select>
                     </div>
 
-                    <!-- PEEO, कम्प्यूटर लैब व अतिरिक्त प्रावधान -->
+                    <!-- PEEO, कम्प्यूटर लैब एवं विशेष शिक्षा प्रावधान (केवल PDF बिन्दु 2.9, 3.13, 3.15, 4.2) -->
                     <div class="field full">
                         <div class="sub-box saffron">
-                            <div class="sub-box-title">⚙️ PEEO / UCEEO एवं कम्प्यूटर लैब प्रावधान (बिन्दु 2.9, 3.13, 4.2)</div>
+                            <div class="sub-box-title">⚙️ PEEO / UCEEO, कम्प्यूटर लैब एवं विशेष शिक्षा (बिन्दु 2.9, 3.13, 3.15, 4.2)</div>
                             <label class="chk-row">
                                 <input type="checkbox" id="chk-peeo">
                                 <span>यह PEEO / UCEEO विद्यालय है (+1 AAO, +1 कनिष्ठ सहा., +1 च.श्रे. — 4.2)</span>
@@ -743,7 +749,7 @@ footer {
                                 <input type="number" id="in-peeo-sub" class="input" inputmode="numeric" min="0" max="50" value="6">
                             </div>
                             <label class="chk-row">
-                                <input type="checkbox" id="chk-ict-lab" checked>
+                                <input type="checkbox" id="chk-ict-lab">
                                 <span>कम्प्यूटर / ICT लैब संचालित है (बेसिक कम्प्यूटर अनुदेशक — 2.9)</span>
                             </label>
                             <label class="chk-row">
@@ -751,8 +757,16 @@ footer {
                                 <span>कम्प्यूटर विज्ञान ऐच्छिक विषय संचालित है (वरिष्ठ कम्प्यूटर अनुदेशक — 2.9)</span>
                             </label>
                             <label class="chk-row">
-                                <input type="checkbox" id="chk-vp">
-                                <span>उप-प्राचार्य (Vice Principal) पद गणना में शामिल करें</span>
+                                <input type="checkbox" id="chk-sp-l12">
+                                <span><strong>बिन्दु 3.15.1:</strong> ग्राम पंचायत (1–8) में ≥10 CWSN (PEEO/UCEEO में +1 अ.ले. 1/2 विशेष शिक्षा)</span>
+                            </label>
+                            <label class="chk-row">
+                                <input type="checkbox" id="chk-sp-sr">
+                                <span><strong>बिन्दु 3.15.2:</strong> ग्राम पंचायत (9–10) में ≥15 CWSN (अधिकतम नामांकन विद्यालय में +1 व.अ. विशेष शिक्षा)</span>
+                            </label>
+                            <label class="chk-row">
+                                <input type="checkbox" id="chk-sp-lec">
+                                <span><strong>बिन्दु 3.15.3:</strong> 10,000+ आबादी/जिला मुख्यालय (11–12 अधिकतम CWSN विद्यालय में +1 प्राध्यापक विशेष शिक्षा)</span>
                             </label>
                         </div>
                     </div>
@@ -774,7 +788,6 @@ footer {
                         <label for="st-cadre">पद / संवर्ग (Cadre)</label>
                         <select id="st-cadre" class="select">
                             <option value="principal">प्रधानाचार्य</option>
-                            <option value="vp">उप-प्राचार्य</option>
                             <option value="hm_mggs">प्रधानाध्यापक (द्वितीय श्रेणी — MGGS)</option>
                             <option value="lecturer" selected>प्राध्यापक (स्कूल शिक्षा)</option>
                             <option value="sr_teacher">वरिष्ठ अध्यापक (द्वितीय श्रेणी)</option>
@@ -921,7 +934,7 @@ footer {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>11–12</strong></td><td>120 (141+)</td><td>प्रति 40</td><td>व.अ. विज्ञान-1</td><td>व.अ. गणित-1</td><td>व.अ. गणित-1</td><td>व.अ. सा.वि.-1</td><td>प्राध्या. ऐच्छिक-3</td><td>व.अ. विज्ञान-1</td></tr>
+                        <tr><td><strong>11–12</strong></td><td>120 (141+)</td><td>प्रति 40</td><td>व.अ. विज्ञान-1</td><td>व.अ. गणित-1</td><td>व.अ. गणित-01 + 01 (2 पद)</td><td>व.अ. सा.वि.-1</td><td>प्राध्या. ऐच्छिक-3</td><td>व.अ. विज्ञान-1</td></tr>
                         <tr><td><strong>11–12</strong></td><td>160+ (181+)</td><td>प्रति 40</td><td>प्राध्या. ऐच्छिक-3</td><td>प्राध्या. ऐच्छिक-3</td><td>प्राध्या. ऐच्छिक-3</td><td>प्राध्या. ऐच्छिक-3</td><td>प्राध्या. ऐच्छिक-3</td><td>प्राध्या. ऐच्छिक-3</td></tr>
                         <tr><td><strong>9–10</strong></td><td>120 (141+)</td><td>प्रति 40</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, गणित-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td></tr>
                         <tr><td><strong>9–10</strong></td><td>160+ (181+)</td><td>प्रति 40</td><td>व.अ. गणित-1</td><td>व.अ. विज्ञान-1</td><td>व.अ. गणित-1</td><td>व.अ. सा.वि.-1</td><td>व.अ. गणित-1</td><td>व.अ. गणित-1</td></tr>
@@ -1097,6 +1110,7 @@ footer {
         mggsCl2: 0,
         streams: { arts: true, sci: false, com: false, agr: false },
         artsSubs: ['इतिहास', 'राजनीति विज्ञान', 'भूगोल', ''],
+        arts4Perm: false,
         sciCombo: 'PCB',
         sciExtraAgri: false,
         comSubs: ['लेखाशास्त्र (Accountancy)', 'व्यवसाय अध्ययन (Business Studies)', 'अर्थशास्त्र'],
@@ -1111,14 +1125,16 @@ footer {
         lang3: 'संस्कृत',
         isPeeo: false,
         peeoSubSchools: 6,
-        hasIctLab: true,
+        hasIctLab: false,
         hasCsOpt: false,
-        hasVp: false,
+        spL12: false,
+        spSr: false,
+        spLec: false,
         showOtherSubs: false,
         staff: []
     };
 
-    var LS_KEY = 'gups_tkd_sec_staffing_2025_v2';
+    var LS_KEY = 'gups_tkd_sec_staffing_2025_v3';
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -1327,11 +1343,8 @@ footer {
             };
             sections = (secTable[lvl] && secTable[lvl][sCnt]) ? secTable[lvl][sCnt] : 12;
 
-            /* 1. प्रधानाचार्य व उप-प्राचार्य */
+            /* 1. प्रधानाचार्य (बिन्दु 1.1.1 – 1.4.1 एवं 2.3) */
             addSlot('teach', 'principal', 'प्रधानाचार्य', 'विद्यालय प्रमुख', 1, 'बिन्दु 1.' + sCnt + '.1');
-            if (app.hasVp) {
-                addSlot('teach', 'vp', 'उप-प्राचार्य', 'प्रशासन एवं शैक्षणिक (18 कालांश)', 1, 'बिन्दु 3.1');
-            }
 
             /* 2. अनिवार्य विषय प्राध्यापक (1-2 संकाय: 1 हिन्दी + 1 अंग्रेजी = 2; 3-4 संकाय: 2 हिन्दी + 2 अंग्रेजी = 4) */
             var compEach = (sCnt <= 2) ? 1 : 2;
@@ -1397,10 +1410,14 @@ footer {
                     if (idx === 3) {
                         /* चतुर्थ ऐच्छिक विषय जाँच (बिन्दु 3.7–3.8) */
                         var isMinority = MINORITY_ARTS_4TH.indexOf(sub) !== -1;
-                        if (eArts > 120 || isMinority) {
-                            addElectiveLecturer(sub, 'कला', isMinority ? 'बिन्दु 3.8 अपवाद (अल्पभाषा/संगीत चतुर्थ ऐच्छिक)' : 'बिन्दु 3.7 (कला >120 पर चतुर्थ ऐच्छिक)');
+                        if (isMinority) {
+                            addElectiveLecturer(sub, 'कला', 'बिन्दु 3.8 अपवाद (अल्पभाषा/संगीत चतुर्थ ऐच्छिक)');
+                            rules.push('✅ <strong>बिन्दु 3.8 अपवाद (' + sub + '):</strong> अल्पभाषा/संगीत चतुर्थ ऐच्छिक पद भरा होने पर जारी रहेगा (लगातार 3 वर्ष तक <10 नामांकन होने पर बंद)।');
+                        } else if (eArts > 120 && app.arts4Perm) {
+                            addElectiveLecturer(sub, 'कला', 'बिन्दु 3.7 (>120 नामांकन, कक्षा 11 >20 एवं राज्य सरकार पूर्वानुमति)');
+                            rules.push('✅ <strong>बिन्दु 3.7 अतिरिक्त ऐच्छिक (' + sub + '):</strong> कला 11–12 नामांकन ' + eArts + ' (>120), कक्षा 11 में >20 विद्यार्थी एवं राज्य सरकार पूर्वानुमति के आधार पर चतुर्थ ऐच्छिक स्वीकृत।');
                         } else {
-                            rules.push('⚠️ <strong>चतुर्थ ऐच्छिक विषय (' + sub + ' — बिन्दु 3.7–3.8):</strong> कला संकाय में कक्षा 11–12 नामांकन ' + eArts + ' (≤120) होने से 3 से अधिक ऐच्छिक विषय सामान्यतः देय नहीं हैं (अल्पभाषा/संगीत अपवाद लागू नहीं)।');
+                            rules.push('⚠️ <strong>चतुर्थ ऐच्छिक विषय (' + sub + ' — बिन्दु 3.7–3.8):</strong> कला संकाय में मानक 3 ऐच्छिक विषय ही देय हैं। चतुर्थ ऐच्छिक हेतु 11–12 नामांकन >120, कक्षा 11 में >20 विद्यार्थी एवं राज्य सरकार की पूर्वानुमति (या 3.8 अल्पभाषा/संगीत अपवाद) आवश्यक है — अतः अतिरिक्त पद नहीं जोड़ा गया।');
                         }
                     } else {
                         addElectiveLecturer(sub, 'कला', lecBaseRef + ' — कला ऐच्छिक');
@@ -1431,12 +1448,13 @@ footer {
             }
 
             if (hasAgr) {
-                if (hasSci && eAgr > 0 && eAgr < 20) {
-                    rules.push('⚠️ <strong>विज्ञान के साथ कृषि संकाय (बिन्दु 3.9):</strong> कृषि संकाय में नामांकन ' + eAgr + ' (<20) है; नियम 3.9 के अनुसार 20 से कम विद्यार्थी होने पर कृषि संकाय बंद करने का प्रावधान है।');
+                if (hasSci && eAgr < 20) {
+                    rules.push('⚠️ <strong>विज्ञान के साथ कृषि संकाय (बिन्दु 3.9):</strong> कृषि संकाय में छात्र संख्या ' + eAgr + ' (<20) होने के कारण बिन्दु 3.9 के अनुसार कृषि संकाय बंद कर दिया जाएगा (कृषि प्राध्यापक पद देय नहीं)।');
+                } else {
+                    agrList.forEach(function (sub) {
+                        addElectiveLecturer(sub, 'कृषि', lecBaseRef + ' — कृषि ऐच्छिक');
+                    });
                 }
-                agrList.forEach(function (sub) {
-                    addElectiveLecturer(sub, 'कृषि', lecBaseRef + ' — कृषि ऐच्छिक');
-                });
             }
 
             /* 4. आधार वरिष्ठ अध्यापक एवं अध्यापक लेवल-2 (बिन्दु 1.1.1 – 1.4.5 के अनुसार अक्षरशः) */
@@ -1606,7 +1624,14 @@ footer {
                     } else if (se.k === 'arts') {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.8 (कला 141–180 छात्र)');
                     } else if (se.k === 'sci') {
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', app.sciCombo === 'PCB' ? 'विज्ञान' : 'गणित', 1, 'बिन्दु 1.1.8 (विज्ञान 141–180 छात्र)');
+                        if (app.sciCombo === 'PCB') {
+                            addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.8 (विज्ञान PCB 141–180)');
+                        } else if (app.sciCombo === 'PCM') {
+                            addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.8 (विज्ञान PCM 141–180)');
+                        } else {
+                            /* बिन्दु 1.1.8 कॉलम (7) PCMB: 2 अतिरिक्त वरिष्ठ अध्यापक */
+                            addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 2, 'बिन्दु 1.1.8 कॉलम 7 (विज्ञान PCMB 141–180: 02 व.अ.)');
+                        }
                     } else {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.8 (कृषि 141–180 छात्र)');
                     }
@@ -1722,6 +1747,31 @@ footer {
                     rules.push('✅ <strong>PEEO/UCEEO अतिरिक्त पद (बिन्दु 4.2):</strong> 1 सहायक प्रशासनिक अधिकारी, 1 कनिष्ठ सहायक एवं 1 चतुर्थ श्रेणी कर्मचारी अतिरिक्त देय (≥10 अधीनस्थ विद्यालय होने पर +1 वरिष्ठ सहायक)।');
                 }
             }
+
+            /* 12. MGGS बाल वाटिका (बिन्दु 2.8) यदि कक्षा 11–12 के साथ संचालित हो */
+            if (isMGGS && app.bvEnr > 0) {
+                var bvBase2 = 6;
+                var bvExtra2 = 0;
+                if (app.bvEnr > 75) bvExtra2 += avgGrowthSteps(Math.min(app.bvEnr, 100), 75, 25);
+                if (app.bvEnr > 100) bvExtra2 += avgGrowthSteps(Math.min(app.bvEnr, 125), 100, 25);
+                if (app.bvEnr > 125) bvExtra2 += avgGrowthSteps(app.bvEnr, 125, 25);
+                addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvBase2 + bvExtra2, 'बिन्दु 2.8 (बाल वाटिका)');
+                rules.push('✅ <strong>बाल वाटिका (बिन्दु 2.8):</strong> ' + app.bvEnr + ' नामांकन पर कुल ' + (bvBase2 + bvExtra2) + ' पूर्व प्राथमिक शिक्षक देय।');
+            }
+        }
+
+        /* विशेष शिक्षा पद (बिन्दु 3.15.1 – 3.15.3 — केवल शर्त पूर्ण होने पर) */
+        if (app.spL12) {
+            addSlot('teach', 'l1', 'अध्यापक लेवल-1/2 (विशेष शिक्षा)', 'विशेष शिक्षा (कक्षा 1–8)', 1, 'बिन्दु 3.15.1 (GP ≥10 CWSN — PEEO/UCEEO)');
+            rules.push('✅ <strong>विशेष शिक्षा (बिन्दु 3.15.1):</strong> ग्राम पंचायत (1–8) में ≥10 CWSN होने पर PEEO/UCEEO विद्यालय में 1 अध्यापक L-1/L-2 (विशेष शिक्षा) देय।');
+        }
+        if (app.spSr) {
+            addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक (विशेष शिक्षा)', 'विशेष शिक्षा (कक्षा 9–10)', 1, 'बिन्दु 3.15.2 (GP ≥15 CWSN)');
+            rules.push('✅ <strong>विशेष शिक्षा (बिन्दु 3.15.2):</strong> ग्राम पंचायत (9–10) में ≥15 CWSN होने पर अधिकतम नामांकन वाले विद्यालय में 1 व.अ. (विशेष शिक्षा) देय।');
+        }
+        if (app.spLec) {
+            addSlot('teach', 'lecturer', 'प्राध्यापक (विशेष शिक्षा)', 'विशेष शिक्षा (कक्षा 11–12)', 1, 'बिन्दु 3.15.3 (10,000+ आबादी/जिला मुख्यालय)');
+            rules.push('✅ <strong>विशेष शिक्षा (बिन्दु 3.15.3):</strong> 10,000+ आबादी/जिला मुख्यालय पर 11–12 अधिकतम दिव्यांग नामांकन विद्यालय में 1 प्राध्यापक (विशेष शिक्षा) देय।');
         }
 
         /* ========== कार्यरत कार्मिकों की मैपिंग व अधिशेष निर्णय (बिन्दु 5.3 — कनिष्ठतम/कम ठहराव अधिशेष) ========== */
@@ -1982,6 +2032,7 @@ footer {
         $('box-n68').style.display = (lvl === '1-12' || lvl === '6-12' || (isMGGS && app.mggsMax >= 6)) ? 'flex' : 'none';
         $('box-n910').style.display = (!isMGGS || app.mggsMax >= 9) ? 'flex' : 'none';
         $('wrap-peeo-sub').style.display = app.isPeeo ? 'flex' : 'none';
+        $('wrap-arts4-cond').style.display = (has1112 && app.streams.arts && app.artsSubs[3] && MINORITY_ARTS_4TH.indexOf(app.artsSubs[3]) === -1) ? 'flex' : 'none';
 
         ['arts', 'sci', 'com', 'agr'].forEach(function (k) {
             var chk = $('chk-st-' + k);
@@ -2177,9 +2228,12 @@ footer {
         $('sel-lang3').value = app.lang3;
         $('chk-peeo').checked = !!app.isPeeo;
         $('in-peeo-sub').value = app.peeoSubSchools;
+        $('chk-arts4-perm').checked = !!app.arts4Perm;
         $('chk-ict-lab').checked = !!app.hasIctLab;
         $('chk-cs-opt').checked = !!app.hasCsOpt;
-        $('chk-vp').checked = !!app.hasVp;
+        $('chk-sp-l12').checked = !!app.spL12;
+        $('chk-sp-sr').checked = !!app.spSr;
+        $('chk-sp-lec').checked = !!app.spLec;
         $('chk-show-other-subs').checked = !!app.showOtherSubs;
     }
 
@@ -2253,11 +2307,14 @@ footer {
         function bindChk(id, key) {
             $(id).onchange = function () { app[key] = this.checked; renderAll(); };
         }
+        bindChk('chk-arts4-perm', 'arts4Perm');
         bindChk('chk-sci-extra-agri', 'sciExtraAgri');
         bindChk('chk-peeo', 'isPeeo');
         bindChk('chk-ict-lab', 'hasIctLab');
         bindChk('chk-cs-opt', 'hasCsOpt');
-        bindChk('chk-vp', 'hasVp');
+        bindChk('chk-sp-l12', 'spL12');
+        bindChk('chk-sp-sr', 'spSr');
+        bindChk('chk-sp-lec', 'spLec');
         $('chk-show-other-subs').onchange = function () {
             app.showOtherSubs = this.checked;
             updateStaffSubjects();
@@ -2353,7 +2410,10 @@ footer {
             app.peeoSubSchools = 10;
             app.hasIctLab = true;
             app.hasCsOpt = false;
-            app.hasVp = false;
+            app.arts4Perm = false;
+            app.spL12 = false;
+            app.spSr = false;
+            app.spLec = false;
             syncInputsFromApp();
             renderAll();
             showToast('🏫 कला संकाय PEEO उ.मा.वि. उदाहरण लोड हो गया!');
