@@ -2863,7 +2863,7 @@ table.mini-info-tbl th {
     UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
     <span style="opacity:0.85;font-size:12px;">विद्यालय डिजिटल सूचना पोर्टल • सत्र <span id="ft-year">2026</span></span>
     <div style="margin-top:6px;font-size:12.5px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
-    <div id="site-last-update" style="margin-top:5px;font-size:12px;color:#93c5fd;font-weight:700;">🕒 Last Update: <span id="last-update-val">24/12/2026, 7:36 PM</span></div>
+    <div id="site-last-update" style="margin-top:5px;font-size:12px;color:#93c5fd;font-weight:700;">🕒 Last Update: <span id="last-update-val">27/12/2026, 06:08 AM</span></div>
     <div style="max-width:860px;margin:10px auto 0;padding:8px 12px;background:rgba(255,255,255,0.07);border-left:3px solid var(--saffron);border-radius:8px;font-size:12px;color:#e2e8f0;line-height:1.5;">
         <strong style="color:#fde047;">Disclaimer:</strong> यह राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना की निजी वेबसाइट है, सरकारी वेबसाइट नहीं है। यहाँ दी गई सभी सूचनाएं सरकार की आधिकारिक वेबसाइटों से लेकर जनहित में प्रकाशित की जाती हैं। आधिकारिक कार्य के लिए संबंधित विभाग की आधिकारिक वेबसाइट या विद्यालय कार्यालय से संपर्क करें।
     </div>
@@ -3736,10 +3736,24 @@ table.mini-info-tbl th {
         var d = val ? new Date(val) : new Date();
         if (isNaN(d.getTime())) return;
         var ts = d.getTime();
-        if (!force && ts < latestUpdateTs) return;
+        if (!force && ts <= latestUpdateTs) return;
         latestUpdateTs = ts;
-        el.textContent = formatDateTimeFromAny(d);
+        window.latestUpdateTs = latestUpdateTs;
+        try {
+            el.textContent = d.toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }).replace(/am/i, 'AM').replace(/pm/i, 'PM');
+        } catch (e) {
+            el.textContent = formatDateTimeFromAny(d);
+        }
     }
+    window.updateLastUpdateUI = updateLastUpdateUI;
 
     var toastTimer = null;
     function showToast(msg, ms) {
@@ -9506,34 +9520,15 @@ table.mini-info-tbl th {
 
 <script>
 (function syncAllReposLastUpdate() {
-  const CACHE_KEY = 'gups_tkd_all_repos_last_push';
-  const CACHE_TTL = 5 * 60 * 1000; // 5 मिनट कैश (GitHub API रेट लिमिट से बचने हेतु)
-  const TRACKED_REPOS = ['tkd', 'letterhead-pro', 'itax', 'apar-acr', 'sessional-marks'];
+  const CACHE_KEY = 'gups_tkd_all_repos_last_push_v2';
+  const CACHE_TTL = 60 * 1000; // 1 मिनट कैश (तुरंत नया अपडेट दिखने हेतु)
+  const TRACKED_REPOS = ['tkd', 'letterhead-pro', 'itax', 'acr', 'apar-acr', 'sessional-marks'];
 
   function applyLatestTime(ts) {
     if (!ts || Number.isNaN(ts)) return;
-    if (typeof latestUpdateTs !== 'undefined') {
-      if (ts > latestUpdateTs) {
-        latestUpdateTs = ts;
-        if (typeof updateLastUpdateUI === 'function') {
-          updateLastUpdateUI(latestUpdateTs);
-        }
-      }
-    } else if (typeof updateLastUpdateUI === 'function') {
-      updateLastUpdateUI(ts);
-    } else {
-      const el = document.getElementById('last-update-val'); // अपनी ID के अनुसार बदलें
-      if (el) {
-        el.textContent = new Date(ts).toLocaleString('hi-IN', {
-          timeZone: 'Asia/Kolkata',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true
-        });
-      }
+    if (typeof window.updateLastUpdateUI === 'function') {
+      // केवल तभी बदलेगा जब नया टाइम मौजूदा document.lastModified / Firestore टाइम से बड़ा हो
+      window.updateLastUpdateUI(ts);
     }
   }
 
@@ -9546,25 +9541,39 @@ table.mini-info-tbl th {
   } catch (e) {}
 
   setTimeout(function () {
-  fetch('https://api.github.com/users/gups-tkd/repos?per_page=100')
-    .then(res => (res.ok ? res.json() : null))
-    .then(repos => {
-      if (!Array.isArray(repos)) return;
+    const reqs = [
+      fetch('https://api.github.com/repos/gups-tkd/tkd/commits?per_page=1', { cache: 'no-store' })
+        .then(res => (res.ok ? res.json() : null))
+        .catch(() => null),
+      fetch('https://api.github.com/users/gups-tkd/repos?per_page=100', { cache: 'no-store' })
+        .then(res => (res.ok ? res.json() : null))
+        .catch(() => null)
+    ];
+    Promise.all(reqs).then(function (results) {
+      const commits = results[0];
+      const repos = results[1];
       let maxTs = 0;
-      repos.forEach(repo => {
-        if (!TRACKED_REPOS.includes(repo.name)) return;
-        const t = Date.parse(repo.pushed_at);
-        if (!Number.isNaN(t) && t > maxTs) maxTs = t;
-      });
+      if (Array.isArray(commits) && commits[0] && commits[0].commit) {
+        const cDate = (commits[0].commit.committer && commits[0].commit.committer.date) ||
+                      (commits[0].commit.author && commits[0].commit.author.date);
+        const ct = Date.parse(cDate);
+        if (!Number.isNaN(ct) && ct > maxTs) maxTs = ct;
+      }
+      if (Array.isArray(repos)) {
+        repos.forEach(function (repo) {
+          if (!TRACKED_REPOS.includes(repo.name)) return;
+          const t = Date.parse(repo.pushed_at);
+          if (!Number.isNaN(t) && t > maxTs) maxTs = t;
+        });
+      }
       if (maxTs > 0) {
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: maxTs, savedAt: Date.now() }));
         } catch (e) {}
         applyLatestTime(maxTs);
       }
-    })
-    .catch(() => {});
-  }, 1200);
+    }).catch(function () {});
+  }, 600);
 })();
 </script>
 
