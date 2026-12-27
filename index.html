@@ -1196,7 +1196,7 @@ body.dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
 .portal-card h3, .scheme-card h3 { margin: 0; font-size: 15.5px; color: var(--navy); }
 body.dark .portal-card h3, body.dark .scheme-card h3 { color: #fde68a; }
 .portal-card p, .scheme-card p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
-/* ===== Useful Links (उपयोगी लिंक) स्टाइल ===== */
+/* ===== Useful Links (उपयोगी लिंक — 6 श्रेणी व्यवस्थित हब) स्टाइल ===== */
 .ul-admin-box {
     background: var(--bg);
     border: 1.5px solid var(--saffron);
@@ -1212,28 +1212,87 @@ body.dark .portal-card h3, body.dark .scheme-card h3 { color: #fde68a; }
     color: var(--navy);
 }
 body.dark .ul-admin-box h3 { color: #fbbf24; }
+.ul-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.ul-cat-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.4px solid var(--border);
+    background: var(--bg);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+}
+body.dark .ul-cat-pill { color: #e2e8f0; }
+.ul-cat-pill:hover { border-color: var(--saffron); }
+.ul-cat-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+}
+.ul-group-wrap {
+    margin-bottom: 20px;
+}
+.ul-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    margin-bottom: 11px;
+    border-radius: 11px;
+    background: linear-gradient(90deg, rgba(15, 43, 91, 0.10), rgba(255, 107, 0, 0.08));
+    border-left: 4px solid var(--saffron);
+}
+body.dark .ul-group-head {
+    background: linear-gradient(90deg, rgba(30, 58, 138, 0.45), rgba(255, 107, 0, 0.16));
+}
+.ul-group-head h3 {
+    margin: 0;
+    font-size: 14.8px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+body.dark .ul-group-head h3 { color: #fde68a; }
+.ul-group-sub {
+    font-size: 11.4px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
 .useful-links-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
 }
 .ul-card {
     position: relative;
     background: var(--bg);
-    border: 1px solid var(--border-soft);
-    border-top: 4px solid var(--navy-mid);
-    border-radius: 14px;
-    padding: 15px;
+    border: 1.3px solid var(--border-soft);
+    border-top: 3.5px solid var(--navy-mid);
+    border-radius: 13px;
+    padding: 13px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
     box-shadow: var(--shadow);
-    transition: transform 0.18s, box-shadow 0.18s;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
 }
 .ul-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 43, 91, 0.14);
+    border-color: var(--saffron);
+    box-shadow: 0 8px 18px rgba(15, 43, 91, 0.13);
 }
 .ul-card-top {
     display: flex;
@@ -1242,41 +1301,78 @@ body.dark .ul-admin-box h3 { color: #fbbf24; }
     align-items: center;
     gap: 6px;
 }
+.ul-head-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 6px;
+}
+.ul-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(15, 43, 91, 0.09);
+    border: 1px solid var(--border-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+body.dark .ul-icon-box { background: rgba(147, 197, 253, 0.14); }
 .ul-new-tag {
     display: inline-block;
     background: linear-gradient(135deg, #f97316, #dc2626);
     color: #fff;
-    font-size: 10px;
+    font-size: 9.8px;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
     animation: newsLiveBlink 1.3s infinite;
 }
 .ul-title {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 13.6px;
     font-weight: 800;
     color: var(--navy);
-    line-height: 1.45;
+    line-height: 1.35;
     word-break: break-word;
 }
 body.dark .ul-title { color: #fde68a; }
+.ul-desc {
+    margin: 4px 0 0;
+    font-size: 11.8px;
+    color: var(--text-muted);
+    line-height: 1.42;
+}
 .ul-url-text {
-    font-size: 12px;
+    font-size: 11px;
     color: #2563eb;
     word-break: break-all;
     text-decoration: underline;
     display: inline-block;
+    margin-top: 5px;
+    opacity: 0.92;
 }
 body.dark .ul-url-text { color: #93c5fd; }
 .ul-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     padding-top: 8px;
     border-top: 1px dashed var(--border);
+}
+.ul-note-foot {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--navy);
+    font-size: 11.6px;
+    color: var(--text-muted);
 }
 
 
@@ -2739,14 +2835,17 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
     <div class="cards-grid" id="portals-grid"></div>
 </section>
 
-<!-- ===== 9B. उपयोगी लिंक (Useful Links — लाइव वेबलिंक एवं एडमिन बॉक्स) ===== -->
+<!-- ===== 9B. उपयोगी लिंक (Useful Links — 6 श्रेणियों में व्यवस्थित आधिकारिक पोर्टल) ===== -->
 <section class="tab-section panel" id="useful-links">
     <div class="sec-head">
         <div>
-            <h2 class="sec-title">🔗 Useful Links (महत्वपूर्ण एवं उपयोगी वेबलिंक)</h2>
-            <div class="sec-sub">भर्ती, प्रवेश पत्र (Admit Card), परिणाम, छात्रवृत्ति व आवश्यक ऑनलाइन पोर्टल — किसी भी लिंक पर क्लिक करके सीधे वेबपेज खोलें</div>
+            <h2 class="sec-title">🔗 Useful Links — राजस्थान शिक्षा विभाग एवं महत्वपूर्ण सरकारी पोर्टल</h2>
+            <div class="sec-sub">विद्यालय पोर्टल, शिक्षक एवं कर्मचारी, विद्यार्थी व छात्रवृत्ति, शिक्षण सामग्री, परीक्षा एवं परिणाम तथा सरकारी पोर्टल — 6 श्रेणियों में व्यवस्थित</div>
         </div>
-        <span id="ul-count-badge" class="badge badge-navy" style="padding:6px 12px;font-size:12.5px;">कुल लिंक: 0</span>
+        <div class="btn-group">
+            <span id="ul-count-badge" class="badge badge-navy" style="padding:6px 12px;font-size:12px;">कुल लिंक: 60</span>
+            <button type="button" id="btn-sync-ul-2026" class="btn btn-sm btn-outline admin-only" title="सभी 60 आधिकारिक Useful Links पुनः लोड व क्लाउड सिंक करें">🔄 सभी आधिकारिक लिंक लोड करें</button>
+        </div>
     </div>
 
     <!-- एडमिन लेवल लिंक जोड़ने / संपादित करने का बॉक्स -->
@@ -2755,29 +2854,38 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         <div class="form-err" id="err-useful-link"></div>
         <input type="hidden" id="ul-edit-id">
         <div class="form-grid">
-            <div class="field full">
-                <label>लिंक का विवरण / शीर्षक (Description / Title) *</label>
-                <textarea id="ul-title" class="textarea" rows="2" placeholder="उदा. Admit Card live (Paper-2) : DIRECT RECRUITMENT OF VARIOUS CONTRACTUAL TEACHING ASSOCIATE POSTS OF RAJCES -2026"></textarea>
+            <div class="field">
+                <label>लिंक का नाम / शीर्षक (Title) *</label>
+                <input type="text" id="ul-title" class="input" placeholder="उदा. एकीकृत शाला दर्पण / PayManager">
+            </div>
+            <div class="field">
+                <label>आइकन (Emoji — वैकल्पिक)</label>
+                <input type="text" id="ul-icon" class="input" maxlength="6" placeholder="उदा. 🏫 / 👨‍🏫 / 🎓 / 📚 / 🏆 / 🏛️">
             </div>
             <div class="field full">
-                <label>वेबपेज लिंक (URL) *</label>
-                <input type="url" id="ul-url" class="input" placeholder="https://recruitment.rajasthan.gov.in/rectlogingetadmitcard">
+                <label>उपयोग / संक्षिप्त विवरण (Description)</label>
+                <textarea id="ul-desc" class="textarea" rows="2" placeholder="उदा. विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख ऑनलाइन कार्य"></textarea>
+            </div>
+            <div class="field full">
+                <label>वेबपेज लिंक (Direct URL) *</label>
+                <input type="url" id="ul-url" class="input" placeholder="https://rajshaladarpan.rajasthan.gov.in/">
             </div>
             <div class="field">
                 <label>श्रेणी (Category)</label>
                 <select id="ul-cat" class="select">
-                    <option value="भर्ती व एडमिट कार्ड">भर्ती व एडमिट कार्ड</option>
-                    <option value="शिक्षा व परीक्षा">शिक्षा व परीक्षा</option>
-                    <option value="छात्रवृत्ति व योजना">छात्रवृत्ति व योजना</option>
-                    <option value="सरकारी सेवा व पोर्टल">सरकारी सेवा व पोर्टल</option>
-                    <option value="अन्य उपयोगी लिंक">अन्य उपयोगी लिंक</option>
+                    <option value="विद्यालय पोर्टल">🏫 विद्यालय पोर्टल</option>
+                    <option value="शिक्षक एवं कर्मचारी">👨‍🏫 शिक्षक एवं कर्मचारी</option>
+                    <option value="विद्यार्थी एवं छात्रवृत्ति">🎓 विद्यार्थी एवं छात्रवृत्ति</option>
+                    <option value="शिक्षण सामग्री">📚 शिक्षण सामग्री</option>
+                    <option value="परीक्षा एवं परिणाम">🏆 परीक्षा एवं परिणाम</option>
+                    <option value="सरकारी पोर्टल">🏛️ सरकारी पोर्टल</option>
                 </select>
             </div>
             <div class="field">
                 <label>NEW बैज दिखाएं?</label>
                 <select id="ul-isnew" class="select">
-                    <option value="1">हाँ (NEW बैज)</option>
                     <option value="0">नहीं</option>
+                    <option value="1">हाँ (NEW बैज)</option>
                 </select>
             </div>
         </div>
@@ -2788,20 +2896,29 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
     </div>
 
     <!-- खोज व श्रेणी फ़िल्टर -->
-    <div class="toolbar">
-        <input type="text" id="ul-search" class="input search-input" placeholder="🔍 लिंक का विवरण या URL खोजें (उदा. Admit Card, RAJCES, Scholarship)...">
+    <div class="toolbar no-print" style="margin-bottom:10px;">
+        <input type="text" id="ul-search" class="input search-input" placeholder="🔍 पोर्टल का नाम, विवरण या URL खोजें (उदा. शाला दर्पण, PayManager, SIPF, RBSE, DIKSHA, UDISE, लाडो, SSO)...">
         <select id="ul-cat-filter" class="select filter-select" style="min-width:190px;">
-            <option value="">सभी श्रेणियाँ</option>
-            <option value="भर्ती व एडमिट कार्ड">भर्ती व एडमिट कार्ड</option>
-            <option value="शिक्षा व परीक्षा">शिक्षा व परीक्षा</option>
-            <option value="छात्रवृत्ति व योजना">छात्रवृत्ति व योजना</option>
-            <option value="सरकारी सेवा व पोर्टल">सरकारी सेवा व पोर्टल</option>
-            <option value="अन्य उपयोगी लिंक">अन्य उपयोगी लिंक</option>
+            <option value="">✨ सभी 6 श्रेणियाँ</option>
+            <option value="विद्यालय पोर्टल">🏫 विद्यालय पोर्टल</option>
+            <option value="शिक्षक एवं कर्मचारी">👨‍🏫 शिक्षक एवं कर्मचारी</option>
+            <option value="विद्यार्थी एवं छात्रवृत्ति">🎓 विद्यार्थी एवं छात्रवृत्ति</option>
+            <option value="शिक्षण सामग्री">📚 शिक्षण सामग्री</option>
+            <option value="परीक्षा एवं परिणाम">🏆 परीक्षा एवं परिणाम</option>
+            <option value="सरकारी पोर्टल">🏛️ सरकारी पोर्टल</option>
         </select>
+        <button type="button" id="btn-ul-clear" class="btn btn-sm btn-outline">↺ रीसेट</button>
     </div>
 
-    <!-- लाइव लिंक कार्ड्स -->
-    <div class="useful-links-grid" id="useful-links-grid"></div>
+    <!-- 6 श्रेणी पिल्स -->
+    <div class="ul-cat-pills no-print" id="ul-cat-pills"></div>
+
+    <!-- 6 श्रेणियों में व्यवस्थित लाइव लिंक -->
+    <div id="useful-links-grid"></div>
+
+    <div class="ul-note-foot">
+        <strong>ℹ️ उपयोगी नोट:</strong> कुछ कर्मचारी एवं विभागीय पोर्टल (जैसे Staff Window, PayManager, SIPF, IFMS, RajKaj, UDISE+) केवल अधिकृत यूज़र आईडी व पासवर्ड से ही उपयोग किए जा सकते हैं। किसी भी लिंक को खोलने के लिए <strong>Open Website ↗</strong> पर क्लिक करें।
+    </div>
 </section>
 
 <!-- ===== 10. सरकारी योजनाएं (राजस्थान शिक्षा विभाग 2026-27 — विस्तृत एवं संपादन योग्य) ===== -->
@@ -4813,16 +4930,587 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         { id: 8, name: 'MDM', url: 'https://pmposhan.education.gov.in/' }
     ];
 
+    var UL_SCHEMA_VER = '2026-27-v2';
+    var UL_CATEGORIES_META = [
+        { key: 'विद्यालय पोर्टल', icon: '🏫', sub: 'शाला दर्पण, PSP, UDISE+, RTE, ज्ञान संकल्प, समग्र शिक्षा' },
+        { key: 'शिक्षक एवं कर्मचारी', icon: '👨‍🏫', sub: 'Staff Window, PayManager, IFMS, SIPF, SSO, Treasury' },
+        { key: 'विद्यार्थी एवं छात्रवृत्ति', icon: '🎓', sub: 'BSP, DBT, गार्गी, लाडो प्रोत्साहन, पालनहार, NMMS, Scholarship' },
+        { key: 'शिक्षण सामग्री', icon: '📚', sub: 'DIKSHA, NCERT, RSCERT, ePathshala, शाला संवाद, PM e-Vidya' },
+        { key: 'परीक्षा एवं परिणाम', icon: '🏆', sub: 'RBSE, कक्षा 5, 8, 10, 12, NTA, CBSE एवं भर्ती प्रवेश पत्र' },
+        { key: 'सरकारी पोर्टल', icon: '🏛️', sub: 'राजस्थान सरकार, शिक्षा विभाग, जन आधार, RajKaj, वित्त विभाग' }
+    ];
     var DEFAULT_USEFUL_LINKS = [
         {
-            id: 1764828000001,
-            title: 'Admit Card live (Paper-2) : DIRECT RECRUITMENT OF VARIOUS CONTRACTUAL TEACHING ASSOCIATE POSTS OF RAJCES -2026',
-            url: 'https://recruitment.rajasthan.gov.in/rectlogingetadmitcard',
-            cat: 'भर्ती व एडमिट कार्ड',
-            date: '04/12/2026',
-            isNew: true
+                "id": "ul_01",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "🏫",
+                "title": "एकीकृत शाला दर्पण (Integrated Shala Darpan)",
+                "desc": "विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख प्रशासनिक व शैक्षणिक कार्य।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_02",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "🔍",
+                "title": "Schools in Rajasthan (शाला दर्पण स्कूल पोर्टल)",
+                "desc": "राजस्थान के राजकीय विद्यालयों की प्रोफाइल, स्कूल लॉगिन व जानकारी।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Public2/Default.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_03",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "📊",
+                "title": "UDISE+ पोर्टल",
+                "desc": "विद्यालय की वार्षिक जानकारी, छात्र-शिक्षक प्रोफाइल एवं डेटा प्रविष्टि।",
+                "url": "https://udiseplus.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_04",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "📑",
+                "title": "UDISE+ Report Module (Know Your School)",
+                "desc": "UDISE रिपोर्ट कार्ड एवं विद्यालय की विस्तृत प्रोफाइल देखें।",
+                "url": "https://kys.udiseplus.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_05",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "📈",
+                "title": "Performance Grading Index (PGI)",
+                "desc": "विद्यालयी शिक्षा की गुणवत्ता एवं जिला-राज्य सूचकांक का मूल्यांकन।",
+                "url": "https://pgi.udiseplus.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_06",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "🏢",
+                "title": "राजस्थान प्राइवेट स्कूल पोर्टल (PSP)",
+                "desc": "निजी विद्यालय मान्यता, क्रमोन्नति, RTE एवं विभागीय कार्य।",
+                "url": "https://rajpsp.nic.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_07",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "📝",
+                "title": "RTE Admission Portal (निःशुल्क प्रवेश)",
+                "desc": "शिक्षा के अधिकार (RTE) के अंतर्गत ऑनलाइन प्रवेश आवेदन एवं जानकारी।",
+                "url": "https://rajpsp.nic.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_08",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "🤝",
+                "title": "ज्ञान संकल्प पोर्टल (Gyan Sankalp)",
+                "desc": "विद्यालयों की आधारभूत सुविधाओं के विकास हेतु CSR एवं भामाशाह/दानदाता सहयोग।",
+                "url": "https://gyansankalp.nic.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_09",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "📡",
+                "title": "विद्या समीक्षा केंद्र (VSK)",
+                "desc": "विद्यालयी शिक्षा संबंधी निगरानी, उपस्थिति एवं डेटा आधारित समीक्षा।",
+                "url": "https://rajshiksha.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_10",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "🏗️",
+                "title": "समग्र शिक्षा राजस्थान (Samagra Shiksha)",
+                "desc": "विद्यालय विकास अनुदान, आधारभूत संरचना एवं समग्र शिक्षा कार्यक्रम।",
+                "url": "https://samagra.education.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_11",
+                "cat": "विद्यालय पोर्टल",
+                "icon": "🍛",
+                "title": "PM POSHAN (मिड-डे मील पोर्टल)",
+                "desc": "विद्यालय पोषाहार दैनिक रिपोर्टिंग, खाद्यान्न एवं कन्वर्जन कॉस्ट प्रबंधन।",
+                "url": "https://pmposhan.education.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_12",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "👨‍🏫",
+                "title": "शाला दर्पण Staff Window",
+                "desc": "शिक्षक लॉगिन, प्रोफाइल, अवकाश, APAR, ट्रांसफर एवं स्टाफ संबंधी समस्त कार्य।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Staff/StaffLogin.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_13",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🔐",
+                "title": "Staff Login (कार्मिक लॉगिन)",
+                "desc": "शिक्षक एवं विभागीय कार्मिकों का व्यक्तिगत शाला दर्पण लॉगिन।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Staff/StaffLogin.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_14",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🪪",
+                "title": "Staff Profile (कर्मचारी प्रोफाइल)",
+                "desc": "कर्मचारी प्रपत्र-10, सेवा विवरण, प्रशिक्षण व व्यक्तिगत प्रोफाइल अद्यतन।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/SD2/Home/Staff/StaffLogin.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_15",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🔄",
+                "title": "Teacher Transfer Orders (स्थानांतरण आदेश)",
+                "desc": "शिक्षक स्थानांतरण आदेश, काउंसलिंग एवं विभागीय कार्यक्रम।",
+                "url": "https://education.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_16",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "📢",
+                "title": "Staff Circulars (विभागीय परिपत्र)",
+                "desc": "शाला दर्पण एवं शिक्षा निदेशालय के विभागीय परिपत्र एवं ताज़ा सूचनाएँ।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_17",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "💼",
+                "title": "IFMS 3.0 Rajasthan",
+                "desc": "एकीकृत वित्तीय प्रबंधन प्रणाली, GA-55, वेतन बिल व कर्मचारी सेवाएँ।",
+                "url": "https://ifms.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_18",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "💰",
+                "title": "PayManager (कर्मचारी वेतन व पर्ची)",
+                "desc": "कर्मचारी मासिक वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी ऑनलाइन कार्य।",
+                "url": "https://paymanager.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_19",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🧾",
+                "title": "PayManager DDO Portal",
+                "desc": "DDO लॉगिन द्वारा वेतन बिल, एरियर, भत्ते एवं अन्य विभागीय बिल तैयार करना।",
+                "url": "https://paymanager.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_20",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🛡️",
+                "title": "SIPF Rajasthan (Employee Portal)",
+                "desc": "GPF, राज्य बीमा (SI), लोन, कटौती एवं कर्मचारी बीमा संबंधी सेवाएँ।",
+                "url": "https://sipf.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_21",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🔑",
+                "title": "Rajasthan SSO (कर्मचारी एकीकृत लॉगिन)",
+                "desc": "राजकाज, SIPF, RGHS, आयकर व राज्य की सभी कर्मचारी सेवाओं का सिंगल लॉगिन।",
+                "url": "https://sso.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_22",
+                "cat": "शिक्षक एवं कर्मचारी",
+                "icon": "🏦",
+                "title": "Rajasthan Treasury (कोष एवं लेखा)",
+                "desc": "कोष एवं लेखा विभाग, बिल स्थिति एवं ई-ग्रास/चालान संबंधी जानकारी।",
+                "url": "https://treasury.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_23",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🎁",
+                "title": "Beneficiary Scheme Portal (BSP)",
+                "desc": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी, साइकिल एवं विद्यार्थी लाभार्थी योजनाएँ।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_24",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "💳",
+                "title": "DBT Beneficiary Login",
+                "desc": "विद्यार्थी योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) एवं जनाधार प्रमाणीकरण कार्य।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_25",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🎒",
+                "title": "शाला दर्पण छात्र लाभार्थी योजनाएँ",
+                "desc": "विद्यालय स्तर की निःशुल्क पुस्तक, गणवेश, ट्रांसपोर्ट वाउचर व छात्र योजनाएँ।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "isNew": false
+        },
+        {
+                "id": "ul_26",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "⚖️",
+                "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJE)",
+                "desc": "SC, ST, OBC, MBC, EBC एवं विशेष योग्यजन छात्रवृत्ति योजनाएँ।",
+                "url": "https://sje.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_27",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🎓",
+                "title": "राजस्थान छात्रवृत्ति पोर्टल (SJMS)",
+                "desc": "राज्य छात्रवृत्ति ऑनलाइन आवेदन, सत्यापन एवं भुगतान स्थिति जाँचें।",
+                "url": "https://sje.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_28",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🇮🇳",
+                "title": "National Scholarship Portal (NSP)",
+                "desc": "केंद्र सरकार की समस्त पूर्व-मैट्रिक एवं उत्तर-मैट्रिक छात्रवृत्तियाँ।",
+                "url": "https://scholarships.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_29",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "👧",
+                "title": "लाडो प्रोत्साहन योजना",
+                "desc": "पात्र बालिका के जन्म से स्नातक तक 7 किस्तों में ₹1,50,000 आर्थिक सहायता।",
+                "url": "https://wcd.rajasthan.gov.in/",
+                "isNew": true
+        },
+        {
+                "id": "ul_30",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🤲",
+                "title": "पालनहार योजना",
+                "desc": "पात्र अनाथ एवं विशेष श्रेणी के जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु सहायता।",
+                "url": "https://sje.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_31",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🎯",
+                "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना",
+                "desc": "पात्र मेधावी विद्यार्थियों के लिए प्रतियोगी परीक्षाओं हेतु निःशुल्क कोचिंग सहायता।",
+                "url": "https://sje.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_32",
+                "cat": "विद्यार्थी एवं छात्रवृत्ति",
+                "icon": "🏅",
+                "title": "NMMS Scholarship (राष्ट्रीय छात्रवृत्ति)",
+                "desc": "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति परीक्षा एवं छात्रवृत्ति आवेदन।",
+                "url": "https://scholarships.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_33",
+                "cat": "शिक्षण सामग्री",
+                "icon": "💬",
+                "title": "शाला संवाद (Shala Samvad)",
+                "desc": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थियों के लिए नियमित अध्ययन सामग्री।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_34",
+                "cat": "शिक्षण सामग्री",
+                "icon": "🖥️",
+                "title": "शाला संवाद ई-लर्निंग (e-Kaksha / PRAYAS)",
+                "desc": "SMILE, e-Kaksha, PRAYAS वर्कबुक, वीडियो लेसन एवं प्रश्न बैंक।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_35",
+                "cat": "शिक्षण सामग्री",
+                "icon": "📱",
+                "title": "DIKSHA राजस्थान",
+                "desc": "राजस्थान के शिक्षकों व विद्यार्थियों के लिए पाठ्यक्रम आधारित डिजिटल सामग्री।",
+                "url": "https://diksha.gov.in/rj/",
+                "isNew": false
+        },
+        {
+                "id": "ul_36",
+                "cat": "शिक्षण सामग्री",
+                "icon": "📚",
+                "title": "DIKSHA राष्ट्रीय पोर्टल",
+                "desc": "QR कोड आधारित पुस्तक सामग्री, निष्ठा प्रशिक्षण एवं राष्ट्रीय ई-लर्निंग।",
+                "url": "https://diksha.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_37",
+                "cat": "शिक्षण सामग्री",
+                "icon": "📖",
+                "title": "ePathshala (डिजिटल पुस्तकें)",
+                "desc": "NCERT की कक्षा 1 से 12 तक की निःशुल्क ई-पुस्तकें एवं ऑडियो-वीडियो सामग्री।",
+                "url": "https://epathshala.nic.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_38",
+                "cat": "शिक्षण सामग्री",
+                "icon": "📘",
+                "title": "NCERT (राष्ट्रीय शैक्षिक अनुसंधान)",
+                "desc": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक मार्गदर्शिका एवं शैक्षणिक संसाधन।",
+                "url": "https://ncert.nic.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_39",
+                "cat": "शिक्षण सामग्री",
+                "icon": "🔬",
+                "title": "RSCERT उदयपुर",
+                "desc": "राज्य शैक्षिक अनुसंधान, शिक्षक प्रशिक्षण, पाठ्यक्रम एवं मूल्यांकन सामग्री।",
+                "url": "https://rscert.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_40",
+                "cat": "शिक्षण सामग्री",
+                "icon": "📕",
+                "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)",
+                "desc": "राज्य की पाठ्यपुस्तकों की ऑनलाइन प्रतियाँ एवं पुस्तक वितरण संबंधी जानकारी।",
+                "url": "https://rstb.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_41",
+                "cat": "शिक्षण सामग्री",
+                "icon": "📺",
+                "title": "PM e-Vidya",
+                "desc": "मल्टी-मोड ऑनलाइन शिक्षा, स्वयं प्रभा टीवी चैनल एवं डिजिटल अध्ययन सामग्री।",
+                "url": "https://pmevidya.education.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_42",
+                "cat": "शिक्षण सामग्री",
+                "icon": "💻",
+                "title": "SWAYAM (ऑनलाइन पाठ्यक्रम)",
+                "desc": "कक्षा 9 से उच्च शिक्षा तक निःशुल्क MOOC ऑनलाइन पाठ्यक्रम एवं प्रमाण-पत्र।",
+                "url": "https://swayam.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_43",
+                "cat": "शिक्षण सामग्री",
+                "icon": "🌐",
+                "title": "NIOS (मुक्त विद्यालयी शिक्षा)",
+                "desc": "राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान के पाठ्यक्रम, प्रवेश एवं परीक्षा जानकारी।",
+                "url": "https://www.nios.ac.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_44",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🏛️",
+                "title": "RBSE अजमेर (माध्यमिक शिक्षा बोर्ड)",
+                "desc": "राजस्थान माध्यमिक एवं उच्च माध्यमिक बोर्ड की आधिकारिक सूचनाएँ एवं आदेश।",
+                "url": "https://rajeduboard.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_45",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🏆",
+                "title": "RBSE Result (बोर्ड परीक्षा परिणाम)",
+                "desc": "राजस्थान बोर्ड कक्षा 10 एवं कक्षा 12 के आधिकारिक परीक्षा परिणाम।",
+                "url": "https://rajresults.nic.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_46",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "📅",
+                "title": "RBSE Time Table (समय सारणी)",
+                "desc": "राजस्थान बोर्ड परीक्षा समय सारणी एवं परीक्षा संबंधी दिशानिर्देश।",
+                "url": "https://rajeduboard.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_47",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "📝",
+                "title": "RBSE Model Papers (मॉडल पेपर)",
+                "desc": "बोर्ड परीक्षा के आधिकारिक मॉडल प्रश्न पत्र एवं अंक योजना।",
+                "url": "https://rajeduboard.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_48",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "📋",
+                "title": "RBSE Syllabus (पाठ्यक्रम)",
+                "desc": "माध्यमिक व उच्च माध्यमिक बोर्ड परीक्षा का नवीनतम पाठ्यक्रम।",
+                "url": "https://rajeduboard.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_49",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🎒",
+                "title": "कक्षा 5 एवं 8 बोर्ड परीक्षा (शाला दर्पण)",
+                "desc": "प्रारंभिक शिक्षा पूर्णता प्रमाण-पत्र (कक्षा 5 व 8) आवेदन, एडमिट कार्ड व परिणाम।",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_50",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🎯",
+                "title": "NTA (National Testing Agency)",
+                "desc": "राष्ट्रीय स्तर की प्रतियोगी व प्रवेश परीक्षाओं (NEET, JEE, CUET) की सूचनाएँ।",
+                "url": "https://www.nta.ac.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_51",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🖋️",
+                "title": "NTA Examination Portal",
+                "desc": "विभिन्न राष्ट्रीय परीक्षाओं हेतु ऑनलाइन आवेदन, प्रवेश पत्र एवं स्कोरकार्ड सेवाएँ।",
+                "url": "https://exams.nta.ac.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_52",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🏫",
+                "title": "CBSE आधिकारिक पोर्टल",
+                "desc": "केंद्रीय माध्यमिक शिक्षा बोर्ड की परीक्षा, परिणाम एवं शैक्षणिक सूचनाएँ।",
+                "url": "https://www.cbse.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_53",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🔔",
+                "title": "राष्ट्रीय एवं राज्य परीक्षा सूचनाएँ (Recruitment)",
+                "desc": "राजस्थान भर्ती, प्रवेश एवं प्रतियोगी परीक्षाओं के ताज़ा अपडेट व आवेदन।",
+                "url": "https://recruitment.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_54",
+                "cat": "परीक्षा एवं परिणाम",
+                "icon": "🪪",
+                "title": "RAJCES-2026 Admit Card (Paper-2)",
+                "desc": "Direct Recruitment of Various Contractual Teaching Associate Posts of RAJCES-2026 Admit Card.",
+                "url": "https://recruitment.rajasthan.gov.in/rectlogingetadmitcard",
+                "isNew": true
+        },
+        {
+                "id": "ul_55",
+                "cat": "सरकारी पोर्टल",
+                "icon": "🏛️",
+                "title": "राजस्थान शिक्षा सेक्टर पोर्टल",
+                "desc": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं अधीनस्थ कार्यालयों के लिंक।",
+                "url": "https://education.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_56",
+                "cat": "सरकारी पोर्टल",
+                "icon": "📜",
+                "title": "माध्यमिक शिक्षा विभाग राजस्थान",
+                "desc": "माध्यमिक एवं स्कूल शिक्षा विभाग के आधिकारिक आदेश, परिपत्र व सूचनाएँ।",
+                "url": "https://rajshiksha.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_57",
+                "cat": "सरकारी पोर्टल",
+                "icon": "👨‍👩‍👧‍👦",
+                "title": "जन आधार पोर्टल (Jan Aadhaar)",
+                "desc": "परिवार पहचान, जन आधार कार्ड, ई-केवाईसी एवं सरकारी योजनाओं का DBT लिंकिंग।",
+                "url": "https://janaadhaar.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_58",
+                "cat": "सरकारी पोर्टल",
+                "icon": "📁",
+                "title": "RajKaj (राजस्थान ई-ऑफिस)",
+                "desc": "सरकारी कार्यालयों की ई-ऑफिस, ऑनलाइन पत्रावली, अवकाश एवं सेवा कार्य।",
+                "url": "https://rajkaj.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_59",
+                "cat": "सरकारी पोर्टल",
+                "icon": "📊",
+                "title": "वित्त विभाग राजस्थान (Finance Dept)",
+                "desc": "राजस्थान बजट 2026-27, वेतन नियम, वित्तीय आदेश एवं परिपत्र।",
+                "url": "https://finance.rajasthan.gov.in/",
+                "isNew": false
+        },
+        {
+                "id": "ul_60",
+                "cat": "सरकारी पोर्टल",
+                "icon": "🏰",
+                "title": "राजस्थान सरकार (आधिकारिक वेबसाइट)",
+                "desc": "राजस्थान राज्य सरकार की मुख्य आधिकारिक वेबसाइट, योजनाएँ एवं नागरिक सेवाएँ।",
+                "url": "https://rajasthan.gov.in/",
+                "isNew": false
         }
-    ];
+];
+
+    function upgradeUsefulLinksIfLegacy(savedArr, savedVer) {
+        if (savedVer === UL_SCHEMA_VER && Array.isArray(savedArr) && savedArr.length) {
+            return savedArr;
+        }
+        var fresh = JSON.parse(JSON.stringify(DEFAULT_USEFUL_LINKS));
+        if (Array.isArray(savedArr) && savedArr.length) {
+            savedArr.forEach(function (it) {
+                if (!it || !it.url) return;
+                var u = String(it.url).trim().toLowerCase();
+                var exists = fresh.some(function (f) {
+                    return String(f.url || '').trim().toLowerCase() === u && String(f.title || '').trim().toLowerCase() === String(it.title || '').trim().toLowerCase();
+                });
+                var isOldDefaultRajces = String(it.id) === '1764828000001' || u.indexOf('rectlogingetadmitcard') !== -1;
+                if (!exists && !isOldDefaultRajces) {
+                    fresh.unshift({
+                        id: it.id || ('ul_custom_' + Date.now()),
+                        cat: (UL_CATEGORIES_META.some(function (m) { return m.key === it.cat; }) ? it.cat : 'परीक्षा एवं परिणाम'),
+                        icon: it.icon || '🔗',
+                        title: it.title || 'उपयोगी लिंक',
+                        desc: it.desc || '',
+                        url: it.url,
+                        date: it.date || '',
+                        isNew: !!it.isNew
+                    });
+                }
+            });
+        }
+        return fresh;
+    }
 
     /* ===== 3. एकीकृत डेटा स्टेट (localStorage + Firestore main_data) ===== */
     function getDefaultState() {
@@ -4844,6 +5532,7 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
             ordersConfig: { folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' },
             newsScriptUrl: '',
             ordersManual: [],
+            usefulLinksVersion: UL_SCHEMA_VER,
             usefulLinks: JSON.parse(JSON.stringify(DEFAULT_USEFUL_LINKS)),
             admitMeta: { center: '', rooms: {} }
         };
@@ -4872,7 +5561,8 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                     calendars: (parsed.calendars && typeof parsed.calendars === 'object') ? parsed.calendars : def.calendars,
                     ordersConfig: Object.assign({}, def.ordersConfig, (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') ? parsed.ordersConfig : {}),
                     ordersManual: Array.isArray(parsed.ordersManual) ? parsed.ordersManual : [],
-                    usefulLinks: Array.isArray(parsed.usefulLinks) ? parsed.usefulLinks : def.usefulLinks,
+                    usefulLinksVersion: UL_SCHEMA_VER,
+                    usefulLinks: upgradeUsefulLinksIfLegacy(parsed.usefulLinks, parsed.usefulLinksVersion),
                     newsScriptUrl: typeof parsed.newsScriptUrl === 'string' ? parsed.newsScriptUrl : '',
                     admitMeta: (parsed.admitMeta && typeof parsed.admitMeta === 'object') ? Object.assign({ center: '', rooms: {} }, parsed.admitMeta) : { center: '', rooms: {} }
                 };
@@ -6397,15 +7087,73 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         return u;
     }
 
+    function getUlCatIcon(catName) {
+        var found = UL_CATEGORIES_META.find(function (m) { return m.key === catName; });
+        return found ? found.icon : '🔗';
+    }
+
+    function renderUsefulLinkCard(it, num) {
+        var safeUrl = normalizeWebUrl(it.url);
+        var waText = it.title + (it.desc ? (' — ' + it.desc) : '') + '\n' + safeUrl;
+        var waHref = 'https://wa.me/?text=' + encodeURIComponent(waText);
+        var newBadge = it.isNew ? '<span class="ul-new-tag">● NEW</span>' : '';
+        var ic = it.icon || getUlCatIcon(it.cat);
+        return '<div class="ul-card">' +
+            '<div>' +
+                '<div class="ul-card-top">' +
+                    '<span class="badge badge-navy">' + esc(getUlCatIcon(it.cat)) + ' ' + esc(it.cat || 'सरकारी पोर्टल') + '</span>' +
+                    '<div style="display:flex;align-items:center;gap:5px;">' +
+                        newBadge +
+                        (it.date ? '<span style="font-size:10.5px;color:var(--text-muted);font-weight:700;">📅 ' + esc(it.date) + '</span>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<div class="ul-head-row">' +
+                    '<span class="ul-icon-box" aria-hidden="true">' + esc(ic) + '</span>' +
+                    '<div style="flex:1;min-width:0;">' +
+                        '<h3 class="ul-title">' + num + '. ' + esc(it.title) + '</h3>' +
+                        (it.desc ? '<p class="ul-desc">' + esc(it.desc) + '</p>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="ul-url-text">' + esc(safeUrl) + '</a>' +
+            '</div>' +
+            '<div class="ul-actions">' +
+                '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 Open Website ↗</a>' +
+                '<a href="' + esc(waHref) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success" title="WhatsApp पर शेयर करें">📲 शेयर</a>' +
+                '<button type="button" class="btn btn-sm btn-outline admin-only" data-edit-ul="' + esc(it.id) + '" title="संपादित करें">✏️ Edit</button>' +
+                '<button type="button" class="btn btn-sm btn-danger admin-only" data-del-ul="' + esc(it.id) + '" title="हटाएँ">🗑️</button>' +
+            '</div>' +
+        '</div>';
+    }
+
     function renderUsefulLinks() {
-        var grid = $('useful-links-grid');
-        if (!grid) return;
+        var container = $('useful-links-grid');
+        if (!container) return;
         var all = Array.isArray(state.usefulLinks) ? state.usefulLinks : [];
         var q = ($('ul-search') ? $('ul-search').value : '').trim().toLowerCase();
         var cat = $('ul-cat-filter') ? $('ul-cat-filter').value : '';
+
+        /* 6 श्रेणी पिल्स अपडेट करें */
+        var catCounts = {};
+        all.forEach(function (it) {
+            var c = (it && it.cat) ? String(it.cat) : 'सरकारी पोर्टल';
+            catCounts[c] = (catCounts[c] || 0) + 1;
+        });
+        var pillsWrap = $('ul-cat-pills');
+        if (pillsWrap) {
+            var pillsHtml = '<button type="button" class="ul-cat-pill ' + (!cat ? 'active' : '') + '" data-ul-cat="">✨ सभी (' + all.length + ')</button>';
+            UL_CATEGORIES_META.forEach(function (m) {
+                pillsHtml += '<button type="button" class="ul-cat-pill ' + (cat === m.key ? 'active' : '') + '" data-ul-cat="' + esc(m.key) + '">' + esc(m.icon) + ' ' + esc(m.key) + ' (' + (catCounts[m.key] || 0) + ')</button>';
+            });
+            pillsWrap.innerHTML = pillsHtml;
+        }
+
         var list = all.filter(function (item) {
+            if (!item) return false;
             if (cat && String(item.cat || '') !== cat) return false;
-            if (q && (String(item.title || '') + ' ' + String(item.url || '') + ' ' + String(item.cat || '')).toLowerCase().indexOf(q) === -1) return false;
+            if (q) {
+                var hay = [item.title, item.desc, item.url, item.cat].join(' ').toLowerCase();
+                if (hay.indexOf(q) === -1) return false;
+            }
             return true;
         });
 
@@ -6416,37 +7164,44 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         }
 
         if (!list.length) {
-            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted);background:var(--bg);border:1.5px dashed var(--border);border-radius:12px;">' +
+            container.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);background:var(--bg);border:1.5px dashed var(--border);border-radius:12px;">' +
                 (all.length ? 'खोज या श्रेणी फ़िल्टर के अनुसार कोई लिंक नहीं मिला।' : 'अभी कोई Useful Link दर्ज नहीं है। एडमिन लॉगिन करके ऊपर बॉक्स से नया लिंक जोड़ें।') +
                 '</div>';
             return;
         }
 
-        grid.innerHTML = list.map(function (it, idx) {
-            var safeUrl = normalizeWebUrl(it.url);
-            var waText = it.title + '\n👇👇\n' + safeUrl;
-            var waHref = 'https://wa.me/?text=' + encodeURIComponent(waText);
-            var newBadge = it.isNew ? '<span class="ul-new-tag">● NEW</span>' : '';
-            return '<div class="ul-card">' +
-                '<div>' +
-                    '<div class="ul-card-top">' +
-                        '<span class="badge badge-navy">' + esc(it.cat || 'उपयोगी लिंक') + '</span>' +
-                        '<div style="display:flex;align-items:center;gap:6px;">' +
-                            newBadge +
-                            '<span style="font-size:11px;color:var(--text-muted);font-weight:700;">📅 ' + esc(it.date || '') + '</span>' +
-                        '</div>' +
+        /* 6 श्रेणियों के अनुसार व्यवस्थित समूहों में रेंडर करें */
+        var orderedKeys = UL_CATEGORIES_META.map(function (m) { return m.key; });
+        var grouped = {};
+        list.forEach(function (it) {
+            var k = it.cat || 'सरकारी पोर्टल';
+            if (orderedKeys.indexOf(k) === -1) orderedKeys.push(k);
+            if (!grouped[k]) grouped[k] = [];
+            grouped[k].push(it);
+        });
+
+        var globalNum = 0;
+        var htmlOut = '';
+        orderedKeys.forEach(function (k) {
+            var items = grouped[k];
+            if (!items || !items.length) return;
+            var meta = UL_CATEGORIES_META.find(function (m) { return m.key === k; }) || { icon: '🔗', sub: '' };
+            htmlOut += '<div class="ul-group-wrap">' +
+                '<div class="ul-group-head">' +
+                    '<div>' +
+                        '<h3><span>' + esc(meta.icon) + '</span> ' + esc(k) + ' <span class="badge badge-navy">' + items.length + '</span></h3>' +
+                        (meta.sub ? '<div class="ul-group-sub">' + esc(meta.sub) + '</div>' : '') +
                     '</div>' +
-                    '<h3 class="ul-title" style="margin-top:8px;">' + (idx + 1) + '. ' + esc(it.title) + '</h3>' +
-                    '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="ul-url-text" style="margin-top:6px;">' + esc(safeUrl) + '</a>' +
                 '</div>' +
-                '<div class="ul-actions">' +
-                    '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 लिंक खोलें ↗</a>' +
-                    '<a href="' + esc(waHref) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success">📲 WhatsApp शेयर</a>' +
-                    '<button type="button" class="btn btn-sm btn-outline admin-only" data-edit-ul="' + it.id + '">✏️ Edit</button>' +
-                    '<button type="button" class="btn btn-sm btn-danger admin-only" data-del-ul="' + it.id + '">🗑️</button>' +
+                '<div class="useful-links-grid">' +
+                    items.map(function (it) {
+                        globalNum++;
+                        return renderUsefulLinkCard(it, globalNum);
+                    }).join('') +
                 '</div>' +
             '</div>';
-        }).join('');
+        });
+        container.innerHTML = htmlOut;
     }
 
     var activeSchemeCat = '';
@@ -8186,13 +8941,15 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         }
 
 
-        /* Useful Links (उपयोगी लिंक) एडमिन CRUD एवं खोज/फ़िल्टर */
+        /* Useful Links (उपयोगी लिंक — 6 श्रेणी हब) एडमिन CRUD एवं खोज/फ़िल्टर */
         function resetUsefulLinkForm() {
             if ($('ul-edit-id')) $('ul-edit-id').value = '';
             if ($('ul-title')) $('ul-title').value = '';
+            if ($('ul-desc')) $('ul-desc').value = '';
+            if ($('ul-icon')) $('ul-icon').value = '';
             if ($('ul-url')) $('ul-url').value = '';
-            if ($('ul-cat')) $('ul-cat').value = 'भर्ती व एडमिट कार्ड';
-            if ($('ul-isnew')) $('ul-isnew').value = '1';
+            if ($('ul-cat')) $('ul-cat').value = 'विद्यालय पोर्टल';
+            if ($('ul-isnew')) $('ul-isnew').value = '0';
             setErr('err-useful-link', '');
             if ($('ul-form-heading')) $('ul-form-heading').textContent = '➕ नया Useful Link लाइव जोड़ें (केवल एडमिन / स्टाफ)';
             if ($('btn-save-ul')) $('btn-save-ul').textContent = '🚀 लिंक लाइव करें';
@@ -8200,6 +8957,34 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         }
         if ($('ul-search')) $('ul-search').oninput = renderUsefulLinks;
         if ($('ul-cat-filter')) $('ul-cat-filter').onchange = renderUsefulLinks;
+        if ($('btn-ul-clear')) {
+            $('btn-ul-clear').onclick = function () {
+                if ($('ul-search')) $('ul-search').value = '';
+                if ($('ul-cat-filter')) $('ul-cat-filter').value = '';
+                renderUsefulLinks();
+            };
+        }
+        if ($('ul-cat-pills')) {
+            $('ul-cat-pills').addEventListener('click', function (e) {
+                var pill = e.target.closest('[data-ul-cat]');
+                if (!pill) return;
+                if ($('ul-cat-filter')) $('ul-cat-filter').value = pill.getAttribute('data-ul-cat') || '';
+                renderUsefulLinks();
+            });
+        }
+        if ($('btn-sync-ul-2026')) {
+            $('btn-sync-ul-2026').onclick = function () {
+                askConfirm('क्या आप राजस्थान शिक्षा विभाग के सभी 60 आधिकारिक Useful Links (6 श्रेणियों में) लोड व क्लाउड सेव करना चाहते हैं? आपके द्वारा जोड़े गए कस्टम लिंक सुरक्षित रहेंगे।', function () {
+                    state.usefulLinks = upgradeUsefulLinksIfLegacy(state.usefulLinks, 'force-upgrade');
+                    state.usefulLinksVersion = UL_SCHEMA_VER;
+                    if ($('ul-search')) $('ul-search').value = '';
+                    if ($('ul-cat-filter')) $('ul-cat-filter').value = '';
+                    saveState();
+                    renderUsefulLinks();
+                    showToast('✅ सभी 60 आधिकारिक Useful Links अपडेट व सेव हो गए!', 3500);
+                });
+            };
+        }
         if ($('btn-cancel-ul-edit')) $('btn-cancel-ul-edit').onclick = resetUsefulLinkForm;
         if ($('btn-save-ul')) {
             $('btn-save-ul').onclick = function () {
@@ -8208,11 +8993,13 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                     return;
                 }
                 var title = ($('ul-title').value || '').trim();
+                var desc = ($('ul-desc') ? $('ul-desc').value : '').trim();
+                var icon = ($('ul-icon') ? $('ul-icon').value : '').trim();
                 var rawUrl = ($('ul-url').value || '').trim();
-                var cat = ($('ul-cat').value || 'भर्ती व एडमिट कार्ड').trim();
+                var cat = ($('ul-cat').value || 'विद्यालय पोर्टल').trim();
                 var isNew = $('ul-isnew').value === '1';
                 if (!title || !rawUrl) {
-                    setErr('err-useful-link', 'कृपया लिंक का विवरण (शीर्षक) और वेबपेज URL दोनों भरें।');
+                    setErr('err-useful-link', 'कृपया लिंक का नाम (शीर्षक) और वेबपेज URL दोनों भरें।');
                     return;
                 }
                 var url = normalizeWebUrl(rawUrl);
@@ -8223,6 +9010,8 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                     var idx = state.usefulLinks.findIndex(function (x) { return String(x.id) === String(editId); });
                     if (idx !== -1) {
                         state.usefulLinks[idx].title = title;
+                        state.usefulLinks[idx].desc = desc;
+                        state.usefulLinks[idx].icon = icon || getUlCatIcon(cat);
                         state.usefulLinks[idx].url = url;
                         state.usefulLinks[idx].cat = cat;
                         state.usefulLinks[idx].isNew = isNew;
@@ -8231,8 +9020,10 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                     showToast('✅ Useful Link सफलतापूर्वक अपडेट हो गया!');
                 } else {
                     state.usefulLinks.unshift({
-                        id: Date.now(),
+                        id: 'ul_custom_' + Date.now(),
                         title: title,
+                        desc: desc,
+                        icon: icon || getUlCatIcon(cat),
                         url: url,
                         cat: cat,
                         date: getFormattedDate(),
@@ -8240,6 +9031,7 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                     });
                     showToast('🚀 नया Useful Link वेबसाइट पर लाइव हो गया!');
                 }
+                state.usefulLinksVersion = UL_SCHEMA_VER;
                 resetUsefulLinkForm();
                 saveState();
                 renderUsefulLinks();
@@ -8247,16 +9039,20 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
         }
         if ($('useful-links-grid')) {
             $('useful-links-grid').addEventListener('click', function (e) {
-                var ed = e.target.getAttribute('data-edit-ul');
-                var dl = e.target.getAttribute('data-del-ul');
+                var edBtn = e.target.closest ? e.target.closest('[data-edit-ul]') : null;
+                var dlBtn = e.target.closest ? e.target.closest('[data-del-ul]') : null;
+                var ed = edBtn ? edBtn.getAttribute('data-edit-ul') : null;
+                var dl = dlBtn ? dlBtn.getAttribute('data-del-ul') : null;
                 if (ed) {
                     var item = (state.usefulLinks || []).find(function (x) { return String(x.id) === String(ed); });
                     if (!item) return;
                     $('ul-edit-id').value = item.id;
                     $('ul-title').value = item.title || '';
+                    if ($('ul-desc')) $('ul-desc').value = item.desc || '';
+                    if ($('ul-icon')) $('ul-icon').value = item.icon || '';
                     $('ul-url').value = item.url || '';
-                    if ($('ul-cat')) $('ul-cat').value = item.cat || 'भर्ती व एडमिट कार्ड';
-                    if ($('ul-isnew')) $('ul-isnew').value = item.isNew === false ? '0' : '1';
+                    if ($('ul-cat')) $('ul-cat').value = item.cat || 'विद्यालय पोर्टल';
+                    if ($('ul-isnew')) $('ul-isnew').value = item.isNew ? '1' : '0';
                     if ($('ul-form-heading')) $('ul-form-heading').textContent = '✏️ Useful Link संपादित करें';
                     if ($('btn-save-ul')) $('btn-save-ul').textContent = '💾 लिंक अपडेट करें';
                     if ($('btn-cancel-ul-edit')) $('btn-cancel-ul-edit').style.display = 'inline-flex';
@@ -8266,6 +9062,7 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                 } else if (dl) {
                     askConfirm('क्या आप इस Useful Link को वेबसाइट से हटाना चाहते हैं?', function () {
                         state.usefulLinks = (state.usefulLinks || []).filter(function (x) { return String(x.id) !== String(dl); });
+                        state.usefulLinksVersion = UL_SCHEMA_VER;
                         saveState();
                         renderUsefulLinks();
                         showToast('🗑️ Useful Link हटाया गया।');
@@ -10203,7 +11000,10 @@ body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; b
                             if (parsed.calendars && typeof parsed.calendars === 'object') state.calendars = parsed.calendars;
                             if (parsed.ordersConfig && typeof parsed.ordersConfig === 'object') state.ordersConfig = Object.assign({ folderId: '1KoYcqFg4n08eMFiGCCOKlGZX7cOnzWFU', scriptUrl: '' }, parsed.ordersConfig);
                             if (Array.isArray(parsed.ordersManual)) state.ordersManual = parsed.ordersManual;
-                            if (Array.isArray(parsed.usefulLinks)) state.usefulLinks = parsed.usefulLinks;
+                            if (Array.isArray(parsed.usefulLinks)) {
+                                state.usefulLinks = upgradeUsefulLinksIfLegacy(parsed.usefulLinks, parsed.usefulLinksVersion);
+                                state.usefulLinksVersion = UL_SCHEMA_VER;
+                            }
                             if (parsed.admitMeta && typeof parsed.admitMeta === 'object') state.admitMeta = Object.assign({ center: '', rooms: {} }, parsed.admitMeta);
                             try { window.localStorage.setItem(LS_KEY, data.payload); } catch (e) {}
                             renderAll();
