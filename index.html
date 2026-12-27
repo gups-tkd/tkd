@@ -1973,6 +1973,156 @@ table.mini-info-tbl th {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== सरकारी योजनाएँ 2026-27 हब स्टाइल ===== */
+.sch-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 11px;
+}
+.sch-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.sch-cat-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.4px solid var(--border);
+    background: var(--bg);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+}
+body.dark .sch-cat-pill { color: #e2e8f0; }
+.sch-cat-pill:hover { border-color: var(--saffron); }
+.sch-cat-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+}
+.scheme-card {
+    background: var(--bg);
+    border: 1.4px solid var(--border-soft);
+    border-top: 4px solid var(--saffron);
+    border-radius: 13px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: 0.16s;
+}
+.scheme-card:hover {
+    border-color: var(--saffron);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 43, 91, 0.12);
+}
+.sch-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.sch-b-cat {
+    background: rgba(15, 43, 91, 0.10);
+    color: var(--navy);
+    font-size: 10.6px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+body.dark .sch-b-cat { background: rgba(147, 197, 253, 0.18); color: #bfdbfe; }
+.sch-b-st {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 10.4px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.sch-b-st.budget {
+    background: #ffedd5;
+    color: #9a3412;
+}
+.sch-ben-pill {
+    margin-top: 7px;
+    padding: 5px 9px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-left: 3px solid var(--success);
+    border-radius: 7px;
+    font-size: 11.6px;
+    font-weight: 700;
+    color: var(--text);
+}
+.sch-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+}
+.sch-budget-box {
+    margin-top: 22px;
+    background: var(--bg);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--navy);
+    border-radius: 14px;
+    padding: 16px;
+}
+.sch-budget-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, #0f2b5b, #1d4ed8);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 11px;
+    margin-bottom: 12px;
+}
+.sch-budget-hero strong { font-size: 21px; color: #fde047; display: block; line-height: 1.2; }
+.sch-portals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.sch-portal-mini {
+    background: var(--card);
+    border: 1.4px solid var(--border-soft);
+    border-left: 4px solid var(--saffron);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+}
+.sch-portal-mini strong { font-size: 13px; color: var(--navy); }
+body.dark .sch-portal-mini strong { color: #fde68a; }
+.sch-portal-mini p { margin: 0; font-size: 11.4px; color: var(--text-muted); }
+.sch-note-box {
+    margin-top: 14px;
+    padding: 10px 13px;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-left: 4px solid var(--saffron);
+    border-radius: 9px;
+    font-size: 11.8px;
+    color: #7c2d12;
+}
+body.dark .sch-note-box { background: rgba(255, 107, 0, 0.14); color: #fed7aa; border-color: rgba(253, 186, 116, 0.35); }
 </style>
 </head>
 <body>
@@ -2168,7 +2318,7 @@ table.mini-info-tbl th {
             </a>
             <a href="#schemes" class="tool-tile" data-tcat="student" data-kw="scheme scholarship योजना छात्रवृत्ति निःशुल्क">
                 <span class="tt-ic">🎁</span>
-                <div><div class="tt-name">सरकारी योजनाएँ व छात्रवृत्ति</div><div class="tt-sub">निःशुल्क पुस्तक, यूनिफॉर्म आदि</div></div>
+                <div><div class="tt-name">सरकारी योजनाएँ (2026-27)</div><div class="tt-sub">37+ योजनाएँ, लाडो व बजट प्रावधान</div></div>
             </a>
         </div>
     </div>
@@ -2654,16 +2804,87 @@ table.mini-info-tbl th {
     <div class="useful-links-grid" id="useful-links-grid"></div>
 </section>
 
-<!-- ===== 10. सरकारी योजनाएं (14 योजनाएं) ===== -->
+<!-- ===== 10. सरकारी योजनाएं (राजस्थान शिक्षा विभाग 2026-27 — विस्तृत एवं संपादन योग्य) ===== -->
 <section class="tab-section panel" id="schemes">
     <div class="sec-head">
         <div>
-            <h2 class="sec-title">📋 विद्यालय में संचालित सरकारी योजनाएं</h2>
-            <div class="sec-sub">प्रत्येक योजना का उद्देश्य, पात्रता, लाभ एवं शाला दर्पण प्रक्रिया</div>
+            <h2 class="sec-title">📋 राजस्थान शिक्षा विभाग की प्रमुख सरकारी योजनाएँ (2026-27)</h2>
+            <div class="sec-sub">विद्यार्थी कल्याण, बालिका शिक्षा, लाडो प्रोत्साहन, छात्रवृत्ति, पोषण, डिजिटल शिक्षा, बजट 2026-27 प्रावधान एवं आधिकारिक वेबलिंक</div>
         </div>
-        <button type="button" id="btn-add-scheme" class="btn btn-saffron admin-only">➕ नई योजना जोड़ें</button>
+        <div class="btn-group">
+            <span id="sch-count-badge" class="badge badge-navy" style="padding:6px 11px;font-size:12px;">कुल योजनाएँ: 37</span>
+            <button type="button" id="btn-add-scheme" class="btn btn-saffron admin-only">➕ नई योजना जोड़ें</button>
+            <button type="button" id="btn-sync-schemes-2026" class="btn btn-sm btn-outline admin-only" title="2026-27 की सभी 37 आधिकारिक योजनाएँ पुनः लोड / सिंक करें">🔄 2026-27 योजनाएँ लोड करें</button>
+        </div>
     </div>
+
+    <!-- खोज एवं श्रेणी फ़िल्टर -->
+    <div class="sch-toolbar no-print">
+        <input type="text" id="sch-search" class="input search-input" placeholder="🔍 योजना खोजें (जैसे लाडो, साइकिल, गार्गी, छात्रवृत्ति, PM POSHAN, AI Lab, लैपटॉप, ट्रांसपोर्ट...)">
+        <button type="button" id="btn-sch-clear" class="btn btn-sm btn-outline">↺ रीसेट</button>
+    </div>
+    <div class="sch-cat-pills no-print" id="sch-cat-pills"></div>
+
+    <!-- योजना कार्ड्स -->
     <div class="cards-grid" id="schemes-grid"></div>
+
+    <!-- राजस्थान बजट 2026-27: शिक्षा क्षेत्र के प्रमुख वित्तीय प्रावधान -->
+    <div class="sch-budget-box" id="sch-budget-box">
+        <div class="sch-budget-hero">
+            <div>
+                <div style="font-size:12px;opacity:0.92;font-weight:700;">📊 राजस्थान बजट 2026-27 — शिक्षा क्षेत्र वित्तीय प्रावधान</div>
+                <strong>₹46,017.40 करोड़</strong>
+                <div style="font-size:11.6px;opacity:0.92;">शिक्षा क्षेत्र का कुल प्रस्तावित बजट प्रावधान (2026-27)</div>
+            </div>
+            <a href="https://finance.rajasthan.gov.in/docs/budget/statebudget/2026-2027/Budgetataglance.pdf#page=28" target="_blank" rel="noopener" class="btn btn-sm btn-saffron">📄 आधिकारिक बजट PDF देखें ↗</a>
+        </div>
+        <div class="table-wrap">
+            <table class="mini-info-tbl">
+                <thead>
+                    <tr><th style="width:10%;">क्र.सं.</th><th>बजट मद / योजना</th><th style="width:36%;">बजट प्रावधान (2026-27)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td><strong>प्रारंभिक शिक्षा</strong></td><td>₹21,646.29 करोड़</td></tr>
+                    <tr><td>2</td><td><strong>माध्यमिक शिक्षा</strong></td><td>₹19,473.51 करोड़</td></tr>
+                    <tr><td>3</td><td><strong>समग्र शिक्षा अभियान</strong></td><td>₹13,767.54 करोड़ (प्रारंभिक शिक्षा में)</td></tr>
+                    <tr><td>4</td><td><strong>PM POSHAN (मिड-डे मील)</strong></td><td>₹1,293.80 करोड़</td></tr>
+                    <tr><td>5</td><td><strong>पन्नाधाय बाल गोपाल योजना</strong></td><td>₹798 करोड़</td></tr>
+                    <tr><td>6</td><td><strong>PM SHRI विद्यालय योजना</strong></td><td>₹434.67 करोड़</td></tr>
+                    <tr><td>7</td><td><strong>ग्रामीण छात्राओं के लिए साइकिल</strong></td><td>₹165 करोड़</td></tr>
+                    <tr><td>8</td><td><strong>निःशुल्क पाठ्यपुस्तक (प्रारंभिक)</strong></td><td>₹150 करोड़</td></tr>
+                    <tr><td>9</td><td><strong>मेधावी छात्राओं के लिए प्रोत्साहन</strong></td><td>₹150 करोड़</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="font-size:11.3px;color:var(--text-muted);margin-top:6px;">
+            नोट: समग्र शिक्षा एवं अन्य योजनाओं की राशि अलग-अलग बजट मदों में सम्मिलित है; इन्हें कुल बजट में दोबारा नहीं जोड़ा जाना चाहिए।
+        </div>
+
+        <!-- आधिकारिक पोर्टल एवं वेबलिंक -->
+        <h3 style="margin:16px 0 6px;font-size:14.8px;color:var(--navy);">🌐 योजनाओं की आधिकारिक जानकारी एवं ऑनलाइन आवेदन पोर्टल</h3>
+        <div class="sch-portals-grid">
+            <div class="sch-portal-mini">
+                <div><strong>1. शाला दर्पण – Beneficiary Scheme Portal</strong><p>छात्रवृत्ति, DBT, साइकिल, गणवेश, पाठ्यपुस्तक एवं अन्य लाभार्थी योजनाएँ।</p></div>
+                <a href="https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 पोर्टल खोलें ↗</a>
+            </div>
+            <div class="sch-portal-mini">
+                <div><strong>2. एकीकृत शाला दर्पण (Integrated)</strong><p>विद्यालय, विद्यार्थी, स्टाफ एवं प्रशासनिक योजनाओं का डिजिटल प्रबंधन।</p></div>
+                <a href="https://rajshaladarpan.rajasthan.gov.in/" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 पोर्टल खोलें ↗</a>
+            </div>
+            <div class="sch-portal-mini">
+                <div><strong>3. राजस्थान वित्त विभाग (बजट 2026-27)</strong><p>बजट 2026-27, शिक्षा योजनाओं के वित्तीय प्रावधान एवं आधिकारिक घोषणाएँ।</p></div>
+                <a href="https://finance.rajasthan.gov.in/docs/budget/statebudget/2026-2027/Budgetataglance.pdf#page=28" target="_blank" rel="noopener" class="btn btn-sm btn-navy">📄 बजट PDF खोलें ↗</a>
+            </div>
+            <div class="sch-portal-mini">
+                <div><strong>4. राजस्थान स्कूल शिक्षा विभाग</strong><p>विभागीय आदेश, परिपत्र, योजनाएँ एवं नवीनतम प्रशासनिक सूचनाएँ।</p></div>
+                <a href="https://rajshiksha.gov.in/" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 वेबसाइट खोलें ↗</a>
+            </div>
+        </div>
+
+        <div class="sch-note-box">
+            <strong>📌 महत्वपूर्ण स्पष्टीकरण:</strong> इस सूची में पहले से संचालित योजनाएँ, शाला दर्पण लाभार्थी पोर्टल की योजनाएँ तथा बजट 2026-27 की नई घोषणाएँ शामिल हैं। बजट घोषणा का अर्थ यह नहीं है कि वितरण तुरंत प्रारंभ हो गया है; किसी भी योजना की अद्यतन पात्रता, राशि व आवेदन प्रक्रिया हेतु नवीनतम विभागीय आदेश एवं आधिकारिक वेबलिंक अवश्य देखें।
+        </div>
+    </div>
 </section>
 
 <!-- ===== 11. डाउनलोड केंद्र (PDF एवं Google Drive फ़ोल्डर) ===== -->
@@ -3312,6 +3533,7 @@ table.mini-info-tbl th {
                 <button type="button" id="sd-prev" class="btn btn-sm btn-outline">◀ पिछली</button>
                 <button type="button" id="sd-next" class="btn btn-sm btn-outline">अगली ▶</button>
                 <button type="button" id="sd-print" class="btn btn-sm btn-navy">🖨️ प्रिंट</button>
+                <button type="button" id="sd-wa" class="btn btn-sm btn-success">💬 WhatsApp शेयर</button>
                 <button type="button" id="sd-edit" class="btn btn-sm btn-outline admin-only">✏️ संपादित करें</button>
                 <button type="button" id="sd-del" class="btn btn-sm btn-danger admin-only">🗑️ हटाएं</button>
             </div>
@@ -3320,21 +3542,50 @@ table.mini-info-tbl th {
     </div>
 </div>
 
-<!-- योजना जोड़ें / संपादित करें -->
+<!-- योजना जोड़ें / संपादित करें (भविष्य में नई योजना जोड़ने व अपडेट करने हेतु पूर्ण फ़ॉर्म) -->
 <div class="modal" id="modal-add-scheme">
     <div class="modal-box">
         <div class="modal-head"><h3 id="scheme-modal-title">➕ नई सरकारी योजना जोड़ें</h3><button type="button" class="modal-close" data-close="modal-add-scheme">×</button></div>
         <input type="hidden" id="ns-idx">
         <div class="form-grid">
-            <div class="field full"><label>योजना का नाम *</label><input id="ns-name" class="input" placeholder="योजना का नाम"></div>
-            <div class="field full"><label>उद्देश्य *</label><textarea id="ns-obj" class="textarea" rows="2"></textarea></div>
-            <div class="field full"><label>पात्रता</label><input id="ns-elig" class="input" placeholder="कक्षा 1 से 8 के विद्यार्थी"></div>
-            <div class="field full"><label>प्रमुख लाभ</label><input id="ns-ben" class="input"></div>
-            <div class="field full"><label>शाला दर्पण / विभागीय प्रक्रिया</label><input id="ns-proc" class="input"></div>
+            <div class="field full"><label>योजना का नाम *</label><input id="ns-name" class="input" placeholder="उदा. मुख्यमंत्री शिक्षा अलंकार योजना"></div>
+            <div class="field">
+                <label>श्रेणी (Category) *</label>
+                <select id="ns-cat" class="select">
+                    <option value="विद्यार्थी कल्याण व आर्थिक सहायता">1. विद्यार्थी कल्याण व आर्थिक सहायता</option>
+                    <option value="बालिका शिक्षा प्रोत्साहन">2. बालिका शिक्षा प्रोत्साहन</option>
+                    <option value="छात्रवृत्ति योजनाएँ">3. छात्रवृत्ति योजनाएँ</option>
+                    <option value="पोषण एवं स्वास्थ्य">4. पोषण एवं स्वास्थ्य</option>
+                    <option value="गुणवत्तापूर्ण शिक्षा व विद्यालय विकास">5. गुणवत्तापूर्ण शिक्षा व विद्यालय विकास</option>
+                    <option value="डिजिटल एवं तकनीकी शिक्षा">6. डिजिटल एवं तकनीकी शिक्षा</option>
+                    <option value="शिक्षा से जोड़ने वाली योजनाएँ">7. शिक्षा से जोड़ने वाली योजनाएँ</option>
+                    <option value="शिक्षक प्रशिक्षण व शैक्षणिक सुधार">8. शिक्षक प्रशिक्षण व शैक्षणिक सुधार</option>
+                    <option value="खेल एवं प्रतिभा विकास">9. खेल एवं प्रतिभा विकास</option>
+                    <option value="अन्य सरकारी योजना">10. अन्य सरकारी योजना</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>स्थिति / टैग (Status)</label>
+                <select id="ns-status" class="select">
+                    <option value="संचालित">✅ संचालित (Active)</option>
+                    <option value="DBT / शाला दर्पण">💳 DBT / शाला दर्पण</option>
+                    <option value="बजट 2026-27">🆕 बजट 2026-27 घोषणा</option>
+                    <option value="1 अगस्त 2024 से लागू">🌟 विशेष योजना</option>
+                    <option value="नया अपडेट">🔔 नया अपडेट</option>
+                </select>
+            </div>
+            <div class="field full"><label>उद्देश्य एवं संक्षिप्त विवरण *</label><textarea id="ns-obj" class="textarea" rows="2" placeholder="योजना का मुख्य उद्देश्य और संक्षिप्त जानकारी लिखें..."></textarea></div>
+            <div class="field full"><label>पात्र विद्यार्थी / पात्रता (Eligibility)</label><input id="ns-elig" class="input" placeholder="उदा. राजकीय विद्यालयों के कक्षा 1 से 8 के विद्यार्थी"></div>
+            <div class="field full"><label>मिलने वाला लाभ एवं राशि (Benefit &amp; Amount)</label><textarea id="ns-ben" class="textarea" rows="2" placeholder="उदा. ₹200 DBT / निःशुल्क पुस्तकें / ₹50,000 एवं प्रशस्ति पत्र"></textarea></div>
+            <div class="field full"><label>आवश्यक दस्तावेज (Required Documents)</label><input id="ns-docs" class="input" placeholder="उदा. जन आधार, बैंक खाता विवरण, विद्यालय अध्ययन प्रमाण-पत्र, अंकतालिका"></div>
+            <div class="field full"><label>आवेदन / शाला दर्पण प्रक्रिया (Application Process)</label><input id="ns-proc" class="input" placeholder="उदा. शाला दर्पण Beneficiary Scheme Portal / विद्यालय स्तर से आवेदन"></div>
+            <div class="field"><label>आवृत्ति (Frequency)</label><input id="ns-freq" class="input" placeholder="वार्षिक / दैनिक / 7 किस्तें / सतत"></div>
+            <div class="field"><label>आधिकारिक वेब लिंक (अधिक जानकारी / आवेदन URL)</label><input type="url" id="ns-url" class="input" placeholder="https://rajshaladarpan.rajasthan.gov.in/..."></div>
+            <div class="field full"><label>संबंधित विभागीय आदेश PDF लिंक (वैकल्पिक — Google Drive / Web PDF)</label><input type="url" id="ns-pdf" class="input" placeholder="https://..."></div>
         </div>
         <div class="modal-foot">
             <button type="button" class="btn btn-outline" data-close="modal-add-scheme">रद्द करें</button>
-            <button type="button" id="btn-save-scheme" class="btn btn-saffron">💾 योजना सहेजें</button>
+            <button type="button" id="btn-save-scheme" class="btn btn-saffron">💾 योजना सहेजें व लाइव करें</button>
         </div>
     </div>
 </div>
@@ -3954,22 +4205,597 @@ table.mini-info-tbl th {
         { name: 'NCERT ई-पाठशाला', desc: 'कक्षा 1 से 8 की निःशुल्क डिजिटल पाठ्यपुस्तकें।', url: 'https://epathshala.nic.in/' }
     ];
 
+    var SCHEMES_SCHEMA_VER = '2026-27';
     var DEFAULT_SCHEMES = [
-        { name: 'प्रधानमंत्री पोषण योजना (मिड-डे मील)', obj: 'विद्यार्थियों के पोषण स्तर में सुधार एवं विद्यालय उपस्थिति बढ़ाना।', elig: 'कक्षा 1 से 8 के सभी नामांकित विद्यार्थी।', ben: 'प्रतिदिन गरम, ताजा एवं पौष्टिक मध्यान्ह भोजन व फल वितरण।', proc: 'शाला दर्पण MDM टैब पर दैनिक लाभार्थी प्रविष्टि।', freq: 'दैनिक', url: 'https://pmposhan.education.gov.in/' },
-        { name: 'पन्नाधाय बाल गोपाल योजना (दूध वितरण)', obj: 'बच्चों को प्रोटीन व कैल्शियम युक्त पोषण उपलब्ध कराना।', elig: 'कक्षा 1 से 8 के सभी विद्यार्थी।', ben: 'प्रार्थना सभा के पश्चात प्रतिदिन मीठा गरम दूध।', proc: 'शाला दर्पण बाल गोपाल मॉड्यूल में दैनिक प्रविष्टि।', freq: 'दैनिक', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'निःशुल्क पाठ्यपुस्तक वितरण योजना', obj: 'आर्थिक भार कम कर प्रत्येक बच्चे को समय पर पुस्तकें उपलब्ध कराना।', elig: 'कक्षा 1 से 8 के सभी छात्र-छात्राएं।', ben: 'सत्र प्रारंभ पर समस्त विषयों की निःशुल्क पाठ्यपुस्तकें।', proc: 'शाला दर्पण Free Textbook मॉड्यूल से वितरण।', freq: 'वार्षिक', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'मुख्यमंत्री निःशुल्क यूनिफॉर्म वितरण योजना', obj: 'सभी विद्यार्थियों में समानता की भावना व नामांकन को बढ़ावा।', elig: 'राजकीय विद्यालयों में कक्षा 1 से 8 के विद्यार्थी।', ben: 'दो सेट यूनिफॉर्म कपड़ा एवं सिलाई हेतु ₹200 DBT सहायता।', proc: 'जन आधार प्रमाणीकरण एवं शाला दर्पण यूनिफॉर्म टैब।', freq: 'वार्षिक', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'ट्रांसपोर्ट वाउचर योजना', obj: 'दूरस्थ ढाणियों से आने वाले बच्चों का ड्रॉपआउट रोकना।', elig: 'निर्धारित दूरी से आने वाले पात्र विद्यार्थी।', ben: 'उपस्थिति अनुसार दैनिक यात्रा भत्ता सीधे बैंक खाते में।', proc: 'शाला दर्पण पर पात्र छात्र चिह्नीकरण एवं उपस्थिति लॉक।', freq: 'मासिक / वार्षिक', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'पूर्व मैट्रिक छात्रवृत्ति (SC / ST / OBC / SBC)', obj: 'वंचित वर्ग के विद्यार्थियों को शिक्षा हेतु आर्थिक संबल।', elig: 'कक्षा 6 से 8 के पात्र श्रेणी विद्यार्थी।', ben: 'निर्धारित वार्षिक छात्रवृत्ति राशि सीधे बैंक खाते में।', proc: 'शाला दर्पण बेनिफिशियरी स्कीम पोर्टल से ऑनलाइन आवेदन।', freq: 'वार्षिक', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'गार्गी / बालिका प्रोत्साहन एवं लाडो प्रोत्साहन', obj: 'बालिका शिक्षा एवं उच्च अंक प्राप्ति को प्रोत्साहन।', elig: 'पात्र बालिकाएं।', ben: 'प्रमाण-पत्र एवं प्रोत्साहन राशि।', proc: 'शाला दर्पण बालिका शिक्षा प्रोत्साहन मॉड्यूल।', freq: 'वार्षिक', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'नो-बैग डे (No Bag Day — शनिवार)', obj: 'आनंददायी व गतिविधि आधारित शिक्षण को बढ़ावा।', elig: 'कक्षा 1 से 8 के सभी विद्यार्थी।', ben: 'प्रत्येक शनिवार को बस्ता-मुक्त खेल, कला एवं कौशल विकास।', proc: 'पंचांग अनुसार थीम आधारित गतिविधि व फ़ोटो रिकॉर्ड।', freq: 'साप्ताहिक', url: 'https://education.rajasthan.gov.in/' },
-        { name: 'राजस्थान के शिक्षा में बढ़ते कदम (RKSMBK)', obj: 'दक्षता आधारित शिक्षण एवं लर्निंग गैप की पूर्ति।', elig: 'कक्षा 3 से 8 के सभी विद्यार्थी।', ben: 'हिंदी, अंग्रेजी व गणित वर्कबुक एवं होलिस्टिक रिपोर्ट कार्ड।', proc: 'RKSMBK ऐप पर OCR स्कैनिंग एवं दक्षता ट्रैकिंग।', freq: 'सत्र में 3 आकलन', url: 'https://rajshaladarpan.rajasthan.gov.in/' },
-        { name: 'राष्ट्रीय बाल स्वास्थ्य कार्यक्रम (RBSK)', obj: 'विद्यार्थियों का नियमित स्वास्थ्य परीक्षण एवं उपचार।', elig: 'सभी नामांकित विद्यार्थी।', ben: 'निःशुल्क स्वास्थ्य जांच, आयरन फोलिक एसिड व एल्बेंडाजोल।', proc: 'चिकित्सा टीम द्वारा विद्यालय शिविर एवं स्वास्थ्य कार्ड।', freq: 'अर्धवार्षिक', url: 'https://education.rajasthan.gov.in/' },
-        { name: 'समग्र शिक्षा अभियान (SMSA)', obj: 'विद्यालय संसाधन, पुस्तकालय, खेल सामग्री एवं टीएलएम विकास।', elig: 'समस्त राजकीय विद्यालय।', ben: 'कम्पोजिट स्कूल ग्रांट, खेल एवं पुस्तकालय अनुदान।', proc: 'SMC अनुमोदन व SNA पोर्टल द्वारा पारदर्शी व्यय।', freq: 'वार्षिक', url: 'https://samagra.education.gov.in/' },
-        { name: 'निपुण भारत मिशन (FLN)', obj: 'बुनियादी साक्षरता एवं संख्या ज्ञान सुनिश्चित करना।', elig: 'कक्षा 1 से 3 के विद्यार्थी।', ben: 'पठन कार्ड, गणित किट एवं आनंददायी कक्षा-कक्ष।', proc: 'शाला दर्पण व शिक्षक डायरी में प्रगति ट्रैकिंग।', freq: 'सतत', url: 'https://diksha.gov.in/' },
-        { name: 'मीना मंच एवं बाल संसद', obj: 'विद्यार्थियों में नेतृत्व क्षमता, स्वच्छता व सामाजिक जागरूकता।', elig: 'कक्षा 6 से 8 के विद्यार्थी।', ben: 'बालिका सशक्तिकरण, नियमित बैठकें एवं सह-शैक्षिक विकास।', proc: 'प्रभारी शिक्षक के मार्गदर्शन में रजिस्टर संधारण।', freq: 'मासिक', url: 'https://education.rajasthan.gov.in/' },
-        { name: 'स्वच्छ विद्यालय अभियान', obj: 'स्वच्छ पेयजल, शौचालय एवं हरित विद्यालय परिसर।', elig: 'संपूर्ण विद्यालय परिवार।', ben: 'स्वच्छ, सुरक्षित एवं पर्यावरण अनुकूल शिक्षण वातावरण।', proc: 'स्वच्छ विद्यालय पुरस्कार पोर्टल पर स्व-मूल्यांकन।', freq: 'सतत', url: 'https://education.rajasthan.gov.in/' }
+        {
+                "id": "sch_01",
+                "cat": "विद्यार्थी कल्याण व आर्थिक सहायता",
+                "status": "संचालित",
+                "name": "निःशुल्क पाठ्यपुस्तक वितरण योजना",
+                "obj": "राजकीय विद्यालयों में अध्ययनरत विद्यार्थियों के परिवारों पर पुस्तकों का आर्थिक भार कम करना एवं समय पर पाठ्यक्रम उपलब्ध कराना।",
+                "elig": "राजकीय विद्यालयों में कक्षा 1 से 8 तक अध्ययनरत समस्त विद्यार्थी (तथा नियमानुसार माध्यमिक स्तर के पात्र विद्यार्थी)।",
+                "ben": "निर्धारित पाठ्यक्रम की सभी विषयों की पाठ्यपुस्तकें सत्र प्रारंभ पर पूर्णतः निःशुल्क।",
+                "docs": "विद्यालय नामांकन / शाला दर्पण प्रविष्टि।",
+                "proc": "विद्यालय स्तर से शाला दर्पण Free Textbook मॉड्यूल के माध्यम से सीधा वितरण।",
+                "freq": "वार्षिक (सत्र प्रारंभ)",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_02",
+                "cat": "विद्यार्थी कल्याण व आर्थिक सहायता",
+                "status": "DBT / शाला दर्पण",
+                "name": "विद्यार्थी गणवेश सहायता योजना",
+                "obj": "सभी विद्यार्थियों को समान गणवेश उपलब्ध कराकर समानता की भावना व नियमित उपस्थिति को बढ़ावा देना।",
+                "elig": "राजकीय विद्यालयों में कक्षा 1 से 8 तक अध्ययनरत पात्र विद्यार्थी।",
+                "ben": "गणवेश सिलाई / गणवेश हेतु DBT के माध्यम से निर्धारित आर्थिक सहायता (पूर्व निर्धारित व्यवस्था में ₹200 प्रति विद्यार्थी)।",
+                "docs": "जनाधार कार्ड (बैंक खाते से जुड़ा होना आवश्यक), विद्यालय नामांकन व शाला दर्पण प्रमाणीकरण।",
+                "proc": "शाला दर्पण पोर्टल पर जनाधार प्रमाणीकरण एवं विद्यार्थी गणवेश मॉड्यूल के माध्यम से DBT।",
+                "freq": "वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_03",
+                "cat": "विद्यार्थी कल्याण व आर्थिक सहायता",
+                "status": "संचालित",
+                "name": "निःशुल्क साइकिल वितरण योजना",
+                "obj": "ग्रामीण एवं दूरस्थ क्षेत्रों की बालिकाओं को विद्यालय आने-जाने में सुविधा प्रदान कर बालिका शिक्षा को प्रोत्साहित करना।",
+                "elig": "राजकीय विद्यालयों में अध्ययनरत पात्र छात्राएँ (विभिन्न श्रेणियों में कक्षा 6 से 11 तक पृथक विभागीय प्रावधान)।",
+                "ben": "विद्यालय आने-जाने हेतु निःशुल्क साइकिल वितरण (बजट 2026-27 में ग्रामीण छात्राओं हेतु ₹165 करोड़ प्रावधान)।",
+                "docs": "विद्यालय नामांकन, जनाधार, श्रेणी प्रमाण-पत्र (जहाँ लागू हो)।",
+                "proc": "शाला दर्पण Beneficiary Scheme Portal पर पात्र छात्राओं की प्रविष्टि व विद्यालय स्तर से वितरण।",
+                "freq": "निर्धारित कक्षा में एक बार",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_04",
+                "cat": "विद्यार्थी कल्याण व आर्थिक सहायता",
+                "status": "DBT / शाला दर्पण",
+                "name": "मुख्यमंत्री शिक्षा अलंकार योजना",
+                "obj": "आर्थिक रूप से कमजोर वर्ग (EWS) के मेधावी विद्यार्थियों को उत्कृष्ट बोर्ड प्रदर्शन हेतु प्रोत्साहित करना।",
+                "elig": "राजस्थान माध्यमिक शिक्षा बोर्ड (RBSE) की कक्षा 10 एवं 12 की परीक्षाओं में EWS वर्ग में सर्वोच्च अंक प्राप्त करने वाले पात्र विद्यार्थी।",
+                "ben": "₹50,000 नकद पुरस्कार राशि एवं प्रशस्ति पत्र।",
+                "docs": "EWS प्रमाण-पत्र, RBSE बोर्ड अंकतालिका, जनाधार व बैंक खाता विवरण।",
+                "proc": "शाला दर्पण Beneficiary Scheme Portal / बालिका शिक्षा फाउंडेशन के निर्देशानुसार ऑनलाइन आवेदन।",
+                "freq": "कक्षा 10 व 12 उत्तीर्ण होने पर",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_05",
+                "cat": "विद्यार्थी कल्याण व आर्थिक सहायता",
+                "status": "DBT / शाला दर्पण",
+                "name": "मुख्यमंत्री हमारी बेटियाँ योजना",
+                "obj": "मेधावी एवं विशेष परिस्थितियों वाली बालिकाओं को उच्च शिक्षा के लिए आर्थिक संबल एवं प्रोत्साहन देना।",
+                "elig": "प्रत्येक जिले से पात्र श्रेणियों की 4 बालिकाएँ (जिले में प्रथम व द्वितीय स्थान, BPL श्रेणी तथा अनाथ बालिका) — न्यूनतम 75% अंक अनिवार्य।",
+                "ben": "आगे की पढ़ाई (कक्षा 11-12 एवं उच्च शिक्षा) हेतु निर्धारित विभागीय नियमों के अनुसार आर्थिक सहायता।",
+                "docs": "कक्षा 10 बोर्ड अंकतालिका (न्यूनतम 75%), BPL / अनाथ प्रमाण-पत्र (यदि लागू), जनाधार व बैंक विवरण।",
+                "proc": "बालिका शिक्षा फाउंडेशन / शाला दर्पण पोर्टल के माध्यम से जिला स्तरीय चयन एवं DBT।",
+                "freq": "वार्षिक (नियमित अध्ययन पर)",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_06",
+                "cat": "बालिका शिक्षा प्रोत्साहन",
+                "status": "1 अगस्त 2024 से लागू",
+                "name": "लाडो प्रोत्साहन योजना (₹1,50,000 — 7 किस्तें)",
+                "obj": "राजस्थान में 1 अगस्त 2024 से लागू इस योजना के तहत पात्र बालिका के जन्म से स्नातक उत्तीर्ण होने तक शिक्षा व कल्याण हेतु चरणबद्ध आर्थिक सहायता देना। इसमें विद्यालयी शिक्षा विभाग की महत्वपूर्ण भूमिका है।",
+                "elig": "1 अगस्त 2024 या उसके पश्चात जन्मी राजस्थान की पात्र बालिकाएँ (तथा विभागीय दिशानिर्देश अनुसार पात्र चरण)।",
+                "ben": "कुल ₹1,50,000 की आर्थिक सहायता 7 किस्तों में सीधे DBT के माध्यम से (विस्तार में 7 चरणों की तालिका देखें)।",
+                "docs": "जन्म प्रमाण-पत्र, टीकाकरण कार्ड, जनाधार कार्ड, विद्यालय प्रवेश एवं उत्तीर्ण प्रमाण-पत्र, बैंक खाता।",
+                "proc": "जन्म व टीकाकरण चरण स्वास्थ्य/महिला बाल विकास तथा कक्षा 1, 6, 10, 12 प्रवेश चरण शाला दर्पण पोर्टल से सत्यापित।",
+                "freq": "जन्म से स्नातक तक (7 किस्तें)",
+                "url": "https://wcd.rajasthan.gov.in/",
+                "orderPdf": "",
+                "installments": [
+                        [
+                                "1. बालिका का जन्म",
+                                "₹2,500"
+                        ],
+                        [
+                                "2. एक वर्ष एवं पूर्ण टीकाकरण",
+                                "₹2,500"
+                        ],
+                        [
+                                "3. कक्षा 1 में प्रवेश",
+                                "₹4,000"
+                        ],
+                        [
+                                "4. कक्षा 6 में प्रवेश",
+                                "₹5,000"
+                        ],
+                        [
+                                "5. कक्षा 10 में प्रवेश",
+                                "₹11,000"
+                        ],
+                        [
+                                "6. कक्षा 12 में प्रवेश",
+                                "₹25,000"
+                        ],
+                        [
+                                "7. स्नातक उत्तीर्ण एवं 21 वर्ष आयु",
+                                "₹1,00,000"
+                        ],
+                        [
+                                "कुल सहायता राशि",
+                                "₹1,50,000"
+                        ]
+                ]
+        },
+        {
+                "id": "sch_07",
+                "cat": "बालिका शिक्षा प्रोत्साहन",
+                "status": "DBT / शाला दर्पण",
+                "name": "गार्गी पुरस्कार योजना",
+                "obj": "बालिकाओं को माध्यमिक एवं उच्च माध्यमिक शिक्षा में उत्कृष्ट प्रदर्शन के लिए प्रोत्साहित करना।",
+                "elig": "राजस्थान बोर्ड कक्षा 10 में निर्धारित प्रतिशत (75% या अधिक) अंक प्राप्त करने वाली व कक्षा 11-12 में नियमित अध्ययनरत छात्राएँ।",
+                "ben": "नियमित अध्ययन जारी रखने पर प्रोत्साहन राशि (₹3,000 + ₹3,000 नियमानुसार) व प्रमाण-पत्र।",
+                "docs": "कक्षा 10 अंकतालिका, कक्षा 11/12 नियमित अध्ययन प्रमाण-पत्र, जनाधार व बैंक खाता।",
+                "proc": "शाला दर्पण बालिका शिक्षा प्रोत्साहन मॉड्यूल से ऑनलाइन आवेदन व विद्यालय प्रमाणीकरण।",
+                "freq": "कक्षा 11 एवं 12 में (दो किस्त)",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_08",
+                "cat": "बालिका शिक्षा प्रोत्साहन",
+                "status": "DBT / शाला दर्पण",
+                "name": "बालिका प्रोत्साहन पुरस्कार योजना",
+                "obj": "कक्षा 12 की बोर्ड परीक्षा में उत्कृष्ट अंक प्राप्त करने वाली छात्राओं में उच्च शिक्षा के प्रति रुचि बढ़ाना।",
+                "elig": "राजस्थान माध्यमिक शिक्षा बोर्ड कक्षा 12 में निर्धारित योग्यता (75% या अधिक) प्राप्त करने वाली पात्र छात्राएँ।",
+                "ben": "प्रोत्साहन राशि (नियमानुसार ₹5,000) एवं प्रशस्ति पत्र।",
+                "docs": "कक्षा 12 बोर्ड अंकतालिका, जनाधार कार्ड, बैंक खाता विवरण।",
+                "proc": "शाला दर्पण Beneficiary Scheme Portal पर ऑनलाइन आवेदन एवं संस्था प्रधान द्वारा सत्यापन।",
+                "freq": "कक्षा 12 उत्तीर्ण होने पर एकमुश्त",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_09",
+                "cat": "बालिका शिक्षा प्रोत्साहन",
+                "status": "संचालित",
+                "name": "कस्तूरबा गांधी बालिका विद्यालय योजना (KGBV)",
+                "obj": "वंचित एवं पिछड़े वर्ग की ग्रामीण बालिकाओं को सुरक्षित आवासीय वातावरण में गुणवत्तापूर्ण शिक्षा उपलब्ध कराना।",
+                "elig": "ग्रामीण, अल्पसंख्यक, SC, ST, OBC, BPL एवं अन्य वंचित वर्गों की पात्र बालिकाएँ।",
+                "ben": "निःशुल्क आवासीय सुविधा, पौष्टिक भोजन, शिक्षा, पाठ्यपुस्तक, यूनिफॉर्म एवं अन्य आवश्यक सुविधाएँ।",
+                "docs": "जनाधार, श्रेणी/आय प्रमाण-पत्र, पूर्व कक्षा की अंकतालिका व टीसी।",
+                "proc": "संबंधित ब्लॉक/जिले के KGBV विद्यालय में प्रवेश आवेदन एवं शाला दर्पण पर नामांकन।",
+                "freq": "नियमित आवासीय सत्र",
+                "url": "https://rajshiksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_10",
+                "cat": "बालिका शिक्षा प्रोत्साहन",
+                "status": "DBT / शाला दर्पण",
+                "name": "कस्तूरबा गांधी विशेष सावधि जमा रसीद योजना",
+                "obj": "KGBV से कक्षा 8 उत्तीर्ण करने वाली बालिकाओं को उच्च माध्यमिक एवं स्नातक शिक्षा जारी रखने हेतु प्रोत्साहित करना।",
+                "elig": "KGBV से कक्षा 8 उत्तीर्ण कर आगे नियमित अध्ययन जारी रखने एवं निर्धारित शैक्षणिक उपलब्धि प्राप्त करने वाली छात्राएँ।",
+                "ben": "कक्षा 10 के बाद ₹2,000 तथा कक्षा 12 के बाद स्नातक प्रथम वर्ष में प्रवेश पर ₹4,000 की निर्धारित सावधि जमा व्यवस्था।",
+                "docs": "KGBV कक्षा 8 उत्तीर्ण प्रमाण-पत्र, कक्षा 10/12 अंकतालिका, स्नातक प्रवेश रसीद व जनाधार।",
+                "proc": "विभागीय दिशानिर्देश एवं शाला दर्पण / समग्र शिक्षा कार्यालय के माध्यम से सत्यापन।",
+                "freq": "कक्षा 10 व स्नातक प्रवेश पर",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_11",
+                "cat": "छात्रवृत्ति योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "SC विद्यार्थियों के लिए छात्रवृत्ति (पूर्व-मैट्रिक / उत्तर-मैट्रिक)",
+                "obj": "अनुसूचित जाति (SC) के पात्र विद्यार्थियों को शिक्षा निरंतर जारी रखने हेतु आर्थिक सहायता प्रदान करना।",
+                "elig": "अनुसूचित जाति वर्ग के निर्धारित आय सीमा व कक्षा पात्रता पूर्ण करने वाले विद्यार्थी।",
+                "ben": "विभागीय आदेशानुसार निर्धारित वार्षिक छात्रवृत्ति राशि सीधे विद्यार्थी के बैंक खाते में (DBT)।",
+                "docs": "जाति प्रमाण-पत्र, आय प्रमाण-पत्र, जनाधार कार्ड, बैंक खाता, गत वर्ष की अंकतालिका।",
+                "proc": "शाला दर्पण Beneficiary Scheme Portal (पूर्व-मैट्रिक) एवं SJMS/SSO पोर्टल से ऑनलाइन आवेदन।",
+                "freq": "वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_12",
+                "cat": "छात्रवृत्ति योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "ST विद्यार्थियों के लिए छात्रवृत्ति",
+                "obj": "अनुसूचित जनजाति (ST) के विद्यार्थियों को शिक्षा हेतु आर्थिक संबल प्रदान कर ड्रॉपआउट रोकना।",
+                "elig": "अनुसूचित जनजाति वर्ग के निर्धारित पात्रता व आय सीमा पूर्ण करने वाले नियमित विद्यार्थी।",
+                "ben": "विभागीय दरों के अनुसार वार्षिक छात्रवृत्ति सहायता सीधे बैंक खाते में।",
+                "docs": "ST जाति प्रमाण-पत्र, आय प्रमाण-पत्र, जनाधार, विद्यालय अध्ययन प्रमाण-पत्र।",
+                "proc": "शाला दर्पण लाभार्थी योजना पोर्टल एवं SSO छात्रवृत्ति पोर्टल के माध्यम से ऑनलाइन आवेदन।",
+                "freq": "वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_13",
+                "cat": "छात्रवृत्ति योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "OBC छात्रवृत्ति योजना",
+                "obj": "अन्य पिछड़ा वर्ग (OBC) के आर्थिक रूप से कमजोर पात्र विद्यार्थियों को शिक्षा हेतु आर्थिक सहायता देना।",
+                "elig": "OBC वर्ग के पात्र (BPL / निर्धारित आय सीमा अंतर्गत) नियमित अध्ययनरत विद्यार्थी।",
+                "ben": "विभागीय आदेशानुसार निर्धारित वार्षिक छात्रवृत्ति राशि DBT से।",
+                "docs": "OBC प्रमाण-पत्र, आय/BPL प्रमाण-पत्र, जनाधार व बैंक खाता विवरण।",
+                "proc": "शाला दर्पण Beneficiary Scheme Portal / SSO SJMS पोर्टल से ऑनलाइन आवेदन व लॉक।",
+                "freq": "वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_14",
+                "cat": "छात्रवृत्ति योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "EBC छात्रवृत्ति योजना",
+                "obj": "आर्थिक पिछड़ा वर्ग (EBC) के पात्र विद्यार्थियों को शिक्षण खर्च में सहायता प्रदान करना।",
+                "elig": "आर्थिक पिछड़ा वर्ग के निर्धारित आय एवं शैक्षणिक पात्रता पूर्ण करने वाले विद्यार्थी।",
+                "ben": "निर्धारित विभागीय मानदंडों के अनुसार वार्षिक छात्रवृत्ति।",
+                "docs": "आर्थिक पिछड़ा वर्ग/आय प्रमाण-पत्र, जनाधार कार्ड, बैंक खाता व अंकतालिका।",
+                "proc": "शाला दर्पण / राज्य छात्रवृत्ति पोर्टल के माध्यम से ऑनलाइन आवेदन एवं सत्यापन।",
+                "freq": "वार्षिक",
+                "url": "https://sje.rajasthan.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_15",
+                "cat": "छात्रवृत्ति योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "SBC / MBC छात्रवृत्ति योजना",
+                "obj": "विशेष पिछड़ा वर्ग (SBC) एवं अति पिछड़ा वर्ग (MBC) के पात्र विद्यार्थियों को शिक्षा हेतु प्रोत्साहन देना।",
+                "elig": "SBC/MBC वर्ग के निर्धारित नियमों व आय सीमा के अंतर्गत आने वाले नियमित विद्यार्थी।",
+                "ben": "विभागीय आदेशों के अनुसार वार्षिक छात्रवृत्ति राशि सीधे बैंक खाते में।",
+                "docs": "MBC/SBC जाति प्रमाण-पत्र, आय प्रमाण-पत्र, जनाधार, बैंक खाता।",
+                "proc": "शाला दर्पण Beneficiary Scheme Portal / SSO पोर्टल से ऑनलाइन आवेदन।",
+                "freq": "वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_16",
+                "cat": "छात्रवृत्ति योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "विशेष आवश्यकता वाले (CWSN) विद्यार्थियों हेतु आर्थिक सहायता",
+                "obj": "दिव्यांग, मूक-बधिर एवं दृष्टिबाधित बालिकाओं व विशेष आवश्यकता वाले विद्यार्थियों को शिक्षा जारी रखने हेतु विशेष आर्थिक संबल देना।",
+                "elig": "पात्र दिव्यांग, मूक-बधिर एवं दृष्टिबाधित बालिकाएँ / CWSN विद्यार्थी (निर्धारित दिव्यांगता प्रमाण-पत्र सहित)।",
+                "ben": "कक्षा 1 से 8: ₹2,000 प्रतिवर्ष तथा कक्षा 9 से 12: ₹5,000 प्रतिवर्ष (अन्य भत्ते विभागीय आदेशानुसार)।",
+                "docs": "UDID / सक्षम चिकित्सा बोर्ड का दिव्यांगता प्रमाण-पत्र, जनाधार, बैंक खाता, विद्यालय प्रमाण-पत्र।",
+                "proc": "शाला दर्पण CWSN एवं Beneficiary Scheme Portal पर ऑनलाइन प्रविष्टि व सत्यापन।",
+                "freq": "वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_17",
+                "cat": "पोषण एवं स्वास्थ्य",
+                "status": "संचालित",
+                "name": "PM POSHAN योजना (मिड-डे मील)",
+                "obj": "बच्चों में कुपोषण कम करना, पोषण स्तर सुधारना तथा विद्यालय में नामांकन व नियमित उपस्थिति बढ़ाना।",
+                "elig": "राजकीय एवं पात्र विद्यालयों में कक्षा 1 से 8 तक अध्ययनरत समस्त विद्यार्थी।",
+                "ben": "प्रतिदिन पका हुआ गरम एवं पौष्टिक भोजन, गुणवत्ता व स्वच्छता निगरानी (बजट 2026-27: ₹1,293.80 करोड़)।",
+                "docs": "विद्यालय नामांकन व दैनिक उपस्थिति।",
+                "proc": "शाला दर्पण MDM टैब पर दैनिक लाभार्थी संख्या व राशन उपयोग की ऑनलाइन प्रविष्टि।",
+                "freq": "दैनिक (प्रत्येक कार्यदिवस)",
+                "url": "https://pmposhan.education.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_18",
+                "cat": "पोषण एवं स्वास्थ्य",
+                "status": "संचालित",
+                "name": "मुख्यमंत्री बाल गोपाल योजना (पन्नाधाय बाल गोपाल योजना)",
+                "obj": "राजकीय विद्यालयों के बच्चों को प्रोटीन व कैल्शियम युक्त दूध उपलब्ध कराकर पोषण स्तर में सुधार करना।",
+                "elig": "राजकीय विद्यालयों के कक्षा 1 से 8 तक के पात्र विद्यार्थी।",
+                "ben": "निर्धारित शैक्षणिक दिवसों एवं विभागीय निर्देशों के अनुसार पौष्टिक दूध वितरण (बजट 2026-27: ₹798 करोड़)।",
+                "docs": "विद्यालय नामांकन व दैनिक उपस्थिति।",
+                "proc": "शाला दर्पण बाल गोपाल मॉड्यूल में दूध पाउडर स्टॉक एवं दैनिक लाभार्थी प्रविष्टि।",
+                "freq": "निर्धारित शिक्षण दिवसों पर",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_19",
+                "cat": "पोषण एवं स्वास्थ्य",
+                "status": "संचालित",
+                "name": "राष्ट्रीय बाल स्वास्थ्य कार्यक्रम (RBSK)",
+                "obj": "बच्चों का नियमित स्वास्थ्य परीक्षण कर जन्मजात बीमारियों व पोषण कमियों की समय पर पहचान व उपचार करना।",
+                "elig": "राजकीय विद्यालयों एवं आंगनबाड़ी में नामांकित समस्त बच्चे।",
+                "ben": "निःशुल्क स्वास्थ्य जाँच, आयरन-फोलिक एसिड, एल्बेंडाजोल एवं आवश्यकता होने पर निःशुल्क उपचार व रेफरल।",
+                "docs": "विद्यालय स्वास्थ्य रजिस्टर एवं विद्यार्थी स्वास्थ्य कार्ड।",
+                "proc": "ब्लॉक चिकित्सा टीम (RBSK मोबाइल हेल्थ टीम) द्वारा विद्यालय में शिविर आयोजन व रेफरल फॉलो-अप।",
+                "freq": "अर्धवार्षिक / वार्षिक शिविर",
+                "url": "https://rajshiksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_20",
+                "cat": "गुणवत्तापूर्ण शिक्षा व विद्यालय विकास",
+                "status": "संचालित",
+                "name": "समग्र शिक्षा अभियान (Samagra Shiksha Abhiyan)",
+                "obj": "केंद्र व राज्य सरकार की एकीकृत शिक्षा योजना जिसके तहत विद्यालयों में आधारभूत संरचना व शैक्षणिक गुणवत्ता का समग्र विकास किया जाता है।",
+                "elig": "समस्त राजकीय प्रारंभिक एवं माध्यमिक विद्यालय।",
+                "ben": "अतिरिक्त कक्ष, शौचालय, पेयजल, शिक्षक प्रशिक्षण, पुस्तकालय, प्रयोगशाला, खेल सामग्री, ICT, CWSN सुविधाएँ व OoSC मुख्यधारा (बजट 2026-27: ₹13,767.54 करोड़)।",
+                "docs": "SMC/SDMC प्रस्ताव, UDISE+ डेटा व विद्यालय विकास योजना (SDP)।",
+                "proc": "SMC अनुमोदन, शाला दर्पण व SNA पोर्टल के माध्यम से पारदर्शी क्रियान्वयन।",
+                "freq": "वार्षिक कार्ययोजना (AWP&B)",
+                "url": "https://samagra.education.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_21",
+                "cat": "गुणवत्तापूर्ण शिक्षा व विद्यालय विकास",
+                "status": "संचालित",
+                "name": "PM SHRI विद्यालय योजना",
+                "obj": "चयनित राजकीय विद्यालयों को राष्ट्रीय शिक्षा नीति (NEP-2020) के अनुरूप आदर्श एवं आधुनिक विद्यालय के रूप में विकसित करना।",
+                "elig": "चैलेंज मोड से चयनित राजकीय विद्यालय एवं वहाँ अध्ययनरत विद्यार्थी।",
+                "ben": "स्मार्ट क्लास, डिजिटल शिक्षा, आधुनिक प्रयोगशालाएँ, पुस्तकालय, खेल व कौशल विकास एवं पर्यावरण अनुकूल परिसर (बजट 2026-27: ₹434.67 करोड़)।",
+                "docs": "विद्यालय चयन आदेश एवं UDISE+ प्रमाणित विवरण।",
+                "proc": "PM SHRI पोर्टल एवं समग्र शिक्षा निदेशालय के निर्देशानुसार चरणबद्ध विकास।",
+                "freq": "सतत (बहुवर्षीय परियोजना)",
+                "url": "https://pmshrischools.education.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_22",
+                "cat": "गुणवत्तापूर्ण शिक्षा व विद्यालय विकास",
+                "status": "संचालित",
+                "name": "मुख्यमंत्री मॉडल स्कूल / उच्च गुणवत्ता मॉडल विद्यालय",
+                "obj": "ब्लॉक स्तर पर आधुनिक शैक्षणिक सुविधाओं के साथ गुणवत्तापूर्ण शिक्षा के आदर्श केंद्र विकसित करना।",
+                "elig": "संबंधित ब्लॉक के पात्र विद्यार्थी (निर्धारित प्रवेश प्रक्रिया अनुसार)।",
+                "ben": "उत्कृष्ट शिक्षण व्यवस्था, आधुनिक प्रयोगशाला, कंप्यूटर व सर्वांगीण विकास के अवसर।",
+                "docs": "प्रवेश आवेदन पत्र, पूर्व कक्षा अंकतालिका, जनाधार।",
+                "proc": "विभागीय प्रवेश विज्ञप्ति के अनुसार विद्यालय/ऑनलाइन प्रवेश प्रक्रिया।",
+                "freq": "वार्षिक प्रवेश सत्र",
+                "url": "https://rajshiksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_23",
+                "cat": "गुणवत्तापूर्ण शिक्षा व विद्यालय विकास",
+                "status": "संचालित",
+                "name": "CM-RISE विद्यालय योजना",
+                "obj": "राजस्थान में आधुनिक एवं उत्कृष्ट विद्यालयों का चरणबद्ध उन्नयन कर उच्च स्तरीय शिक्षण वातावरण तैयार करना।",
+                "elig": "विभाग द्वारा चयनित व उन्नत किए जाने वाले राजकीय विद्यालय।",
+                "ben": "बेहतर आधारभूत संरचना, आधुनिक शिक्षण तकनीक तथा शिक्षक व विद्यार्थी क्षमता विकास।",
+                "docs": "विभागीय चयन व उन्नयन दिशा-निर्देश अनुसार।",
+                "proc": "स्कूल शिक्षा विभाग राजस्थान द्वारा चरणबद्ध क्रियान्वयन।",
+                "freq": "चरणबद्ध",
+                "url": "https://rajshiksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_24",
+                "cat": "गुणवत्तापूर्ण शिक्षा व विद्यालय विकास",
+                "status": "बजट 2026-27",
+                "name": "स्कूल ऑन व्हील्स – राज पहल (Raj PAHAL)",
+                "obj": "बजट 2026-27 की घोषणा के तहत प्रत्येक जिले में एक School on Wheels संचालित कर वंचित व दूरस्थ क्षेत्रों के बच्चों तक शिक्षण सुविधाएँ पहुँचाना।",
+                "elig": "शिक्षा से वंचित, घुमंतू व दूरस्थ क्षेत्रों के विशेष परिस्थितियों वाले बच्चे।",
+                "ben": "मोबाइल लर्निंग वैन के माध्यम से स्थान पर ही सीखने के अवसर एवं शैक्षणिक सामग्री।",
+                "docs": "विभागीय संचालन गाइडलाइन अनुसार।",
+                "proc": "बजट 2026-27 घोषणा — शिक्षा विभाग द्वारा जिला स्तरीय क्रियान्वयन आदेश जारी होने पर।",
+                "freq": "बजट 2026-27 कार्यक्रम",
+                "url": "https://finance.rajasthan.gov.in/docs/budget/statebudget/2026-2027/Budgetataglance.pdf#page=28",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_25",
+                "cat": "गुणवत्तापूर्ण शिक्षा व विद्यालय विकास",
+                "status": "बजट 2026-27",
+                "name": "AI आधारित Personalised Learning Labs",
+                "obj": "बजट 2026-27 के तहत 1,000 विद्यालयों में AI आधारित व्यक्तिगत शिक्षण प्रयोगशालाएँ स्थापित कर प्रत्येक विद्यार्थी की क्षमता के अनुसार शिक्षण देना।",
+                "elig": "चयनित 1,000 राजकीय विद्यालयों के विद्यार्थी।",
+                "ben": "डिजिटल माध्यम से अभ्यास, कमजोर विषयों की सटीक पहचान एवं व्यक्तिगत शैक्षणिक प्रगति का आकलन।",
+                "docs": "चयनित विद्यालय नामांकन।",
+                "proc": "बजट 2026-27 घोषणा — विभागीय आदेश एवं लैब स्थापना चरण अनुसार।",
+                "freq": "बजट 2026-27 कार्यक्रम",
+                "url": "https://finance.rajasthan.gov.in/docs/budget/statebudget/2026-2027/Budgetataglance.pdf#page=28",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_26",
+                "cat": "डिजिटल एवं तकनीकी शिक्षा",
+                "status": "संचालित",
+                "name": "ICT एवं डिजिटल शिक्षा कार्यक्रम",
+                "obj": "राजकीय विद्यालयों में कंप्यूटर, स्मार्ट क्लास और डिजिटल शिक्षण सामग्री उपलब्ध कराकर तकनीकी शिक्षा को बढ़ावा देना।",
+                "elig": "चयनित राजकीय विद्यालयों के विद्यार्थी एवं शिक्षक।",
+                "ben": "कंप्यूटर लैब, स्मार्ट बोर्ड, ऑनलाइन ई-कंटेंट एवं शिक्षकों का डिजिटल प्रशिक्षण।",
+                "docs": "विद्यालय ICT लैब व शाला दर्पण प्रविष्टि।",
+                "proc": "समग्र शिक्षा व शिक्षा विभाग द्वारा चरणबद्ध ICT लैब एवं स्मार्ट क्लास स्थापना।",
+                "freq": "सतत",
+                "url": "https://rajshiksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_27",
+                "cat": "डिजिटल एवं तकनीकी शिक्षा",
+                "status": "बजट 2026-27",
+                "name": "लैपटॉप एवं टैबलेट सहायता योजना (e-Voucher ₹20,000)",
+                "obj": "मेधावी विद्यार्थियों को डिजिटल संसाधनों से जोड़ने हेतु स्वयं टैबलेट या लैपटॉप क्रय करने के लिए e-Voucher आधारित आर्थिक सहायता।",
+                "elig": "बजट 2026-27 की घोषणा अनुसार कक्षा 8, 10 एवं 12 के चयनित मेधावी विद्यार्थी।",
+                "ben": "स्वयं टैबलेट/लैपटॉप खरीदने हेतु ₹20,000 तक की सहायता e-Voucher के माध्यम से (वितरण नवीनतम विभागीय आदेश अनुसार)।",
+                "docs": "बोर्ड अंकतालिका, मेरिट सूची सत्यापन, जनाधार व मोबाइल नंबर।",
+                "proc": "बजट 2026-27 घोषणा — विभागीय मेरिट सूची एवं शाला दर्पण e-Voucher गाइडलाइन जारी होने पर।",
+                "freq": "वार्षिक बोर्ड मेरिट आधार पर",
+                "url": "https://finance.rajasthan.gov.in/docs/budget/statebudget/2026-2027/Budgetataglance.pdf#page=28",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_28",
+                "cat": "डिजिटल एवं तकनीकी शिक्षा",
+                "status": "संचालित",
+                "name": "एकीकृत शाला दर्पण पोर्टल (Integrated Shala Darpan)",
+                "obj": "राजस्थान विद्यालयी शिक्षा विभाग की मुख्य एकीकृत डिजिटल प्रणाली जिसके माध्यम से समस्त विद्यालयी व लाभार्थी योजनाओं का पारदर्शी संचालन होता है।",
+                "elig": "समस्त राजकीय विद्यालय, शिक्षक, कार्मिक, विद्यार्थी एवं अभिभावक।",
+                "ben": "ऑनलाइन नामांकन, उपस्थिति, कार्मिक विवरण, स्टाफिंग पैटर्न, परीक्षा परिणाम, छात्रवृत्ति, DBT, निरीक्षण व स्थानांतरण सेवाएँ।",
+                "docs": "विद्यालय NIC-SD कोड / स्टाफ NIC ID / विद्यार्थी जनाधार।",
+                "proc": "ऑनलाइन पोर्टल (स्कूल लॉगिन, स्टाफ लॉगिन एवं Beneficiary Scheme Portal) द्वारा।",
+                "freq": "दैनिक / सतत लाइव",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_29",
+                "cat": "शिक्षा से जोड़ने वाली योजनाएँ",
+                "status": "DBT / शाला दर्पण",
+                "name": "ट्रांसपोर्ट वाउचर योजना",
+                "obj": "दूरस्थ ढाणियों व क्षेत्रों से विद्यालय आने वाले बच्चों को परिवहन सहायता देकर ड्रॉपआउट रोकना।",
+                "elig": "निर्धारित दूरी (कक्षा 1-5 हेतु 1 किमी+, कक्षा 6-8 हेतु 2 किमी+, बालिका कक्षा 9-12 हेतु 5 किमी+ नियमानुसार) से आने वाले पात्र विद्यार्थी।",
+                "ben": "वास्तविक उपस्थिति के आधार पर निर्धारित दैनिक परिवहन सहायता राशि सीधे DBT से बैंक खाते में।",
+                "docs": "दूरी प्रमाणीकरण, नियमित उपस्थिति रिकॉर्ड, जनाधार व बैंक खाता।",
+                "proc": "शाला दर्पण ट्रांसपोर्ट वाउचर मॉड्यूल पर पात्र विद्यार्थी चिह्नीकरण एवं मासिक उपस्थिति लॉक।",
+                "freq": "मासिक / वार्षिक",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/sd2/bsp/home/HomePage.aspx",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_30",
+                "cat": "शिक्षा से जोड़ने वाली योजनाएँ",
+                "status": "संचालित",
+                "name": "विद्यालय से बाहर बच्चों को मुख्यधारा में जोड़ना (OoSC)",
+                "obj": "विद्यालय छोड़ चुके या कभी विद्यालय न गए बच्चों की पहचान कर विशेष प्रशिक्षण के माध्यम से नियमित शिक्षा से जोड़ना।",
+                "elig": "6 से 14 वर्ष (तथा पात्र आयु वर्ग) के स्कूल से बाहर (Out of School) बच्चे।",
+                "ben": "घर-घर सर्वेक्षण, आयु अनुसार कक्षा में पुनः नामांकन, विशेष ब्रिज प्रशिक्षण एवं निःशुल्क सामग्री।",
+                "docs": "हाउसहोल्ड सर्वे प्रपत्र, आयु प्रमाण/घोषणा।",
+                "proc": "विद्यालय व ब्लॉक स्तर पर सर्वेक्षण एवं शाला दर्पण OoSC मॉड्यूल में प्रविष्टि।",
+                "freq": "सत्र पर्यंत विशेष अभियान",
+                "url": "https://rajshaladarpan.rajasthan.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_31",
+                "cat": "शिक्षा से जोड़ने वाली योजनाएँ",
+                "status": "संचालित",
+                "name": "व्यावसायिक शिक्षा योजना (Vocational Education)",
+                "obj": "विद्यार्थियों को विद्यालय स्तर से ही रोजगारोन्मुखी एवं व्यावहारिक कौशल प्रदान करना।",
+                "elig": "चयनित राजकीय माध्यमिक व उच्च माध्यमिक विद्यालयों के विद्यार्थी।",
+                "ben": "विद्यालय स्तर पर IT, कृषि, हेल्थकेयर, रिटेल आदि व्यावसायिक विषय, प्रैक्टिकल लैब व औद्योगिक भ्रमण।",
+                "docs": "विद्यालय में व्यावसायिक विषय चयन।",
+                "proc": "चयनित विद्यालयों में प्रवेश के समय व्यावसायिक ट्रेड चयन व शाला दर्पण प्रविष्टि।",
+                "freq": "वार्षिक शैक्षणिक सत्र",
+                "url": "https://samagra.education.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_32",
+                "cat": "शिक्षा से जोड़ने वाली योजनाएँ",
+                "status": "संचालित",
+                "name": "समावेशी शिक्षा योजना (Inclusive Education — CWSN)",
+                "obj": "विशेष आवश्यकता वाले बच्चों को बिना किसी भेदभाव के सामान्य शिक्षा व्यवस्था से जोड़कर समान अवसर देना।",
+                "elig": "राजकीय विद्यालयों में नामांकित समस्त विशेष आवश्यकता वाले (CWSN) विद्यार्थी।",
+                "ben": "सहायक उपकरण (व्हीलचेयर, श्रवण यंत्र आदि), विशेष शिक्षक सहयोग, बाधारहित रैंप व आवश्यकतानुसार एस्कॉर्ट/परिवहन सहायता।",
+                "docs": "दिव्यांगता प्रमाण-पत्र / UDID, शाला दर्पण CWSN टैगिंग।",
+                "proc": "समग्र शिक्षा CWSN शिविर एवं शाला दर्पण समावेशी शिक्षा मॉड्यूल के माध्यम से।",
+                "freq": "सतत / वार्षिक शिविर",
+                "url": "https://samagra.education.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_33",
+                "cat": "शिक्षक प्रशिक्षण व शैक्षणिक सुधार",
+                "status": "संचालित",
+                "name": "निष्ठा (NISHTHA) शिक्षक प्रशिक्षण कार्यक्रम",
+                "obj": "नई शिक्षा नीति (NEP-2020) के अनुरूप शिक्षकों की शिक्षण क्षमता, बाल केंद्रित व दक्षता आधारित शिक्षण कौशल का विकास करना।",
+                "elig": "प्रारंभिक व माध्यमिक स्तर के समस्त राजकीय शिक्षक एवं संस्था प्रधान।",
+                "ben": "DIKSHA पोर्टल पर ऑनलाइन मॉड्यूल प्रशिक्षण, नवीन शिक्षण तकनीक व डिजिटल प्रमाण-पत्र।",
+                "docs": "स्टाफ शाला दर्पण / DIKSHA SSO आईडी।",
+                "proc": "DIKSHA ऐप/पोर्टल पर शाला दर्पण लॉगिन के माध्यम से कोर्स पूर्ण करना।",
+                "freq": "सत्रानुसार निर्धारित मॉड्यूल",
+                "url": "https://diksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_34",
+                "cat": "शिक्षक प्रशिक्षण व शैक्षणिक सुधार",
+                "status": "संचालित",
+                "name": "शिक्षक क्षमता विकास एवं DIET प्रशिक्षण",
+                "obj": "DIET व RSCERT के माध्यम से विषय आधारित, डिजिटल शिक्षण व मूल्यांकन नवाचारों का सतत प्रशिक्षण प्रदान करना।",
+                "elig": "राजस्थान शिक्षा विभाग के समस्त कार्यरत शिक्षक एवं प्रबोधक।",
+                "ben": "विषय विशेषज्ञता, डिजिटल उपकरणों का प्रयोग, शैक्षणिक नवाचार एवं मूल्यांकन सुधार।",
+                "docs": "विभागीय प्रशिक्षण आदेश व शाला दर्पण स्टाफ आईडी।",
+                "proc": "DIET / CBEO कार्यालय के प्रशिक्षण कैलेंडर एवं शाला दर्पण प्रशिक्षण मॉड्यूल अनुसार।",
+                "freq": "सत्रानुसार ऑफलाइन/ऑनलाइन",
+                "url": "https://rajshiksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_35",
+                "cat": "शिक्षक प्रशिक्षण व शैक्षणिक सुधार",
+                "status": "संचालित",
+                "name": "FLN – बुनियादी साक्षरता एवं संख्यात्मक ज्ञान",
+                "obj": "कक्षा 1 से 3 तक के बच्चों में पढ़ने-लिखने व बुनियादी गणितीय गणना की मजबूत नींव विकसित करना।",
+                "elig": "कक्षा 1 से 3 तक के समस्त विद्यार्थी एवं प्रारंभिक शिक्षक।",
+                "ben": "गतिविधि आधारित शिक्षण, वर्कबुक, टीएलएम किट एवं बच्चों के सीखने के स्तर का नियमित आकलन।",
+                "docs": "कक्षा शिक्षण डायरी व आकलन रिकॉर्ड।",
+                "proc": "विद्यालय में दैनिक गतिविधि शिक्षण व शाला दर्पण/RKSMBK पर प्रगति प्रविष्टि।",
+                "freq": "दैनिक / सतत",
+                "url": "https://diksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_36",
+                "cat": "शिक्षक प्रशिक्षण व शैक्षणिक सुधार",
+                "status": "संचालित",
+                "name": "निपुण भारत मिशन (NIPUN Bharat)",
+                "obj": "प्राथमिक स्तर पर प्रत्येक बच्चे को निर्धारित कक्षागत दक्षताओं के अनुसार समझ के साथ पढ़ने व गणितीय गणना में निपुण बनाना।",
+                "elig": "कक्षा 1 से 3 (फाउंडेशनल स्टेज) के समस्त विद्यार्थी।",
+                "ben": "निपुण लक्ष्य आधारित शिक्षण सामग्री, अभ्यास पुस्तिकाएँ, पठन कोना एवं बाल अनुकूल कक्षा-कक्ष।",
+                "docs": "विद्यार्थी दक्षता प्रगति पोर्टफोलियो।",
+                "proc": "राष्ट्रीय व राज्य शिक्षा विभाग के निपुण लक्ष्य कैलेंडर अनुसार विद्यालय स्तरीय क्रियान्वयन।",
+                "freq": "सतत",
+                "url": "https://diksha.gov.in/",
+                "orderPdf": ""
+        },
+        {
+                "id": "sch_37",
+                "cat": "खेल एवं प्रतिभा विकास",
+                "status": "संचालित",
+                "name": "प्रतिभा योजना (PRATIBHA – खेल प्रतिभा पहचान)",
+                "obj": "राजस्थान में 5 से 15 वर्ष के बच्चों में वैज्ञानिक परीक्षण द्वारा खेल प्रतिभा की पहचान कर डिजिटल एथलीट डेटाबेस व प्रशिक्षण अवसर देना।",
+                "elig": "5 से 15 वर्ष आयु वर्ग के विद्यालयी बच्चे।",
+                "ben": "विद्यालय स्तर पर शारीरिक क्षमता परीक्षण (दौड़, कूद, मोटर क्षमता), डिजिटल प्रतिभा ID एवं उच्च खेल प्रशिक्षण अवसर।",
+                "docs": "आयु प्रमाण / विद्यालय नामांकन एवं अभिभावक सहमति।",
+                "proc": "शिक्षा विभाग एवं राजस्थान राज्य क्रीड़ा परिषद के संयुक्त पोर्टल पर पंजीकरण व शारीरिक परीक्षण।",
+                "freq": "वार्षिक खेल परीक्षण सत्र",
+                "url": "https://sports.rajasthan.gov.in/",
+                "orderPdf": ""
+        }
+];
+
+    var OLD_LEGACY_SCHEME_NAMES = [
+        'प्रधानमंत्री पोषण योजना (मिड-डे मील)',
+        'पन्नाधाय बाल गोपाल योजना (दूध वितरण)',
+        'निःशुल्क पाठ्यपुस्तक वितरण योजना',
+        'मुख्यमंत्री निःशुल्क यूनिफॉर्म वितरण योजना',
+        'ट्रांसपोर्ट वाउचर योजना',
+        'पूर्व मैट्रिक छात्रवृत्ति (SC / ST / OBC / SBC)',
+        'गार्गी / बालिका प्रोत्साहन एवं लाडो प्रोत्साहन',
+        'नो-बैग डे (No Bag Day — शनिवार)',
+        'राजस्थान के शिक्षा में बढ़ते कदम (RKSMBK)',
+        'राष्ट्रीय बाल स्वास्थ्य कार्यक्रम (RBSK)',
+        'समग्र शिक्षा अभियान (SMSA)',
+        'निपुण भारत मिशन (FLN)',
+        'मीना मंच एवं बाल संसद',
+        'स्वच्छ विद्यालय अभियान'
     ];
+
+    function upgradeSchemesIfLegacy(savedArr, savedVer) {
+        if (savedVer === SCHEMES_SCHEMA_VER && Array.isArray(savedArr) && savedArr.length) {
+            return savedArr;
+        }
+        var fresh = JSON.parse(JSON.stringify(DEFAULT_SCHEMES));
+        if (Array.isArray(savedArr) && savedArr.length) {
+            savedArr.forEach(function (sc) {
+                if (!sc || !sc.name) return;
+                var nm = String(sc.name).trim();
+                var isOldDef = OLD_LEGACY_SCHEME_NAMES.indexOf(nm) !== -1;
+                var alreadyInNew = fresh.some(function (f) { return String(f.name).trim() === nm; });
+                if (!isOldDef && !alreadyInNew) {
+                    fresh.push(Object.assign({ cat: 'अन्य सरकारी योजना', status: 'संचालित', docs: '', orderPdf: '' }, sc));
+                }
+            });
+        }
+        return fresh;
+    }
 
     var DEFAULT_NOTICES = [
         { id: 1, text: 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना के आधिकारिक पोर्टल पर आपका स्वागत है।', date: getFormattedDate() },
@@ -4009,6 +4835,7 @@ table.mini-info-tbl th {
             gallery: [],
             videoLinks: [],
             contacts: [],
+            schemesVersion: SCHEMES_SCHEMA_VER,
             schemes: JSON.parse(JSON.stringify(DEFAULT_SCHEMES)),
             notices: JSON.parse(JSON.stringify(DEFAULT_NOTICES)),
             liveLinks: JSON.parse(JSON.stringify(DEFAULT_LIVE_LINKS)),
@@ -4037,7 +4864,8 @@ table.mini-info-tbl th {
                     gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [],
                     videoLinks: Array.isArray(parsed.videoLinks) ? parsed.videoLinks : [],
                     contacts: Array.isArray(parsed.contacts) ? parsed.contacts : [],
-                    schemes: Array.isArray(parsed.schemes) ? parsed.schemes : def.schemes,
+                    schemesVersion: SCHEMES_SCHEMA_VER,
+                    schemes: upgradeSchemesIfLegacy(parsed.schemes, parsed.schemesVersion),
                     notices: Array.isArray(parsed.notices) ? parsed.notices : def.notices,
                     liveLinks: Array.isArray(parsed.liveLinks) ? parsed.liveLinks : def.liveLinks,
                     blockStaff: Array.isArray(parsed.blockStaff) ? parsed.blockStaff : [],
@@ -5621,12 +6449,97 @@ table.mini-info-tbl th {
         }).join('');
     }
 
+    var activeSchemeCat = '';
     function renderSchemes() {
-        $('schemes-grid').innerHTML = state.schemes.map(function (sc, idx) {
-            return '<div class="scheme-card"><div><h3>' + (idx + 1) + '. ' + esc(sc.name) + '</h3><p>' + esc(sc.obj) + '</p></div>' +
-                '<button type="button" class="btn btn-sm btn-saffron" data-open-scheme="' + idx + '">विस्तार से देखें →</button></div>';
+        var all = Array.isArray(state.schemes) ? state.schemes : [];
+        var catOrder = [];
+        var catCounts = {};
+        all.forEach(function (sc) {
+            var c = (sc && sc.cat) ? String(sc.cat) : 'अन्य सरकारी योजना';
+            if (!catCounts[c]) { catCounts[c] = 0; catOrder.push(c); }
+            catCounts[c]++;
+        });
+
+        var pillsWrap = $('sch-cat-pills');
+        if (pillsWrap) {
+            var pillsHtml = '<button type="button" class="sch-cat-pill ' + (!activeSchemeCat ? 'active' : '') + '" data-sch-cat="">✨ सभी (' + all.length + ')</button>' +
+                catOrder.map(function (c) {
+                    return '<button type="button" class="sch-cat-pill ' + (activeSchemeCat === c ? 'active' : '') + '" data-sch-cat="' + esc(c) + '">' + esc(c) + ' (' + catCounts[c] + ')</button>';
+                }).join('');
+            pillsWrap.innerHTML = pillsHtml;
+        }
+
+        var q = ($('sch-search') ? $('sch-search').value : '').trim().toLowerCase();
+        var filtered = [];
+        all.forEach(function (sc, origIdx) {
+            if (!sc) return;
+            var scCat = sc.cat || 'अन्य सरकारी योजना';
+            if (activeSchemeCat && scCat !== activeSchemeCat) return;
+            if (q) {
+                var hay = [sc.name, sc.cat, sc.status, sc.obj, sc.elig, sc.ben, sc.docs, sc.proc].join(' ').toLowerCase();
+                if (hay.indexOf(q) === -1) return;
+            }
+            filtered.push({ sc: sc, idx: origIdx });
+        });
+
+        if ($('sch-count-badge')) {
+            $('sch-count-badge').textContent = (filtered.length === all.length)
+                ? ('कुल योजनाएँ: ' + all.length)
+                : ('दिखाई गईं: ' + filtered.length + ' / ' + all.length);
+        }
+
+        if (!filtered.length) {
+            $('schemes-grid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted);background:var(--bg);border:1.5px dashed var(--border);border-radius:12px;">खोज या श्रेणी फ़िल्टर के अनुसार कोई योजना नहीं मिली।</div>';
+            updateStats();
+            return;
+        }
+
+        $('schemes-grid').innerHTML = filtered.map(function (item) {
+            var sc = item.sc;
+            var idx = item.idx;
+            var stTxt = sc.status || 'संचालित';
+            var isBudget = stTxt.indexOf('2026') !== -1 || stTxt.indexOf('लागू') !== -1 || stTxt.indexOf('अपडेट') !== -1;
+            var safeUrl = sc.url ? normalizeWebUrl(sc.url) : '';
+            var safePdf = sc.orderPdf ? normalizeWebUrl(sc.orderPdf) : '';
+            return '<div class="scheme-card">' +
+                '<div>' +
+                    '<div class="sch-card-badges">' +
+                        '<span class="sch-b-cat">' + esc(sc.cat || 'सरकारी योजना') + '</span>' +
+                        '<span class="sch-b-st' + (isBudget ? ' budget' : '') + '">' + esc(stTxt) + '</span>' +
+                    '</div>' +
+                    '<h3>' + (idx + 1) + '. ' + esc(sc.name) + '</h3>' +
+                    '<p>' + esc(sc.obj) + '</p>' +
+                    (sc.ben ? '<div class="sch-ben-pill">🎁 ' + esc(sc.ben) + '</div>' : '') +
+                '</div>' +
+                '<div class="sch-card-actions">' +
+                    '<button type="button" class="btn btn-sm btn-saffron" data-open-scheme="' + idx + '">👁️ विस्तार से देखें</button>' +
+                    (safeUrl ? '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🌐 वेब लिंक ↗</a>' : '') +
+                    (safePdf ? '<a href="' + esc(safePdf) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline">📄 आदेश PDF</a>' : '') +
+                    '<button type="button" class="btn btn-sm btn-outline admin-only" data-edit-scheme="' + idx + '" title="योजना अपडेट करें">✏️</button>' +
+                    '<button type="button" class="btn btn-sm btn-danger admin-only" data-del-scheme="' + idx + '" title="हटाएँ">🗑️</button>' +
+                '</div>' +
+            '</div>';
         }).join('');
         updateStats();
+    }
+
+    function openSchemeEditModal(idx) {
+        var sc = state.schemes[idx];
+        if (!sc) return;
+        $('scheme-modal-title').textContent = '✏️ योजना संपादित / अपडेट करें';
+        $('ns-idx').value = String(idx);
+        $('ns-name').value = sc.name || '';
+        if ($('ns-cat')) $('ns-cat').value = sc.cat || 'विद्यार्थी कल्याण व आर्थिक सहायता';
+        if ($('ns-status')) $('ns-status').value = sc.status || 'संचालित';
+        $('ns-obj').value = sc.obj || '';
+        $('ns-elig').value = sc.elig || '';
+        $('ns-ben').value = sc.ben || '';
+        if ($('ns-docs')) $('ns-docs').value = sc.docs || '';
+        $('ns-proc').value = sc.proc || '';
+        if ($('ns-freq')) $('ns-freq').value = sc.freq || 'वार्षिक';
+        if ($('ns-url')) $('ns-url').value = sc.url || '';
+        if ($('ns-pdf')) $('ns-pdf').value = sc.orderPdf || '';
+        openModal('modal-add-scheme');
     }
 
     function openSchemeDetail(idx) {
@@ -5634,13 +6547,44 @@ table.mini-info-tbl th {
         currentSchemeIdx = (idx + state.schemes.length) % state.schemes.length;
         var sc = state.schemes[currentSchemeIdx];
         $('sd-title').textContent = (currentSchemeIdx + 1) + '. ' + sc.name;
+
+        var instHtml = '';
+        if (Array.isArray(sc.installments) && sc.installments.length) {
+            instHtml = '<div class="info-card" style="border-left-color:var(--saffron);">' +
+                '<div class="info-lbl">📊 चरणबद्ध सहायता राशि तालिका (7 किस्तें)</div>' +
+                '<table class="mini-info-tbl" style="margin-top:6px;">' +
+                    '<thead><tr><th>चरण</th><th style="width:34%;">सहायता राशि</th></tr></thead>' +
+                    '<tbody>' + sc.installments.map(function (row, rIdx) {
+                        var isTot = rIdx === sc.installments.length - 1;
+                        return '<tr' + (isTot ? ' style="background:rgba(255,107,0,0.12);font-weight:800;"' : '') + '><td>' + esc(row[0]) + '</td><td><strong>' + esc(row[1]) + '</strong></td></tr>';
+                    }).join('') + '</tbody>' +
+                '</table>' +
+            '</div>';
+        }
+
+        var safeUrl = sc.url ? normalizeWebUrl(sc.url) : '';
+        var safePdf = sc.orderPdf ? normalizeWebUrl(sc.orderPdf) : '';
+        var linksHtml = '';
+        if (safeUrl || safePdf) {
+            linksHtml = '<div class="btn-group" style="margin-top:4px;">' +
+                (safeUrl ? '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener" class="btn btn-navy">🌐 अधिक जानकारी / आधिकारिक पोर्टल ↗</a>' : '') +
+                (safePdf ? '<a href="' + esc(safePdf) + '" target="_blank" rel="noopener" class="btn btn-saffron">📄 विभागीय आदेश PDF देखें ↗</a>' : '') +
+            '</div>';
+        }
+
         $('sd-body').innerHTML =
-            '<div class="info-card"><div class="info-lbl">उद्देश्य</div><div class="info-val">' + esc(sc.obj) + '</div></div>' +
-            '<div class="info-card"><div class="info-lbl">पात्रता</div><div class="info-val">' + esc(sc.elig || 'पात्र विद्यार्थी') + '</div></div>' +
-            '<div class="info-card"><div class="info-lbl">प्रमुख लाभ</div><div class="info-val">' + esc(sc.ben || '-') + '</div></div>' +
-            '<div class="info-card"><div class="info-lbl">शाला दर्पण / विभागीय प्रक्रिया</div><div class="info-val">' + esc(sc.proc || '-') + '</div></div>' +
-            '<div class="info-card"><div class="info-lbl">आवृत्ति</div><div class="info-val">' + esc(sc.freq || 'सत्र अनुसार') + '</div></div>' +
-            (sc.url ? '<a href="' + esc(sc.url) + '" target="_blank" rel="noopener" class="btn btn-navy">🌐 संबंधित पोर्टल खोलें ↗</a>' : '');
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                '<span class="sch-b-cat">📂 ' + esc(sc.cat || 'सरकारी योजना') + '</span>' +
+                '<span class="sch-b-st">' + esc(sc.status || 'संचालित') + '</span>' +
+                '<span class="sch-b-cat">🕒 ' + esc(sc.freq || 'सत्र अनुसार') + '</span>' +
+            '</div>' +
+            '<div class="info-card"><div class="info-lbl">उद्देश्य एवं विवरण</div><div class="info-val">' + esc(sc.obj) + '</div></div>' +
+            '<div class="info-card"><div class="info-lbl">पात्र विद्यार्थी / पात्रता</div><div class="info-val">' + esc(sc.elig || 'पात्र विद्यार्थी') + '</div></div>' +
+            '<div class="info-card"><div class="info-lbl">मिलने वाला लाभ एवं राशि</div><div class="info-val">' + esc(sc.ben || '-') + '</div></div>' +
+            instHtml +
+            (sc.docs ? '<div class="info-card"><div class="info-lbl">आवश्यक दस्तावेज</div><div class="info-val">' + esc(sc.docs) + '</div></div>' : '') +
+            '<div class="info-card"><div class="info-lbl">आवेदन / शाला दर्पण प्रक्रिया</div><div class="info-val">' + esc(sc.proc || '-') + '</div></div>' +
+            linksHtml;
         openModal('modal-scheme-detail');
     }
 
@@ -8671,45 +9615,112 @@ table.mini-info-tbl th {
             }
         });
 
-        /* योजनाएं CRUD */
+        /* योजनाएं CRUD (2026-27 — खोज, श्रेणी फ़िल्टर, नई जोड़ना, संपादन, हटाना व 2026-27 सिंक) */
+        if ($('sch-search')) $('sch-search').oninput = renderSchemes;
+        if ($('btn-sch-clear')) {
+            $('btn-sch-clear').onclick = function () {
+                if ($('sch-search')) $('sch-search').value = '';
+                activeSchemeCat = '';
+                renderSchemes();
+            };
+        }
+        if ($('sch-cat-pills')) {
+            $('sch-cat-pills').addEventListener('click', function (e) {
+                var btn = e.target.closest('[data-sch-cat]');
+                if (!btn) return;
+                activeSchemeCat = btn.getAttribute('data-sch-cat') || '';
+                renderSchemes();
+            });
+        }
         $('schemes-grid').addEventListener('click', function (e) {
-            var idx = e.target.getAttribute('data-open-scheme');
-            if (idx !== null) openSchemeDetail(Number(idx));
+            var openBtn = e.target.closest('[data-open-scheme]');
+            if (openBtn) { openSchemeDetail(Number(openBtn.getAttribute('data-open-scheme'))); return; }
+            var editBtn = e.target.closest('[data-edit-scheme]');
+            if (editBtn) { openSchemeEditModal(Number(editBtn.getAttribute('data-edit-scheme'))); return; }
+            var delBtn = e.target.closest('[data-del-scheme]');
+            if (delBtn) {
+                var dIdx = Number(delBtn.getAttribute('data-del-scheme'));
+                askConfirm('क्या आप "' + (state.schemes[dIdx] ? state.schemes[dIdx].name : 'इस योजना') + '" को सूची से हटाना चाहते हैं?', function () {
+                    state.schemes.splice(dIdx, 1);
+                    state.schemesVersion = SCHEMES_SCHEMA_VER;
+                    saveState(); renderSchemes(); showToast('🗑️ योजना हटाई गई।');
+                });
+            }
         });
         $('sd-prev').onclick = function () { openSchemeDetail(currentSchemeIdx - 1); };
         $('sd-next').onclick = function () { openSchemeDetail(currentSchemeIdx + 1); };
         $('sd-print').onclick = function () { printSection($('sd-title').textContent, $('sd-body').innerHTML); };
+        if ($('sd-wa')) {
+            $('sd-wa').onclick = function () {
+                var sc = state.schemes[currentSchemeIdx]; if (!sc) return;
+                var txt = '📋 *' + sc.name + '*\n' +
+                    'श्रेणी: ' + (sc.cat || 'सरकारी योजना') + '\n' +
+                    'उद्देश्य: ' + (sc.obj || '-') + '\n' +
+                    'पात्रता: ' + (sc.elig || '-') + '\n' +
+                    'लाभ: ' + (sc.ben || '-') + '\n' +
+                    (sc.url ? 'अधिक जानकारी: ' + normalizeWebUrl(sc.url) + '\n' : '') +
+                    'विद्यालय पोर्टल: https://gups-tkd.github.io/tkd/';
+                window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+            };
+        }
         $('sd-edit').onclick = function () {
-            var sc = state.schemes[currentSchemeIdx]; if (!sc) return;
             closeModal('modal-scheme-detail');
-            $('scheme-modal-title').textContent = '✏️ योजना संपादित करें';
-            $('ns-idx').value = String(currentSchemeIdx);
-            $('ns-name').value = sc.name || ''; $('ns-obj').value = sc.obj || '';
-            $('ns-elig').value = sc.elig || ''; $('ns-ben').value = sc.ben || ''; $('ns-proc').value = sc.proc || '';
-            openModal('modal-add-scheme');
+            openSchemeEditModal(currentSchemeIdx);
         };
         $('sd-del').onclick = function () {
             closeModal('modal-scheme-detail');
             askConfirm('क्या आप इस योजना को सूची से हटाना चाहते हैं?', function () {
                 state.schemes.splice(currentSchemeIdx, 1);
+                state.schemesVersion = SCHEMES_SCHEMA_VER;
                 saveState(); renderSchemes(); showToast('🗑️ योजना हटाई गई।');
             });
         };
         $('btn-add-scheme').onclick = function () {
             $('scheme-modal-title').textContent = '➕ नई सरकारी योजना जोड़ें';
             $('ns-idx').value = '';
-            ['ns-name','ns-obj','ns-elig','ns-ben','ns-proc'].forEach(function (i) { $(i).value = ''; });
+            ['ns-name','ns-obj','ns-elig','ns-ben','ns-docs','ns-proc','ns-freq','ns-url','ns-pdf'].forEach(function (i) { if ($(i)) $(i).value = ''; });
+            if ($('ns-cat')) $('ns-cat').value = 'विद्यार्थी कल्याण व आर्थिक सहायता';
+            if ($('ns-status')) $('ns-status').value = 'संचालित';
+            if ($('ns-freq')) $('ns-freq').value = 'वार्षिक';
             openModal('modal-add-scheme');
         };
         $('btn-save-scheme').onclick = function () {
             var name = $('ns-name').value.trim(), obj = $('ns-obj').value.trim();
-            if (!name || !obj) { showToast('कृपया योजना का नाम और उद्देश्य भरें।'); return; }
-            var rec = { name: name, obj: obj, elig: $('ns-elig').value.trim(), ben: $('ns-ben').value.trim(), proc: $('ns-proc').value.trim(), freq: 'नियमित' };
+            if (!name || !obj) { showToast('⚠️ कृपया योजना का नाम और उद्देश्य भरें।'); return; }
+            var rec = {
+                name: name,
+                cat: ($('ns-cat') && $('ns-cat').value) || 'अन्य सरकारी योजना',
+                status: ($('ns-status') && $('ns-status').value) || 'संचालित',
+                obj: obj,
+                elig: $('ns-elig').value.trim(),
+                ben: $('ns-ben').value.trim(),
+                docs: ($('ns-docs') && $('ns-docs').value.trim()) || '',
+                proc: $('ns-proc').value.trim(),
+                freq: ($('ns-freq') && $('ns-freq').value.trim()) || 'वार्षिक',
+                url: ($('ns-url') && $('ns-url').value.trim()) ? normalizeWebUrl($('ns-url').value.trim()) : '',
+                orderPdf: ($('ns-pdf') && $('ns-pdf').value.trim()) ? normalizeWebUrl($('ns-pdf').value.trim()) : ''
+            };
             var idxVal = $('ns-idx').value;
-            if (idxVal !== '') state.schemes[Number(idxVal)] = Object.assign({}, state.schemes[Number(idxVal)], rec);
-            else state.schemes.push(rec);
-            saveState(); renderSchemes(); closeModal('modal-add-scheme'); showToast('✅ योजना सहेजी गई!');
+            if (idxVal !== '') {
+                state.schemes[Number(idxVal)] = Object.assign({}, state.schemes[Number(idxVal)], rec);
+            } else {
+                rec.id = 'sch_custom_' + Date.now();
+                state.schemes.unshift(rec);
+            }
+            state.schemesVersion = SCHEMES_SCHEMA_VER;
+            saveState(); renderSchemes(); closeModal('modal-add-scheme'); showToast('✅ योजना सहेजी गई व लाइव अपडेट हो गई!');
         };
+        if ($('btn-sync-schemes-2026')) {
+            $('btn-sync-schemes-2026').onclick = function () {
+                askConfirm('क्या आप राजस्थान शिक्षा विभाग 2026-27 की सभी 37 आधिकारिक योजनाएँ (लाडो प्रोत्साहन सहित) लोड व क्लाउड सेव करना चाहते हैं? आपकी कस्टम जोड़ी गई योजनाएँ सुरक्षित रहेंगी।', function () {
+                    state.schemes = upgradeSchemesIfLegacy(state.schemes, 'force-upgrade');
+                    state.schemesVersion = SCHEMES_SCHEMA_VER;
+                    activeSchemeCat = '';
+                    if ($('sch-search')) $('sch-search').value = '';
+                    saveState(); renderSchemes(); showToast('✅ 2026-27 की सभी 37 योजनाएँ अपडेट व सेव हो गईं!', 3600);
+                });
+            };
+        }
 
         /* राजस्थान सरकार कैलेंडर व शिविरा पंचांग इवेंट्स */
         if ($('cal-type-tabs')) {
@@ -9182,7 +10193,10 @@ table.mini-info-tbl th {
                             }
                             if (Array.isArray(parsed.videoLinks)) state.videoLinks = parsed.videoLinks;
                             if (Array.isArray(parsed.contacts)) state.contacts = parsed.contacts;
-                            if (Array.isArray(parsed.schemes)) state.schemes = parsed.schemes;
+                            if (Array.isArray(parsed.schemes)) {
+                                state.schemes = upgradeSchemesIfLegacy(parsed.schemes, parsed.schemesVersion);
+                                state.schemesVersion = SCHEMES_SCHEMA_VER;
+                            }
                             if (Array.isArray(parsed.notices)) state.notices = parsed.notices;
                             if (Array.isArray(parsed.liveLinks)) state.liveLinks = parsed.liveLinks;
                             if (Array.isArray(parsed.blockStaff)) state.blockStaff = parsed.blockStaff;
