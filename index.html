@@ -2,8 +2,18 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280">
-<title>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना | डिजिटल सूचना एवं शिक्षक सेवा पोर्टल</title>
+<meta name="description" content="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना (UDISE+: 08151408901, ब्लॉक पीपाड़ शहर, जिला जोधपुर) का आधिकारिक डिजिटल सूचना पोर्टल — ऑनलाइन प्रवेश पूछताछ, परीक्षा परिणाम, शिविरा पंचांग, MDM, आयकर, वरिष्ठता खोज एवं विभागीय सेवाएँ।">
+<meta name="theme-color" content="#0f2b5b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🏫 राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना">
+<meta property="og:description" content="विद्यालय डिजिटल सूचना एवं शिक्षक सेवा पोर्टल • UDISE+: 08151408901 • पीपाड़ शहर, जोधपुर — प्रवेश, परिणाम, MDM, आयकर, वरिष्ठता खोज व सभी विभागीय टूल।">
+<meta property="og:url" content="https://gups-tkd.github.io/tkd/">
+<meta property="og:image" content="https://gups-tkd.github.io/letterhead-pro/icon-192.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2b5b'/%3E%3Crect x='4' y='52' width='56' height='6' rx='3' fill='%23ff6b00'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
@@ -41,7 +51,6 @@ body.dark {
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-    min-width: 1220px;
     margin: 0;
     font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
     background: var(--bg);
@@ -1562,12 +1571,23 @@ body {
     border-radius: 8px !important;
 }
 .nav-links {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 2px 10px !important;
-    width: 100% !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 11px;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: center;
+}
+.nav-mobile-title {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .nav-links a {
     flex: 0 0 auto !important;
@@ -1663,6 +1683,296 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
     color: #ffffff !important;
     transform: scale(1.14) !important;
 }
+
+/* ===== होम पेज त्वरित विभागीय टूल खोज व श्रेणी हब ===== */
+.tools-hub-panel {
+    margin-top: 16px;
+    border-top: 4px solid var(--saffron);
+}
+.tools-hub-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.tools-hub-search {
+    flex: 1 1 220px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+.tools-hub-search:focus { outline: none; border-color: var(--saffron); }
+.tools-cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+.tcat-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+}
+body.dark .tcat-btn { color: #e2e8f0; }
+.tcat-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+}
+.tools-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 9px;
+}
+.tool-tile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1.4px solid var(--border-soft);
+    border-left: 4px solid var(--navy);
+    color: var(--text);
+    transition: 0.15s;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    position: relative;
+}
+.tool-tile .tt-main-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+.tool-tile .tt-dl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #fff;
+    font-size: 12px;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    transition: 0.15s;
+}
+.tool-tile .tt-dl:hover {
+    background: var(--saffron);
+    transform: scale(1.1);
+}
+.tool-tile:hover {
+    border-color: var(--saffron);
+    border-left-color: var(--saffron);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15,43,91,0.12);
+}
+.tool-tile .tt-ic { font-size: 20px; flex-shrink: 0; line-height: 1; }
+.tool-tile .tt-name { font-size: 12.6px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+body.dark .tool-tile .tt-name { color: #fde68a; }
+.tool-tile .tt-sub { font-size: 10.6px; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
+
+/* ===== MDM साप्ताहिक मेन्यू व SMC कार्ड (विद्यालय विवरण सेक्शन में) ===== */
+.school-extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+.school-sub-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 13px 15px;
+}
+.school-sub-card.saffron-top { border-top-color: var(--saffron); }
+.school-sub-card h3 {
+    margin: 0 0 9px;
+    font-size: 14.8px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+body.dark .school-sub-card h3 { color: #fde68a; }
+table.mini-info-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.3px;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+}
+table.mini-info-tbl th, table.mini-info-tbl td {
+    border: 1px solid var(--border-soft);
+    padding: 6px 8px;
+    text-align: left;
+}
+table.mini-info-tbl th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+}
+
+/* ===== बैक-टू-टॉप फ़्लोटिंग बटन ===== */
+.back-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 72px;
+    z-index: 250;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fde047;
+    background: var(--navy);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(9, 26, 58, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: 0.16s;
+}
+.back-top-btn.show { display: flex; }
+.back-top-btn:hover { background: var(--saffron); transform: translateY(-2px); }
+
+/* ===== पूर्ण मोबाइल व टैबलेट रिस्पॉन्सिवनेस (डेस्कटॉप लेआउट यथावत) ===== */
+@media (max-width: 1080px) {
+    .home-layout {
+        grid-template-columns: 1fr !important;
+    }
+    .home-main-col { order: -1; }
+    .orders-sidebar, .news-sidebar {
+        max-height: none !important;
+    }
+    .orders-sidebar .orders-list, .news-sidebar .orders-list {
+        max-height: 360px;
+    }
+    .nav-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .school-extra-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 820px) {
+    .top-bar-inner {
+        justify-content: center;
+        text-align: center;
+        padding: 6px 10px;
+        font-size: 11.4px;
+    }
+    .nav-inner {
+        flex-wrap: wrap;
+        padding: 8px 12px;
+    }
+    .nav-mobile-title {
+        display: block;
+    }
+    .menu-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        font-size: 13px;
+    }
+    .nav-links {
+        display: none !important;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        padding: 9px 0 4px !important;
+        margin-top: 6px;
+        border-top: 1px solid rgba(255,255,255,0.22);
+    }
+    .nav-links.open {
+        display: grid !important;
+    }
+    .nav-links a {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        padding: 7px 9px !important;
+        font-size: 12px !important;
+        background: rgba(255,255,255,0.09) !important;
+        border: 1px solid rgba(255,255,255,0.16) !important;
+        border-radius: 8px !important;
+    }
+    .nav-links a.active, .nav-links a:hover {
+        background: var(--saffron) !important;
+        border-color: #fde047 !important;
+        color: #fff !important;
+    }
+    .container {
+        padding: 12px 10px 24px;
+    }
+    .panel {
+        padding: 14px 12px;
+    }
+    .hero {
+        padding: 18px 14px;
+    }
+    .hero h2 {
+        font-size: 18px !important;
+        line-height: 1.35;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+    .feedback-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .useful-links-grid, .cards-grid, .gallery-grid, .info-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .tools-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .modal-box {
+        padding: 14px 12px;
+        max-height: 94vh;
+    }
+    .sec-head {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+}
+@media (max-width: 460px) {
+    .nav-links {
+        grid-template-columns: 1fr;
+    }
+    .tools-hub-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 <body>
@@ -1693,37 +2003,28 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
 <!-- ===== स्टिकी नेविगेशन बार (सटीक 10 टैब्स) ===== -->
 <header class="navbar">
     <div class="nav-inner">
-        <a href="#home" class="brand">
+        <a href="#home" class="brand" title="मुख्य पृष्ठ">
             <div class="brand-logo">🏫</div>
         </a>
-        <button type="button" id="btn-menu-toggle" class="menu-toggle">☰ मेनू</button>
+        <span class="nav-mobile-title">रा.उ.प्रा.वि. ठींगलों की ढाणी</span>
+        <button type="button" id="btn-menu-toggle" class="menu-toggle" aria-label="मेनू खोलें">☰ मेनू</button>
         <nav class="nav-links" id="nav-links">
             <a href="#home" class="active">🏠 मुख्य पृष्ठ</a>
-            <a href="#school">🏫 विद्यालय विवरण</a>
+            <a href="#school">🏫 विद्यालय</a>
             <a href="#staff">👩‍🏫 स्टाफ</a>
             <a href="#students">👨‍🎓 विद्यार्थी</a>
             <a href="#timetable">🕒 समय सारणी</a>
-            <a href="#results">🏆 परीक्षा और परिणाम</a>
+            <a href="#results">🏆 परिणाम</a>
             <a href="#gallery">🖼️ गैलरी</a>
             <a href="#downloads">📥 डाउनलोड</a>
-            <a href="#portals">🌐 विभागीय पोर्टल</a>
+            <a href="#portals">🌐 पोर्टल</a>
             <a href="#schemes">📋 योजनाएं</a>
-            <a href="#calendar-shivira">📅 कैलेंडर व शिविरा</a>
-            <a href="#block-directory">🏛️ ब्लॉक कार्मिक</a>
-            <span class="nav-app-group"><a href="incometax.html">🧾 आयकर गणना</a><a href="https://gups-tkd.github.io/itax/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="आयकर गणना (Income Tax) — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="आयकर गणना ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
-            <a href="pl-order.html">📝 पी. एल. आदेश बनाएं</a>
-            <a href="arrear.html">💰 वेतन अन्तर बनाएं</a>
-            <a href="question-paper.html">📄 प्रश्न पत्र बनाएं</a>
-            <span class="nav-app-group"><a href="mdm-calculator.html">🍛 MDM कैलकुलेटर</a><a href="https://gups-tkd.github.io/tkd/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="MDM कैलकुलेटर (PM POSHAN) — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="MDM कैलकुलेटर ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
-            <a href="si-emi-calculator.html">🏦 SI / EMI कैलकुलेटर</a>
-            <a href="seniority-search.html">🏅 Seniority Search</a>
-            <span class="nav-app-group"><a href="apar-acr.html">📋 ACR/APAR तैयार करें</a><a href="https://gups-tkd.github.io/acr/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="ACR / APAR फॉर्म मेकर — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="ACR/APAR ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
-            <span class="nav-app-group"><a href="sessional-marks.html">📊 कक्षा 5 &amp; 8 सत्रांक गणना</a><a href="https://gups-tkd.github.io/sessional-marks/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="कक्षा 5 &amp; 8 सत्रांक गणना — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="सत्रांक गणना ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
-            <a href="circular.html">📢 Circulars &amp; Orders</a>
-            <span class="nav-app-group"><a href="https://gups-tkd.github.io/letterhead-pro/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;"><img src="https://gups-tkd.github.io/letterhead-pro/icon-192.png" alt="Logo" width="16" height="16" loading="lazy" decoding="async" style="width:16px;height:16px;border-radius:4px;object-fit:contain;vertical-align:middle;"> लेटर पैड Pro</a><a href="https://gups-tkd.github.io/letterhead-pro/?install=1" target="_blank" rel="noopener" class="nav-app-dl" title="लेटर पैड एवं आमंत्रण पत्र Pro — ऑफलाइन एप्प डाउनलोड / इंस्टॉल करें" aria-label="लेटर पैड Pro ऑफलाइन एप्प डाउनलोड करें">⬇️</a></span>
+            <a href="#calendar-shivira">📅 शिविरा</a>
+            <a href="#block-directory">🏛️ ब्लॉक</a>
             <a href="#useful-links">🔗 Useful Links</a>
+            <a href="#home-tools-hub" id="nav-jump-tools" style="color:#fde047 !important;">⚡ सभी टूल</a>
             <a href="#teacher-login" id="nav-teacher-login">🔐 शिक्षक लॉगिन</a>
-            <a href="javascript:void(0)" id="nav-live-badge" class="no-print" style="background:#15803d !important;border:1.5px solid #4ade80 !important;color:#ffffff !important;cursor:default;flex:0 0 auto !important;min-width:auto !important;padding:4px 12px !important;" title="वर्तमान में ऑनलाइन यूज़र">🟢 Live&nbsp;<strong id="stat-online" style="color:#fde047;">1</strong></a>
+            <a href="javascript:void(0)" id="nav-live-badge" class="no-print" style="background:#15803d !important;border:1.5px solid #4ade80 !important;color:#ffffff !important;cursor:default;flex:0 0 auto !important;min-width:auto !important;padding:3px 10px !important;border-radius:999px !important;" title="वर्तमान में ऑनलाइन यूज़र">🟢 Live&nbsp;<strong id="stat-online" style="color:#fde047;">1</strong></a>
         </nav>
     </div>
 </header>
@@ -1792,6 +2093,86 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         </div>
     </div>
 
+    <!-- त्वरित विभागीय टूल एवं सेवा केंद्र (खोज व श्रेणीवार) -->
+    <div class="panel tools-hub-panel no-print" id="home-tools-hub">
+        <div class="sec-head" style="margin-bottom:10px;padding-bottom:8px;">
+            <div>
+                <h3 class="sec-title" style="font-size:17px;">⚡ त्वरित विभागीय टूल एवं सेवा केंद्र (Quick Tools Hub)</h3>
+                <div class="sec-sub">शिक्षक सेवा, विद्यालय प्रशासन व विद्यार्थी सुविधाएँ — 1 क्लिक में खोलें</div>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-saffron" id="btn-open-admission-home">📝 ऑनलाइन प्रवेश पूछताछ (कक्षा 1–8)</button>
+            </div>
+        </div>
+        <div class="tools-hub-search-row">
+            <input type="text" id="home-tool-search" class="tools-hub-search" placeholder="🔍 टूल खोजें (जैसे वरिष्ठता, आयकर, MDM, पी.एल., सत्रांक, प्रवेश, ACR...)">
+        </div>
+        <div class="tools-cat-tabs" id="home-tool-cats">
+            <button type="button" class="tcat-btn active" data-tcat="all">✨ सभी टूल (14)</button>
+            <button type="button" class="tcat-btn" data-tcat="teacher">👨‍🏫 शिक्षक सेवा टूल</button>
+            <button type="button" class="tcat-btn" data-tcat="school">🏫 विद्यालय प्रशासन</button>
+            <button type="button" class="tcat-btn" data-tcat="student">👨‍🎓 विद्यार्थी व अभिभावक</button>
+        </div>
+        <div class="tools-hub-grid" id="home-tools-grid">
+            <a href="seniority-search.html" class="tool-tile" data-tcat="teacher" data-kw="seniority varishtha वरिष्ठता principal lecturer 2nd 3rd grade">
+                <span class="tt-ic">🏅</span>
+                <div><div class="tt-name">वरिष्ठता खोज (Seniority)</div><div class="tt-sub">Principal से 3rd Grade तक रैंक</div></div>
+            </a>
+            <div class="tool-tile" data-tcat="teacher" data-kw="income tax आयकर ga55 itr गणना">
+                <a href="incometax.html" class="tt-main-link"><span class="tt-ic">🧾</span><div><div class="tt-name">आयकर गणना (Income Tax)</div><div class="tt-sub">GA-55 सिंक व फॉर्म तैयार</div></div></a>
+                <a href="https://gups-tkd.github.io/itax/?install=1" target="_blank" rel="noopener" class="tt-dl" title="आयकर गणना ऑफलाइन एप्प इंस्टॉल करें">⬇️</a>
+            </div>
+            <a href="pl-order.html" class="tool-tile" data-tcat="teacher" data-kw="pl order leave पी एल आदेश अवकाश">
+                <span class="tt-ic">📝</span>
+                <div><div class="tt-name">पी. एल. आदेश मेकर</div><div class="tt-sub">उपार्जित अवकाश आदेश प्रिंट</div></div>
+            </a>
+            <a href="arrear.html" class="tool-tile" data-tcat="teacher" data-kw="arrear salary वेतन अन्तर एरियर">
+                <span class="tt-ic">💰</span>
+                <div><div class="tt-name">वेतन अन्तर (Arrear)</div><div class="tt-sub">DA व वेतन अंतर गणना</div></div>
+            </a>
+            <div class="tool-tile" data-tcat="teacher" data-kw="apar acr एसीआर एपीएआर">
+                <a href="apar-acr.html" class="tt-main-link"><span class="tt-ic">📋</span><div><div class="tt-name">ACR / APAR फॉर्म मेकर</div><div class="tt-sub">वार्षिक कार्य मूल्यांकन</div></div></a>
+                <a href="https://gups-tkd.github.io/acr/?install=1" target="_blank" rel="noopener" class="tt-dl" title="ACR/APAR ऑफलाइन एप्प इंस्टॉल करें">⬇️</a>
+            </div>
+            <a href="si-emi-calculator.html" class="tool-tile" data-tcat="teacher" data-kw="si emi loan calculator बीमा ऋण">
+                <span class="tt-ic">🏦</span>
+                <div><div class="tt-name">SI / EMI कैलकुलेटर</div><div class="tt-sub">राज्य बीमा व ऋण किस्त</div></div>
+            </a>
+            <a href="circular.html" class="tool-tile" data-tcat="teacher" data-kw="circular order परिपत्र आदेश विभाग">
+                <span class="tt-ic">📢</span>
+                <div><div class="tt-name">Circulars &amp; Orders</div><div class="tt-sub">ताज़ा विभागीय परिपत्र</div></div>
+            </a>
+            <div class="tool-tile" data-tcat="school" data-kw="mdm pm poshan मिड डे मील पोषाहार">
+                <a href="mdm-calculator.html" class="tt-main-link"><span class="tt-ic">🍛</span><div><div class="tt-name">MDM कैलकुलेटर</div><div class="tt-sub">PM POSHAN राशन व राशि</div></div></a>
+                <a href="https://gups-tkd.github.io/tkd/?install=1" target="_blank" rel="noopener" class="tt-dl" title="MDM कैलकुलेटर ऑफलाइन एप्प इंस्टॉल करें">⬇️</a>
+            </div>
+            <div class="tool-tile" data-tcat="school" data-kw="sessional marks class 5 8 सत्रांक कक्षा बोर्ड">
+                <a href="sessional-marks.html" class="tt-main-link"><span class="tt-ic">📊</span><div><div class="tt-name">कक्षा 5 व 8 सत्रांक गणना</div><div class="tt-sub">बोर्ड सत्रांक एवं मूल्यांकन</div></div></a>
+                <a href="https://gups-tkd.github.io/sessional-marks/?install=1" target="_blank" rel="noopener" class="tt-dl" title="सत्रांक गणना ऑफलाइन एप्प इंस्टॉल करें">⬇️</a>
+            </div>
+            <a href="question-paper.html" class="tool-tile" data-tcat="school" data-kw="question paper exam प्रश्न पत्र परीक्षा">
+                <span class="tt-ic">📄</span>
+                <div><div class="tt-name">प्रश्न पत्र मेकर</div><div class="tt-sub">A4 प्रिंट रेडी पेपर बनाएँ</div></div>
+            </a>
+            <div class="tool-tile" data-tcat="school" data-kw="letterhead invitation id card लेटर पैड आमंत्रण पत्र">
+                <a href="https://gups-tkd.github.io/letterhead-pro/" target="_blank" rel="noopener" class="tt-main-link"><img src="https://gups-tkd.github.io/letterhead-pro/icon-192.png" alt="Logo" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;border-radius:5px;object-fit:contain;flex-shrink:0;"><div><div class="tt-name">लेटर पैड &amp; ID Pro</div><div class="tt-sub">लेटरहेड, आईडी व निमंत्रण</div></div></a>
+                <a href="https://gups-tkd.github.io/letterhead-pro/?install=1" target="_blank" rel="noopener" class="tt-dl" title="लेटर पैड Pro ऑफलाइन एप्प इंस्टॉल करें">⬇️</a>
+            </div>
+            <button type="button" class="tool-tile" data-tcat="student" data-kw="admission pravesh प्रवेश नया नामांकन कक्षा 1 से 8" id="btn-tile-admission">
+                <span class="tt-ic">📝</span>
+                <div><div class="tt-name">ऑनलाइन प्रवेश पूछताछ</div><div class="tt-sub">कक्षा 1 से 8 हेतु पंजीकरण</div></div>
+            </button>
+            <a href="#results" class="tool-tile" data-tcat="student" data-kw="result marksheet admit card परीक्षा परिणाम प्रवेश पत्र रिपोर्ट कार्ड">
+                <span class="tt-ic">🏆</span>
+                <div><div class="tt-name">परीक्षा परिणाम व प्रवेश पत्र</div><div class="tt-sub">रिपोर्ट कार्ड व एडमिट कार्ड</div></div>
+            </a>
+            <a href="#schemes" class="tool-tile" data-tcat="student" data-kw="scheme scholarship योजना छात्रवृत्ति निःशुल्क">
+                <span class="tt-ic">🎁</span>
+                <div><div class="tt-name">सरकारी योजनाएँ व छात्रवृत्ति</div><div class="tt-sub">निःशुल्क पुस्तक, यूनिफॉर्म आदि</div></div>
+            </a>
+        </div>
+    </div>
+
     <!-- होम पेज गैलरी फ़ोटो स्लाइडशो (प्रति 1 मिनट स्वतः परिवर्तन) -->
     <div class="panel home-slideshow-panel" id="home-slideshow-panel">
         <div class="sec-head" style="margin-bottom:12px;padding-bottom:8px;">
@@ -1855,6 +2236,35 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         </div>
     </div>
     <div class="info-grid" id="school-info-grid"></div>
+
+    <div class="school-extra-grid">
+        <div class="school-sub-card saffron-top">
+            <h3><span>🍛 पीएम पोषण (MDM) साप्ताहिक मेन्यू</span><a href="mdm-calculator.html" class="btn btn-sm btn-saffron no-print">MDM कैलकुलेटर ↗</a></h3>
+            <table class="mini-info-tbl">
+                <thead><tr><th style="width:28%;">वार</th><th>निर्धारित पौष्टिक भोजन मेन्यू (कक्षा 1 से 8)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>सोमवार</strong></td><td>सब्जी + रोटी एवं मौसमी फल</td></tr>
+                    <tr><td><strong>मंगलवार</strong></td><td>दाल + चावल (अथवा खिचड़ी)</td></tr>
+                    <tr><td><strong>बुधवार</strong></td><td>दाल + रोटी एवं मुख्यमंत्री बाल गोपाल दूध योजना</td></tr>
+                    <tr><td><strong>गुरुवार</strong></td><td>खिचड़ी (दाल-चावल व हरी सब्जियाँ)</td></tr>
+                    <tr><td><strong>शुक्रवार</strong></td><td>दाल + रोटी एवं मुख्यमंत्री बाल गोपाल दूध योजना</td></tr>
+                    <tr><td><strong>शनिवार</strong></td><td>सब्जी + रोटी (विशेष अवसर पर हलवा / खीर)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="school-sub-card">
+            <h3><span>🤝 विद्यालय प्रबंधन समिति (SMC) एवं सुविधाएँ</span><span style="font-size:11px;color:var(--text-muted);font-weight:700;">RTE अधिनियम 2009</span></h3>
+            <table class="mini-info-tbl">
+                <tbody>
+                    <tr><td style="width:42%;"><strong>समिति संरचना</strong></td><td>कुल 16 सदस्य (75% अभिभावक, 50% महिला प्रतिनिधित्व)</td></tr>
+                    <tr><td><strong>पदेन सदस्य सचिव</strong></td><td>संस्था प्रधान, रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना</td></tr>
+                    <tr><td><strong>मासिक बैठक</strong></td><td>प्रत्येक माह की अमावस्या (अवकाश होने पर अगले कार्य दिवस)</td></tr>
+                    <tr><td><strong>प्रमुख सुविधाएँ</strong></td><td>निःशुल्क पाठ्यपुस्तक, यूनिफॉर्म, पेयजल, शौचालय, खेल मैदान व डिजिटल पोर्टल</td></tr>
+                    <tr><td><strong>प्रवेश आयु व पात्रता</strong></td><td>कक्षा 1 से 8 (निःशुल्क एवं अनिवार्य बाल शिक्षा अधिकार)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </section>
 
 <!-- ===== 3. स्टाफ विवरण ===== -->
@@ -2398,6 +2808,13 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 <div class="info-card"><div class="info-lbl">संस्था प्रधान</div><div class="info-val" id="cnt-hm">भारमल खदाव (वरिष्ठ अध्यापक)</div></div>
                 <div class="info-card"><div class="info-lbl">मोबाइल नंबर</div><div class="info-val" id="cnt-phone">9828188214</div></div>
                 <div class="info-card"><div class="info-lbl">आधिकारिक ईमेल</div><div class="info-val" id="cnt-email">gupsthinglonkidhani@gmail.com</div></div>
+                <div class="info-card" style="grid-column:1 / -1;border-left:4px solid var(--saffron);">
+                    <div class="info-lbl">📍 विद्यालय लोकेशन व त्वरित संपर्क</div>
+                    <div class="btn-group" style="margin-top:6px;">
+                        <a href="https://www.google.com/maps/search/?api=1&query=GUPS+Thinglo+Ki+Dhani+Rawaniyana+Pipar+City+Jodhpur+Rajasthan" target="_blank" rel="noopener" class="btn btn-sm btn-navy">🗺️ Google Maps पर लोकेशन देखें ↗</a>
+                        <button type="button" class="btn btn-sm btn-saffron" id="btn-open-admission-cnt">📝 ऑनलाइन प्रवेश पूछताछ</button>
+                    </div>
+                </div>
             </div>
             <form id="footer-feedback-form" style="background:var(--bg);padding:16px;border-radius:12px;border:1px solid var(--border-soft);">
                 <div class="feedback-grid">
@@ -2461,6 +2878,63 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         <div id="idle-float-time" class="idle-float-time">15:00</div>
     </div>
     <button type="button" id="btn-idle-float-reset" class="btn btn-sm btn-saffron" style="min-height:28px;padding:4px 9px;font-size:11.5px;">जारी रखें</button>
+</div>
+
+<button type="button" id="btn-back-top" class="back-top-btn no-print" title="सबसे ऊपर जाएँ" aria-label="सबसे ऊपर जाएँ">↑</button>
+
+<!-- ऑनलाइन प्रवेश पूछताछ मॉडल (कक्षा 1 से 8) -->
+<div class="modal no-print" id="modal-admission">
+    <div class="modal-box" style="max-width:540px;">
+        <div class="modal-head">
+            <h3>📝 ऑनलाइन प्रवेश पूछताछ फॉर्म (कक्षा 1 से 8)</h3>
+            <button type="button" class="modal-close" data-close="modal-admission">×</button>
+        </div>
+        <p style="font-size:12.4px;color:var(--text-muted);margin:0 0 11px;">
+            राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना में निःशुल्क प्रवेश हेतु विद्यार्थी का विवरण भरें। विवरण सीधे विद्यालय रिकॉर्ड में दर्ज होगा।
+        </p>
+        <form id="admission-enquiry-form">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="adm-stu-name">विद्यार्थी का नाम *</label>
+                    <input type="text" id="adm-stu-name" class="input" required placeholder="पूरा नाम लिखें">
+                </div>
+                <div class="field">
+                    <label for="adm-father-name">पिता / अभिभावक का नाम *</label>
+                    <input type="text" id="adm-father-name" class="input" required placeholder="पिता का नाम लिखें">
+                </div>
+                <div class="field">
+                    <label for="adm-class">प्रवेश हेतु कक्षा *</label>
+                    <select id="adm-class" class="select" required>
+                        <option value="कक्षा 1">कक्षा 1</option>
+                        <option value="कक्षा 2">कक्षा 2</option>
+                        <option value="कक्षा 3">कक्षा 3</option>
+                        <option value="कक्षा 4">कक्षा 4</option>
+                        <option value="कक्षा 5">कक्षा 5</option>
+                        <option value="कक्षा 6">कक्षा 6</option>
+                        <option value="कक्षा 7">कक्षा 7</option>
+                        <option value="कक्षा 8">कक्षा 8</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="adm-dob">जन्म दिनांक (DOB)</label>
+                    <input type="date" id="adm-dob" class="input">
+                </div>
+                <div class="field">
+                    <label for="adm-phone">अभिभावक मोबाइल नंबर *</label>
+                    <input type="tel" id="adm-phone" class="input" maxlength="10" required placeholder="10 अंकों का नंबर">
+                </div>
+                <div class="field">
+                    <label for="adm-village">ग्राम / ढाणी / पता</label>
+                    <input type="text" id="adm-village" class="input" placeholder="ठींगलों की ढाणी / रावनियाना">
+                </div>
+            </div>
+            <div class="btn-group" style="justify-content:flex-end;margin-top:14px;">
+                <button type="button" class="btn btn-sm btn-outline" data-close="modal-admission">रद्द करें</button>
+                <button type="button" class="btn btn-sm btn-success" id="btn-adm-wa">💬 WhatsApp पर भेजें</button>
+                <button type="submit" class="btn btn-sm btn-saffron">✅ प्रवेश पूछताछ दर्ज करें</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <!-- ==================== मॉडल्स ==================== -->
@@ -4065,7 +4539,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
             var isVac = /^(vacont|vacant|रिक्त)$/i.test(String(s.name || '').trim());
             var photoHtml = s.photo
                 ? '<div class="photo-cell">' +
-                    '<img src="' + esc(s.photo) + '" class="staff-thumb" data-pv-staff="' + s.id + '" title="बड़ा देखें">' +
+                    '<img src="' + esc(s.photo) + '" alt="' + esc(s.name || 'Staff') + '" loading="lazy" decoding="async" class="staff-thumb" data-pv-staff="' + s.id + '" title="बड़ा देखें">' +
                     '<div class="mini-actions no-print admin-only">' +
                         '<div class="upload-btn-wrap btn btn-sm btn-outline" style="padding:2px 6px;min-height:24px;font-size:11px;"><span>बदलें</span><input type="file" accept="image/*" data-up-staff="' + s.id + '"></div>' +
                         '<button type="button" class="mini-del" data-rm-staff-photo="' + s.id + '">×</button>' +
@@ -4124,7 +4598,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         $('students-tbody').innerHTML = list.map(function (st, idx) {
             var photoHtml = st.photo
                 ? '<div class="photo-cell">' +
-                    '<img src="' + esc(st.photo) + '" class="stu-thumb" data-pv-stu="' + st.id + '" title="बड़ा देखें">' +
+                    '<img src="' + esc(st.photo) + '" alt="' + esc(st.name || 'Student') + '" loading="lazy" decoding="async" class="stu-thumb" data-pv-stu="' + st.id + '" title="बड़ा देखें">' +
                     '<div class="mini-actions no-print admin-only">' +
                         '<div class="upload-btn-wrap btn btn-sm btn-outline" style="padding:2px 6px;min-height:24px;font-size:11px;"><span>बदलें</span><input type="file" accept="image/*" data-up-stu="' + st.id + '"></div>' +
                         '<button type="button" class="mini-del" data-rm-stu-photo="' + st.id + '">×</button>' +
@@ -4451,7 +4925,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         var subs = getSubjectsForClass(st.cls);
         var rollNo = getStuRollNo(st.id);
         var showPrivate = !!includePrivate || document.body.classList.contains('admin-logged-in');
-        var photoTag = (showPrivate && st.photo) ? '<img src="' + esc(st.photo) + '" class="rc-photo">' : '<div class="rc-photo" style="display:flex;align-items:center;justify-content:center;font-size:28px;">🎓</div>';
+        var photoTag = (showPrivate && st.photo) ? '<img src="' + esc(st.photo) + '" alt="' + esc(st.name || 'Student') + '" loading="lazy" decoding="async" class="rc-photo">' : '<div class="rc-photo" style="display:flex;align-items:center;justify-content:center;font-size:28px;">🎓</div>';
         var dobHtml = showPrivate ? ('<div><strong>जन्म तिथि:</strong> ' + esc(st.dob) + '</div>') : '';
 
         if (isPrimaryClass(st.cls)) {
@@ -5048,7 +5522,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
         $('videos-grid').innerHTML = list.map(function (v) {
             var yid = v.source === 'link' ? getYTId(v.url) : null;
             var thumb = yid
-                ? '<img src="https://img.youtube.com/vi/' + yid + '/hqdefault.jpg" alt="' + esc(v.title) + '">'
+                ? '<img src="https://img.youtube.com/vi/' + yid + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy" decoding="async">'
                 : (v.url ? '<video src="' + esc(v.url) + '" muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>' : '<div style="font-size:38px;">🎬</div>');
             return '<div class="video-card">' +
                 '<div class="video-thumb" data-play-vid="' + esc(v.id) + '">' + thumb + '<div class="video-play-overlay">▶</div></div>' +
@@ -6509,6 +6983,7 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                     if (target && target.classList.contains('tab-section')) {
                         e.preventDefault();
                         switchTab(id);
+                        if ($('nav-links')) $('nav-links').classList.remove('open');
                     }
                 }
             }
@@ -8047,6 +8522,116 @@ body.dark .btn-outline { color: #ffffff; border-color: #94a3b8; }
                 showToast('✅ आपका ' + fType + ' सफलतापूर्वक दर्ज हो गया है! धन्यवाद।');
             };
         }
+        /* ===== त्वरित टूल खोज व श्रेणी फ़िल्टर, ऑनलाइन प्रवेश पूछताछ व बैक-टू-टॉप ===== */
+        (function initSchoolUpgrades() {
+            var activeToolCat = 'all';
+            function filterHomeTools() {
+                var q = ($('home-tool-search') ? $('home-tool-search').value : '').trim().toLowerCase();
+                var tiles = document.querySelectorAll('#home-tools-grid .tool-tile');
+                for (var i = 0; i < tiles.length; i++) {
+                    var el = tiles[i];
+                    var cat = el.getAttribute('data-tcat') || '';
+                    var kw = (el.getAttribute('data-kw') || '') + ' ' + (el.textContent || '');
+                    var okCat = (activeToolCat === 'all' || cat === activeToolCat);
+                    var okQ = (!q || kw.toLowerCase().indexOf(q) !== -1);
+                    el.style.display = (okCat && okQ) ? 'flex' : 'none';
+                }
+            }
+            if ($('nav-jump-tools')) {
+                $('nav-jump-tools').addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    switchTab('home');
+                    if ($('nav-links')) $('nav-links').classList.remove('open');
+                    setTimeout(function () {
+                        var hub = $('home-tools-hub');
+                        if (hub) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 60);
+                });
+            }
+            if ($('home-tool-search')) {
+                $('home-tool-search').addEventListener('input', filterHomeTools);
+            }
+            if ($('home-tool-cats')) {
+                $('home-tool-cats').addEventListener('click', function (ev) {
+                    var btn = ev.target.closest('.tcat-btn');
+                    if (!btn) return;
+                    activeToolCat = btn.getAttribute('data-tcat') || 'all';
+                    document.querySelectorAll('#home-tool-cats .tcat-btn').forEach(function (b) {
+                        b.classList.toggle('active', b === btn);
+                    });
+                    filterHomeTools();
+                });
+            }
+
+            function openAdmModal() {
+                if ($('admission-enquiry-form')) $('admission-enquiry-form').reset();
+                openModal('modal-admission');
+            }
+            ['btn-open-admission-home', 'btn-tile-admission', 'btn-open-admission-cnt'].forEach(function (bid) {
+                if ($(bid)) $(bid).addEventListener('click', openAdmModal);
+            });
+
+            if ($('admission-enquiry-form')) {
+                $('admission-enquiry-form').onsubmit = function (e) {
+                    e.preventDefault();
+                    var sName = ($('adm-stu-name').value || '').trim();
+                    var fName = ($('adm-father-name').value || '').trim();
+                    var cls = ($('adm-class').value || '').trim();
+                    var dob = ($('adm-dob').value || '').trim();
+                    var ph = ($('adm-phone').value || '').trim();
+                    var vil = ($('adm-village').value || '').trim();
+                    if (!sName || !fName || !ph) {
+                        showToast('⚠️ कृपया विद्यार्थी का नाम, पिता का नाम व मोबाइल नंबर दर्ज करें।');
+                        return;
+                    }
+                    state.contacts.unshift({
+                        id: Date.now(),
+                        date: new Date().toLocaleDateString('hi-IN'),
+                        name: sName + ' (पिता: ' + fName + ')',
+                        phone: ph,
+                        msg: '[ऑनलाइन प्रवेश पूछताछ — ' + cls + '] DOB: ' + (dob || '-') + ' | ग्राम: ' + (vil || '-')
+                    });
+                    saveState();
+                    renderContacts();
+                    closeModal('modal-admission');
+                    showToast('✅ प्रवेश पूछताछ सफलतापूर्वक दर्ज हो गई! विद्यालय द्वारा शीघ्र संपर्क किया जाएगा।', 4200);
+                };
+            }
+            if ($('btn-adm-wa')) {
+                $('btn-adm-wa').onclick = function () {
+                    var sName = ($('adm-stu-name').value || '').trim();
+                    var fName = ($('adm-father-name').value || '').trim();
+                    var cls = ($('adm-class').value || '').trim();
+                    var dob = ($('adm-dob').value || '').trim();
+                    var ph = ($('adm-phone').value || '').trim();
+                    var vil = ($('adm-village').value || '').trim();
+                    if (!sName || !fName) {
+                        showToast('⚠️ WhatsApp भेजने से पहले विद्यार्थी व पिता का नाम लिखें।');
+                        return;
+                    }
+                    var hmMob = String((state.school && state.school.phone) || '9828188214').replace(/\D/g, '').slice(-10);
+                    var waMsg = '📝 *ऑनलाइन प्रवेश पूछताछ — GUPS ठींगलों की ढाणी, रावनियाना*\n' +
+                        'विद्यार्थी का नाम: *' + sName + '*\n' +
+                        'पिता का नाम: ' + fName + '\n' +
+                        'प्रवेश हेतु कक्षा: *' + cls + '*\n' +
+                        (dob ? 'जन्म दिनांक: ' + dob + '\n' : '') +
+                        (ph ? 'मोबाइल नंबर: ' + ph + '\n' : '') +
+                        (vil ? 'पता: ' + vil : '');
+                    window.open('https://wa.me/91' + hmMob + '?text=' + encodeURIComponent(waMsg), '_blank', 'noopener');
+                };
+            }
+
+            var btt = $('btn-back-top');
+            if (btt) {
+                window.addEventListener('scroll', function () {
+                    btt.classList.toggle('show', window.scrollY > 360);
+                }, { passive: true });
+                btt.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        })();
+
         if ($('btn-fb-wa')) {
             $('btn-fb-wa').onclick = function () {
                 var fType = $('fb-type') ? $('fb-type').value : 'सुझाव';
