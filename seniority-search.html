@@ -2096,8 +2096,8 @@ footer {
                 </select>
             </div>
             <div class="field">
-                <label for="obj-mobile">मोबाइल नंबर (प्रार्थी)</label>
-                <input type="tel" id="obj-mobile" class="input" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" oninput="renderObjectionPreview()">
+                <label for="obj-mobile">मोबाइल नंबर (प्रार्थी) <span id="obj-mobile-status" style="font-size:11px;font-weight:700;color:var(--text-muted);margin-left:6px;">(6–9 से शुरू, 10 अंक)</span></label>
+                <input type="tel" id="obj-mobile" class="input" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="6, 7, 8 या 9 से शुरू (10 अंक)" oninput="validateObjMobile(this);renderObjectionPreview()">
             </div>
         </div>
         <div class="field">
@@ -3936,8 +3936,46 @@ footer {
         var wrap = $('obj-preview-wrap');
         if (wrap) wrap.innerHTML = buildObjectionSheetHTML();
     };
+    window.validateObjMobile = function (el) {
+        if (!el) return true;
+        var d = String(el.value || '').replace(/\D/g, '');
+        if (d.length === 12 && d.indexOf('91') === 0 && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+        else if (d.length === 11 && d.indexOf('0') === 0 && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+        var badStart = false;
+        if (d.length > 0 && !/^[6-9]/.test(d)) {
+            badStart = true;
+            d = d.replace(/^[0-5]+/, '');
+        }
+        d = d.slice(0, 10);
+        el.value = d;
+        var st = $('obj-mobile-status');
+        if (d.length === 10 && /^[6-9]\d{9}$/.test(d)) {
+            el.style.borderColor = '#15803d';
+            if (st) { st.textContent = '✓ 10/10 मान्य'; st.style.color = '#15803d'; }
+            return true;
+        }
+        if (badStart && !d.length) {
+            el.style.borderColor = '#dc2626';
+            if (st) { st.textContent = '⚠️ 6, 7, 8 या 9 से शुरू करें'; st.style.color = '#dc2626'; }
+            return false;
+        }
+        if (d.length > 0) {
+            el.style.borderColor = '#d97706';
+            if (st) { st.textContent = d.length + '/10 अंक'; st.style.color = '#d97706'; }
+            return false;
+        }
+        el.style.borderColor = '';
+        if (st) { st.textContent = '(6–9 से शुरू, 10 अंक)'; st.style.color = ''; }
+        return true;
+    };
     window.printObjectionForm = function () {
         if (!activeProfileRec) return;
+        var mobEl = $('obj-mobile');
+        if (mobEl && mobEl.value.trim() && !/^[6-9]\d{9}$/.test(mobEl.value.trim())) {
+            showToast('⚠️ मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले कुल 10 अंकों का होना चाहिए।');
+            mobEl.focus();
+            return;
+        }
         $('print-root').innerHTML = buildObjectionSheetHTML();
         window.print();
     };
