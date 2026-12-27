@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>राजस्थान माध्यमिक शिक्षा स्टाफिंग पैटर्न कैलकुलेटर | आदेश दिनांक 13.03.2025</title>
-<meta name="description" content="राजस्थान सरकार, शिक्षा (ग्रुप-1) विभाग के नवीन माध्यमिक शिक्षा स्टाफिंग पैटर्न मानदण्ड आदेश दिनांक 13.03.2025 के अनुसार उच्च माध्यमिक (1–4 संकाय), MGGS, नवक्रमोन्नत, मंत्रालयिक, प्रयोगशाला एवं PEEO पद गणना व अधिशेष विश्लेषण टूल।">
+<meta name="description" content="राजस्थान सरकार, शिक्षा (ग्रुप-1) विभाग के नवीन माध्यमिक शिक्षा स्टाफिंग पैटर्न मानदण्ड आदेश दिनांक 13.03.2025 के अनुसार उच्च माध्यमिक (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, मंत्रालयिक, प्रयोगशाला एवं PEEO पद गणना व अधिशेष विश्लेषण टूल।">
 <meta name="theme-color" content="#0f2b5b">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2b5b'/%3E%3Crect x='4' y='52' width='56' height='6' rx='3' fill='%23ff6b00'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30'%3E%F0%9F%8F%AB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +213,7 @@ body.dark .panel-title { color: #fde68a; }
 /* ===== फॉर्म ग्रिड व चिप्स ===== */
 .split-grid {
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 16px;
     align-items: start;
 }
@@ -229,7 +229,7 @@ body.dark .field label { color: #cbd5e1; }
 .input, .select {
     width: 100%; padding: 8px 10px; border-radius: 9px;
     border: 1.4px solid var(--border); background: var(--bg); color: var(--text);
-    font-family: inherit; font-size: 13px; font-weight: 600; outline: none;
+    font-family: inherit; font-size: 12.8px; font-weight: 600; outline: none;
 }
 .input:focus, .select:focus { border-color: var(--saffron); }
 .enr-input {
@@ -238,7 +238,6 @@ body.dark .field label { color: #cbd5e1; }
 }
 body.dark .enr-input { color: #fde68a; border-color: var(--saffron); }
 .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.seg-group.two { grid-template-columns: repeat(2, 1fr); }
 .seg-btn {
     padding: 7px 6px; border-radius: 9px; border: 1.5px solid var(--border);
     background: var(--bg); color: var(--text); font-family: inherit;
@@ -258,7 +257,7 @@ body.dark .enr-input { color: #fde68a; border-color: var(--saffron); }
     user-select: none;
 }
 .stream-pill input { accent-color: var(--saffron); width: 15px; height: 15px; margin: 0; }
-.stream-pill.on { background: rgba(15, 43, 91, 0.12); border-color: var(--navy); color: var(--navy); }
+.stream-pill.on { background: rgba(15, 43, 91, 0.13); border-color: var(--navy); color: var(--navy); }
 body.dark .stream-pill.on { background: rgba(255, 107, 0, 0.22); border-color: var(--saffron); color: #fde68a; }
 
 .sub-box {
@@ -272,12 +271,31 @@ body.dark .stream-pill.on { background: rgba(255, 107, 0, 0.22); border-color: v
     gap: 9px;
 }
 .sub-box.saffron { border-left-color: var(--saffron); }
+.sub-box.green { border-left-color: #16a34a; }
+.sub-box.purple { border-left-color: #7c3aed; }
 .sub-box-title {
     grid-column: 1 / -1;
     font-size: 12px; font-weight: 800; color: var(--navy);
     margin-bottom: -2px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
 }
 body.dark .sub-box-title { color: #fde68a; }
+.mini-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 10.6px; font-weight: 800;
+    background: rgba(15, 43, 91, 0.10); color: var(--navy);
+}
+body.dark .mini-tag { background: rgba(255, 107, 0, 0.24); color: #fde68a; }
+.lec-preview-chips {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; gap: 5px;
+    margin-top: 2px;
+}
+.lp-chip {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--saffron);
+    border-radius: 7px; padding: 3px 8px; font-size: 11.2px; font-weight: 700;
+}
 .chk-row {
     display: flex; align-items: center; gap: 8px;
     padding: 7px 10px; border-radius: 9px;
@@ -450,7 +468,7 @@ footer {
     </div>
 
     <div class="notice-strip no-print">
-        <strong>📌 महत्वपूर्ण अस्वीकरण (Disclaimer):</strong> यह डिजिटल टूल राजस्थान सरकार, शिक्षा (ग्रुप-1) विभाग के पत्र क्रमांक <strong>F.22(6) Edu-1/2021-01683-Part File(1) दिनांक 13.03.2025</strong> (RajKaj Ref: 14148634) के संशोधित स्टाफिंग मानदण्डों के आधार पर शैक्षणिक सुविधा व त्वरित गणना हेतु निर्मित है। किसी भी विसंगति की स्थिति में विभागीय मूल आदेश एवं शाला दर्पण पोर्टल पर स्वीकृत पद ही अंतिम व सर्वमान्य होंगे।
+        <strong>📌 महत्वपूर्ण अस्वीकरण (Disclaimer):</strong> यह डिजिटल टूल राजस्थान सरकार, शिक्षा (ग्रुप-1) विभाग के पत्र क्रमांक <strong>F.22(6) Edu-1/2021-01683-Part File(1) दिनांक 13.03.2025</strong> (RajKaj Ref: 14148634) के संशोधित मानदण्डों के आधार पर तैयार किया गया है। आप जिस संकाय का चयन करेंगे, केवल उसी संकाय के वास्तविक व्याख्याता विषय खुलेंगे। किसी भी विसंगति में विभागीय मूल आदेश एवं शाला दर्पण पोर्टल ही अंतिम व सर्वमान्य होंगे।
     </div>
 
     <!-- मुख्य 4 टैब्स -->
@@ -466,7 +484,7 @@ footer {
         <!-- सारांश कार्ड्स -->
         <div class="kpi-grid">
             <div class="kpi-card kpi-1">
-                <div class="kpi-top"><span>कुल छात्र नामांकन (30 सित.)</span><span class="kpi-pill" id="kpi-type-pill">1–12 • 1 संकाय</span></div>
+                <div class="kpi-top"><span>कुल छात्र नामांकन (30 सित.)</span><span class="kpi-pill" id="kpi-type-pill">1–12 • कला</span></div>
                 <div class="kpi-val" id="kpi-enr">300 छात्र</div>
                 <div class="kpi-sub" id="kpi-enr-sub">1–5: 50 | 6–8: 80 | 9–10: 90 | 11–12: 80</div>
             </div>
@@ -488,10 +506,10 @@ footer {
         </div>
 
         <div class="split-grid no-print">
-            <!-- STEP 1: विद्यालय संरचना, संकाय एवं नामांकन -->
+            <!-- STEP 1: विद्यालय संरचना, संकाय, विषय एवं नामांकन -->
             <div class="panel accent-navy">
                 <div class="panel-head">
-                    <h2 class="panel-title"><span class="step-badge">1</span> विद्यालय संरचना, संकाय एवं 30 सितम्बर नामांकन</h2>
+                    <h2 class="panel-title"><span class="step-badge">1</span> विद्यालय प्रकार, संकायवार विषय एवं नामांकन</h2>
                     <button type="button" id="btn-load-demo" class="btn btn-sm btn-outline">🏫 उदाहरण भरें</button>
                 </div>
 
@@ -524,7 +542,7 @@ footer {
                         <select id="sel-upgrade-yr" class="select">
                             <option value="1">प्रथम वर्ष (केवल ऐच्छिक प्राध्यापक; अनिवार्य हेतु व.अ.; पुस्तकालयाध्यक्ष नहीं; 1 लैब सहा./सेवक)</option>
                             <option value="2">द्वितीय वर्ष (अनिवार्य हेतु व.अ.; पुस्तकालयाध्यक्ष व पूर्ण लैब पद मानदण्डानुसार)</option>
-                            <option value="3">तृतीय वर्ष या अधिक (11–12 कुल नामांकन >50 होने पर अनिवार्य प्राध्यापक देय)</option>
+                            <option value="3">तृतीय वर्ष या अधिक (11–12 कुल नामांकन &gt;50 होने पर अनिवार्य प्राध्यापक देय)</option>
                         </select>
                     </div>
 
@@ -542,7 +560,7 @@ footer {
                                 </select>
                             </div>
                             <div class="field">
-                                <label for="in-bv-enr">बाल वाटिका / पूर्व प्रा. नामांकन (0 = संचालित नहीं)</label>
+                                <label for="in-bv-enr">बाल वाटिका नामांकन (0 = संचालित नहीं)</label>
                                 <input type="number" id="in-bv-enr" class="input enr-input" inputmode="numeric" min="0" max="500" value="0">
                             </div>
                             <div class="field">
@@ -558,7 +576,7 @@ footer {
 
                     <!-- संकाय चयन -->
                     <div class="field full" id="box-streams">
-                        <label>संचालित संकाय चुनें (कम से कम 1, अधिकतम 4 संकाय)</label>
+                        <label>संचालित संकाय चुनें (जिन संकाय पर टिक करेंगे, केवल उन्हीं के व्याख्याता विषय खुलेंगे)</label>
                         <div class="stream-grid" id="stream-grid">
                             <label class="stream-pill on"><input type="checkbox" id="chk-st-arts" checked> कला (Arts)</label>
                             <label class="stream-pill"><input type="checkbox" id="chk-st-sci"> विज्ञान (Sci)</label>
@@ -567,16 +585,49 @@ footer {
                         </div>
                     </div>
 
-                    <!-- विज्ञान संकाय विशेष विकल्प -->
-                    <div class="field full" id="box-sci-opts" style="display:none;">
-                        <div class="sub-box">
-                            <div class="sub-box-title">🔬 विज्ञान संकाय ऐच्छिक विषय विकल्प (बिन्दु 1.1.2 – 1.1.6 व 4.3)</div>
+                    <!-- कला संकाय विषय चयन बॉक्स (केवल कला चयनित होने पर खुलेगा) -->
+                    <div class="field full" id="box-arts-subs">
+                        <div class="sub-box saffron">
+                            <div class="sub-box-title">
+                                <span>🎨 कला संकाय (Arts) — संचालित ऐच्छिक विषय एवं 11–12 नामांकन</span>
+                                <span class="mini-tag">बिन्दु 3.7: मानक 3 ऐच्छिक विषय</span>
+                            </div>
+                            <div class="field">
+                                <label for="sel-arts-1">कला ऐच्छिक विषय – 1</label>
+                                <select id="sel-arts-1" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-arts-2">कला ऐच्छिक विषय – 2</label>
+                                <select id="sel-arts-2" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-arts-3">कला ऐच्छिक विषय – 3</label>
+                                <select id="sel-arts-3" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-arts-4">चतुर्थ ऐच्छिक (केवल विशेष स्वीकृत — 3.7/3.8)</label>
+                                <select id="sel-arts-4" class="select"></select>
+                            </div>
                             <div class="field full">
-                                <label for="sel-sci-combo">विज्ञान संकाय का विषय समूह</label>
+                                <label for="in-e-arts">कला संकाय (कक्षा 11–12) कुल नामांकन (आधार सीमा 120; 141+ व 181+ अतिरिक्त)</label>
+                                <input type="number" id="in-e-arts" class="input enr-input" inputmode="numeric" min="0" max="2000" value="80">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- विज्ञान संकाय विषय चयन बॉक्स (केवल विज्ञान चयनित होने पर खुलेगा) -->
+                    <div class="field full" id="box-sci-subs" style="display:none;">
+                        <div class="sub-box">
+                            <div class="sub-box-title">
+                                <span>🔬 विज्ञान संकाय (Science) — विषय समूह एवं 11–12 नामांकन</span>
+                                <span class="mini-tag">बिन्दु 1.1.2 – 1.1.6 व 4.3</span>
+                            </div>
+                            <div class="field full">
+                                <label for="sel-sci-combo">विज्ञान संकाय ऐच्छिक विषय समूह</label>
                                 <select id="sel-sci-combo" class="select">
-                                    <option value="PCB">भौतिकी, रसायन एवं जीव विज्ञान (PCB) — 3 लैब सहा./सेवक</option>
-                                    <option value="PCM">भौतिकी, रसायन एवं गणित (PCM) — 2 लैब सहा./सेवक</option>
-                                    <option value="PCMB">भौतिकी, रसायन, जीव विज्ञान एवं गणित (PCMB) — +1 प्राध्यापक गणित, 3 लैब</option>
+                                    <option value="PCB">भौतिक विज्ञान + रसायन विज्ञान + जीव विज्ञान (PCB)</option>
+                                    <option value="PCM">भौतिक विज्ञान + रसायन विज्ञान + गणित (PCM)</option>
+                                    <option value="PCMB">भौतिक विज्ञान + रसायन विज्ञान + जीव विज्ञान + गणित (PCMB)</option>
                                 </select>
                             </div>
                             <div class="field full">
@@ -585,37 +636,77 @@ footer {
                                     <span>विज्ञान संकाय के साथ अतिरिक्त 1 कृषि विज्ञान विषय संचालित है (बिन्दु 1.1.6: +1 प्राध्यापक कृषि विज्ञान)</span>
                                 </label>
                             </div>
+                            <div class="field full">
+                                <label for="in-e-sci">विज्ञान संकाय (कक्षा 11–12) कुल नामांकन (आधार सीमा 120; 141+ व 181+ अतिरिक्त)</label>
+                                <input type="number" id="in-e-sci" class="input enr-input" inputmode="numeric" min="0" max="2000" value="60">
+                            </div>
                         </div>
                     </div>
 
-                    <!-- बहु-संकाय साझा विषय नियम -->
-                    <div class="field full" id="box-multi-opts" style="display:none;">
-                        <div class="sub-box saffron">
-                            <div class="sub-box-title">📚 बहु-संकाय साझा विषय समायोजन (बिन्दु 1.2.7 – 1.4.10)</div>
-                            <label class="chk-row" id="wrap-shared-eco" style="display:none;">
-                                <input type="checkbox" id="chk-shared-eco">
-                                <span>कला व वाणिज्य दोनों में अर्थशास्त्र है (1 ही प्राध्यापक अर्थशास्त्र देय — 1.2.7/1.3.9)</span>
-                            </label>
-                            <label class="chk-row" id="wrap-shared-math2" style="display:none;">
-                                <input type="checkbox" id="chk-shared-math2">
-                                <span>दो संकायों में गणित ऐच्छिक है (1 ही प्राध्यापक गणित देय — 1.2.8/1.3.8)</span>
-                            </label>
-                            <label class="chk-row" id="wrap-shared-math3" style="display:none;">
-                                <input type="checkbox" id="chk-shared-math3">
-                                <span>तीन संकायों में गणित ऐच्छिक है (2 प्राध्यापक गणित देय — 1.3.7/1.4.7)</span>
-                            </label>
-                            <label class="chk-row" id="wrap-arts-hin" style="display:none;">
-                                <input type="checkbox" id="chk-arts-hin">
-                                <span>3/4 संकाय: कला में हिन्दी ऐच्छिक है (+1 व.अ. हिन्दी — 1.3.10/1.4.10)</span>
-                            </label>
-                            <label class="chk-row" id="wrap-arts-eng" style="display:none;">
-                                <input type="checkbox" id="chk-arts-eng">
-                                <span>3/4 संकाय: कला में अंग्रेजी ऐच्छिक है (+1 व.अ. अंग्रेजी — 1.3.10/1.4.10)</span>
-                            </label>
+                    <!-- वाणिज्य संकाय विषय चयन बॉक्स (केवल वाणिज्य चयनित होने पर खुलेगा) -->
+                    <div class="field full" id="box-com-subs" style="display:none;">
+                        <div class="sub-box purple">
+                            <div class="sub-box-title">
+                                <span>💼 वाणिज्य संकाय (Commerce) — संचालित ऐच्छिक विषय एवं 11–12 नामांकन</span>
+                                <span class="mini-tag">बिन्दु 3.7: मानक 3 ऐच्छिक विषय</span>
+                            </div>
+                            <div class="field">
+                                <label for="sel-com-1">वाणिज्य ऐच्छिक विषय – 1</label>
+                                <select id="sel-com-1" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-com-2">वाणिज्य ऐच्छिक विषय – 2</label>
+                                <select id="sel-com-2" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-com-3">वाणिज्य ऐच्छिक विषय – 3</label>
+                                <select id="sel-com-3" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="in-e-com">वाणिज्य संकाय (कक्षा 11–12) कुल नामांकन</label>
+                                <input type="number" id="in-e-com" class="input enr-input" inputmode="numeric" min="0" max="2000" value="50">
+                            </div>
                         </div>
                     </div>
 
-                    <!-- कक्षावार नामांकन इनपुट बॉक्स (रेंज बार नहीं) -->
+                    <!-- कृषि संकाय विषय चयन बॉक्स (केवल कृषि चयनित होने पर खुलेगा) -->
+                    <div class="field full" id="box-agr-subs" style="display:none;">
+                        <div class="sub-box green">
+                            <div class="sub-box-title">
+                                <span>🌾 कृषि संकाय (Agriculture) — संचालित ऐच्छिक विषय एवं 11–12 नामांकन</span>
+                                <span class="mini-tag">कृषि विज्ञान, कृषि रसायन, कृषि जीव विज्ञान</span>
+                            </div>
+                            <div class="field">
+                                <label for="sel-agr-1">कृषि ऐच्छिक विषय – 1</label>
+                                <select id="sel-agr-1" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-agr-2">कृषि ऐच्छिक विषय – 2</label>
+                                <select id="sel-agr-2" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="sel-agr-3">कृषि ऐच्छिक विषय – 3</label>
+                                <select id="sel-agr-3" class="select"></select>
+                            </div>
+                            <div class="field">
+                                <label for="in-e-agr">कृषि संकाय (कक्षा 11–12) कुल नामांकन (विज्ञान के साथ &gt;20 आवश्यक — 3.9)</label>
+                                <input type="number" id="in-e-agr" class="input enr-input" inputmode="numeric" min="0" max="2000" value="40">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- चयनित संकाय के खुले हुए व्याख्याता पदों की झलक -->
+                    <div class="field full" id="box-open-lecs">
+                        <div class="sub-box">
+                            <div class="sub-box-title">
+                                <span>🎓 चयनित संकाय अनुसार खुले हुए प्राध्यापक (व्याख्याता) विषय</span>
+                                <span class="mini-tag" id="open-lec-count-tag">कुल 5 प्राध्यापक</span>
+                            </div>
+                            <div class="lec-preview-chips" id="open-lec-chips"></div>
+                        </div>
+                    </div>
+
+                    <!-- कक्षा 1–10 नामांकन इनपुट बॉक्स (बिना रेंज बार) -->
                     <div class="field" id="box-n15">
                         <label for="in-n15">कक्षा 1 से 5 तक नामांकन (आधार 60)</label>
                         <input type="number" id="in-n15" class="input enr-input" inputmode="numeric" min="0" max="2000" value="50">
@@ -639,33 +730,10 @@ footer {
                         </select>
                     </div>
 
-                    <!-- संकायवार कक्षा 11–12 नामांकन -->
-                    <div class="field full" id="box-enr-1112">
-                        <div class="sub-box">
-                            <div class="sub-box-title">🎓 कक्षा 11–12 संकायवार नामांकन (प्रत्येक संकाय आधार सीमा: 120, अतिरिक्त प्रति 40 औसतन वृद्धि → 141, 181...)</div>
-                            <div class="field" id="wrap-e-arts">
-                                <label for="in-e-arts">कला संकाय (11–12)</label>
-                                <input type="number" id="in-e-arts" class="input enr-input" inputmode="numeric" min="0" max="2000" value="80">
-                            </div>
-                            <div class="field" id="wrap-e-sci" style="display:none;">
-                                <label for="in-e-sci">विज्ञान संकाय (11–12)</label>
-                                <input type="number" id="in-e-sci" class="input enr-input" inputmode="numeric" min="0" max="2000" value="60">
-                            </div>
-                            <div class="field" id="wrap-e-com" style="display:none;">
-                                <label for="in-e-com">वाणिज्य संकाय (11–12)</label>
-                                <input type="number" id="in-e-com" class="input enr-input" inputmode="numeric" min="0" max="2000" value="50">
-                            </div>
-                            <div class="field" id="wrap-e-agr" style="display:none;">
-                                <label for="in-e-agr">कृषि संकाय (11–12)</label>
-                                <input type="number" id="in-e-agr" class="input enr-input" inputmode="numeric" min="0" max="2000" value="40">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PEEO, कम्प्यूटर लैब, भूगोल व विशेष प्रावधान -->
+                    <!-- PEEO, कम्प्यूटर लैब व अतिरिक्त प्रावधान -->
                     <div class="field full">
                         <div class="sub-box saffron">
-                            <div class="sub-box-title">⚙️ PEEO / UCEEO, कम्प्यूटर लैब एवं अतिरिक्त प्रयोगशाला प्रावधान (बिन्दु 2.9, 3.13, 4.2, 4.3)</div>
+                            <div class="sub-box-title">⚙️ PEEO / UCEEO एवं कम्प्यूटर लैब प्रावधान (बिन्दु 2.9, 3.13, 4.2)</div>
                             <label class="chk-row">
                                 <input type="checkbox" id="chk-peeo">
                                 <span>यह PEEO / UCEEO विद्यालय है (+1 AAO, +1 कनिष्ठ सहा., +1 च.श्रे. — 4.2)</span>
@@ -683,12 +751,8 @@ footer {
                                 <span>कम्प्यूटर विज्ञान ऐच्छिक विषय संचालित है (वरिष्ठ कम्प्यूटर अनुदेशक — 2.9)</span>
                             </label>
                             <label class="chk-row">
-                                <input type="checkbox" id="chk-geo-lab">
-                                <span>भूगोल विषय संचालित है (विज्ञान के साथ +1 अतिरिक्त लैब सहा./सेवक — 4.3)</span>
-                            </label>
-                            <label class="chk-row">
                                 <input type="checkbox" id="chk-vp">
-                                <span>उप-प्राचार्य (Vice Principal) पद स्वीकृत/गणना में दिखाएँ</span>
+                                <span>उप-प्राचार्य (Vice Principal) पद गणना में शामिल करें</span>
                             </label>
                         </div>
                     </div>
@@ -728,15 +792,21 @@ footer {
                         </select>
                     </div>
                     <div class="field">
-                        <label for="st-sub">विषय / श्रेणी (Subject / Type)</label>
+                        <label for="st-sub">विषय / श्रेणी (चयनित संकाय अनुसार)</label>
                         <select id="st-sub" class="select"></select>
+                    </div>
+                    <div class="field full" id="wrap-other-lec-chk">
+                        <label class="chk-row" style="padding:5px 9px;">
+                            <input type="checkbox" id="chk-show-other-subs">
+                            <span>अन्य संकाय/अस्वीकृत विषय भी दिखाएँ (केवल अधिशेष जाँच हेतु)</span>
+                        </label>
                     </div>
                     <div class="field full">
                         <label for="st-name">कार्मिक का नाम (वैकल्पिक)</label>
                         <input type="text" id="st-name" class="input" placeholder="उदा. श्री महेश शर्मा">
                     </div>
                     <div class="field full">
-                        <label for="st-date">वर्तमान विद्यालय कार्यग्रहण तिथि / वर्ष (ठहराव) — कैलेंडर से चुनें या वर्ष मैनुअल लिखें</label>
+                        <label for="st-date">वर्तमान विद्यालय कार्यग्रहण तिथि / वर्ष (ठहराव) — कैलेंडर या वर्ष</label>
                         <div class="join-dual-row">
                             <input type="date" id="st-date" class="input" min="1985-01-01" max="2030-12-31">
                             <span class="join-or-tag">या वर्ष</span>
@@ -856,7 +926,7 @@ footer {
                         <tr><td><strong>9–10</strong></td><td>120 (141+)</td><td>प्रति 40</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, गणित-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td><td>अ.ले.2 वि.-1, सा.वि.-1</td></tr>
                         <tr><td><strong>9–10</strong></td><td>160+ (181+)</td><td>प्रति 40</td><td>व.अ. गणित-1</td><td>व.अ. विज्ञान-1</td><td>व.अ. गणित-1</td><td>व.अ. सा.वि.-1</td><td>व.अ. गणित-1</td><td>व.अ. गणित-1</td></tr>
                         <tr><td><strong>6–8</strong></td><td>105 (123+)</td><td>प्रति 35</td><td colspan="6">अध्यापक लेवल-प्रथम - 02 (आदेश बिन्दु 1.1.8(3) के अनुसार प्रत्येक 35 अतिरिक्त औसतन वृद्धि पर)</td></tr>
-                        <tr><td><strong>1–5</strong></td><td>61–200</td><td>प्रति 30</td><td colspan="6">(i) प्रत्येक 30 नामांकन पर 1 अतिरिक्त अ.ले.-1 | (ii) नामांकन >150 होने पर 1 वरिष्ठ अध्यापक (हैड टीचर कार्य हेतु)</td></tr>
+                        <tr><td><strong>1–5</strong></td><td>61–200</td><td>प्रति 30</td><td colspan="6">(i) प्रत्येक 30 नामांकन पर 1 अतिरिक्त अ.ले.-1 | (ii) नामांकन &gt;150 होने पर 1 वरिष्ठ अध्यापक (हैड टीचर कार्य हेतु)</td></tr>
                         <tr><td><strong>1–5</strong></td><td>200 से अधिक</td><td>प्रति 40</td><td colspan="6">प्रत्येक 40 नामांकन पर अध्यापक लेवल-1 का 1 अतिरिक्त पद</td></tr>
                     </tbody>
                 </table>
@@ -918,10 +988,10 @@ footer {
         <div class="panel accent-green">
             <div class="panel-head"><h2 class="panel-title">⚖️ पुस्तकालयाध्यक्ष, शारीरिक शिक्षक, विशेष शिक्षा, नवक्रमोन्नत व समिति नियम</h2></div>
             <div class="rules-box">
-                <div class="rule-item"><strong>पुस्तकालयाध्यक्ष व कम्प्यूटर अनुदेशक (2.9, 3.10, 3.13):</strong> कक्षा 6–12 में >200 नामांकन पर 1 पुस्तकालयाध्यक्ष (I/II/III)। ≤200 नामांकन या पद रिक्त होने पर बेसिक/वरिष्ठ कम्प्यूटर अनुदेशक पुस्तकालय प्रभार संभालेगा। कम्प्यूटर विज्ञान ऐच्छिक विषय होने पर वरिष्ठ कम्प्यूटर अनुदेशक देय।</div>
-                <div class="rule-item"><strong>शारीरिक शिक्षक ग्रेड (3.11):</strong> >750 नामांकन पर ग्रेड-I, 251–750 पर ग्रेड-II तथा ≤250 पर ग्रेड-III शारीरिक शिक्षक देय।</div>
+                <div class="rule-item"><strong>पुस्तकालयाध्यक्ष व कम्प्यूटर अनुदेशक (2.9, 3.10, 3.13):</strong> कक्षा 6–12 में &gt;200 नामांकन पर 1 पुस्तकालयाध्यक्ष (I/II/III)। ≤200 नामांकन या पद रिक्त होने पर बेसिक/वरिष्ठ कम्प्यूटर अनुदेशक पुस्तकालय प्रभार संभालेगा। कम्प्यूटर विज्ञान ऐच्छिक विषय होने पर वरिष्ठ कम्प्यूटर अनुदेशक देय।</div>
+                <div class="rule-item"><strong>शारीरिक शिक्षक ग्रेड (3.11):</strong> &gt;750 नामांकन पर ग्रेड-I, 251–750 पर ग्रेड-II तथा ≤250 पर ग्रेड-III शारीरिक शिक्षक देय।</div>
                 <div class="rule-item"><strong>विशेष शिक्षा (3.15):</strong> ग्राम पंचायत में 1–8 में ≥10 CWSN पर PEEO/UCEEO विद्यालय में 1 अ.ले.1/2 (विशेष); 9–10 में ≥15 CWSN पर 1 व.अ. (विशेष); 10,000+ आबादी/जिला मुख्यालय पर 11–12 अधिकतम दिव्यांग नामांकन विद्यालय में 1 प्राध्यापक (विशेष)।</div>
-                <div class="rule-item"><strong>नवक्रमोन्नत विद्यालय (6.1–6.5):</strong> प्रथम वर्ष केवल ऐच्छिक प्राध्यापक (अनिवार्य हेतु व.अ.), पुस्तकालयाध्यक्ष नहीं व विज्ञान हेतु 1 लैब सहा.+1 सेवक; द्वितीय वर्ष पुस्तकालयाध्यक्ष व शेष लैब पद; तृतीय वर्ष से 11–12 में >50 छात्र होने पर अनिवार्य प्राध्यापक देय।</div>
+                <div class="rule-item"><strong>नवक्रमोन्नत विद्यालय (6.1–6.5):</strong> प्रथम वर्ष केवल ऐच्छिक प्राध्यापक (अनिवार्य हेतु व.अ.), पुस्तकालयाध्यक्ष नहीं व विज्ञान हेतु 1 लैब सहा.+1 सेवक; द्वितीय वर्ष पुस्तकालयाध्यक्ष व शेष लैब पद; तृतीय वर्ष से 11–12 में &gt;50 छात्र होने पर अनिवार्य प्राध्यापक देय।</div>
                 <div class="rule-item"><strong>पद निर्धारण समिति (5.1) एवं समानीकरण (5.3–5.4):</strong> अध्यक्ष — CDEO, सदस्य — DEO (प्रा.), JD द्वारा मनोनीत 2 प्रधानाचार्य (1 शहरी + 1 ग्रामीण), सदस्य सचिव — DEO (मा.)। प्रत्येक 2 वर्ष में 15 जून तक (गत 30 सितम्बर नामांकन आधार)। कनिष्ठतम कार्मिक (ठहराव आधार) अधिशेष होगा।</div>
             </div>
         </div>
@@ -950,6 +1020,18 @@ footer {
 (function () {
     'use strict';
 
+    /* ===== संकायवार वास्तविक व्याख्याता (प्राध्यापक) विषय सूची ===== */
+    var ARTS_ELECTIVES = [
+        'इतिहास', 'राजनीति विज्ञान', 'भूगोल', 'हिन्दी साहित्य', 'अंग्रेजी साहित्य',
+        'अर्थशास्त्र', 'संस्कृत साहित्य', 'समाजशास्त्र', 'गृह विज्ञान', 'चित्रकला',
+        'लोक प्रशासन', 'संगीत', 'उर्दू साहित्य', 'पंजाबी साहित्य', 'सिंधी साहित्य',
+        'राजस्थानी साहित्य', 'गणित', 'दर्शनशास्त्र', 'मनोविज्ञान'
+    ];
+    var MINORITY_ARTS_4TH = ['सिंधी साहित्य', 'उर्दू साहित्य', 'पंजाबी साहित्य', 'राजस्थानी साहित्य', 'संगीत'];
+    var COM_ELECTIVES = ['लेखाशास्त्र (Accountancy)', 'व्यवसाय अध्ययन (Business Studies)', 'अर्थशास्त्र', 'गणित', 'टंकण / अन्य वाणिज्य विषय'];
+    var AGR_ELECTIVES = ['कृषि विज्ञान', 'कृषि रसायन विज्ञान', 'कृषि जीव विज्ञान'];
+    var SCI_ALL_SUBS = ['भौतिक विज्ञान', 'रसायन विज्ञान', 'जीव विज्ञान', 'गणित', 'कृषि विज्ञान'];
+
     var FAQS = [
         {
             q: '1. माध्यमिक शिक्षा स्टाफिंग में अधिशेष (Surplus) कार्मिक का चयन किस आधार पर होगा?',
@@ -957,7 +1039,7 @@ footer {
         },
         {
             q: '2. कक्षा 11–12 व 9–10 में अतिरिक्त नामांकन (औसतन वृद्धि) की गणना कैसे होती है?',
-            a: '<strong>बिन्दु 1.1.8</strong> के अनुसार नामांकन सीमा 120 में प्रत्येक 40 अतिरिक्त नामांकन की औसतन वृद्धि पर अर्थात् <strong>प्रथम अतिरिक्त पद 141 नामांकन</strong> पर देय होगा। इसी प्रकार 160 से अधिक औसतन वृद्धि (<strong>181 नामांकन</strong>) होने पर 120–160 वाले पदों के स्थान पर 160+ स्लैब के पद (11–12 में 3 ऐच्छिक प्राध्यापक तथा 9–10 में 1 वरिष्ठ अध्यापक प्रति 40) देय होंगे।'
+            a: '<strong>बिन्दु 1.1.8</strong> के अनुसार नामांकन सीमा 120 में प्रत्येक 40 अतिरिक्त नामांकन की औसतन वृद्धि पर अर्थात् <strong>प्रथम अतिरिक्त पद 141 नामांकन</strong> पर देय होगा। इसी प्रकार 160 से अधिक औसतन वृद्धि (<strong>181 नामांकन</strong>) होने पर 120–160 वाले पदों के स्थान पर 160+ स्लैब के पद (11–12 में उस संकाय के 3 ऐच्छिक प्राध्यापक तथा 9–10 में 1 वरिष्ठ अध्यापक प्रति 40) देय होंगे।'
         },
         {
             q: '3. कला संकाय वाले विद्यालय में कक्षा 9–10 का नामांकन 100 से अधिक होने पर क्या विशेष लाभ है?',
@@ -965,62 +1047,60 @@ footer {
         },
         {
             q: '4. पुस्तकालयाध्यक्ष और शारीरिक शिक्षक की श्रेणी (ग्रेड) कैसे निर्धारित होती है?',
-            a: '<strong>बिन्दु 3.10</strong> के अनुसार कक्षा 6–12 में 200 से अधिक नामांकन होने पर ही पुस्तकालयाध्यक्ष (ग्रेड I/II/III) का 1 पद देय होगा; 200 तक नामांकन होने पर बेसिक/वरिष्ठ कम्प्यूटर अनुदेशक ही पुस्तकालय प्रभारी होगा (बिन्दु 3.13)। <strong>बिन्दु 3.11</strong> के अनुसार कुल नामांकन >750 पर PTI ग्रेड-I, 251–750 पर ग्रेड-II तथा ≤250 पर ग्रेड-III देय है।'
+            a: '<strong>बिन्दु 3.10</strong> के अनुसार कक्षा 6–12 में 200 से अधिक नामांकन होने पर ही पुस्तकालयाध्यक्ष (ग्रेड I/II/III) का 1 पद देय होगा; 200 तक नामांकन होने पर बेसिक/वरिष्ठ कम्प्यूटर अनुदेशक ही पुस्तकालय प्रभारी होगा (बिन्दु 3.13)। <strong>बिन्दु 3.11</strong> के अनुसार कुल नामांकन &gt;750 पर PTI ग्रेड-I, 251–750 पर ग्रेड-II तथा ≤250 पर ग्रेड-III देय है।'
         },
         {
             q: '5. विज्ञान संकाय में PCB, PCM व PCMB होने पर वरिष्ठ अध्यापक, लेवल-2 व प्रयोगशाला पदों में क्या अंतर आता है?',
             a: '<strong>PCB</strong> होने पर व.अ. गणित व अ.ले.-2 विज्ञान तथा 3 प्रयोगशाला सहायक + 3 सेवक देय हैं। <strong>PCM</strong> होने पर व.अ. गणित देय नहीं (व.अ. विज्ञान), अ.ले.-2 गणित तथा 2 लैब सहायक + 2 सेवक देय हैं। <strong>PCMB</strong> दोनों होने पर व.अ. गणित के स्थान पर प्राध्यापक गणित (+1 प्राध्यापक), अ.ले.-2 गणित तथा 3 लैब सहायक + 3 सेवक देय होते हैं (बिन्दु 1.1.2–1.1.5 एवं 4.3)।'
         },
         {
-            q: '6. PEEO / UCEEO विद्यालयों को कौन-से अतिरिक्त मंत्रालयिक पद मिलते हैं?',
+            q: '6. बहु-संकाय में अर्थशास्त्र या गणित साझा होने पर प्राध्यापक पद कैसे घटते हैं?',
+            a: '<strong>बिन्दु 1.2.7–1.4.9</strong> के अनुसार कला व वाणिज्य दोनों में <strong>अर्थशास्त्र</strong> होने पर प्राध्यापक अर्थशास्त्र का 1 ही पद देय होगा। इसी प्रकार 2 संकायों में <strong>गणित</strong> ऐच्छिक होने पर 1 ही पद तथा 3 संकायों में गणित ऐच्छिक होने पर 2 प्राध्यापक गणित के पद देय होंगे। इस टूल में चुने गए विषयों के आधार पर यह स्वतः लागू हो जाता है।'
+        },
+        {
+            q: '7. PEEO / UCEEO विद्यालयों को कौन-से अतिरिक्त मंत्रालयिक पद मिलते हैं?',
             a: '<strong>बिन्दु 4.2</strong> के अनुसार समस्त PEEO/UCEEO विद्यालयों में नियमित नामांकन आधारित पदों के अतिरिक्त <strong>1 सहायक प्रशासनिक अधिकारी, 1 कनिष्ठ सहायक एवं 1 चतुर्थ श्रेणी कर्मचारी</strong> का पद देय होगा। यदि अधीनस्थ विद्यालयों की संख्या <strong>10 या अधिक</strong> है, तो 1 अतिरिक्त वरिष्ठ सहायक भी देय होगा।'
         },
         {
-            q: '7. नवक्रमोन्नत उच्च माध्यमिक विद्यालयों में प्रथम 3 वर्षों में पद सृजन का क्या नियम है?',
-            a: '<strong>बिन्दु 6.1–6.5</strong> के अनुसार प्रथम वर्ष में केवल ऐच्छिक विषयों के प्राध्यापक देय होंगे तथा अनिवार्य (हिन्दी/अंग्रेजी) हेतु वरिष्ठ अध्यापक दिए जाएँगे; पुस्तकालयाध्यक्ष नहीं व विज्ञान हेतु केवल 1 लैब सहायक + 1 सेवक देय होगा। द्वितीय वर्ष में पुस्तकालयाध्यक्ष व शेष लैब पद तथा तृतीय वर्ष से 11–12 में >50 नामांकन पर अनिवार्य प्राध्यापक देय होंगे।'
-        },
-        {
-            q: '8. कला/वाणिज्य संकाय में 3 से अधिक ऐच्छिक विषय होने या अतिरिक्त विषय खोलने की क्या शर्त है?',
-            a: '<strong>बिन्दु 3.7–3.8</strong> के अनुसार सामान्यतः 3 ऐच्छिक विषय होंगे। अतिरिक्त विषय खोलने हेतु संबंधित संकाय में कक्षा 11–12 में >120 नामांकन एवं कक्षा 11 में उस विषय में >20 विद्यार्थी होना आवश्यक है। यदि 3 से अधिक विषय हैं और नामांकन <120 है तथा कक्षा 12 में <10 विद्यार्थी हैं तो अतिरिक्त विषय समाप्त होगा (अल्पभाषा सिंधी/उर्दू/पंजाबी/राजस्थानी/संगीत हेतु 3 वर्ष अपवाद लागू)।'
+            q: '8. नवक्रमोन्नत उच्च माध्यमिक विद्यालयों में प्रथम 3 वर्षों में पद सृजन का क्या नियम है?',
+            a: '<strong>बिन्दु 6.1–6.5</strong> के अनुसार प्रथम वर्ष में केवल ऐच्छिक विषयों के प्राध्यापक देय होंगे तथा अनिवार्य (हिन्दी/अंग्रेजी) हेतु वरिष्ठ अध्यापक दिए जाएँगे; पुस्तकालयाध्यक्ष नहीं व विज्ञान हेतु केवल 1 लैब सहायक + 1 सेवक देय होगा। द्वितीय वर्ष में पुस्तकालयाध्यक्ष व शेष लैब पद तथा तृतीय वर्ष से 11–12 में &gt;50 नामांकन पर अनिवार्य प्राध्यापक देय होंगे।'
         }
     ];
 
-    var CADRE_META = {
-        principal: { label: 'प्रधानाचार्य', subjects: ['प्रशासन/विद्यालय प्रमुख'] },
-        vp: { label: 'उप-प्राचार्य', subjects: ['प्रशासन/शैक्षणिक'] },
-        hm_mggs: { label: 'प्रधानाध्यापक (द्वितीय श्रेणी)', subjects: ['सामान्य (MGGS कक्षा 8)'] },
-        lecturer: { label: 'प्राध्यापक (स्कूल शिक्षा)', subjects: ['अनिवार्य विषय (हिन्दी/अंग्रेजी)', 'ऐच्छिक विषय (कला/वि./वा./कृषि)', 'गणित (ऐच्छिक/PCMB)', 'कृषि विज्ञान (अतिरिक्त)'] },
-        sr_teacher: { label: 'वरिष्ठ अध्यापक', subjects: ['गणित', 'विज्ञान', 'गणित/विज्ञान', 'सामाजिक विज्ञान', 'तृतीय भाषा (संस्कृत/अन्य)', 'हिन्दी', 'अंग्रेजी', 'हिन्दी/अंग्रेजी', 'अतिरिक्त (कला 9-10 >100 / हैड टीचर 1-5 >150)'] },
-        l2: { label: 'अध्यापक लेवल-2', subjects: ['हिन्दी', 'अंग्रेजी', 'विज्ञान', 'गणित', 'गणित/विज्ञान', 'सामाजिक विज्ञान'] },
-        l1: { label: 'अध्यापक लेवल-1', subjects: ['सामान्य (कक्षा 1–5 / अतिरिक्त)'] },
-        pti: { label: 'शारीरिक शिक्षक', subjects: ['ग्रेड-I (>750 छात्र)', 'ग्रेड-II (251–750 छात्र)', 'ग्रेड-III (≤250 छात्र)', 'वरिष्ठ शारीरिक शिक्षक (MGGS)'] },
-        librarian: { label: 'पुस्तकालयाध्यक्ष', subjects: ['ग्रेड I/II/III'] },
-        comp: { label: 'कम्प्यूटर अनुदेशक', subjects: ['बेसिक कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक'] },
-        lab_asst: { label: 'प्रयोगशाला सहायक', subjects: ['प्रयोगशाला (विज्ञान/कृषि/भूगोल)'] },
-        lab_att: { label: 'प्रयोगशाला सेवक', subjects: ['प्रयोगशाला सेवक'] },
-        aao: { label: 'प्रशासनिक अधिकारी (AAO/Addl.AO)', subjects: ['अतिरिक्त प्रशासनिक अधिकारी', 'सहायक प्रशासनिक अधिकारी (PEEO/नियमित)'] },
-        sr_asst: { label: 'वरिष्ठ सहायक', subjects: ['वरिष्ठ सहायक / सहा.प्रशा.अधि.'] },
-        jr_asst: { label: 'कनिष्ठ सहायक', subjects: ['कनिष्ठ सहायक'] },
-        class4: { label: 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', subjects: ['चतुर्थ श्रेणी / सहायक कर्मचारी', 'जमादार'] }
+    var CADRE_LABELS = {
+        principal: 'प्रधानाचार्य',
+        vp: 'उप-प्राचार्य',
+        hm_mggs: 'प्रधानाध्यापक (द्वितीय श्रेणी)',
+        lecturer: 'प्राध्यापक (स्कूल शिक्षा)',
+        sr_teacher: 'वरिष्ठ अध्यापक',
+        l2: 'अध्यापक लेवल-2',
+        l1: 'अध्यापक लेवल-1',
+        pti: 'शारीरिक शिक्षक',
+        librarian: 'पुस्तकालयाध्यक्ष',
+        comp: 'कम्प्यूटर अनुदेशक',
+        lab_asst: 'प्रयोगशाला सहायक',
+        lab_att: 'प्रयोगशाला सेवक',
+        aao: 'प्रशासनिक अधिकारी (AAO/Addl.AO)',
+        sr_asst: 'वरिष्ठ सहायक',
+        jr_asst: 'कनिष्ठ सहायक',
+        class4: 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी'
     };
 
     var app = {
         schoolName: '',
-        mode: 'GSSS',        /* GSSS | MGGS | UPGRADED */
-        level: '1-12',       /* 1-12 | 6-12 | 9-12 */
+        mode: 'GSSS',
+        level: '1-12',
         upgradeYr: 1,
         mggsMax: 12,
         bvEnr: 0,
         mggsCl1: 0,
         mggsCl2: 0,
         streams: { arts: true, sci: false, com: false, agr: false },
-        sciCombo: 'PCB',     /* PCB | PCM | PCMB */
+        artsSubs: ['इतिहास', 'राजनीति विज्ञान', 'भूगोल', ''],
+        sciCombo: 'PCB',
         sciExtraAgri: false,
-        sharedEco: false,
-        sharedMath2: false,
-        sharedMath3: false,
-        artsHinOpt: false,
-        artsEngOpt: false,
+        comSubs: ['लेखाशास्त्र (Accountancy)', 'व्यवसाय अध्ययन (Business Studies)', 'अर्थशास्त्र'],
+        agrSubs: ['कृषि विज्ञान', 'कृषि रसायन विज्ञान', 'कृषि जीव विज्ञान'],
         n15: 50,
         n68: 80,
         n910: 90,
@@ -1033,12 +1113,12 @@ footer {
         peeoSubSchools: 6,
         hasIctLab: true,
         hasCsOpt: false,
-        hasGeoLab: false,
         hasVp: false,
+        showOtherSubs: false,
         staff: []
     };
 
-    var LS_KEY = 'gups_tkd_sec_staffing_2025_v1';
+    var LS_KEY = 'gups_tkd_sec_staffing_2025_v2';
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -1068,12 +1148,16 @@ footer {
                 if (d[k] !== undefined) {
                     if (k === 'streams' && d.streams && typeof d.streams === 'object') {
                         app.streams = Object.assign({}, app.streams, d.streams);
-                    } else {
+                    } else if ((k === 'artsSubs' || k === 'comSubs' || k === 'agrSubs' || k === 'staff') && Array.isArray(d[k])) {
+                        app[k] = d[k];
+                    } else if (k !== 'streams' && k !== 'artsSubs' && k !== 'comSubs' && k !== 'agrSubs' && k !== 'staff') {
                         app[k] = d[k];
                     }
                 }
             });
-            if (!Array.isArray(app.staff)) app.staff = [];
+            while (app.artsSubs.length < 4) app.artsSubs.push('');
+            while (app.comSubs.length < 3) app.comSubs.push(COM_ELECTIVES[app.comSubs.length] || 'अर्थशास्त्र');
+            while (app.agrSubs.length < 3) app.agrSubs.push(AGR_ELECTIVES[app.agrSubs.length] || 'कृषि विज्ञान');
         } catch (e) {}
     }
 
@@ -1096,15 +1180,14 @@ footer {
 
     function getActiveStreams() {
         var list = [];
-        if (app.streams.sci) list.push('sci');
         if (app.streams.arts) list.push('arts');
+        if (app.streams.sci) list.push('sci');
         if (app.streams.com) list.push('com');
         if (app.streams.agr) list.push('agr');
         if (!list.length) { app.streams.arts = true; list.push('arts'); }
         return list;
     }
 
-    /* औसतन वृद्धि स्लैब: जैसे 120 पर step=40 -> 141 (120+20+1) पर 1st set */
     function avgGrowthSteps(enr, limit, step) {
         if (enr <= limit) return 0;
         var half = Math.floor(step / 2);
@@ -1112,22 +1195,62 @@ footer {
         return Math.floor((enr - limit + (step - 1 - half)) / step);
     }
 
+    /* चयनित संकायों के आधार पर वास्तविक व्याख्याता (प्राध्यापक) विषय सूची निकालें */
+    function getStreamElectives(streamKey) {
+        if (streamKey === 'arts') {
+            var a = [];
+            [0, 1, 2].forEach(function (i) {
+                var s = app.artsSubs[i];
+                if (s && a.indexOf(s) === -1) a.push(s);
+            });
+            if (app.artsSubs[3] && a.indexOf(app.artsSubs[3]) === -1) a.push(app.artsSubs[3]);
+            return a;
+        }
+        if (streamKey === 'sci') {
+            var sc = ['भौतिक विज्ञान', 'रसायन विज्ञान'];
+            if (app.sciCombo === 'PCB') sc.push('जीव विज्ञान');
+            else if (app.sciCombo === 'PCM') sc.push('गणित');
+            else { sc.push('जीव विज्ञान'); sc.push('गणित'); }
+            return sc;
+        }
+        if (streamKey === 'com') {
+            var c = [];
+            [0, 1, 2].forEach(function (i) {
+                var s = app.comSubs[i];
+                if (s && c.indexOf(s) === -1) c.push(s);
+            });
+            return c;
+        }
+        if (streamKey === 'agr') {
+            var g = [];
+            [0, 1, 2].forEach(function (i) {
+                var s = app.agrSubs[i];
+                if (s && g.indexOf(s) === -1) g.push(s);
+            });
+            return g;
+        }
+        return [];
+    }
+
     /* ===== मुख्य माध्यमिक शिक्षा स्टाफिंग गणना इंजन (आदेश 13.03.2025) ===== */
     function computeSecondaryStaffing() {
-        var slots = []; /* { key, group:'teach'|'nonteach', cadreKey, cadreName, subject, count, rule } */
+        var slots = []; /* { key, group, cadreKey, cadreName, subject, count, rule, streamTag } */
         var rules = [];
 
-        function addSlot(group, cadreKey, cadreName, subject, count, rule) {
+        function addSlot(group, cadreKey, cadreName, subject, count, rule, streamTag) {
             if (!count || count <= 0) return;
             var key = cadreKey + '|' + subject;
             for (var i = 0; i < slots.length; i++) {
                 if (slots[i].key === key) {
                     slots[i].count += count;
-                    if (slots[i].rule.indexOf(rule) === -1) slots[i].rule += ' + ' + rule;
+                    if (rule && slots[i].rule.indexOf(rule) === -1) slots[i].rule += ' + ' + rule;
                     return;
                 }
             }
-            slots.push({ key: key, group: group, cadreKey: cadreKey, cadreName: cadreName, subject: subject, count: count, rule: rule });
+            slots.push({
+                key: key, group: group, cadreKey: cadreKey, cadreName: cadreName,
+                subject: subject, count: count, rule: rule || '', streamTag: streamTag || ''
+            });
         }
 
         var isMGGS = app.mode === 'MGGS';
@@ -1159,52 +1282,44 @@ footer {
 
         var sections = 0;
 
-        /* ========== शाखा A: MGGS (कक्षा 1 से 10 तक, जहाँ 11-12 संचालित न हो) ========== */
+        /* ========== शाखा A: MGGS (जहाँ 11–12 संचालित न हो) ========== */
         if (isMGGS && app.mggsMax < 11) {
             sections = app.mggsMax;
             var l1Net = Math.max(0, 5 - (Number(app.mggsCl1) || 0));
-            addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5 / अतिरिक्त)', l1Net, 'बिन्दु 2.1 (MGGS 5 पद - ' + (app.mggsCl1 || 0) + ' संविदा)');
+            addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5)', l1Net, 'बिन्दु 2.1 (MGGS 5 - ' + (app.mggsCl1 || 0) + ' संविदा)');
             rules.push('✅ <strong>MGGS कक्षा 1–5 (बिन्दु 2.1):</strong> 5 अ.ले.-1 देय (संविदा सहायक अध्यापक L-1 होने पर उतने कम होकर ' + l1Net + ' पद)।');
 
             if (app.mggsMax >= 6) {
                 var l2Net = Math.max(0, 2 - (Number(app.mggsCl2) || 0));
                 if (l2Net >= 1) addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 2.2 (MGGS कक्षा 6)');
                 if (l2Net >= 2) addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'गणित/विज्ञान', 1, 'बिन्दु 2.2 (MGGS कक्षा 6)');
-                rules.push('✅ <strong>MGGS कक्षा 6–8 (बिन्दु 2.2):</strong> अ.ले.-2 के 2 पद (अंग्रेजी, विज्ञान/गणित) देय।');
             }
             if (app.mggsMax === 8) {
                 addSlot('teach', 'hm_mggs', 'प्रधानाध्यापक (द्वितीय श्रेणी)', 'सामान्य (MGGS कक्षा 8)', 1, 'बिन्दु 2.3 (कक्षा 8 अंग्रेजी माध्यम)');
             }
             if (app.mggsMax >= 9) {
-                addSlot('teach', 'principal', 'प्रधानाचार्य', 'प्रशासन/विद्यालय प्रमुख', 1, 'बिन्दु 2.3 (9–12 क्रमोन्नत)');
+                addSlot('teach', 'principal', 'प्रधानाचार्य', 'विद्यालय प्रमुख', 1, 'बिन्दु 2.3 (9–12 क्रमोन्नत)');
                 ['अंग्रेजी', 'गणित', 'विज्ञान', 'हिन्दी', 'सामाजिक विज्ञान', l3Lbl].forEach(function (sb) {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', sb, 1, 'बिन्दु 2.4 (MGGS कक्षा 9 — 6 व.अ.)');
                 });
-                addSlot('teach', 'pti', 'शारीरिक शिक्षक', 'वरिष्ठ शारीरिक शिक्षक (MGGS)', 1, 'बिन्दु 2.4 (MGGS)');
-                addSlot('nonteach', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 2.4 (MGGS)');
-                addSlot('nonteach', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (विज्ञान/कृषि/भूगोल)', 1, 'बिन्दु 2.4 (MGGS)');
+                addSlot('teach', 'pti', 'शारीरिक शिक्षक', 'वरिष्ठ शारीरिक शिक्षक (MGGS)', 1, 'बिन्दु 2.4');
+                addSlot('nonteach', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 2.4');
+                addSlot('nonteach', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (MGGS)', 1, 'बिन्दु 2.4');
                 addSlot('nonteach', 'comp', 'कम्प्यूटर अनुदेशक', app.hasCsOpt ? 'वरिष्ठ कम्प्यूटर अनुदेशक' : 'बेसिक कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.4 / 2.9');
-                rules.push('✅ <strong>MGGS कक्षा 9–10 (बिन्दु 2.4):</strong> 6 व.अ., 1 वरिष्ठ PTI, 1 पुस्तकालयाध्यक्ष, 1 प्रयोगशाला सहायक व 1 कम्प्यूटर अनुदेशक देय।');
             }
-
-            /* बाल वाटिका (2.8) */
             if (app.bvEnr > 0) {
-                var bvBase = 6; /* 02-02 पद पूर्व प्राथमिक शिक्षक / ग्रेड-II / ग्रेड-I */
+                var bvBase = 6;
                 var bvExtra = 0;
                 if (app.bvEnr > 75) bvExtra += avgGrowthSteps(Math.min(app.bvEnr, 100), 75, 25);
                 if (app.bvEnr > 100) bvExtra += avgGrowthSteps(Math.min(app.bvEnr, 125), 100, 25);
                 if (app.bvEnr > 125) bvExtra += avgGrowthSteps(app.bvEnr, 125, 25);
-                addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvBase + bvExtra, 'बिन्दु 2.8 (बाल वाटिका मानक)');
-                rules.push('✅ <strong>बाल वाटिका (बिन्दु 2.8):</strong> ' + app.bvEnr + ' नामांकन पर कुल ' + (bvBase + bvExtra) + ' पूर्व प्राथमिक शिक्षक देय।');
+                addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvBase + bvExtra, 'बिन्दु 2.8');
             }
-
-            /* MGGS मंत्रालयिक (2.10) */
-            if (app.mggsMax >= 9) addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 2.10 (MGGS कक्षा 9)');
+            if (app.mggsMax >= 9) addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 9)');
             if (app.mggsMax >= 8) addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 8)');
-            addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS प्रारंभ)');
+            addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
         } else {
-            /* ========== शाखा B: उच्च माध्यमिक विद्यालय (सामान्य / MGGS 11-12 / नवक्रमोन्नत) ========== */
-            /* सेक्शन गणना */
+            /* ========== शाखा B: उच्च माध्यमिक विद्यालय (सामान्य / MGGS 11–12 / नवक्रमोन्नत) ========== */
             var secTable = {
                 '1-12': { 1: 12, 2: 14, 3: 16, 4: 18 },
                 '6-12': { 1: 7,  2: 9,  3: 11, 4: 13 },
@@ -1213,66 +1328,130 @@ footer {
             sections = (secTable[lvl] && secTable[lvl][sCnt]) ? secTable[lvl][sCnt] : 12;
 
             /* 1. प्रधानाचार्य व उप-प्राचार्य */
-            addSlot('teach', 'principal', 'प्रधानाचार्य', 'प्रशासन/विद्यालय प्रमुख', 1, 'बिन्दु 1.' + sCnt + '.1');
+            addSlot('teach', 'principal', 'प्रधानाचार्य', 'विद्यालय प्रमुख', 1, 'बिन्दु 1.' + sCnt + '.1');
             if (app.hasVp) {
-                addSlot('teach', 'vp', 'उप-प्राचार्य', 'प्रशासन/शैक्षणिक', 1, 'बिन्दु 3.1 (18 कालांश/सप्ताह)');
+                addSlot('teach', 'vp', 'उप-प्राचार्य', 'प्रशासन एवं शैक्षणिक (18 कालांश)', 1, 'बिन्दु 3.1');
             }
 
-            /* 2. आधार प्राध्यापक (अनिवार्य + ऐच्छिक) */
-            var compLec = (sCnt <= 2) ? 2 : 4;
-            var optLec = sCnt * 3;
-            var lecNote = 'बिन्दु 1.' + sCnt + '.1 (' + sCnt + ' संकाय)';
-
-            /* साझा विषय समायोजन (1.2.7–1.4.9) */
-            if (sCnt >= 2 && hasArts && hasCom && app.sharedEco) {
-                optLec = Math.max(1, optLec - 1);
-                rules.push('ℹ️ <strong>साझा अर्थशास्त्र (बिन्दु 1.2.7 / 1.3.9 / 1.4.9):</strong> कला व वाणिज्य दोनों में अर्थशास्त्र होने से प्राध्यापक अर्थशास्त्र का 1 ही पद (-1 ऐच्छिक प्राध्यापक)।');
-            }
-            if (sCnt >= 2 && app.sharedMath2 && !app.sharedMath3) {
-                optLec = Math.max(1, optLec - 1);
-                rules.push('ℹ️ <strong>साझा गणित (बिन्दु 1.2.8 / 1.3.8 / 1.4.8):</strong> दो संकायों में गणित ऐच्छिक होने से प्राध्यापक गणित का 1 ही पद (-1 ऐच्छिक प्राध्यापक)।');
-            }
-            if (sCnt >= 3 && app.sharedMath3) {
-                optLec = Math.max(1, optLec - 1);
-                rules.push('ℹ️ <strong>तीन संकायों में गणित (बिन्दु 1.3.7 / 1.4.7):</strong> तीन संकायों में गणित होने पर प्राध्यापक गणित के 2 पद देय।');
-            }
-
-            /* नवक्रमोन्नत नियम (6.1–6.2): प्रथम/द्वितीय वर्ष या तृतीय वर्ष में 11-12 <= 50 पर अनिवार्य प्राध्यापक के स्थान पर व.अ. */
-            var useSrForComp = false;
+            /* 2. अनिवार्य विषय प्राध्यापक (1-2 संकाय: 1 हिन्दी + 1 अंग्रेजी = 2; 3-4 संकाय: 2 हिन्दी + 2 अंग्रेजी = 4) */
+            var compEach = (sCnt <= 2) ? 1 : 2;
+            var lecBaseRef = 'बिन्दु 1.' + sCnt + '.1 (' + sCnt + ' संकाय)';
             if (isUpgraded && (app.upgradeYr === 1 || app.upgradeYr === 2 || (app.upgradeYr >= 3 && n1112 <= 50))) {
-                useSrForComp = true;
-                addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी', Math.ceil(compLec / 2), 'बिन्दु 6.1–6.2 (नवक्रमोन्नत अनिवार्य विषय)');
-                addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'अंग्रेजी', Math.floor(compLec / 2), 'बिन्दु 6.1–6.2 (नवक्रमोन्नत अनिवार्य विषय)');
-                rules.push('⚠️ <strong>नवक्रमोन्नत अनिवार्य विषय (बिन्दु 6.1–6.2):</strong> प्रथम/द्वितीय वर्ष अथवा तृतीय वर्ष में 11–12 नामांकन ≤50 होने से अनिवार्य (हिन्दी/अंग्रेजी) प्राध्यापक (' + compLec + ') के स्थान पर वरिष्ठ अध्यापक देय।');
+                addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी', compEach, 'बिन्दु 6.1–6.2 (नवक्रमोन्नत अनिवार्य विषय)');
+                addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'अंग्रेजी', compEach, 'बिन्दु 6.1–6.2 (नवक्रमोन्नत अनिवार्य विषय)');
+                rules.push('⚠️ <strong>नवक्रमोन्नत अनिवार्य विषय (बिन्दु 6.1–6.2):</strong> प्रथम/द्वितीय वर्ष अथवा तृतीय वर्ष में 11–12 कुल नामांकन (' + n1112 + ') ≤50 होने से अनिवार्य हिन्दी व अंग्रेजी प्राध्यापक के स्थान पर वरिष्ठ अध्यापक देय।');
             } else {
-                addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'अनिवार्य विषय (हिन्दी/अंग्रेजी)', compLec, lecNote);
-            }
-            addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'ऐच्छिक विषय (कला/वि./वा./कृषि)', optLec, lecNote);
-
-            /* विज्ञान PCMB (+1 प्राध्यापक गणित, व.अ. गणित के स्थान पर — 1.1.4) व विज्ञान + अतिरिक्त कृषि विषय (1.1.6) */
-            var sciPcmbShift = (hasSci && app.sciCombo === 'PCMB');
-            if (sciPcmbShift) {
-                addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'गणित (ऐच्छिक/PCMB)', 1, 'बिन्दु 1.' + sCnt + '.4 (PCMB: व.अ. गणित के स्थान पर)');
-                rules.push('✅ <strong>विज्ञान PCMB नियम (बिन्दु 1.' + sCnt + '.4):</strong> जीव विज्ञान व गणित दोनों ऐच्छिक होने से वरिष्ठ अध्यापक गणित के स्थान पर 1 प्राध्यापक गणित देय।');
-            }
-            if (hasSci && app.sciExtraAgri) {
-                addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'कृषि विज्ञान (अतिरिक्त)', 1, 'बिन्दु 1.' + sCnt + '.6');
-                rules.push('✅ <strong>विज्ञान + कृषि विज्ञान विषय (बिन्दु 1.' + sCnt + '.6):</strong> अतिरिक्त 1 प्राध्यापक कृषि विज्ञान देय।');
+                addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'हिन्दी (अनिवार्य)', compEach, lecBaseRef + ' — अनिवार्य विषय');
+                addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'अंग्रेजी (अनिवार्य)', compEach, lecBaseRef + ' — अनिवार्य विषय');
             }
 
-            /* 3. आधार वरिष्ठ अध्यापक एवं अध्यापक लेवल-2 (1, 2, 3, 4 संकाय × 1-12 / 6-12 / 9-12) */
-            var srMathSci = hasSci ? (app.sciCombo === 'PCB' ? 'गणित' : (app.sciCombo === 'PCM' ? 'विज्ञान' : null)) : 'गणित/विज्ञान';
-            var l2MathSci = hasSci ? (app.sciCombo === 'PCB' ? 'विज्ञान' : 'गणित') : 'गणित/विज्ञान';
+            /* 3. चयनित संकायों के वास्तविक ऐच्छिक व्याख्याता पद (ऑटो साझा-विषय नियम सहित!) */
+            var artsList = hasArts ? getStreamElectives('arts') : [];
+            var sciList = hasSci ? getStreamElectives('sci') : [];
+            var comList = hasCom ? getStreamElectives('com') : [];
+            var agrList = hasAgr ? getStreamElectives('agr') : [];
+
+            /* साझा विषय गणना (अर्थशास्त्र व गणित) */
+            var ecoInStreams = [];
+            if (hasArts && artsList.indexOf('अर्थशास्त्र') !== -1) ecoInStreams.push('कला');
+            if (hasCom && comList.indexOf('अर्थशास्त्र') !== -1) ecoInStreams.push('वाणिज्य');
+
+            var mathInStreams = [];
+            if (hasSci && sciList.indexOf('गणित') !== -1) mathInStreams.push('विज्ञान');
+            if (hasArts && artsList.indexOf('गणित') !== -1) mathInStreams.push('कला');
+            if (hasCom && comList.indexOf('गणित') !== -1) mathInStreams.push('वाणिज्य');
+
+            var addedEco = false;
+            var addedMathCount = 0;
+            var maxMathAllowed = mathInStreams.length >= 3 ? 2 : (mathInStreams.length >= 1 ? 1 : 0);
+
+            function addElectiveLecturer(subName, streamLabel, ruleTxt) {
+                /* साझा अर्थशास्त्र नियम: बिन्दु 1.2.7 / 1.3.9 / 1.4.9 */
+                if (subName === 'अर्थशास्त्र' && ecoInStreams.length >= 2) {
+                    if (!addedEco) {
+                        addedEco = true;
+                        addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'अर्थशास्त्र', 1, 'बिन्दु 1.' + sCnt + '.' + (sCnt === 2 ? '7' : '9') + ' (कला व वाणिज्य हेतु 1 साझा पद)', 'साझा');
+                        rules.push('ℹ️ <strong>साझा अर्थशास्त्र नियम (बिन्दु 1.' + sCnt + '.' + (sCnt === 2 ? '7' : '9') + '):</strong> कला एवं वाणिज्य दोनों संकायों में अर्थशास्त्र होने के कारण प्राध्यापक अर्थशास्त्र का 1 ही पद देय है।');
+                    }
+                    return;
+                }
+                /* साझा गणित नियम: बिन्दु 1.2.8 / 1.3.7–1.3.8 / 1.4.7–1.4.8 */
+                if (subName === 'गणित' && mathInStreams.length >= 2) {
+                    if (addedMathCount < maxMathAllowed) {
+                        addedMathCount++;
+                        var mRule = mathInStreams.length >= 3
+                            ? ('बिन्दु 1.' + sCnt + '.7 (3 संकायों में गणित: कुल 2 पद)')
+                            : ('बिन्दु 1.' + sCnt + '.8 (2 संकायों में गणित: 1 साझा पद)');
+                        addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'गणित', 1, mRule, 'साझा');
+                        if (addedMathCount === 1) {
+                            rules.push('ℹ️ <strong>साझा गणित नियम (' + mRule + '):</strong> ' + mathInStreams.join(' + ') + ' संकायों में गणित होने से कुल ' + maxMathAllowed + ' प्राध्यापक गणित पद देय हैं।');
+                        }
+                    }
+                    return;
+                }
+                addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', subName, 1, ruleTxt, streamLabel);
+            }
+
+            if (hasArts) {
+                artsList.forEach(function (sub, idx) {
+                    if (idx === 3) {
+                        /* चतुर्थ ऐच्छिक विषय जाँच (बिन्दु 3.7–3.8) */
+                        var isMinority = MINORITY_ARTS_4TH.indexOf(sub) !== -1;
+                        if (eArts > 120 || isMinority) {
+                            addElectiveLecturer(sub, 'कला', isMinority ? 'बिन्दु 3.8 अपवाद (अल्पभाषा/संगीत चतुर्थ ऐच्छिक)' : 'बिन्दु 3.7 (कला >120 पर चतुर्थ ऐच्छिक)');
+                        } else {
+                            rules.push('⚠️ <strong>चतुर्थ ऐच्छिक विषय (' + sub + ' — बिन्दु 3.7–3.8):</strong> कला संकाय में कक्षा 11–12 नामांकन ' + eArts + ' (≤120) होने से 3 से अधिक ऐच्छिक विषय सामान्यतः देय नहीं हैं (अल्पभाषा/संगीत अपवाद लागू नहीं)।');
+                        }
+                    } else {
+                        addElectiveLecturer(sub, 'कला', lecBaseRef + ' — कला ऐच्छिक');
+                    }
+                });
+            }
+
+            if (hasSci) {
+                sciList.forEach(function (sub) {
+                    var r = (sub === 'गणित' && app.sciCombo === 'PCMB')
+                        ? ('बिन्दु 1.' + sCnt + '.4 (PCMB: व.अ. गणित के स्थान पर प्राध्यापक गणित)')
+                        : (lecBaseRef + ' — विज्ञान ऐच्छिक');
+                    addElectiveLecturer(sub, 'विज्ञान', r);
+                });
+                if (app.sciCombo === 'PCMB') {
+                    rules.push('✅ <strong>विज्ञान PCMB नियम (बिन्दु 1.' + sCnt + '.4):</strong> जीव विज्ञान व गणित दोनों ऐच्छिक होने पर वरिष्ठ अध्यापक गणित के स्थान पर प्राध्यापक गणित देय है।');
+                }
+                if (app.sciExtraAgri && !hasAgr) {
+                    addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'कृषि विज्ञान', 1, 'बिन्दु 1.' + sCnt + '.6 (विज्ञान के साथ कृषि विज्ञान विषय)', 'विज्ञान+कृषि');
+                    rules.push('✅ <strong>विज्ञान + कृषि विज्ञान विषय (बिन्दु 1.' + sCnt + '.6):</strong> अतिरिक्त 1 प्राध्यापक कृषि विज्ञान देय।');
+                }
+            }
+
+            if (hasCom) {
+                comList.forEach(function (sub) {
+                    addElectiveLecturer(sub, 'वाणिज्य', lecBaseRef + ' — वाणिज्य ऐच्छिक');
+                });
+            }
+
+            if (hasAgr) {
+                if (hasSci && eAgr > 0 && eAgr < 20) {
+                    rules.push('⚠️ <strong>विज्ञान के साथ कृषि संकाय (बिन्दु 3.9):</strong> कृषि संकाय में नामांकन ' + eAgr + ' (<20) है; नियम 3.9 के अनुसार 20 से कम विद्यार्थी होने पर कृषि संकाय बंद करने का प्रावधान है।');
+                }
+                agrList.forEach(function (sub) {
+                    addElectiveLecturer(sub, 'कृषि', lecBaseRef + ' — कृषि ऐच्छिक');
+                });
+            }
+
+            /* 4. आधार वरिष्ठ अध्यापक एवं अध्यापक लेवल-2 (बिन्दु 1.1.1 – 1.4.5 के अनुसार अक्षरशः) */
+            var srSciSub = hasSci ? (app.sciCombo === 'PCB' ? 'गणित' : (app.sciCombo === 'PCM' ? 'विज्ञान' : null)) : 'गणित/विज्ञान';
+            var l2SciSub = hasSci ? (app.sciCombo === 'PCB' ? 'विज्ञान' : 'गणित') : 'विज्ञान/गणित';
 
             if (sCnt === 1) {
                 if (hasSci) {
-                    if (srMathSci) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srMathSci, 1, 'बिन्दु 1.1.1 / 1.1.2–1.1.3');
+                    if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.1.1 / 1.1.2–1.1.3 (विज्ञान)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (विज्ञान)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1 (विज्ञान)');
                     if (has68) {
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2MathSci, 1, 'बिन्दु 1.1.1 / 1.1.5');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.1.1 / 1.1.5 (विज्ञान)');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1 (विज्ञान)');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1 (विज्ञान)');
                     }
                 } else if (hasArts) {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.1 (कला)');
@@ -1280,35 +1459,35 @@ footer {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1 (कला)');
                     if (has68) {
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (कला)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1 (कला)');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1 (कला)');
                     }
                     if (n910 > 100) {
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'अतिरिक्त (कला 9-10 >100 / हैड टीचर 1-5 >150)', 1, 'बिन्दु 1.1.7 (कला 9–10 >100 छात्र)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.7 (कला 9–10 >100 छात्र अतिरिक्त व.अ.)');
                         rules.push('✅ <strong>कला संकाय अतिरिक्त व.अ. (बिन्दु 1.1.7):</strong> कक्षा 9–10 में नामांकन ' + n910 + ' (>100) होने पर वाणिज्य संकाय की तर्ज पर 1 अतिरिक्त वरिष्ठ अध्यापक देय।');
                     }
                 } else {
                     /* 1 संकाय वाणिज्य या कृषि */
-                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (वाणिज्य/कृषि)');
-                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.1');
-                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.1');
-                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1');
+                    var sNm = hasCom ? 'वाणिज्य' : 'कृषि';
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                     if (has68) {
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'गणित/विज्ञान', 1, 'बिन्दु 1.1.1');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान/गणित', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                     }
                 }
             } else if (sCnt === 2) {
-                var comboKey = streams.join('+');
                 if (lvl === '1-12') {
                     if (hasSci && (hasArts || hasCom || hasAgr)) {
-                        if (srMathSci) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srMathSci, 1, 'बिन्दु 1.2.1 (2 संकाय)');
+                        if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1 (2 संकाय)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2MathSci, 1, 'बिन्दु 1.2.1 / 1.2.5');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1 / 1.2.5');
                     } else if (hasArts && hasCom) {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1 (कला+वाणिज्य)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1');
@@ -1318,7 +1497,7 @@ footer {
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.2.1');
                     } else {
                         /* कृषि+वाणिज्य या कला+कृषि */
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1 (2 संकाय)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1');
@@ -1328,18 +1507,18 @@ footer {
                     }
                 } else if (lvl === '6-12') {
                     if (hasSci && (hasArts || hasAgr)) {
-                        if (srMathSci) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srMathSci, 1, 'बिन्दु 1.2.1(ii)');
+                        if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2MathSci, 1, 'बिन्दु 1.2.1(ii)');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(ii)');
                     } else if (hasSci && hasCom) {
-                        if (srMathSci) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srMathSci, 1, 'बिन्दु 1.2.1(ii)');
+                        if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2MathSci, 1, 'बिन्दु 1.2.1(ii)');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(ii)');
                     } else if (hasArts && hasCom) {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
@@ -1354,14 +1533,13 @@ footer {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', hasAgr && hasCom ? 'विज्ञान' : 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
+                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', (hasAgr && hasCom) ? 'विज्ञान' : 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
                     }
                 } else {
-                    /* 9-12, 2 संकाय */
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी/अंग्रेजी', 1, 'बिन्दु 1.2.1(iii)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(iii)');
                     if (hasSci) {
-                        if (srMathSci) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srMathSci, 1, 'बिन्दु 1.2.1(iii)');
+                        if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1(iii)');
                         if (hasCom) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(iii)');
                     } else {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1(iii)');
@@ -1373,103 +1551,105 @@ footer {
                 /* 3 या 4 संकाय (1.3.1 एवं 1.4.1) */
                 var sRule = sCnt === 3 ? 'बिन्दु 1.3.1' : 'बिन्दु 1.4.1';
                 if (hasSci) {
-                    if (srMathSci) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srMathSci, 1, sRule);
+                    if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, sRule);
                 } else {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, sRule);
                 }
                 addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, sRule);
 
-                if (hasArts && app.artsHinOpt) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी', 1, 'बिन्दु 1.' + sCnt + '.10 (कला हिन्दी ऐच्छिक)');
-                if (hasArts && app.artsEngOpt) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'अंग्रेजी', 1, 'बिन्दु 1.' + sCnt + '.10 (कला अंग्रेजी ऐच्छिक)');
+                /* स्वतः पहचान: बिन्दु 1.3.10 / 1.4.10 — कला संकाय में हिन्दी साहित्य या अंग्रेजी साहित्य ऐच्छिक होने पर व.अ. पद देय */
+                if (hasArts && artsList.indexOf('हिन्दी साहित्य') !== -1) {
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी', 1, 'बिन्दु 1.' + sCnt + '.10 (कला में हिन्दी ऐच्छिक)');
+                    rules.push('✅ <strong>बिन्दु 1.' + sCnt + '.10:</strong> 3/4 संकाय में कला संकाय के अंतर्गत हिन्दी साहित्य ऐच्छिक होने पर 1 अतिरिक्त वरिष्ठ अध्यापक (हिन्दी) देय।');
+                }
+                if (hasArts && artsList.indexOf('अंग्रेजी साहित्य') !== -1) {
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'अंग्रेजी', 1, 'बिन्दु 1.' + sCnt + '.10 (कला में अंग्रेजी ऐच्छिक)');
+                    rules.push('✅ <strong>बिन्दु 1.' + sCnt + '.10:</strong> 3/4 संकाय में कला संकाय के अंतर्गत अंग्रेजी साहित्य ऐच्छिक होने पर 1 अतिरिक्त वरिष्ठ अध्यापक (अंग्रेजी) देय।');
+                }
 
                 if (has68) {
-                    addSlot('teach', 'l2', 'अध्यापक लेवल-2', hasSci ? l2MathSci : 'विज्ञान', 1, sRule);
+                    addSlot('teach', 'l2', 'अध्यापक लेवल-2', hasSci ? l2SciSub : 'विज्ञान', 1, sRule);
                     addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'सामाजिक विज्ञान', 1, sRule);
                 }
             }
 
-            /* 4. आधार अध्यापक लेवल-1 (कक्षा 1–5) + अतिरिक्त नामांकन (बिन्दु 1.1.8(4)) */
+            /* 5. आधार अध्यापक लेवल-1 (कक्षा 1–5) + अतिरिक्त नामांकन (बिन्दु 1.1.8(4)) */
             if (has15) {
                 var baseL1 = (sCnt >= 3) ? 3 : 2;
                 if (isMGGS) baseL1 = Math.max(0, 5 - (Number(app.mggsCl1) || 0));
                 var totalL1 = baseL1;
                 if (!isMGGS && n15 > 60) {
-                    if (n15 <= 200) {
-                        totalL1 = baseL1 + Math.ceil((n15 - 60) / 30);
-                    } else {
-                        totalL1 = baseL1 + 5 + Math.ceil((n15 - 200) / 40);
-                    }
+                    if (n15 <= 200) totalL1 = baseL1 + Math.ceil((n15 - 60) / 30);
+                    else totalL1 = baseL1 + 5 + Math.ceil((n15 - 200) / 40);
                 }
-                addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5 / अतिरिक्त)', totalL1, isMGGS ? 'बिन्दु 2.1 (MGGS)' : 'बिन्दु 1.' + sCnt + '.1 व 1.1.8(4)');
+                addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5)', totalL1, isMGGS ? 'बिन्दु 2.1 (MGGS)' : 'बिन्दु 1.' + sCnt + '.1 व 1.1.8(4)');
                 if (n15 > 150) {
-                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'अतिरिक्त (कला 9-10 >100 / हैड टीचर 1-5 >150)', 1, 'बिन्दु 1.1.8(4)(ii) — 1–5 >150 हैड टीचर');
+                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हैड टीचर (कक्षा 1–5 >150)', 1, 'बिन्दु 1.1.8(4)(ii)');
                     rules.push('✅ <strong>कक्षा 1–5 हैड टीचर (बिन्दु 1.1.8(4)(ii)):</strong> कक्षा 1–5 नामांकन ' + n15 + ' (>150) होने पर 1 वरिष्ठ अध्यापक (हैड टीचर कार्य हेतु) देय।');
                 }
             }
 
-            /* 5. अतिरिक्त नामांकन (औसतन वृद्धि — बिन्दु 1.1.8) */
-            /* 5a. कक्षा 11–12 प्रत्येक संकायवार (आधार 120, प्रति 40 औसतन वृद्धि -> 141+, 160+ -> 181+) */
+            /* 6. अतिरिक्त नामांकन (औसतन वृद्धि — बिन्दु 1.1.8) */
             var streamEnrMap = [
-                { k: 'sci', name: 'विज्ञान', enr: eSci },
-                { k: 'arts', name: 'कला', enr: eArts },
-                { k: 'com', name: 'वाणिज्य', enr: eCom },
-                { k: 'agr', name: 'कृषि', enr: eAgr }
+                { k: 'arts', name: 'कला', enr: eArts, subs: artsList.slice(0, 3) },
+                { k: 'sci',  name: 'विज्ञान', enr: eSci,  subs: sciList.slice(0, 3) },
+                { k: 'com',  name: 'वाणिज्य', enr: eCom,  subs: comList.slice(0, 3) },
+                { k: 'agr',  name: 'कृषि', enr: eAgr,  subs: agrList.slice(0, 3) }
             ];
             streamEnrMap.forEach(function (se) {
                 if (streams.indexOf(se.k) === -1 || se.enr <= 140) return;
                 if (se.enr <= 180) {
-                    /* 120–160 अतिरिक्त स्लैब (141 से 180) */
                     if (se.k === 'com') {
-                        addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'ऐच्छिक विषय (कला/वि./वा./कृषि)', 3, 'बिन्दु 1.1.8 (11–12 वाणिज्य 141–180)');
+                        se.subs.forEach(function (sb) {
+                            addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', sb, 1, 'बिन्दु 1.1.8 (वाणिज्य 141–180 छात्र)');
+                        });
                     } else if (se.k === 'arts') {
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.8 (11–12 कला 141–180)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.8 (कला 141–180 छात्र)');
                     } else if (se.k === 'sci') {
-                        var sSub = (app.sciCombo === 'PCB') ? 'विज्ञान' : 'गणित';
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', sSub, 1, 'बिन्दु 1.1.8 (11–12 विज्ञान 141–180)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', app.sciCombo === 'PCB' ? 'विज्ञान' : 'गणित', 1, 'बिन्दु 1.1.8 (विज्ञान 141–180 छात्र)');
                     } else {
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.8 (11–12 कृषि 141–180)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.8 (कृषि 141–180 छात्र)');
                     }
                     rules.push('📈 <strong>कक्षा 11–12 अतिरिक्त पद (' + se.name + ' ' + se.enr + ' छात्र — बिन्दु 1.1.8):</strong> 141–180 औसतन वृद्धि स्लैब के अनुसार अतिरिक्त पद जोड़ा गया।');
                 } else {
-                    /* 160 से अधिक (181+): उक्त पदों के स्थान पर प्रत्येक 40 पर प्राध्यापक ऐच्छिक - 03 */
                     var sets160 = avgGrowthSteps(se.enr, 160, 40);
-                    addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'ऐच्छिक विषय (कला/वि./वा./कृषि)', sets160 * 3, 'बिन्दु 1.1.8 (11–12 ' + se.name + ' >160 औसतन वृद्धि)');
-                    rules.push('📈 <strong>कक्षा 11–12 उच्च नामांकन (' + se.name + ' ' + se.enr + ' छात्र — बिन्दु 1.1.8):</strong> 160+ औसतन वृद्धि पर ' + (sets160 * 3) + ' अतिरिक्त ऐच्छिक प्राध्यापक देय।');
+                    se.subs.forEach(function (sb) {
+                        addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', sb, sets160, 'बिन्दु 1.1.8 (' + se.name + ' >160 औसतन वृद्धि)');
+                    });
+                    rules.push('📈 <strong>कक्षा 11–12 उच्च नामांकन (' + se.name + ' ' + se.enr + ' छात्र — बिन्दु 1.1.8):</strong> 160+ औसतन वृद्धि पर ' + se.name + ' के प्रत्येक ऐच्छिक विषय में +' + sets160 + ' (कुल +' + (sets160 * se.subs.length) + ') प्राध्यापक देय।');
                 }
             });
 
-            /* 5b. कक्षा 9–10 अतिरिक्त नामांकन (141–180 -> अ.ले.-2; 181+ -> व.अ.) */
             var primaryStream = hasSci ? 'sci' : (hasArts ? 'arts' : (hasCom ? 'com' : 'agr'));
             if (n910 > 140 && n910 <= 180) {
-                addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.1.8(2) (9–10 141–180)');
-                addSlot('teach', 'l2', 'अध्यापक लेवल-2', primaryStream === 'arts' ? 'गणित' : 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.8(2) (9–10 141–180)');
+                addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.1.8(2) (9–10: 141–180)');
+                addSlot('teach', 'l2', 'अध्यापक लेवल-2', primaryStream === 'arts' ? 'गणित' : 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.8(2) (9–10: 141–180)');
                 rules.push('📈 <strong>कक्षा 9–10 अतिरिक्त पद (' + n910 + ' छात्र — बिन्दु 1.1.8(2)):</strong> 141–180 स्लैब पर 2 अतिरिक्त अ.ले.-2 देय।');
             } else if (n910 > 180) {
                 var sets910 = avgGrowthSteps(n910, 160, 40);
                 var sub910 = (primaryStream === 'arts') ? 'सामाजिक विज्ञान' : ((primaryStream === 'sci' && app.sciCombo === 'PCM') ? 'विज्ञान' : 'गणित');
                 addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', sub910, sets910, 'बिन्दु 1.1.8(2) (9–10 >160 औसतन वृद्धि)');
-                rules.push('📈 <strong>कक्षा 9–10 उच्च नामांकन (' + n910 + ' छात्र — बिन्दु 1.1.8(2)):</strong> 160+ औसतन वृद्धि पर ' + sets910 + ' अतिरिक्त वरिष्ठ अध्यापक (' + sub910 + ') देय।');
+                rules.push('📈 <strong>कक्षा 9–10 उच्च नामांकन (' + n910 + ' छात्र — बिन्दु 1.1.8(2)):</strong> 160+ औसतन वृद्धि पर +' + sets910 + ' वरिष्ठ अध्यापक (' + sub910 + ') देय।');
             }
 
-            /* 5c. कक्षा 6–8 अतिरिक्त नामांकन (105 से अधिक, प्रति 35 औसतन वृद्धि -> 123+ पर 2 पद) */
             if (has68 && n68 > 105) {
                 var sets68 = avgGrowthSteps(n68, 105, 35);
                 if (sets68 > 0) {
-                    addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5 / अतिरिक्त)', sets68 * 2, 'बिन्दु 1.1.8(3) (6–8 >105, प्रति 35 पर +2)');
-                    rules.push('📈 <strong>कक्षा 6–8 अतिरिक्त पद (' + n68 + ' छात्र — बिन्दु 1.1.8(3)):</strong> प्रत्येक 35 औसतन वृद्धि पर ' + (sets68 * 2) + ' अतिरिक्त पद (आदेशानुसार अध्यापक लेवल-प्रथम)।');
+                    addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5)', sets68 * 2, 'बिन्दु 1.1.8(3) (6–8 >105 प्रति 35 पर +2)');
+                    rules.push('📈 <strong>कक्षा 6–8 अतिरिक्त पद (' + n68 + ' छात्र — बिन्दु 1.1.8(3)):</strong> प्रत्येक 35 औसतन वृद्धि पर +' + (sets68 * 2) + ' अध्यापक लेवल-प्रथम देय।');
                 }
             }
 
-            /* 6. शारीरिक शिक्षक ग्रेड (बिन्दु 3.11) */
+            /* 7. शारीरिक शिक्षक (3.11) */
             var ptiSub = totalEnr > 750 ? 'ग्रेड-I (>750 छात्र)' : (totalEnr >= 251 ? 'ग्रेड-II (251–750 छात्र)' : 'ग्रेड-III (≤250 छात्र)');
             addSlot('teach', 'pti', 'शारीरिक शिक्षक', ptiSub, 1, 'बिन्दु 3.11 (' + totalEnr + ' छात्र)');
 
-            /* 7. पुस्तकालयाध्यक्ष (3.10 / 6.4) व कम्प्यूटर अनुदेशक (2.9 / 3.13) */
+            /* 8. पुस्तकालयाध्यक्ष (3.10 / 6.4) व कम्प्यूटर अनुदेशक (2.9 / 3.13) */
             var libEligible = (n612 > 200) && !(isUpgraded && app.upgradeYr === 1);
             if (libEligible) {
-                addSlot('nonteach', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 3.10 (6–12 >200 छात्र)');
+                addSlot('nonteach', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 3.10 (कक्षा 6–12 >200 छात्र)');
             } else {
-                rules.push('ℹ️ <strong>पुस्तकालयाध्यक्ष (बिन्दु 3.10 / 3.13 / 6.4):</strong> ' + (isUpgraded && app.upgradeYr === 1 ? 'नवक्रमोन्नत प्रथम वर्ष' : 'कक्षा 6–12 नामांकन ' + n612 + ' (≤200)') + ' होने से पुस्तकालयाध्यक्ष देय नहीं; कम्प्यूटर अनुदेशक प्रभार संभालेंगे।');
+                rules.push('ℹ️ <strong>पुस्तकालयाध्यक्ष (बिन्दु 3.10 / 3.13 / 6.4):</strong> ' + (isUpgraded && app.upgradeYr === 1 ? 'नवक्रमोन्नत प्रथम वर्ष' : 'कक्षा 6–12 नामांकन ' + n612 + ' (≤200)') + ' होने से पुस्तकालयाध्यक्ष देय नहीं; कम्प्यूटर अनुदेशक पुस्तकालय प्रभार संभालेंगे।');
             }
             if (app.hasCsOpt) {
                 addSlot('nonteach', 'comp', 'कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.9 (कम्प्यूटर विज्ञान ऐच्छिक)');
@@ -1477,50 +1657,55 @@ footer {
                 addSlot('nonteach', 'comp', 'कम्प्यूटर अनुदेशक', 'बेसिक कम्प्यूटर अनुदेशक', 1, app.hasIctLab ? 'बिन्दु 2.9 (ICT/कम्प्यूटर लैब)' : 'बिन्दु 3.13 (पुस्तकालयाध्यक्ष न होने पर)');
             }
 
-            /* 8. प्रयोगशाला सहायक व प्रयोगशाला सेवक (बिन्दु 4.3 एवं 6.5) */
+            /* 9. प्रयोगशाला सहायक व सेवक (बिन्दु 4.3 एवं 6.5 — कला में भूगोल या कृषि संकाय की स्वतः पहचान!) */
+            var hasGeoInArts = hasArts && artsList.indexOf('भूगोल') !== -1;
             if (hasSci) {
                 var labCnt = (app.sciCombo === 'PCM') ? 2 : 3;
-                if (hasAgr || app.hasGeoLab) labCnt += 1;
+                var labExtraReason = [];
+                if (hasAgr || app.sciExtraAgri) { labCnt += 1; labExtraReason.push('कृषि'); }
+                else if (hasGeoInArts) { labCnt += 1; labExtraReason.push('भूगोल'); }
                 if (isUpgraded && app.upgradeYr === 1) {
                     labCnt = 1;
-                    rules.push('ℹ️ <strong>नवक्रमोन्नत प्रथम वर्ष प्रयोगशाला (बिन्दु 6.5):</strong> प्रथम वर्ष में विज्ञान हेतु केवल 1 प्रयोगशाला सहायक व 1 सेवक देय (शेष द्वितीय वर्ष में)।');
+                    rules.push('ℹ️ <strong>नवक्रमोन्नत प्रथम वर्ष प्रयोगशाला (बिन्दु 6.5):</strong> प्रथम वर्ष में विज्ञान हेतु केवल 1 प्रयोगशाला सहायक व 1 सेवक देय।');
+                } else if (labExtraReason.length) {
+                    rules.push('✅ <strong>अतिरिक्त प्रयोगशाला पद (बिन्दु 4.3):</strong> विज्ञान के साथ ' + labExtraReason.join('/') + ' संचालित होने से +1 अतिरिक्त प्रयोगशाला सहायक व +1 प्रयोगशाला सेवक (कुल ' + labCnt + '+' + labCnt + ') देय।');
                 }
-                addSlot('nonteach', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (विज्ञान/कृषि/भूगोल)', labCnt, 'बिन्दु 4.3 / 6.5');
+                addSlot('nonteach', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (विज्ञान' + (labExtraReason.length ? '/' + labExtraReason.join('/') : '') + ')', labCnt, 'बिन्दु 4.3 / 6.5');
                 addSlot('nonteach', 'lab_att', 'प्रयोगशाला सेवक', 'प्रयोगशाला सेवक', labCnt, 'बिन्दु 4.3 / 6.5');
             }
 
-            /* 9. मंत्रालयिक व चतुर्थ श्रेणी कर्मचारी (बिन्दु 4.1 व MGGS 2.10) */
+            /* 10. मंत्रालयिक व चतुर्थ श्रेणी (4.1 / MGGS 2.10) */
             if (isMGGS) {
-                addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 2.10 (MGGS)');
+                addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
                 addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
-                addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
+                addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
             } else {
                 if (totalEnr <= 100) {
                     addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (≤100 छात्र)');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 2, 'बिन्दु 4.1');
+                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1');
                 } else if (totalEnr <= 500) {
                     addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (101–500 छात्र)');
                     addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 3, 'बिन्दु 4.1');
+                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 3, 'बिन्दु 4.1');
                 } else if (totalEnr <= 1000) {
                     addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (501–1000 छात्र)');
                     addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 2, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 2, 'बिन्दु 4.1');
+                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1');
                     addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 3, 'बिन्दु 4.1');
                 } else {
                     addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 2, 'बिन्दु 4.1 (>1000 छात्र)');
                     addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 2, 'बिन्दु 4.1');
                     addSlot('nonteach', 'aao', 'प्रशासनिक अधिकारी (AAO/Addl.AO)', 'अतिरिक्त प्रशासनिक अधिकारी', 1, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 2, 'बिन्दु 4.1');
+                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1');
                     addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 4, 'बिन्दु 4.1');
                 }
             }
 
-            /* 10. PEEO / UCEEO अतिरिक्त पद (बिन्दु 4.2) */
+            /* 11. PEEO / UCEEO अतिरिक्त पद (4.2) */
             if (app.isPeeo) {
-                addSlot('nonteach', 'aao', 'प्रशासनिक अधिकारी (AAO/Addl.AO)', 'सहायक प्रशासनिक अधिकारी (PEEO/नियमित)', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
+                addSlot('nonteach', 'aao', 'प्रशासनिक अधिकारी (AAO/Addl.AO)', 'सहायक प्रशासनिक अधिकारी (PEEO)', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
                 addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
-                addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी / सहायक कर्मचारी', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
+                addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
                 if (Number(app.peeoSubSchools) >= 10) {
                     addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.2 (≥10 अधीनस्थ विद्यालय)');
                     rules.push('✅ <strong>PEEO/UCEEO अतिरिक्त वरिष्ठ सहायक (बिन्दु 4.2):</strong> अधीनस्थ विद्यालय ' + app.peeoSubSchools + ' (≥10) होने पर 1 अतिरिक्त वरिष्ठ सहायक भी शामिल।');
@@ -1539,33 +1724,32 @@ footer {
         function findMatchingKey(st) {
             var exact = st.cadre + '|' + st.subject;
             if (slotMap[exact]) return exact;
-            /* तृतीय भाषा मिलान */
             if (st.cadre === 'sr_teacher' && st.subject.indexOf('तृतीय भाषा') === 0) {
                 var l3k = 'sr_teacher|' + l3Lbl;
                 if (slotMap[l3k]) return l3k;
             }
-            /* गणित/विज्ञान लचीला मिलान */
-            if ((st.cadre === 'sr_teacher' || st.cadre === 'l2') && (st.subject === 'गणित' || st.subject === 'विज्ञान' || st.subject === 'गणित/विज्ञान')) {
-                var msKey = st.cadre + '|गणित/विज्ञान';
-                if (slotMap[msKey]) return msKey;
+            if ((st.cadre === 'sr_teacher' || st.cadre === 'l2') && (st.subject === 'गणित' || st.subject === 'विज्ञान' || st.subject === 'विज्ञान/गणित' || st.subject === 'गणित/विज्ञान')) {
+                var k1 = st.cadre + '|विज्ञान/गणित';
+                var k2 = st.cadre + '|गणित/विज्ञान';
+                if (slotMap[k1]) return k1;
+                if (slotMap[k2]) return k2;
             }
-            /* शारीरिक शिक्षक संवर्ग मिलान */
-            if (st.cadre === 'pti') {
+            if (st.cadre === 'pti' || st.cadre === 'lab_asst' || st.cadre === 'sr_asst') {
                 for (var i = 0; i < slots.length; i++) {
-                    if (slots[i].cadreKey === 'pti') return slots[i].key;
+                    if (slots[i].cadreKey === st.cadre) return slots[i].key;
                 }
             }
-            /* प्राध्यापक गणित -> ऐच्छिक विषय */
-            if (st.cadre === 'lecturer' && st.subject === 'गणित (ऐच्छिक/PCMB)' && !slotMap[exact]) {
-                var optK = 'lecturer|ऐच्छिक विषय (कला/वि./वा./कृषि)';
-                if (slotMap[optK]) return optK;
+            if (st.cadre === 'class4' && (st.subject === 'चतुर्थ श्रेणी कर्मचारी' || st.subject === 'सहायक कर्मचारी')) {
+                for (var j = 0; j < slots.length; j++) {
+                    if (slots[j].cadreKey === 'class4' && slots[j].subject !== 'जमादार') return slots[j].key;
+                }
             }
             return exact;
         }
 
         var groups = {};
         app.staff.forEach(function (st, idx) {
-            var label = st.name && st.name.trim() ? st.name.trim() : ((CADRE_META[st.cadre] ? CADRE_META[st.cadre].label : st.cadre) + ' #' + (idx + 1));
+            var label = st.name && st.name.trim() ? st.name.trim() : ((CADRE_LABELS[st.cadre] || st.cadre) + ' #' + (idx + 1));
             var mk = findMatchingKey(st);
             if (!groups[mk]) groups[mk] = [];
             groups[mk].push({ staff: st, label: label, targetKey: mk });
@@ -1574,11 +1758,11 @@ footer {
         var verdicts = [];
         Object.keys(groups).forEach(function (k) {
             var arr = groups[k];
-            /* बिन्दु 5.3: विद्यालय में ठहराव के आधार पर वरिष्ठतम (पुरानी तिथि) सुरक्षित; कनिष्ठतम (नवीनतम तिथि / कम ठहराव) अधिशेष */
+            /* बिन्दु 5.3: पुरानी कार्यग्रहण तिथि (अधिक ठहराव) पहले -> सुरक्षित; कनिष्ठतम (नवीनतम तिथि / कम ठहराव) -> अधिशेष */
             arr.sort(function (a, b) {
                 var ta = getJoinSortVal(a.staff);
                 var tb = getJoinSortVal(b.staff);
-                if (ta !== tb) return ta - tb; /* पुरानी तिथि पहले -> सुरक्षित */
+                if (ta !== tb) return ta - tb;
                 return String(a.staff.id || '').localeCompare(String(b.staff.id || ''));
             });
             var bucket = slotMap[k];
@@ -1590,11 +1774,11 @@ footer {
                         staff: c.staff, label: c.label, status: 'safe',
                         badge: '✅ रहेगा (सुरक्षित)',
                         mappedKey: k,
-                        reason: 'बिन्दु 5.3: विद्यालय में स्वीकृत ' + bucket.slot.cadreName + ' (' + bucket.slot.subject + ') के पद पर ठहराव (कार्यग्रहण ' + formatJoinDisplay(c.staff) + ') के आधार पर सुरक्षित।'
+                        reason: 'बिन्दु 5.3: विद्यालय में स्वीकृत ' + bucket.slot.cadreName + ' (' + bucket.slot.subject + ') पद पर ठहराव (कार्यग्रहण ' + formatJoinDisplay(c.staff) + ') के आधार पर सुरक्षित।'
                     });
                 } else {
                     var msg = cap === 0
-                        ? 'इस विद्यालय में मानदण्डानुसार ' + (CADRE_META[c.staff.cadre] ? CADRE_META[c.staff.cadre].label : c.staff.cadre) + ' (' + c.staff.subject + ') का पद स्वीकृत नहीं है।'
+                        ? 'इस विद्यालय के चयनित संकाय व मानदण्डानुसार ' + (CADRE_LABELS[c.staff.cadre] || c.staff.cadre) + ' (' + c.staff.subject + ') का पद स्वीकृत नहीं है।'
                         : 'स्वीकृत ' + cap + ' पद की तुलना में अधिक कार्मिक होने के कारण विद्यालय में ठहराव अनुसार कनिष्ठतम (कार्यग्रहण ' + formatJoinDisplay(c.staff) + ') होने से अधिशेष।';
                     verdicts.push({
                         staff: c.staff, label: c.label, status: 'surplus',
@@ -1606,7 +1790,6 @@ footer {
             });
         });
 
-        /* तालिका पंक्तियाँ (शैक्षणिक पहले, फिर गैर-शैक्षणिक, फिर शून्य स्वीकृत वाले अतिरिक्त कार्यरत) */
         var teachSlots = slots.filter(function (s) { return s.group === 'teach'; });
         var nonTeachSlots = slots.filter(function (s) { return s.group === 'nonteach'; });
 
@@ -1615,6 +1798,7 @@ footer {
             var surplusInKey = verdicts.filter(function (v) { return v.status === 'surplus' && findMatchingKey(v.staff) === sl.key; }).length;
             return {
                 group: sl.group,
+                cadreKey: sl.cadreKey,
                 cadreName: sl.cadreName,
                 subject: sl.subject,
                 working: b.assigned.length + surplusInKey,
@@ -1634,11 +1818,12 @@ footer {
                 if (!extraZero[mk]) {
                     extraZero[mk] = {
                         group: 'extra',
-                        cadreName: CADRE_META[v.staff.cadre] ? CADRE_META[v.staff.cadre].label : v.staff.cadre,
+                        cadreKey: v.staff.cadre,
+                        cadreName: CADRE_LABELS[v.staff.cadre] || v.staff.cadre,
                         subject: v.staff.subject,
                         working: 0,
                         sanctioned: 0,
-                        rule: 'मानदण्डानुसार पद देय नहीं (अधिशेष)'
+                        rule: 'चयनित संकाय/मानदण्डानुसार पद देय नहीं (अधिशेष)'
                     };
                 }
                 extraZero[mk].working++;
@@ -1663,12 +1848,101 @@ footer {
         };
     }
 
-    function updateStaffSubjects() {
+    /* ===== चयनित संकाय के अनुसार ही Step-2 विषय ड्रॉपडाउन अपडेट करें ===== */
+    function updateStaffSubjects(latestRes) {
         var c = $('st-cadre').value;
-        var meta = CADRE_META[c] || CADRE_META.lecturer;
-        $('st-sub').innerHTML = meta.subjects.map(function (s) {
+        var sel = $('st-sub');
+        var prevVal = sel.value;
+        var res = latestRes || computeSecondaryStaffing();
+        var l3Lbl = 'तृतीय भाषा (' + app.lang3 + ')';
+        var opts = [];
+
+        /* सबसे पहले वर्तमान विद्यालय में इस संवर्ग के स्वीकृत (खुले हुए) विषय डालें */
+        res.slots.forEach(function (sl) {
+            if (sl.cadreKey === c && opts.indexOf(sl.subject) === -1) {
+                opts.push(sl.subject);
+            }
+        });
+
+        /* यदि केवल 'अन्य संकाय/अस्वीकृत विषय' चेकबॉक्स चालू हो या कोई स्वीकृत पद न हो तभी अतिरिक्त विषय दिखाएँ */
+        var showOtherWrap = $('wrap-other-lec-chk');
+        if (showOtherWrap) showOtherWrap.style.display = (c === 'lecturer' || c === 'sr_teacher' || c === 'l2') ? 'flex' : 'none';
+
+        if (c === 'lecturer') {
+            if (app.showOtherSubs || !opts.length) {
+                var allLecs = ['हिन्दी (अनिवार्य)', 'अंग्रेजी (अनिवार्य)']
+                    .concat(ARTS_ELECTIVES, SCI_ALL_SUBS, COM_ELECTIVES, AGR_ELECTIVES);
+                allLecs.forEach(function (s) {
+                    if (opts.indexOf(s) === -1) opts.push(s);
+                });
+            }
+        } else if (c === 'sr_teacher') {
+            if (app.showOtherSubs || !opts.length) {
+                ['गणित', 'विज्ञान', 'सामाजिक विज्ञान', l3Lbl, 'हिन्दी', 'अंग्रेजी', 'हिन्दी/अंग्रेजी', 'हैड टीचर (कक्षा 1–5 >150)'].forEach(function (s) {
+                    if (opts.indexOf(s) === -1) opts.push(s);
+                });
+            }
+        } else if (c === 'l2') {
+            if (app.showOtherSubs || !opts.length) {
+                ['हिन्दी', 'अंग्रेजी', 'विज्ञान', 'गणित', 'विज्ञान/गणित', 'सामाजिक विज्ञान'].forEach(function (s) {
+                    if (opts.indexOf(s) === -1) opts.push(s);
+                });
+            }
+        } else if (c === 'principal') {
+            if (!opts.length) opts.push('विद्यालय प्रमुख');
+        } else if (c === 'vp') {
+            if (!opts.length) opts.push('प्रशासन एवं शैक्षणिक (18 कालांश)');
+        } else if (c === 'hm_mggs') {
+            if (!opts.length) opts.push('सामान्य (MGGS कक्षा 8)');
+        } else if (c === 'l1') {
+            if (!opts.length) opts.push('सामान्य (कक्षा 1–5)');
+        } else if (c === 'pti') {
+            if (!opts.length) opts.push('ग्रेड-III (≤250 छात्र)');
+        } else if (c === 'librarian') {
+            if (!opts.length) opts.push('ग्रेड I/II/III');
+        } else if (c === 'comp') {
+            if (!opts.length) opts.push('बेसिक कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक');
+        } else if (c === 'lab_asst') {
+            if (!opts.length) opts.push('प्रयोगशाला (विज्ञान)');
+        } else if (c === 'lab_att') {
+            if (!opts.length) opts.push('प्रयोगशाला सेवक');
+        } else if (c === 'aao') {
+            if (!opts.length) opts.push('सहायक प्रशासनिक अधिकारी (PEEO)', 'अतिरिक्त प्रशासनिक अधिकारी');
+        } else if (c === 'sr_asst') {
+            if (!opts.length) opts.push('वरिष्ठ सहायक / सहा.प्रशा.अधि.');
+        } else if (c === 'jr_asst') {
+            if (!opts.length) opts.push('कनिष्ठ सहायक');
+        } else if (c === 'class4') {
+            if (!opts.length) opts.push('चतुर्थ श्रेणी कर्मचारी', 'जमादार');
+        }
+
+        sel.innerHTML = opts.map(function (s) {
             return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
         }).join('');
+        if (prevVal && opts.indexOf(prevVal) !== -1) sel.value = prevVal;
+    }
+
+    function populateStreamSubjectSelectors() {
+        function fillSel(id, list, val, includeNone) {
+            var el = $(id);
+            if (!el) return;
+            var html = includeNone ? '<option value="">— कोई नहीं (मानक 3 विषय) —</option>' : '';
+            html += list.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+            el.innerHTML = html;
+            el.value = val || (includeNone ? '' : list[0]);
+        }
+        fillSel('sel-arts-1', ARTS_ELECTIVES, app.artsSubs[0], false);
+        fillSel('sel-arts-2', ARTS_ELECTIVES, app.artsSubs[1], false);
+        fillSel('sel-arts-3', ARTS_ELECTIVES, app.artsSubs[2], false);
+        fillSel('sel-arts-4', ARTS_ELECTIVES, app.artsSubs[3], true);
+
+        fillSel('sel-com-1', COM_ELECTIVES, app.comSubs[0], false);
+        fillSel('sel-com-2', COM_ELECTIVES, app.comSubs[1], false);
+        fillSel('sel-com-3', COM_ELECTIVES, app.comSubs[2], false);
+
+        fillSel('sel-agr-1', AGR_ELECTIVES, app.agrSubs[0], false);
+        fillSel('sel-agr-2', AGR_ELECTIVES, app.agrSubs[1], false);
+        fillSel('sel-agr-3', AGR_ELECTIVES, app.agrSubs[2], false);
     }
 
     function syncVisibility() {
@@ -1680,35 +1954,20 @@ footer {
         $('box-upgrade-yr').style.display = isUpgraded ? 'flex' : 'none';
         $('box-mggs-opts').style.display = isMGGS ? 'flex' : 'none';
         $('box-streams').style.display = has1112 ? 'flex' : 'none';
-        $('box-enr-1112').style.display = has1112 ? 'flex' : 'none';
+        $('box-open-lecs').style.display = has1112 ? 'flex' : 'none';
+
+        /* जिन-जिन संकाय का चयन किया गया है, केवल उन्हीं के विषय बॉक्स खुलेंगे */
+        $('box-arts-subs').style.display = (has1112 && app.streams.arts) ? 'flex' : 'none';
+        $('box-sci-subs').style.display  = (has1112 && app.streams.sci)  ? 'flex' : 'none';
+        $('box-com-subs').style.display  = (has1112 && app.streams.com)  ? 'flex' : 'none';
+        $('box-agr-subs').style.display  = (has1112 && app.streams.agr)  ? 'flex' : 'none';
 
         var lvl = isMGGS ? (app.mggsMax >= 11 ? '1-12' : '1-10') : app.level;
         $('box-n15').style.display = (lvl === '1-12' || isMGGS) ? 'flex' : 'none';
         $('box-n68').style.display = (lvl === '1-12' || lvl === '6-12' || (isMGGS && app.mggsMax >= 6)) ? 'flex' : 'none';
         $('box-n910').style.display = (!isMGGS || app.mggsMax >= 9) ? 'flex' : 'none';
-
-        var streams = getActiveStreams();
-        var sCnt = streams.length;
-        $('box-sci-opts').style.display = (has1112 && app.streams.sci) ? 'flex' : 'none';
-
-        /* संकायवार 11-12 इनपुट */
-        $('wrap-e-arts').style.display = app.streams.arts ? 'flex' : 'none';
-        $('wrap-e-sci').style.display = app.streams.sci ? 'flex' : 'none';
-        $('wrap-e-com').style.display = app.streams.com ? 'flex' : 'none';
-        $('wrap-e-agr').style.display = app.streams.agr ? 'flex' : 'none';
-
-        /* बहु-संकाय विकल्प */
-        var showMulti = has1112 && sCnt >= 2;
-        $('box-multi-opts').style.display = showMulti ? 'flex' : 'none';
-        $('wrap-shared-eco').style.display = (showMulti && app.streams.arts && app.streams.com) ? 'flex' : 'none';
-        $('wrap-shared-math2').style.display = (showMulti && sCnt >= 2) ? 'flex' : 'none';
-        $('wrap-shared-math3').style.display = (showMulti && sCnt >= 3) ? 'flex' : 'none';
-        $('wrap-arts-hin').style.display = (showMulti && sCnt >= 3 && app.streams.arts) ? 'flex' : 'none';
-        $('wrap-arts-eng').style.display = (showMulti && sCnt >= 3 && app.streams.arts) ? 'flex' : 'none';
-
         $('wrap-peeo-sub').style.display = app.isPeeo ? 'flex' : 'none';
 
-        /* stream pill highlight */
         ['arts', 'sci', 'com', 'agr'].forEach(function (k) {
             var chk = $('chk-st-' + k);
             if (chk && chk.parentElement) chk.parentElement.classList.toggle('on', !!app.streams[k]);
@@ -1718,20 +1977,35 @@ footer {
     function renderAll() {
         syncVisibility();
         var res = computeSecondaryStaffing();
+        updateStaffSubjects(res);
 
+        /* खुले हुए व्याख्याता पदों के चिप्स (Step 1 में तुरंत प्रीव्यू) */
+        var openLecs = res.slots.filter(function (s) { return s.cadreKey === 'lecturer'; });
+        var openLecTotal = openLecs.reduce(function (a, b) { return a + b.count; }, 0);
+        $('open-lec-count-tag').textContent = 'कुल ' + openLecTotal + ' प्राध्यापक पद';
+        $('open-lec-chips').innerHTML = openLecs.length
+            ? openLecs.map(function (s) {
+                return '<span class="lp-chip">' + esc(s.subject) + ' <strong>(' + s.count + ')</strong></span>';
+            }).join('')
+            : '<span style="font-size:11.5px;color:var(--text-muted);">इस स्तर पर प्राध्यापक पद लागू नहीं।</span>';
+
+        var streamHiNames = res.streams.map(function (k) {
+            return k === 'arts' ? 'कला' : (k === 'sci' ? 'विज्ञान' : (k === 'com' ? 'वाणिज्य' : 'कृषि'));
+        }).join('+');
         var modeLbl = app.mode === 'MGGS' ? 'MGGS' : (app.mode === 'UPGRADED' ? 'नवक्रमोन्नत' : 'उ.मा.वि.');
+
         $('pr-school-title').textContent = (app.schoolName ? app.schoolName + ' — ' : '') + 'माध्यमिक शिक्षा स्टाफिंग पैटर्न रिपोर्ट (आदेश 13.03.2025)';
-        $('pr-meta-line').textContent = modeLbl + ' (' + res.lvl + ') • संकाय: ' + res.sCnt + ' • कुल नामांकन: ' + res.totalEnr + ' • कुल देय पद: ' + res.grandTotal + ' (शैक्षणिक: ' + res.teachTotal + ', अन्य: ' + res.nonTeachTotal + ')';
+        $('pr-meta-line').textContent = modeLbl + ' (' + res.lvl + ') • संकाय: ' + streamHiNames + ' • कुल नामांकन: ' + res.totalEnr + ' • कुल देय पद: ' + res.grandTotal + ' (शैक्षणिक: ' + res.teachTotal + ', अन्य: ' + res.nonTeachTotal + ')';
 
         /* सारांश कार्ड्स */
-        $('kpi-type-pill').textContent = modeLbl + ' • ' + res.lvl + ' • ' + res.sCnt + ' संकाय';
+        $('kpi-type-pill').textContent = modeLbl + ' • ' + res.lvl + ' • ' + streamHiNames;
         $('kpi-enr').textContent = res.totalEnr + ' छात्र';
         $('kpi-enr-sub').textContent = '1–5: ' + res.n15 + ' | 6–8: ' + res.n68 + ' | 9–10: ' + res.n910 + ' | 11–12: ' + res.n1112;
 
         $('kpi-sec-pill').textContent = 'सेक्शन: ' + res.sections;
         $('kpi-teach').textContent = res.teachTotal + ' पद';
         var cPr = res.slots.filter(function (s) { return s.cadreKey === 'principal' || s.cadreKey === 'vp' || s.cadreKey === 'hm_mggs'; }).reduce(function (a, b) { return a + b.count; }, 0);
-        var cLec = res.slots.filter(function (s) { return s.cadreKey === 'lecturer'; }).reduce(function (a, b) { return a + b.count; }, 0);
+        var cLec = openLecTotal;
         var cSr = res.slots.filter(function (s) { return s.cadreKey === 'sr_teacher'; }).reduce(function (a, b) { return a + b.count; }, 0);
         var cL2 = res.slots.filter(function (s) { return s.cadreKey === 'l2'; }).reduce(function (a, b) { return a + b.count; }, 0);
         var cL1 = res.slots.filter(function (s) { return s.cadreKey === 'l1'; }).reduce(function (a, b) { return a + b.count; }, 0);
@@ -1750,7 +2024,7 @@ footer {
         $('kpi-vac-sub').textContent = 'कार्यरत: ' + app.staff.length + ' | सुरक्षित: ' + res.safeCount + ' | रिक्त: ' + res.vacantCount;
 
         $('working-count-lbl').textContent = app.staff.length;
-        $('summary-tag').textContent = modeLbl + ' (' + res.lvl + ') • ' + res.totalEnr + ' छात्र';
+        $('summary-tag').textContent = modeLbl + ' (' + res.lvl + ') • ' + streamHiNames;
 
         /* कार्यरत चिप्स */
         var chipList = $('staff-chip-list');
@@ -1763,7 +2037,7 @@ footer {
                 return '<div class="staff-chip ' + v.status + '">' +
                     '<div style="min-width:0;flex:1;">' +
                         '<div style="font-size:12.4px;font-weight:800;">' + esc(v.label) + ' <span style="font-weight:600;color:var(--text-muted);">(' + esc(st.subject) + ')</span></div>' +
-                        '<div style="font-size:11px;color:var(--text-muted);">' + esc(CADRE_META[st.cadre] ? CADRE_META[st.cadre].label : st.cadre) + ' • कार्यग्रहण: <strong>' + esc(formatJoinDisplay(st)) + '</strong></div>' +
+                        '<div style="font-size:11px;color:var(--text-muted);">' + esc(CADRE_LABELS[st.cadre] || st.cadre) + ' • कार्यग्रहण: <strong>' + esc(formatJoinDisplay(st)) + '</strong></div>' +
                     '</div>' +
                     '<div style="display:flex;align-items:center;gap:6px;">' +
                         '<span class="v-badge ' + vbCls + '" style="margin:0;">' + esc(v.badge) + '</span>' +
@@ -1783,7 +2057,7 @@ footer {
                 return '<div class="v-card ' + v.status + '">' +
                     '<span class="v-badge ' + vbCls + '">' + esc(v.badge) + '</span>' +
                     '<div class="v-name">' + esc(v.label) + '</div>' +
-                    '<div class="v-meta">' + esc(CADRE_META[v.staff.cadre] ? CADRE_META[v.staff.cadre].label : v.staff.cadre) + ' • ' + esc(v.staff.subject) + ' • कार्यग्रहण: ' + esc(formatJoinDisplay(v.staff)) + '</div>' +
+                    '<div class="v-meta">' + esc(CADRE_LABELS[v.staff.cadre] || v.staff.cadre) + ' • ' + esc(v.staff.subject) + ' • कार्यग्रहण: ' + esc(formatJoinDisplay(v.staff)) + '</div>' +
                     '<div class="v-reason">' + esc(v.reason) + '</div>' +
                 '</div>';
             }).join('') + '</div>';
@@ -1801,7 +2075,7 @@ footer {
                 return '<tr>' +
                     '<td><strong>' + rowNum + '</strong></td>' +
                     '<td><strong>' + esc(r.cadreName) + '</strong></td>' +
-                    '<td>' + esc(r.subject) + '</td>' +
+                    '<td><strong>' + esc(r.subject) + '</strong></td>' +
                     '<td class="num-c"><strong>' + r.working + '</strong></td>' +
                     '<td class="num-c"><strong>' + r.sanctioned + '</strong></td>' +
                     '<td>' + stTag + '</td>' +
@@ -1810,13 +2084,13 @@ footer {
             }).join('');
         }
 
-        var tbHtml = '<tr class="sec-divider"><td colspan="7">📘 भाग-अ: शैक्षणिक पद (कुल देय: ' + res.teachTotal + ' पद)</td></tr>' +
+        var tbHtml = '<tr class="sec-divider"><td colspan="7">📘 भाग-अ: शैक्षणिक पद — चयनित संकाय: ' + esc(streamHiNames) + ' (कुल देय: ' + res.teachTotal + ' पद)</td></tr>' +
             renderRowList(res.teachRows) +
             '<tr class="sec-divider"><td colspan="7">🏢 भाग-ब: पुस्तकालय, कम्प्यूटर, प्रयोगशाला, मंत्रालयिक, PEEO व चतुर्थ श्रेणी पद (कुल देय: ' + res.nonTeachTotal + ' पद)</td></tr>' +
             renderRowList(res.nonTeachRows);
 
         if (res.extraRows.length) {
-            tbHtml += '<tr class="sec-divider"><td colspan="7">⚠️ भाग-स: विद्यालय में अस्वीकृत / अतिरिक्त कार्यरत कार्मिक</td></tr>' + renderRowList(res.extraRows);
+            tbHtml += '<tr class="sec-divider"><td colspan="7">⚠️ भाग-स: विद्यालय में अस्वीकृत / अन्य संकाय के कार्यरत कार्मिक (अधिशेष)</td></tr>' + renderRowList(res.extraRows);
         }
         $('compare-tbody').innerHTML = tbHtml;
         $('compare-tfoot').innerHTML = '<tr>' +
@@ -1826,9 +2100,8 @@ footer {
             '<td colspan="2">रिक्त: ' + res.vacantCount + ' | अधिशेष: ' + res.surplusCount + '</td>' +
         '</tr>';
 
-        /* लागू मानदण्ड व टिप्पणियाँ */
         if (!res.rules.length) {
-            res.rules.push('✅ आधार नामांकन सीमा के अनुसार समस्त शैक्षणिक व गैर-शैक्षणिक पदों की गणना आदेश दिनांक 13.03.2025 के अनुसार की गई है।');
+            res.rules.push('✅ आधार नामांकन सीमा एवं चयनित संकाय (' + streamHiNames + ') के अनुसार समस्त शैक्षणिक व गैर-शैक्षणिक पदों की गणना आदेश दिनांक 13.03.2025 के अनुसार की गई है।');
         }
         res.rules.push('📌 <strong>समानीकरण प्रक्रिया (बिन्दु 5.3–5.4):</strong> प्रत्येक 2 वर्ष में 15 जून तक (गत 30 सितम्बर नामांकन आधार) CDEO अध्यक्षता वाली समिति द्वारा पद निर्धारण एवं ठहराव के आधार पर कनिष्ठतम कार्मिक का समायोजन किया जाएगा।');
         $('active-rules-box').innerHTML = res.rules.map(function (t) {
@@ -1840,15 +2113,18 @@ footer {
 
     function buildSummaryText() {
         var res = computeSecondaryStaffing();
+        var streamHiNames = res.streams.map(function (k) {
+            return k === 'arts' ? 'कला' : (k === 'sci' ? 'विज्ञान' : (k === 'com' ? 'वाणिज्य' : 'कृषि'));
+        }).join(' + ');
         var lines = [
             '🏫 *राजस्थान माध्यमिक शिक्षा स्टाफिंग पैटर्न विश्लेषण (आदेश 13.03.2025)*',
             (app.schoolName ? ('📍 विद्यालय: ' + app.schoolName) : ''),
-            '📌 श्रेणी: ' + app.mode + ' (' + res.lvl + ') • संकाय: ' + res.sCnt,
+            '📌 श्रेणी: ' + app.mode + ' (' + res.lvl + ') • संकाय: ' + streamHiNames,
             '👨‍🎓 कुल नामांकन: ' + res.totalEnr + ' (1–5: ' + res.n15 + ', 6–8: ' + res.n68 + ', 9–10: ' + res.n910 + ', 11–12: ' + res.n1112 + ')',
             '✅ कुल देय पद: ' + res.grandTotal + ' (शैक्षणिक: ' + res.teachTotal + ', गैर-शैक्षणिक: ' + res.nonTeachTotal + ')',
             '📊 कार्यरत: ' + app.staff.length + ' | रिक्त: ' + res.vacantCount + ' | अधिशेष: ' + res.surplusCount,
             '',
-            '*पदवार विवरण:*'
+            '*विषयवार पद विवरण:*'
         ];
         res.teachRows.concat(res.nonTeachRows).forEach(function (r, i) {
             lines.push((i + 1) + '. ' + r.cadreName + ' (' + r.subject + ') — देय: ' + r.sanctioned + ', कार्यरत: ' + r.working);
@@ -1870,13 +2146,9 @@ footer {
         $('chk-st-sci').checked = !!app.streams.sci;
         $('chk-st-com').checked = !!app.streams.com;
         $('chk-st-agr').checked = !!app.streams.agr;
+        populateStreamSubjectSelectors();
         $('sel-sci-combo').value = app.sciCombo;
         $('chk-sci-extra-agri').checked = !!app.sciExtraAgri;
-        $('chk-shared-eco').checked = !!app.sharedEco;
-        $('chk-shared-math2').checked = !!app.sharedMath2;
-        $('chk-shared-math3').checked = !!app.sharedMath3;
-        $('chk-arts-hin').checked = !!app.artsHinOpt;
-        $('chk-arts-eng').checked = !!app.artsEngOpt;
         $('in-n15').value = app.n15;
         $('in-n68').value = app.n68;
         $('in-n910').value = app.n910;
@@ -1889,8 +2161,8 @@ footer {
         $('in-peeo-sub').value = app.peeoSubSchools;
         $('chk-ict-lab').checked = !!app.hasIctLab;
         $('chk-cs-opt').checked = !!app.hasCsOpt;
-        $('chk-geo-lab').checked = !!app.hasGeoLab;
         $('chk-vp').checked = !!app.hasVp;
+        $('chk-show-other-subs').checked = !!app.showOtherSubs;
     }
 
     function bindEvents() {
@@ -1919,6 +2191,15 @@ footer {
         $('sel-mggs-max').onchange = function () { app.mggsMax = parseInt(this.value, 10) || 12; renderAll(); };
         $('sel-sci-combo').onchange = function () { app.sciCombo = this.value; renderAll(); };
         $('sel-lang3').onchange = function () { app.lang3 = this.value; renderAll(); };
+
+        /* कला / वाणिज्य / कृषि संकाय के व्यक्तिगत विषय चयन इवेंट्स */
+        [0, 1, 2, 3].forEach(function (idx) {
+            $('sel-arts-' + (idx + 1)).onchange = function () { app.artsSubs[idx] = this.value; renderAll(); };
+        });
+        [0, 1, 2].forEach(function (idx) {
+            $('sel-com-' + (idx + 1)).onchange = function () { app.comSubs[idx] = this.value; renderAll(); };
+            $('sel-agr-' + (idx + 1)).onchange = function () { app.agrSubs[idx] = this.value; renderAll(); };
+        });
 
         function bindNum(id, key, maxV) {
             $(id).oninput = function () {
@@ -1955,19 +2236,18 @@ footer {
             $(id).onchange = function () { app[key] = this.checked; renderAll(); };
         }
         bindChk('chk-sci-extra-agri', 'sciExtraAgri');
-        bindChk('chk-shared-eco', 'sharedEco');
-        bindChk('chk-shared-math2', 'sharedMath2');
-        bindChk('chk-shared-math3', 'sharedMath3');
-        bindChk('chk-arts-hin', 'artsHinOpt');
-        bindChk('chk-arts-eng', 'artsEngOpt');
         bindChk('chk-peeo', 'isPeeo');
         bindChk('chk-ict-lab', 'hasIctLab');
         bindChk('chk-cs-opt', 'hasCsOpt');
-        bindChk('chk-geo-lab', 'hasGeoLab');
         bindChk('chk-vp', 'hasVp');
+        $('chk-show-other-subs').onchange = function () {
+            app.showOtherSubs = this.checked;
+            updateStaffSubjects();
+            saveLocal();
+        };
 
         /* कार्यरत कार्मिक जोड़ें */
-        $('st-cadre').onchange = updateStaffSubjects;
+        $('st-cadre').onchange = function () { updateStaffSubjects(); };
         $('st-date').onchange = function () {
             var v = (this.value || '').trim();
             if (/^\d{4}-\d{2}-\d{2}$/.test(v)) $('st-year').value = v.slice(0, 4);
@@ -2013,39 +2293,52 @@ footer {
             showToast('↺ कार्यरत स्टाफ सूची रीसेट की गई।');
         };
 
+        /* सैंपल स्टाफ — वर्तमान में चयनित संकाय के ही वास्तविक व्याख्याता विषयों से बनेगा */
         $('btn-sample-staff').onclick = function () {
-            app.staff = [
-                { id: 'ms_1', cadre: 'principal', subject: 'प्रशासन/विद्यालय प्रमुख', name: 'प्रधानाचार्य (उदाहरण)', joinDate: '2019-07-10', joinYear: 2019 },
-                { id: 'ms_2', cadre: 'lecturer', subject: 'अनिवार्य विषय (हिन्दी/अंग्रेजी)', name: 'प्राध्यापक हिन्दी', joinDate: '2020-08-14', joinYear: 2020 },
-                { id: 'ms_3', cadre: 'lecturer', subject: 'ऐच्छिक विषय (कला/वि./वा./कृषि)', name: 'प्राध्यापक इतिहास', joinDate: '2018-09-05', joinYear: 2018 },
-                { id: 'ms_4', cadre: 'sr_teacher', subject: 'गणित', name: 'व.अ. गणित (वरिष्ठ)', joinDate: '2017-07-01', joinYear: 2017 },
-                { id: 'ms_5', cadre: 'sr_teacher', subject: 'गणित', name: 'व.अ. गणित (कनिष्ठ)', joinDate: '2024-02-12', joinYear: 2024 },
-                { id: 'ms_6', cadre: 'l2', subject: 'अंग्रेजी', name: 'अ.ले.-2 अंग्रेजी', joinDate: '2021-10-04', joinYear: 2021 },
-                { id: 'ms_7', cadre: 'l1', subject: 'सामान्य (कक्षा 1–5 / अतिरिक्त)', name: 'अ.ले.-1 शिक्षक', joinDate: '2022-07-15', joinYear: 2022 },
-                { id: 'ms_8', cadre: 'pti', subject: 'ग्रेड-II (251–750 छात्र)', name: 'शारीरिक शिक्षक', joinDate: '2020-01-20', joinYear: 2020 }
+            var res = computeSecondaryStaffing();
+            var lecs = res.slots.filter(function (s) { return s.cadreKey === 'lecturer'; });
+            var srs = res.slots.filter(function (s) { return s.cadreKey === 'sr_teacher'; });
+            var l2s = res.slots.filter(function (s) { return s.cadreKey === 'l2'; });
+            var sample = [
+                { id: 'ms_pr', cadre: 'principal', subject: 'विद्यालय प्रमुख', name: 'प्रधानाचार्य (उदाहरण)', joinDate: '2019-07-10', joinYear: 2019 }
             ];
+            lecs.slice(0, 4).forEach(function (sl, i) {
+                sample.push({
+                    id: 'ms_l_' + i, cadre: 'lecturer', subject: sl.subject,
+                    name: 'प्राध्यापक ' + sl.subject, joinDate: (2018 + i) + '-08-12', joinYear: 2018 + i
+                });
+            });
+            if (srs.length) {
+                sample.push({ id: 'ms_sr1', cadre: 'sr_teacher', subject: srs[0].subject, name: 'व.अ. ' + srs[0].subject + ' (वरिष्ठ)', joinDate: '2017-07-01', joinYear: 2017 });
+                sample.push({ id: 'ms_sr2', cadre: 'sr_teacher', subject: srs[0].subject, name: 'व.अ. ' + srs[0].subject + ' (कनिष्ठ)', joinDate: '2024-02-15', joinYear: 2024 });
+            }
+            if (l2s.length) {
+                sample.push({ id: 'ms_l2', cadre: 'l2', subject: l2s[0].subject, name: 'अ.ले.-2 ' + l2s[0].subject, joinDate: '2021-10-04', joinYear: 2021 });
+            }
+            sample.push({ id: 'ms_l1', cadre: 'l1', subject: 'सामान्य (कक्षा 1–5)', name: 'अ.ले.-1 शिक्षक', joinDate: '2022-07-15', joinYear: 2022 });
+            app.staff = sample;
             renderAll();
-            showToast('✨ सैंपल स्टाफ लोड हो गया (व.अ. गणित में कनिष्ठ अधिशेष देखें)!');
+            showToast('✨ चयनित संकाय के अनुसार सैंपल स्टाफ लोड हो गया!');
         };
 
         $('btn-load-demo').onclick = function () {
             app.schoolName = 'राजकीय उच्च माध्यमिक विद्यालय, रावनियाना (पीपाड़ शहर, जोधपुर)';
             app.mode = 'GSSS';
             app.level = '1-12';
-            app.streams = { arts: true, sci: true, com: false, agr: false };
-            app.sciCombo = 'PCB';
-            app.n15 = 85;
-            app.n68 = 110;
-            app.n910 = 130;
-            app.eArts = 115;
-            app.eSci = 70;
+            app.streams = { arts: true, sci: false, com: false, agr: false };
+            app.artsSubs = ['इतिहास', 'राजनीति विज्ञान', 'भूगोल', ''];
+            app.n15 = 55;
+            app.n68 = 88;
+            app.n910 = 112;
+            app.eArts = 95;
             app.isPeeo = true;
             app.peeoSubSchools = 10;
             app.hasIctLab = true;
-            app.hasGeoLab = true;
+            app.hasCsOpt = false;
+            app.hasVp = false;
             syncInputsFromApp();
             renderAll();
-            showToast('🏫 2-संकाय PEEO उ.मा.वि. उदाहरण लोड हो गया!');
+            showToast('🏫 कला संकाय PEEO उ.मा.वि. उदाहरण लोड हो गया!');
         };
 
         $('btn-copy-rep').onclick = function () {
@@ -2087,7 +2380,6 @@ footer {
     } catch (e) {}
     loadLocal();
     syncInputsFromApp();
-    updateStaffSubjects();
     bindEvents();
     renderAll();
     renderFaqs();
