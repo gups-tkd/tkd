@@ -750,12 +750,13 @@ footer {
                             </div>
                             <label class="chk-row">
                                 <input type="checkbox" id="chk-ict-lab">
-                                <span>कम्प्यूटर / ICT लैब संचालित है (बेसिक कम्प्यूटर अनुदेशक — 2.9)</span>
+                                <span>कम्प्यूटर / ICT लैब संचालित है (बेसिक कम्प्यूटर अनुदेशक — बिन्दु 2.9)</span>
                             </label>
                             <label class="chk-row">
                                 <input type="checkbox" id="chk-cs-opt">
-                                <span>कम्प्यूटर विज्ञान ऐच्छिक विषय संचालित है (वरिष्ठ कम्प्यूटर अनुदेशक — 2.9)</span>
+                                <span>कम्प्यूटर लैब के साथ कम्प्यूटर विज्ञान ऐच्छिक विषय संचालित है (वरिष्ठ कम्प्यूटर अनुदेशक — बिन्दु 2.9)</span>
                             </label>
+                            <div class="field full" id="lib-comp-live-note" style="font-size:11.3px;padding:6px 9px;border-radius:8px;background:var(--card);border:1px solid var(--border-soft);color:var(--text-muted);font-weight:700;"></div>
                             <label class="chk-row">
                                 <input type="checkbox" id="chk-sp-l12">
                                 <span><strong>बिन्दु 3.15.1:</strong> ग्राम पंचायत (1–8) में ≥10 CWSN (PEEO/UCEEO में +1 अ.ले. 1/2 विशेष शिक्षा)</span>
@@ -1077,6 +1078,14 @@ footer {
         {
             q: '8. नवक्रमोन्नत उच्च माध्यमिक विद्यालयों में प्रथम 3 वर्षों में पद सृजन का क्या नियम है?',
             a: '<strong>बिन्दु 6.1–6.5</strong> के अनुसार प्रथम वर्ष में केवल ऐच्छिक विषयों के प्राध्यापक देय होंगे तथा अनिवार्य (हिन्दी/अंग्रेजी) हेतु वरिष्ठ अध्यापक दिए जाएँगे; पुस्तकालयाध्यक्ष नहीं व विज्ञान हेतु केवल 1 लैब सहायक + 1 सेवक देय होगा। द्वितीय वर्ष में पुस्तकालयाध्यक्ष व शेष लैब पद तथा तृतीय वर्ष से 11–12 में &gt;50 नामांकन पर अनिवार्य प्राध्यापक देय होंगे।'
+        },
+        {
+            q: '9. क्या संस्कृत साहित्य का प्राध्यापक (लेक्चरर) होने पर भी वरिष्ठ अध्यापक (तृतीय भाषा — संस्कृत) का पद रहेगा?',
+            a: '<strong>हाँ</strong> — आदेश दिनांक 13.03.2025 के बिन्दु 1.1.1 से 1.4.1 तक सभी संकाय एवं कक्षा स्तरों (1–12, 6–12, 9–12) पर <strong>वरिष्ठ अध्यापक (तृतीय भाषा)</strong> का पद स्थायी रूप से देय है। संस्कृत साहित्य का प्राध्यापक होने पर व.अ. संस्कृत का पद कम नहीं होता। बिन्दु 3.14 के अनुसार अतिरिक्त तृतीय भाषा का पद केवल तभी समाप्त होगा जब एक से अधिक तृतीय भाषा स्वीकृत हों, उसमें &lt;10 विद्यार्थी हों और पद रिक्त हो।'
+        },
+        {
+            q: '10. कम्प्यूटर अनुदेशक (बेसिक / वरिष्ठ) का पद कब रहेगा और कब नहीं?',
+            a: '<strong>कब रहेगा:</strong> (1) कम्प्यूटर/ICT लैब होने पर <strong>बेसिक कम्प्यूटर अनुदेशक</strong> (बिन्दु 2.9), (2) लैब के साथ कम्प्यूटर विज्ञान ऐच्छिक विषय होने पर स्थान पर <strong>वरिष्ठ कम्प्यूटर अनुदेशक</strong> (बिन्दु 2.9), (3) कक्षा 6–12 में ≤200 नामांकन या नवक्रमोन्नत प्रथम वर्ष के कारण पुस्तकालयाध्यक्ष स्वीकृत न होने पर <strong>बेसिक/वरिष्ठ कम्प्यूटर अनुदेशक</strong> (बिन्दु 3.10, 3.13, 6.4), (4) MGGS में कक्षा 9 प्रारंभ होने पर (बिन्दु 2.4)।<br><strong>कब नहीं रहेगा:</strong> सामान्य उ.मा.वि. में कक्षा 6–12 नामांकन &gt;200 होने से पुस्तकालयाध्यक्ष स्वीकृत हो तथा कम्प्यूटर/ICT लैब व कम्प्यूटर विज्ञान ऐच्छिक विषय न हों, तो कम्प्यूटर अनुदेशक देय नहीं होगा।'
         }
     ];
 
@@ -1248,9 +1257,9 @@ footer {
         return [];
     }
 
-    /* ===== मुख्य माध्यमिक शिक्षा स्टाफिंग गणना इंजन (आदेश 13.03.2025) ===== */
+    /* ===== मुख्य माध्यमिक शिक्षा स्टाफिंग गणना इंजन (आदेश दिनांक 13.03.2025 — अक्षरशः) ===== */
     function computeSecondaryStaffing() {
-        var slots = []; /* { key, group, cadreKey, cadreName, subject, count, rule, streamTag } */
+        var slots = []; /* { key, group:'teach'|'lab'|'min', cadreKey, cadreName, subject, count, rule, streamTag } */
         var rules = [];
 
         function addSlot(group, cadreKey, cadreName, subject, count, rule, streamTag) {
@@ -1271,12 +1280,7 @@ footer {
 
         var isMGGS = app.mode === 'MGGS';
         var isUpgraded = app.mode === 'UPGRADED';
-        var streams = getActiveStreams();
-        var sCnt = streams.length;
-        var hasSci = streams.indexOf('sci') !== -1;
-        var hasArts = streams.indexOf('arts') !== -1;
-        var hasCom = streams.indexOf('com') !== -1;
-        var hasAgr = streams.indexOf('agr') !== -1;
+        var rawStreams = getActiveStreams();
         var l3Lbl = 'तृतीय भाषा (' + app.lang3 + ')';
 
         var lvl = isMGGS ? (app.mggsMax >= 11 ? '1-12' : '1-10') : app.level;
@@ -1288,17 +1292,46 @@ footer {
         var n15 = has15 ? Math.max(0, Number(app.n15) || 0) : 0;
         var n68 = has68 ? Math.max(0, Number(app.n68) || 0) : 0;
         var n910 = has910 ? Math.max(0, Number(app.n910) || 0) : 0;
-        var eArts = (has1112 && hasArts) ? Math.max(0, Number(app.eArts) || 0) : 0;
-        var eSci = (has1112 && hasSci) ? Math.max(0, Number(app.eSci) || 0) : 0;
-        var eCom = (has1112 && hasCom) ? Math.max(0, Number(app.eCom) || 0) : 0;
-        var eAgr = (has1112 && hasAgr) ? Math.max(0, Number(app.eAgr) || 0) : 0;
-        var n1112 = eArts + eSci + eCom + eAgr;
+        var eArts = (has1112 && rawStreams.indexOf('arts') !== -1) ? Math.max(0, Number(app.eArts) || 0) : 0;
+        var eSci  = (has1112 && rawStreams.indexOf('sci')  !== -1) ? Math.max(0, Number(app.eSci)  || 0) : 0;
+        var eCom  = (has1112 && rawStreams.indexOf('com')  !== -1) ? Math.max(0, Number(app.eCom)  || 0) : 0;
+        var eAgr  = (has1112 && rawStreams.indexOf('agr')  !== -1) ? Math.max(0, Number(app.eAgr)  || 0) : 0;
+
+        /* बिन्दु 3.9: विज्ञान संकाय के साथ कृषि संकाय में छात्र संख्या 20 से कम होने पर कृषि संकाय बंद माना जाएगा */
+        var agriClosedBy39 = false;
+        var streams = rawStreams.slice();
+        if (has1112 && streams.indexOf('sci') !== -1 && streams.indexOf('agr') !== -1 && eAgr < 20) {
+            agriClosedBy39 = true;
+            streams = streams.filter(function (k) { return k !== 'agr'; });
+            rules.push('⚠️ <strong>बिन्दु 3.9 (विज्ञान के साथ कृषि संकाय):</strong> कृषि संकाय में छात्र संख्या ' + eAgr + ' (&lt;20) होने के कारण कृषि संकाय बंद किया जाएगा (कृषि संकाय के पद गणना में शामिल नहीं)।');
+        }
+
+        var sCnt = streams.length;
+        var hasSci  = streams.indexOf('sci')  !== -1;
+        var hasArts = streams.indexOf('arts') !== -1;
+        var hasCom  = streams.indexOf('com')  !== -1;
+        var hasAgr  = streams.indexOf('agr')  !== -1;
+
+        var n1112 = eArts + eSci + eCom + (agriClosedBy39 ? 0 : eAgr);
         var n612 = n68 + n910 + n1112;
         var totalEnr = n15 + n68 + n910 + n1112 + (isMGGS ? Math.max(0, Number(app.bvEnr) || 0) : 0);
 
         var sections = 0;
+        var libCompSummary = '';
 
-        /* ========== शाखा A: MGGS (जहाँ 11–12 संचालित न हो) ========== */
+        /* बाल वाटिका गणना सहायक (बिन्दु 2.8) */
+        function applyBalVatika() {
+            if (!isMGGS || !(app.bvEnr > 0)) return;
+            var bvBase = 6; /* Nursery, LKG, UKG हेतु 02-02 पद */
+            var bvEx2 = (app.bvEnr > 75)  ? avgGrowthSteps(Math.min(app.bvEnr, 100), 75, 25)  : 0;
+            var bvEx1 = (app.bvEnr > 100) ? avgGrowthSteps(Math.min(app.bvEnr, 125), 100, 25) : 0;
+            var bvExSr = (app.bvEnr > 125) ? avgGrowthSteps(app.bvEnr, 125, 25) : 0;
+            var bvTot = bvBase + bvEx2 + bvEx1 + bvExSr;
+            addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvTot, 'बिन्दु 2.8 (बाल वाटिका मानक)');
+            rules.push('✅ <strong>बाल वाटिका (बिन्दु 2.8):</strong> ' + app.bvEnr + ' नामांकन पर 6 आधार (02-02 पद) + ' + (bvEx2 + bvEx1 + bvExSr) + ' अतिरिक्त = कुल ' + bvTot + ' पूर्व प्राथमिक शिक्षक देय।');
+        }
+
+        /* ========== शाखा A: MGGS / अंग्रेजी माध्यम (जहाँ कक्षा 11–12 संचालित न हो — बिन्दु 2.1–2.4, 2.8–2.10) ========== */
         if (isMGGS && app.mggsMax < 11) {
             sections = app.mggsMax;
             var l1Net = Math.max(0, 5 - (Number(app.mggsCl1) || 0));
@@ -1308,32 +1341,51 @@ footer {
             if (app.mggsMax >= 6) {
                 var l2Net = Math.max(0, 2 - (Number(app.mggsCl2) || 0));
                 if (l2Net >= 1) addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 2.2 (MGGS कक्षा 6)');
-                if (l2Net >= 2) addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'गणित/विज्ञान', 1, 'बिन्दु 2.2 (MGGS कक्षा 6)');
+                if (l2Net >= 2) addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान/गणित', 1, 'बिन्दु 2.2 (MGGS कक्षा 6)');
+                rules.push('✅ <strong>MGGS कक्षा 6–8 (बिन्दु 2.2):</strong> अ.ले.-2 के 2 पद (अंग्रेजी, विज्ञान/गणित; संविदा L-2 होने पर संबंधित कम होकर ' + l2Net + ' पद)।');
             }
             if (app.mggsMax === 8) {
                 addSlot('teach', 'hm_mggs', 'प्रधानाध्यापक (द्वितीय श्रेणी)', 'सामान्य (MGGS कक्षा 8)', 1, 'बिन्दु 2.3 (कक्षा 8 अंग्रेजी माध्यम)');
             }
             if (app.mggsMax >= 9) {
-                addSlot('teach', 'principal', 'प्रधानाचार्य', 'विद्यालय प्रमुख', 1, 'बिन्दु 2.3 (9–12 क्रमोन्नत)');
+                addSlot('teach', 'principal', 'प्रधानाचार्य', 'विद्यालय प्रमुख', 1, 'बिन्दु 2.3 (कक्षा 9–12 क्रमोन्नत)');
                 ['अंग्रेजी', 'गणित', 'विज्ञान', 'हिन्दी', 'सामाजिक विज्ञान', l3Lbl].forEach(function (sb) {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', sb, 1, 'बिन्दु 2.4 (MGGS कक्षा 9 — 6 व.अ.)');
                 });
-                addSlot('teach', 'pti', 'शारीरिक शिक्षक', 'वरिष्ठ शारीरिक शिक्षक (MGGS)', 1, 'बिन्दु 2.4');
-                addSlot('lab', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 2.4');
-                addSlot('lab', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (MGGS)', 1, 'बिन्दु 2.4');
-                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', app.hasCsOpt ? 'वरिष्ठ कम्प्यूटर अनुदेशक' : 'बेसिक कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.4 / 2.9');
+                addSlot('teach', 'pti', 'शारीरिक शिक्षक', 'वरिष्ठ शारीरिक शिक्षा अध्यापक (MGGS)', 1, 'बिन्दु 2.4');
+                addSlot('lab', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 2.4 (MGGS कक्षा 9)');
+                addSlot('lab', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (MGGS)', 1, 'बिन्दु 2.4 (MGGS कक्षा 9)');
+                var compMggs = app.hasCsOpt ? 'वरिष्ठ कम्प्यूटर अनुदेशक' : 'बेसिक कम्प्यूटर अनुदेशक';
+                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', compMggs, 1, 'बिन्दु 2.4 / 2.9');
+                libCompSummary = '📚 पुस्तकालयाध्यक्ष: देय (1 — बिन्दु 2.4) | 💻 ' + compMggs + ': देय (1 — बिन्दु 2.4/2.9)';
+                rules.push('✅ <strong>MGGS कक्षा 9–10 (बिन्दु 2.4):</strong> 6 व.अ., 1 वरिष्ठ शारीरिक शिक्षा अध्यापक, 1 पुस्तकालयाध्यक्ष, 1 प्रयोगशाला सहायक व 1 कम्प्यूटर अनुदेशक देय।');
+            } else {
+                /* MGGS कक्षा 1–8 स्तर पर यदि ICT लैब है तो 2.9 लागू */
+                if (app.hasCsOpt) {
+                    addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.9 (ICT लैब + CS ऐच्छिक)');
+                    libCompSummary = '📚 पुस्तकालयाध्यक्ष: देय नहीं | 💻 वरिष्ठ कम्प्यूटर अनुदेशक: देय (1 — बिन्दु 2.9)';
+                } else if (app.hasIctLab) {
+                    addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', 'बेसिक कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.9 (कम्प्यूटर/ICT लैब)');
+                    libCompSummary = '📚 पुस्तकालयाध्यक्ष: देय नहीं | 💻 बेसिक कम्प्यूटर अनुदेशक: देय (1 — बिन्दु 2.9)';
+                } else {
+                    libCompSummary = '📚 पुस्तकालयाध्यक्ष: देय नहीं (कक्षा 9 से देय) | 💻 कम्प्यूटर अनुदेशक: देय नहीं (ICT लैब नहीं)';
+                }
             }
-            if (app.bvEnr > 0) {
-                var bvBase = 6;
-                var bvExtra = 0;
-                if (app.bvEnr > 75) bvExtra += avgGrowthSteps(Math.min(app.bvEnr, 100), 75, 25);
-                if (app.bvEnr > 100) bvExtra += avgGrowthSteps(Math.min(app.bvEnr, 125), 100, 25);
-                if (app.bvEnr > 125) bvExtra += avgGrowthSteps(app.bvEnr, 125, 25);
-                addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvBase + bvExtra, 'बिन्दु 2.8');
-            }
-            if (app.mggsMax >= 9) addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 9)');
+
+            applyBalVatika();
+
+            /* MGGS मंत्रालयिक व सहायक कर्मी (बिन्दु 2.10) */
+            if (app.mggsMax >= 9) addSlot('min', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 9)');
             if (app.mggsMax >= 8) addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 8)');
-            addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
+            addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS प्रारंभ)');
+            if (app.isPeeo) {
+                addSlot('min', 'aao', 'प्रशासनिक अधिकारी (अति./सहा.)', 'सहायक प्रशासनिक अधिकारी (PEEO/UCEEO)', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
+                addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
+                addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
+                if (Number(app.peeoSubSchools) >= 10) {
+                    addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.2 (≥10 अधीनस्थ विद्यालय)');
+                }
+            }
         } else {
             /* ========== शाखा B: उच्च माध्यमिक विद्यालय (सामान्य / MGGS 11–12 / नवक्रमोन्नत) ========== */
             var secTable = {
@@ -1346,7 +1398,7 @@ footer {
             /* 1. प्रधानाचार्य (बिन्दु 1.1.1 – 1.4.1 एवं 2.3) */
             addSlot('teach', 'principal', 'प्रधानाचार्य', 'विद्यालय प्रमुख', 1, 'बिन्दु 1.' + sCnt + '.1');
 
-            /* 2. अनिवार्य विषय प्राध्यापक (1-2 संकाय: 1 हिन्दी + 1 अंग्रेजी = 2; 3-4 संकाय: 2 हिन्दी + 2 अंग्रेजी = 4) */
+            /* 2. अनिवार्य विषय प्राध्यापक (1–2 संकाय: 1 हिन्दी + 1 अंग्रेजी = 2; 3–4 संकाय: 2 हिन्दी + 2 अंग्रेजी = 4) */
             var compEach = (sCnt <= 2) ? 1 : 2;
             var lecBaseRef = 'बिन्दु 1.' + sCnt + '.1 (' + sCnt + ' संकाय)';
             if (isUpgraded && (app.upgradeYr === 1 || app.upgradeYr === 2 || (app.upgradeYr >= 3 && n1112 <= 50))) {
@@ -1357,38 +1409,39 @@ footer {
                 addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'हिन्दी (अनिवार्य)', compEach, lecBaseRef + ' — अनिवार्य विषय');
                 addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'अंग्रेजी (अनिवार्य)', compEach, lecBaseRef + ' — अनिवार्य विषय');
             }
+            if (isUpgraded) {
+                rules.push('ℹ️ <strong>नवक्रमोन्नत संचालन नियम (बिन्दु 6.3):</strong> नवसृजित प्राध्यापकों के पदों को भरे जाने तक वरिष्ठ अध्यापक संवर्ग में operate किया जाएगा (परन्तु गणना प्राध्यापक संवर्ग में ही होगी)।');
+            }
 
-            /* 3. चयनित संकायों के वास्तविक ऐच्छिक व्याख्याता पद (ऑटो साझा-विषय नियम सहित!) */
+            /* 3. चयनित संकायों के वास्तविक ऐच्छिक व्याख्याता पद (ऑटो साझा-विषय नियम सहित) */
             var artsList = hasArts ? getStreamElectives('arts') : [];
-            var sciList = hasSci ? getStreamElectives('sci') : [];
-            var comList = hasCom ? getStreamElectives('com') : [];
-            var agrList = hasAgr ? getStreamElectives('agr') : [];
+            var sciList  = hasSci  ? getStreamElectives('sci')  : [];
+            var comList  = hasCom  ? getStreamElectives('com')  : [];
+            var agrList  = hasAgr  ? getStreamElectives('agr')  : [];
 
-            /* साझा विषय गणना (अर्थशास्त्र व गणित) */
             var ecoInStreams = [];
             if (hasArts && artsList.indexOf('अर्थशास्त्र') !== -1) ecoInStreams.push('कला');
-            if (hasCom && comList.indexOf('अर्थशास्त्र') !== -1) ecoInStreams.push('वाणिज्य');
+            if (hasCom  && comList.indexOf('अर्थशास्त्र')  !== -1) ecoInStreams.push('वाणिज्य');
 
             var mathInStreams = [];
-            if (hasSci && sciList.indexOf('गणित') !== -1) mathInStreams.push('विज्ञान');
+            if (hasSci  && sciList.indexOf('गणित')  !== -1) mathInStreams.push('विज्ञान');
             if (hasArts && artsList.indexOf('गणित') !== -1) mathInStreams.push('कला');
-            if (hasCom && comList.indexOf('गणित') !== -1) mathInStreams.push('वाणिज्य');
+            if (hasCom  && comList.indexOf('गणित')  !== -1) mathInStreams.push('वाणिज्य');
 
             var addedEco = false;
             var addedMathCount = 0;
             var maxMathAllowed = mathInStreams.length >= 3 ? 2 : (mathInStreams.length >= 1 ? 1 : 0);
 
             function addElectiveLecturer(subName, streamLabel, ruleTxt) {
-                /* साझा अर्थशास्त्र नियम: बिन्दु 1.2.7 / 1.3.9 / 1.4.9 */
                 if (subName === 'अर्थशास्त्र' && ecoInStreams.length >= 2) {
                     if (!addedEco) {
                         addedEco = true;
-                        addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'अर्थशास्त्र', 1, 'बिन्दु 1.' + sCnt + '.' + (sCnt === 2 ? '7' : '9') + ' (कला व वाणिज्य हेतु 1 साझा पद)', 'साझा');
-                        rules.push('ℹ️ <strong>साझा अर्थशास्त्र नियम (बिन्दु 1.' + sCnt + '.' + (sCnt === 2 ? '7' : '9') + '):</strong> कला एवं वाणिज्य दोनों संकायों में अर्थशास्त्र होने के कारण प्राध्यापक अर्थशास्त्र का 1 ही पद देय है।');
+                        var ecoRef = 'बिन्दु 1.' + sCnt + '.' + (sCnt === 2 ? '7' : '9');
+                        addSlot('teach', 'lecturer', 'प्राध्यापक (स्कूल शिक्षा)', 'अर्थशास्त्र', 1, ecoRef + ' (कला व वाणिज्य हेतु 1 साझा पद)', 'साझा');
+                        rules.push('ℹ️ <strong>साझा अर्थशास्त्र नियम (' + ecoRef + '):</strong> कला एवं वाणिज्य दोनों संकायों में अर्थशास्त्र होने के कारण प्राध्यापक अर्थशास्त्र का 1 ही पद देय है।');
                     }
                     return;
                 }
-                /* साझा गणित नियम: बिन्दु 1.2.8 / 1.3.7–1.3.8 / 1.4.7–1.4.8 */
                 if (subName === 'गणित' && mathInStreams.length >= 2) {
                     if (addedMathCount < maxMathAllowed) {
                         addedMathCount++;
@@ -1408,16 +1461,15 @@ footer {
             if (hasArts) {
                 artsList.forEach(function (sub, idx) {
                     if (idx === 3) {
-                        /* चतुर्थ ऐच्छिक विषय जाँच (बिन्दु 3.7–3.8) */
                         var isMinority = MINORITY_ARTS_4TH.indexOf(sub) !== -1;
                         if (isMinority) {
                             addElectiveLecturer(sub, 'कला', 'बिन्दु 3.8 अपवाद (अल्पभाषा/संगीत चतुर्थ ऐच्छिक)');
-                            rules.push('✅ <strong>बिन्दु 3.8 अपवाद (' + sub + '):</strong> अल्पभाषा/संगीत चतुर्थ ऐच्छिक पद भरा होने पर जारी रहेगा (लगातार 3 वर्ष तक <10 नामांकन होने पर बंद)।');
+                            rules.push('✅ <strong>बिन्दु 3.8 अपवाद (' + sub + '):</strong> अल्पभाषा/संगीत चतुर्थ ऐच्छिक पद भरा होने पर जारी रहेगा (लगातार 3 वर्ष तक &lt;10 नामांकन होने पर बंद)।');
                         } else if (eArts > 120 && app.arts4Perm) {
                             addElectiveLecturer(sub, 'कला', 'बिन्दु 3.7 (>120 नामांकन, कक्षा 11 >20 एवं राज्य सरकार पूर्वानुमति)');
-                            rules.push('✅ <strong>बिन्दु 3.7 अतिरिक्त ऐच्छिक (' + sub + '):</strong> कला 11–12 नामांकन ' + eArts + ' (>120), कक्षा 11 में >20 विद्यार्थी एवं राज्य सरकार पूर्वानुमति के आधार पर चतुर्थ ऐच्छिक स्वीकृत।');
+                            rules.push('✅ <strong>बिन्दु 3.7 अतिरिक्त ऐच्छिक (' + sub + '):</strong> कला 11–12 नामांकन ' + eArts + ' (&gt;120), कक्षा 11 में &gt;20 विद्यार्थी एवं राज्य सरकार पूर्वानुमति के आधार पर चतुर्थ ऐच्छिक स्वीकृत।');
                         } else {
-                            rules.push('⚠️ <strong>चतुर्थ ऐच्छिक विषय (' + sub + ' — बिन्दु 3.7–3.8):</strong> कला संकाय में मानक 3 ऐच्छिक विषय ही देय हैं। चतुर्थ ऐच्छिक हेतु 11–12 नामांकन >120, कक्षा 11 में >20 विद्यार्थी एवं राज्य सरकार की पूर्वानुमति (या 3.8 अल्पभाषा/संगीत अपवाद) आवश्यक है — अतः अतिरिक्त पद नहीं जोड़ा गया।');
+                            rules.push('⚠️ <strong>चतुर्थ ऐच्छिक विषय (' + sub + ' — बिन्दु 3.7–3.8):</strong> कला संकाय में मानक 3 ऐच्छिक विषय ही देय हैं। चतुर्थ ऐच्छिक हेतु 11–12 नामांकन &gt;120, कक्षा 11 में &gt;20 विद्यार्थी एवं राज्य सरकार की पूर्वानुमति (या 3.8 अल्पभाषा/संगीत अपवाद) आवश्यक है — अतः अतिरिक्त पद नहीं जोड़ा गया।');
                         }
                     } else {
                         addElectiveLecturer(sub, 'कला', lecBaseRef + ' — कला ऐच्छिक');
@@ -1448,25 +1500,26 @@ footer {
             }
 
             if (hasAgr) {
-                if (hasSci && eAgr < 20) {
-                    rules.push('⚠️ <strong>विज्ञान के साथ कृषि संकाय (बिन्दु 3.9):</strong> कृषि संकाय में छात्र संख्या ' + eAgr + ' (<20) होने के कारण बिन्दु 3.9 के अनुसार कृषि संकाय बंद कर दिया जाएगा (कृषि प्राध्यापक पद देय नहीं)।');
-                } else {
-                    agrList.forEach(function (sub) {
-                        addElectiveLecturer(sub, 'कृषि', lecBaseRef + ' — कृषि ऐच्छिक');
-                    });
-                }
+                agrList.forEach(function (sub) {
+                    addElectiveLecturer(sub, 'कृषि', lecBaseRef + ' — कृषि ऐच्छिक');
+                });
             }
 
-            /* 4. आधार वरिष्ठ अध्यापक एवं अध्यापक लेवल-2 (बिन्दु 1.1.1 – 1.4.5 के अनुसार अक्षरशः) */
+            /* 4. आधार वरिष्ठ अध्यापक एवं अध्यापक लेवल-2 (बिन्दु 1.1.1 – 1.4.5, 2.2, 2.6 अक्षरशः) */
             var srSciSub = hasSci ? (app.sciCombo === 'PCB' ? 'गणित' : (app.sciCombo === 'PCM' ? 'विज्ञान' : null)) : 'गणित/विज्ञान';
             var l2SciSub = hasSci ? (app.sciCombo === 'PCB' ? 'विज्ञान' : 'गणित') : 'विज्ञान/गणित';
+            var allowBaseL2 = has68 && (n68 > 0 || isMGGS);
+
+            if (has68 && n68 === 0 && !isMGGS) {
+                rules.push('ℹ️ कक्षा 6–8 में नामांकन 0 होने के कारण आधार अध्यापक लेवल-2 पद शून्य दर्शाए गए हैं।');
+            }
 
             if (sCnt === 1) {
                 if (hasSci) {
                     if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.1.1 / 1.1.2–1.1.3 (विज्ञान)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (विज्ञान)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1 (विज्ञान)');
-                    if (has68) {
+                    if (allowBaseL2 && !isMGGS) {
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.1.1 / 1.1.5 (विज्ञान)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1 (विज्ञान)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1 (विज्ञान)');
@@ -1475,23 +1528,22 @@ footer {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.1 (कला)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.1 (कला)');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1 (कला)');
-                    if (has68) {
+                    if (allowBaseL2 && !isMGGS) {
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (कला)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1 (कला)');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1 (कला)');
                     }
                     if (n910 > 100) {
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.7 (कला 9–10 >100 छात्र अतिरिक्त व.अ.)');
-                        rules.push('✅ <strong>कला संकाय अतिरिक्त व.अ. (बिन्दु 1.1.7):</strong> कक्षा 9–10 में नामांकन ' + n910 + ' (>100) होने पर वाणिज्य संकाय की तर्ज पर 1 अतिरिक्त वरिष्ठ अध्यापक देय।');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.7 (कला 9–10 >100 छात्र: वाणिज्य तर्ज पर +1 व.अ.)');
+                        rules.push('✅ <strong>कला संकाय अतिरिक्त व.अ. (बिन्दु 1.1.7):</strong> कक्षा 9–10 में नामांकन ' + n910 + ' (&gt;100) होने पर वाणिज्य संकाय की तर्ज पर 1 अतिरिक्त वरिष्ठ अध्यापक देय।');
                     }
                 } else {
-                    /* 1 संकाय वाणिज्य या कृषि */
                     var sNm = hasCom ? 'वाणिज्य' : 'कृषि';
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.1.1 (' + sNm + ')');
-                    if (has68) {
+                    if (allowBaseL2 && !isMGGS) {
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
                         addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान/गणित', 1, 'बिन्दु 1.1.1 (' + sNm + ')');
@@ -1500,58 +1552,72 @@ footer {
             } else if (sCnt === 2) {
                 if (lvl === '1-12') {
                     if (hasSci && (hasArts || hasCom || hasAgr)) {
-                        if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1 (2 संकाय)');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1 / 1.2.5');
+                        if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1(i) (2 संकाय)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(i)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(i)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(i)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(i)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(i) / 1.2.5');
+                        }
                     } else if (hasArts && hasCom) {
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1 (कला+वाणिज्य)');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.2.1');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1(i) (कला+वाणिज्य)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(i)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(i)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(i)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(i)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.2.1(i)');
+                        }
                     } else {
                         /* कृषि+वाणिज्य या कला+कृषि */
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.2.1');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1(i)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1(i)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(i)');
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(i)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(i)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(i)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'विज्ञान', 1, 'बिन्दु 1.2.1(i)');
+                        }
                     }
                 } else if (lvl === '6-12') {
                     if (hasSci && (hasArts || hasAgr)) {
                         if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(ii)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(ii) / 1.2.5');
+                        }
                     } else if (hasSci && hasCom) {
                         if (srSciSub) addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', srSciSub, 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(ii)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', l2SciSub, 1, 'बिन्दु 1.2.1(ii) / 1.2.5');
+                        }
                     } else if (hasArts && hasCom) {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
+                        }
                     } else {
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
                         addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
-                        addSlot('teach', 'l2', 'अध्यापक लेवल-2', (hasAgr && hasCom) ? 'विज्ञान' : 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
+                        if (allowBaseL2 && !isMGGS) {
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'हिन्दी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 1.2.1(ii)');
+                            addSlot('teach', 'l2', 'अध्यापक लेवल-2', (hasAgr && hasCom) ? 'विज्ञान' : 'सामाजिक विज्ञान', 1, 'बिन्दु 1.2.1(ii)');
+                        }
                     }
                 } else {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी/अंग्रेजी', 1, 'बिन्दु 1.2.1(iii)');
@@ -1575,7 +1641,7 @@ footer {
                 }
                 addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', l3Lbl, 1, sRule);
 
-                /* स्वतः पहचान: बिन्दु 1.3.10 / 1.4.10 — कला संकाय में हिन्दी साहित्य या अंग्रेजी साहित्य ऐच्छिक होने पर व.अ. पद देय */
+                /* बिन्दु 1.3.10 / 1.4.10 — कला संकाय में हिन्दी साहित्य या अंग्रेजी साहित्य ऐच्छिक होने पर व.अ. पद देय */
                 if (hasArts && artsList.indexOf('हिन्दी साहित्य') !== -1) {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हिन्दी', 1, 'बिन्दु 1.' + sCnt + '.10 (कला में हिन्दी ऐच्छिक)');
                     rules.push('✅ <strong>बिन्दु 1.' + sCnt + '.10:</strong> 3/4 संकाय में कला संकाय के अंतर्गत हिन्दी साहित्य ऐच्छिक होने पर 1 अतिरिक्त वरिष्ठ अध्यापक (हिन्दी) देय।');
@@ -1585,29 +1651,42 @@ footer {
                     rules.push('✅ <strong>बिन्दु 1.' + sCnt + '.10:</strong> 3/4 संकाय में कला संकाय के अंतर्गत अंग्रेजी साहित्य ऐच्छिक होने पर 1 अतिरिक्त वरिष्ठ अध्यापक (अंग्रेजी) देय।');
                 }
 
-                if (has68) {
+                if (allowBaseL2 && !isMGGS) {
                     addSlot('teach', 'l2', 'अध्यापक लेवल-2', hasSci ? l2SciSub : 'विज्ञान', 1, sRule);
                     addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'सामाजिक विज्ञान', 1, sRule);
                 }
             }
 
-            /* 5. आधार अध्यापक लेवल-1 (कक्षा 1–5) + अतिरिक्त नामांकन (बिन्दु 1.1.8(4)) */
+            /* MGGS 11–12 में बिन्दु 2.2 के अनुसार अध्यापक लेवल-2 (संविदा L-2 कटौती सहित) */
+            if (isMGGS) {
+                var mggsL2Net = Math.max(0, 2 - (Number(app.mggsCl2) || 0));
+                if (mggsL2Net >= 1) addSlot('teach', 'l2', 'अध्यापक लेवल-2', 'अंग्रेजी', 1, 'बिन्दु 2.2 (MGGS कक्षा 6–8)');
+                if (mggsL2Net >= 2) addSlot('teach', 'l2', 'अध्यापक लेवल-2', hasSci ? l2SciSub : 'विज्ञान/गणित', 1, 'बिन्दु 2.2 (MGGS कक्षा 6–8)');
+            }
+
+            /* 5. आधार अध्यापक लेवल-1 (कक्षा 1–5) + अतिरिक्त नामांकन (बिन्दु 1.1.8(4) एवं MGGS 2.1) */
             if (has15) {
-                var baseL1 = (sCnt >= 3) ? 3 : 2;
-                if (isMGGS) baseL1 = Math.max(0, 5 - (Number(app.mggsCl1) || 0));
-                var totalL1 = baseL1;
-                if (!isMGGS && n15 > 60) {
-                    if (n15 <= 200) totalL1 = baseL1 + Math.ceil((n15 - 60) / 30);
-                    else totalL1 = baseL1 + 5 + Math.ceil((n15 - 200) / 40);
-                }
-                addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5)', totalL1, isMGGS ? 'बिन्दु 2.1 (MGGS)' : 'बिन्दु 1.' + sCnt + '.1 व 1.1.8(4)');
-                if (n15 > 150) {
-                    addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हैड टीचर (कक्षा 1–5 >150)', 1, 'बिन्दु 1.1.8(4)(ii)');
-                    rules.push('✅ <strong>कक्षा 1–5 हैड टीचर (बिन्दु 1.1.8(4)(ii)):</strong> कक्षा 1–5 नामांकन ' + n15 + ' (>150) होने पर 1 वरिष्ठ अध्यापक (हैड टीचर कार्य हेतु) देय।');
+                if (isMGGS) {
+                    var mggsL1 = Math.max(0, 5 - (Number(app.mggsCl1) || 0));
+                    addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5)', mggsL1, 'बिन्दु 2.1 (MGGS 5 - ' + (app.mggsCl1 || 0) + ' संविदा)');
+                } else if (n15 > 0) {
+                    var baseL1 = (sCnt >= 3) ? 3 : 2;
+                    var totalL1 = baseL1;
+                    if (n15 > 60) {
+                        if (n15 <= 200) totalL1 = baseL1 + Math.ceil((n15 - 60) / 30);
+                        else totalL1 = baseL1 + 5 + Math.ceil((n15 - 200) / 40);
+                    }
+                    addSlot('teach', 'l1', 'अध्यापक लेवल-1', 'सामान्य (कक्षा 1–5)', totalL1, 'बिन्दु 1.' + sCnt + '.1 व 1.1.8(4)');
+                    if (n15 > 150) {
+                        addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'हैड टीचर (कक्षा 1–5 >150)', 1, 'बिन्दु 1.1.8(4)(ii)');
+                        rules.push('✅ <strong>कक्षा 1–5 हैड टीचर (बिन्दु 1.1.8(4)(ii)):</strong> कक्षा 1–5 नामांकन ' + n15 + ' (&gt;150) होने पर 1 वरिष्ठ अध्यापक (हैड टीचर कार्य हेतु) देय।');
+                    }
+                } else {
+                    rules.push('ℹ️ कक्षा 1–5 में नामांकन 0 होने के कारण अध्यापक लेवल-1 का पद शून्य है।');
                 }
             }
 
-            /* 6. अतिरिक्त नामांकन (औसतन वृद्धि — बिन्दु 1.1.8) */
+            /* 6. अतिरिक्त नामांकन (औसतन वृद्धि — बिन्दु 1.1.8, 1.2.9, 1.3.11, 1.4.11) */
             var streamEnrMap = [
                 { k: 'arts', name: 'कला', enr: eArts, subs: artsList.slice(0, 3) },
                 { k: 'sci',  name: 'विज्ञान', enr: eSci,  subs: sciList.slice(0, 3) },
@@ -1629,7 +1708,6 @@ footer {
                         } else if (app.sciCombo === 'PCM') {
                             addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 1, 'बिन्दु 1.1.8 (विज्ञान PCM 141–180)');
                         } else {
-                            /* बिन्दु 1.1.8 कॉलम (7) PCMB: 2 अतिरिक्त वरिष्ठ अध्यापक */
                             addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', 'गणित', 2, 'बिन्दु 1.1.8 कॉलम 7 (विज्ञान PCMB 141–180: 02 व.अ.)');
                         }
                     } else {
@@ -1665,24 +1743,38 @@ footer {
                 }
             }
 
-            /* 7. शारीरिक शिक्षक (3.11) */
-            var ptiSub = totalEnr > 750 ? 'ग्रेड-I (>750 छात्र)' : (totalEnr >= 251 ? 'ग्रेड-II (251–750 छात्र)' : 'ग्रेड-III (≤250 छात्र)');
-            addSlot('teach', 'pti', 'शारीरिक शिक्षक', ptiSub, 1, 'बिन्दु 3.11 (' + totalEnr + ' छात्र)');
+            /* 7. शारीरिक शिक्षक (बिन्दु 3.11 एवं MGGS 2.4) */
+            var ptiSub = '';
+            if (isMGGS) {
+                ptiSub = totalEnr > 750 ? 'ग्रेड-I (>750 छात्र)' : 'वरिष्ठ शारीरिक शिक्षा अध्यापक (MGGS)';
+            } else {
+                ptiSub = totalEnr > 750 ? 'ग्रेड-I (>750 छात्र)' : (totalEnr >= 251 ? 'ग्रेड-II (251–750 छात्र)' : 'ग्रेड-III (≤250 छात्र)');
+            }
+            addSlot('teach', 'pti', 'शारीरिक शिक्षक', ptiSub, 1, isMGGS ? 'बिन्दु 2.4 / 3.11' : ('बिन्दु 3.11 (' + totalEnr + ' छात्र)'));
 
-            /* 8. पुस्तकालयाध्यक्ष (3.10 / 6.4) व कम्प्यूटर अनुदेशक (2.9 / 3.13) */
-            var libEligible = (n612 > 200) && !(isUpgraded && app.upgradeYr === 1);
+            /* 8. पुस्तकालयाध्यक्ष (बिन्दु 2.4, 3.10, 6.4) व कम्प्यूटर अनुदेशक (बिन्दु 2.4, 2.9, 3.13) */
+            var libEligible = isMGGS ? true : ((n612 > 200) && !(isUpgraded && app.upgradeYr === 1));
             if (libEligible) {
-                addSlot('lab', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 3.10 (कक्षा 6–12 >200 छात्र)');
+                addSlot('lab', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, isMGGS ? 'बिन्दु 2.4 (MGGS)' : 'बिन्दु 3.10 (कक्षा 6–12 >200 छात्र)');
             } else {
                 rules.push('ℹ️ <strong>पुस्तकालयाध्यक्ष (बिन्दु 3.10 / 3.13 / 6.4):</strong> ' + (isUpgraded && app.upgradeYr === 1 ? 'नवक्रमोन्नत प्रथम वर्ष' : 'कक्षा 6–12 नामांकन ' + n612 + ' (≤200)') + ' होने से पुस्तकालयाध्यक्ष देय नहीं; कम्प्यूटर अनुदेशक पुस्तकालय प्रभार संभालेंगे।');
             }
-            if (app.hasCsOpt) {
-                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.9 (कम्प्यूटर विज्ञान ऐच्छिक)');
-            } else if (app.hasIctLab || !libEligible) {
-                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', 'बेसिक कम्प्यूटर अनुदेशक', 1, app.hasIctLab ? 'बिन्दु 2.9 (ICT/कम्प्यूटर लैब)' : 'बिन्दु 3.13 (पुस्तकालयाध्यक्ष न होने पर)');
-            }
 
-            /* 9. प्रयोगशाला सहायक व प्रयोगशाला सेवक (बिन्दु 4.3 एवं 6.5 — PCM=2+2, PCB/PCMB=3+3, विज्ञान+कृषि/भूगोल पर +1+1) */
+            var compGiven = '';
+            if (app.hasCsOpt) {
+                compGiven = 'वरिष्ठ कम्प्यूटर अनुदेशक';
+                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', compGiven, 1, 'बिन्दु 2.9 (ICT लैब + कम्प्यूटर विज्ञान ऐच्छिक)');
+                rules.push('✅ <strong>वरिष्ठ कम्प्यूटर अनुदेशक (बिन्दु 2.9):</strong> कम्प्यूटर/ICT लैब के साथ कम्प्यूटर विज्ञान ऐच्छिक विषय संचालित होने पर बेसिक के स्थान पर 1 वरिष्ठ कम्प्यूटर अनुदेशक देय।');
+            } else if (isMGGS || app.hasIctLab || !libEligible) {
+                compGiven = 'बेसिक कम्प्यूटर अनुदेशक';
+                var cReason = isMGGS ? 'बिन्दु 2.4 / 2.9 (MGGS)' : (app.hasIctLab ? 'बिन्दु 2.9 (कम्प्यूटर/ICT लैब)' : 'बिन्दु 3.13 (पुस्तकालयाध्यक्ष स्वीकृत न होने पर)');
+                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', compGiven, 1, cReason);
+            } else {
+                rules.push('ℹ️ <strong>कम्प्यूटर अनुदेशक देय नहीं (बिन्दु 2.9 व 3.13):</strong> कक्षा 6–12 में &gt;200 नामांकन होने से पुस्तकालयाध्यक्ष स्वीकृत है तथा कम्प्यूटर/ICT लैब व कम्प्यूटर विज्ञान ऐच्छिक विषय न होने से कम्प्यूटर अनुदेशक देय नहीं।');
+            }
+            libCompSummary = '📚 पुस्तकालयाध्यक्ष: ' + (libEligible ? 'देय (1)' : 'देय नहीं (≤200 / प्रथम वर्ष)') + ' | 💻 कम्प्यूटर अनुदेशक: ' + (compGiven ? (compGiven + ' (1)') : 'देय नहीं (लैब नहीं व पुस्तकालयाध्यक्ष स्वीकृत)');
+
+            /* 9. प्रयोगशाला सहायक व प्रयोगशाला सेवक (बिन्दु 2.4, 4.3 एवं 6.5) */
             var hasGeoInArts = hasArts && artsList.indexOf('भूगोल') !== -1;
             if (hasSci) {
                 var baseLab = (app.sciCombo === 'PCM') ? 2 : 3;
@@ -1697,14 +1789,15 @@ footer {
                     rules.push('ℹ️ <strong>नवक्रमोन्नत प्रथम वर्ष प्रयोगशाला (बिन्दु 6.5):</strong> प्रथम वर्ष में विज्ञान संकाय हेतु केवल 1 प्रयोगशाला सहायक व 1 प्रयोगशाला सेवक देय (शेष पद द्वितीय वर्ष में बिन्दु 4.3 अनुसार)।');
                 } else {
                     var labComboLbl = app.sciCombo === 'PCM' ? 'भौतिकी+रसायन+गणित (2+2)' : 'भौतिकी+रसायन+जीव विज्ञान (3+3)';
-                    var labRuleTxt = '✅ <strong>प्रयोगशाला पद (बिन्दु 4.3):</strong> विज्ञान ' + labComboLbl + (labExtraReason.length ? (' + ' + labExtraReason.join(' व ') + ' होने पर +1 अतिरिक्त') : '') + ' → कुल ' + labCnt + ' प्रयोगशाला सहायक एवं ' + labCnt + ' प्रयोगशाला सेवक देय।';
-                    rules.push(labRuleTxt);
+                    rules.push('✅ <strong>प्रयोगशाला पद (बिन्दु 4.3):</strong> विज्ञान ' + labComboLbl + (labExtraReason.length ? (' + ' + labExtraReason.join(' व ') + ' होने पर +1 अतिरिक्त') : '') + ' → कुल ' + labCnt + ' प्रयोगशाला सहायक एवं ' + labCnt + ' प्रयोगशाला सेवक देय।');
                 }
                 addSlot('lab', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (विज्ञान' + (labExtraReason.length ? ' + ' + labExtraReason.join('/') : '') + ')', labCnt, 'बिन्दु 4.3' + (isUpgraded && app.upgradeYr === 1 ? ' / 6.5' : ''));
                 addSlot('lab', 'lab_att', 'प्रयोगशाला सेवक', 'प्रयोगशाला सेवक', labCnt, 'बिन्दु 4.3' + (isUpgraded && app.upgradeYr === 1 ? ' / 6.5' : ''));
+            } else if (isMGGS) {
+                addSlot('lab', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (MGGS)', 1, 'बिन्दु 2.4 (MGGS)');
             }
 
-            /* 10. मंत्रालयिक एवं चतुर्थ श्रेणी कर्मचारी (बिन्दु 4.1 — कक्षा 1 से 12 नामांकन आधार / MGGS 2.10) */
+            /* 10. मंत्रालयिक एवं चतुर्थ श्रेणी कर्मचारी (बिन्दु 4.1 — कक्षा 1–12 नामांकन आधार / MGGS 2.10) */
             if (isMGGS) {
                 addSlot('min', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
                 addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
@@ -1731,7 +1824,7 @@ footer {
                     addSlot('min', 'aao', 'प्रशासनिक अधिकारी (अति./सहा.)', 'अतिरिक्त प्रशासनिक अधिकारी', 1, 'बिन्दु 4.1 (>1000 छात्र)');
                     addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1 (>1000 छात्र)');
                     addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 4, 'बिन्दु 4.1 (>1000 छात्र)');
-                    rules.push('✅ <strong>मंत्रालयिक व चतुर्थ श्रेणी (बिन्दु 4.1 — ' + totalEnr + ' छात्र, >1000):</strong> कनिष्ठ सहायक-2, वरिष्ठ सहायक/सहा.प्रशा.अधि.-2, अति.प्रशा.अधि.-1, चतुर्थ श्रेणी-2 एवं जमादार-4 देय।');
+                    rules.push('✅ <strong>मंत्रालयिक व चतुर्थ श्रेणी (बिन्दु 4.1 — ' + totalEnr + ' छात्र, &gt;1000):</strong> कनिष्ठ सहायक-2, वरिष्ठ सहायक/सहा.प्रशा.अधि.-2, अति.प्रशा.अधि.-1, चतुर्थ श्रेणी-2 एवं जमादार-4 देय।');
                 }
             }
 
@@ -1748,16 +1841,8 @@ footer {
                 }
             }
 
-            /* 12. MGGS बाल वाटिका (बिन्दु 2.8) यदि कक्षा 11–12 के साथ संचालित हो */
-            if (isMGGS && app.bvEnr > 0) {
-                var bvBase2 = 6;
-                var bvExtra2 = 0;
-                if (app.bvEnr > 75) bvExtra2 += avgGrowthSteps(Math.min(app.bvEnr, 100), 75, 25);
-                if (app.bvEnr > 100) bvExtra2 += avgGrowthSteps(Math.min(app.bvEnr, 125), 100, 25);
-                if (app.bvEnr > 125) bvExtra2 += avgGrowthSteps(app.bvEnr, 125, 25);
-                addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvBase2 + bvExtra2, 'बिन्दु 2.8 (बाल वाटिका)');
-                rules.push('✅ <strong>बाल वाटिका (बिन्दु 2.8):</strong> ' + app.bvEnr + ' नामांकन पर कुल ' + (bvBase2 + bvExtra2) + ' पूर्व प्राथमिक शिक्षक देय।');
-            }
+            /* 12. MGGS बाल वाटिका (बिन्दु 2.8) */
+            applyBalVatika();
         }
 
         /* विशेष शिक्षा पद (बिन्दु 3.15.1 – 3.15.3 — केवल शर्त पूर्ण होने पर) */
@@ -1774,7 +1859,7 @@ footer {
             rules.push('✅ <strong>विशेष शिक्षा (बिन्दु 3.15.3):</strong> 10,000+ आबादी/जिला मुख्यालय पर 11–12 अधिकतम दिव्यांग नामांकन विद्यालय में 1 प्राध्यापक (विशेष शिक्षा) देय।');
         }
 
-        /* ========== कार्यरत कार्मिकों की मैपिंग व अधिशेष निर्णय (बिन्दु 5.3 — कनिष्ठतम/कम ठहराव अधिशेष) ========== */
+        /* ========== कार्यरत कार्मिकों की मैपिंग व अधिशेष निर्णय (बिन्दु 5.3 — ठहराव अनुसार कनिष्ठतम अधिशेष) ========== */
         var slotMap = {};
         slots.forEach(function (sl) {
             slotMap[sl.key] = { slot: sl, capacity: sl.count, assigned: [] };
@@ -1909,10 +1994,9 @@ footer {
             teachRows: teachRows, labRows: labRows, minRows: minRows, nonTeachRows: nonTeachRows, extraRows: extraRows,
             teachTotal: teachTotal, labTotal: labTotal, minTotal: minTotal, nonTeachTotal: nonTeachTotal, grandTotal: grandTotal,
             safeCount: safeCount, surplusCount: surplusCount, vacantCount: vacantCount,
-            verdicts: verdicts, rules: rules, slots: slots
+            verdicts: verdicts, rules: rules, slots: slots, libCompSummary: libCompSummary
         };
     }
-
     /* ===== चयनित संकाय के अनुसार ही Step-2 विषय ड्रॉपडाउन अपडेट करें ===== */
     function updateStaffSubjects(latestRes) {
         var c = $('st-cadre').value;
@@ -2044,6 +2128,8 @@ footer {
         syncVisibility();
         var res = computeSecondaryStaffing();
         updateStaffSubjects(res);
+
+        if ($('lib-comp-live-note')) $('lib-comp-live-note').textContent = res.libCompSummary || '';
 
         /* खुले हुए व्याख्याता पदों के चिप्स (Step 1 में तुरंत प्रीव्यू) */
         var openLecs = res.slots.filter(function (s) { return s.cadreKey === 'lecturer'; });
@@ -2310,8 +2396,22 @@ footer {
         bindChk('chk-arts4-perm', 'arts4Perm');
         bindChk('chk-sci-extra-agri', 'sciExtraAgri');
         bindChk('chk-peeo', 'isPeeo');
-        bindChk('chk-ict-lab', 'hasIctLab');
-        bindChk('chk-cs-opt', 'hasCsOpt');
+        $('chk-ict-lab').onchange = function () {
+            app.hasIctLab = this.checked;
+            if (!this.checked && app.hasCsOpt) {
+                app.hasCsOpt = false;
+                $('chk-cs-opt').checked = false;
+            }
+            renderAll();
+        };
+        $('chk-cs-opt').onchange = function () {
+            app.hasCsOpt = this.checked;
+            if (this.checked && !app.hasIctLab) {
+                app.hasIctLab = true;
+                $('chk-ict-lab').checked = true;
+            }
+            renderAll();
+        };
         bindChk('chk-sp-l12', 'spL12');
         bindChk('chk-sp-sr', 'spSr');
         bindChk('chk-sp-lec', 'spLec');
