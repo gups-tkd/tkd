@@ -1303,9 +1303,9 @@ footer {
                     addSlot('teach', 'sr_teacher', 'वरिष्ठ अध्यापक', sb, 1, 'बिन्दु 2.4 (MGGS कक्षा 9 — 6 व.अ.)');
                 });
                 addSlot('teach', 'pti', 'शारीरिक शिक्षक', 'वरिष्ठ शारीरिक शिक्षक (MGGS)', 1, 'बिन्दु 2.4');
-                addSlot('nonteach', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 2.4');
-                addSlot('nonteach', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (MGGS)', 1, 'बिन्दु 2.4');
-                addSlot('nonteach', 'comp', 'कम्प्यूटर अनुदेशक', app.hasCsOpt ? 'वरिष्ठ कम्प्यूटर अनुदेशक' : 'बेसिक कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.4 / 2.9');
+                addSlot('lab', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 2.4');
+                addSlot('lab', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (MGGS)', 1, 'बिन्दु 2.4');
+                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', app.hasCsOpt ? 'वरिष्ठ कम्प्यूटर अनुदेशक' : 'बेसिक कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.4 / 2.9');
             }
             if (app.bvEnr > 0) {
                 var bvBase = 6;
@@ -1315,9 +1315,9 @@ footer {
                 if (app.bvEnr > 125) bvExtra += avgGrowthSteps(app.bvEnr, 125, 25);
                 addSlot('teach', 'l1', 'पूर्व प्राथमिक / बाल वाटिका शिक्षक', 'बाल वाटिका (Nursery/LKG/UKG)', bvBase + bvExtra, 'बिन्दु 2.8');
             }
-            if (app.mggsMax >= 9) addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 9)');
-            if (app.mggsMax >= 8) addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 8)');
-            addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
+            if (app.mggsMax >= 9) addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 9)');
+            if (app.mggsMax >= 8) addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS कक्षा 8)');
+            addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
         } else {
             /* ========== शाखा B: उच्च माध्यमिक विद्यालय (सामान्य / MGGS 11–12 / नवक्रमोन्नत) ========== */
             var secTable = {
@@ -1647,70 +1647,79 @@ footer {
             /* 8. पुस्तकालयाध्यक्ष (3.10 / 6.4) व कम्प्यूटर अनुदेशक (2.9 / 3.13) */
             var libEligible = (n612 > 200) && !(isUpgraded && app.upgradeYr === 1);
             if (libEligible) {
-                addSlot('nonteach', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 3.10 (कक्षा 6–12 >200 छात्र)');
+                addSlot('lab', 'librarian', 'पुस्तकालयाध्यक्ष', 'ग्रेड I/II/III', 1, 'बिन्दु 3.10 (कक्षा 6–12 >200 छात्र)');
             } else {
                 rules.push('ℹ️ <strong>पुस्तकालयाध्यक्ष (बिन्दु 3.10 / 3.13 / 6.4):</strong> ' + (isUpgraded && app.upgradeYr === 1 ? 'नवक्रमोन्नत प्रथम वर्ष' : 'कक्षा 6–12 नामांकन ' + n612 + ' (≤200)') + ' होने से पुस्तकालयाध्यक्ष देय नहीं; कम्प्यूटर अनुदेशक पुस्तकालय प्रभार संभालेंगे।');
             }
             if (app.hasCsOpt) {
-                addSlot('nonteach', 'comp', 'कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.9 (कम्प्यूटर विज्ञान ऐच्छिक)');
+                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', 'वरिष्ठ कम्प्यूटर अनुदेशक', 1, 'बिन्दु 2.9 (कम्प्यूटर विज्ञान ऐच्छिक)');
             } else if (app.hasIctLab || !libEligible) {
-                addSlot('nonteach', 'comp', 'कम्प्यूटर अनुदेशक', 'बेसिक कम्प्यूटर अनुदेशक', 1, app.hasIctLab ? 'बिन्दु 2.9 (ICT/कम्प्यूटर लैब)' : 'बिन्दु 3.13 (पुस्तकालयाध्यक्ष न होने पर)');
+                addSlot('lab', 'comp', 'कम्प्यूटर अनुदेशक', 'बेसिक कम्प्यूटर अनुदेशक', 1, app.hasIctLab ? 'बिन्दु 2.9 (ICT/कम्प्यूटर लैब)' : 'बिन्दु 3.13 (पुस्तकालयाध्यक्ष न होने पर)');
             }
 
-            /* 9. प्रयोगशाला सहायक व सेवक (बिन्दु 4.3 एवं 6.5 — कला में भूगोल या कृषि संकाय की स्वतः पहचान!) */
+            /* 9. प्रयोगशाला सहायक व प्रयोगशाला सेवक (बिन्दु 4.3 एवं 6.5 — PCM=2+2, PCB/PCMB=3+3, विज्ञान+कृषि/भूगोल पर +1+1) */
             var hasGeoInArts = hasArts && artsList.indexOf('भूगोल') !== -1;
             if (hasSci) {
-                var labCnt = (app.sciCombo === 'PCM') ? 2 : 3;
+                var baseLab = (app.sciCombo === 'PCM') ? 2 : 3;
+                var labCnt = baseLab;
                 var labExtraReason = [];
-                if (hasAgr || app.sciExtraAgri) { labCnt += 1; labExtraReason.push('कृषि'); }
-                else if (hasGeoInArts) { labCnt += 1; labExtraReason.push('भूगोल'); }
+                if (hasAgr || app.sciExtraAgri) labExtraReason.push('कृषि संकाय');
+                if (hasGeoInArts) labExtraReason.push('भूगोल विषय');
+                if (labExtraReason.length > 0) labCnt += 1;
+
                 if (isUpgraded && app.upgradeYr === 1) {
                     labCnt = 1;
-                    rules.push('ℹ️ <strong>नवक्रमोन्नत प्रथम वर्ष प्रयोगशाला (बिन्दु 6.5):</strong> प्रथम वर्ष में विज्ञान हेतु केवल 1 प्रयोगशाला सहायक व 1 सेवक देय।');
-                } else if (labExtraReason.length) {
-                    rules.push('✅ <strong>अतिरिक्त प्रयोगशाला पद (बिन्दु 4.3):</strong> विज्ञान के साथ ' + labExtraReason.join('/') + ' संचालित होने से +1 अतिरिक्त प्रयोगशाला सहायक व +1 प्रयोगशाला सेवक (कुल ' + labCnt + '+' + labCnt + ') देय।');
+                    rules.push('ℹ️ <strong>नवक्रमोन्नत प्रथम वर्ष प्रयोगशाला (बिन्दु 6.5):</strong> प्रथम वर्ष में विज्ञान संकाय हेतु केवल 1 प्रयोगशाला सहायक व 1 प्रयोगशाला सेवक देय (शेष पद द्वितीय वर्ष में बिन्दु 4.3 अनुसार)।');
+                } else {
+                    var labComboLbl = app.sciCombo === 'PCM' ? 'भौतिकी+रसायन+गणित (2+2)' : 'भौतिकी+रसायन+जीव विज्ञान (3+3)';
+                    var labRuleTxt = '✅ <strong>प्रयोगशाला पद (बिन्दु 4.3):</strong> विज्ञान ' + labComboLbl + (labExtraReason.length ? (' + ' + labExtraReason.join(' व ') + ' होने पर +1 अतिरिक्त') : '') + ' → कुल ' + labCnt + ' प्रयोगशाला सहायक एवं ' + labCnt + ' प्रयोगशाला सेवक देय।';
+                    rules.push(labRuleTxt);
                 }
-                addSlot('nonteach', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (विज्ञान' + (labExtraReason.length ? '/' + labExtraReason.join('/') : '') + ')', labCnt, 'बिन्दु 4.3 / 6.5');
-                addSlot('nonteach', 'lab_att', 'प्रयोगशाला सेवक', 'प्रयोगशाला सेवक', labCnt, 'बिन्दु 4.3 / 6.5');
+                addSlot('lab', 'lab_asst', 'प्रयोगशाला सहायक', 'प्रयोगशाला (विज्ञान' + (labExtraReason.length ? ' + ' + labExtraReason.join('/') : '') + ')', labCnt, 'बिन्दु 4.3' + (isUpgraded && app.upgradeYr === 1 ? ' / 6.5' : ''));
+                addSlot('lab', 'lab_att', 'प्रयोगशाला सेवक', 'प्रयोगशाला सेवक', labCnt, 'बिन्दु 4.3' + (isUpgraded && app.upgradeYr === 1 ? ' / 6.5' : ''));
             }
 
-            /* 10. मंत्रालयिक व चतुर्थ श्रेणी (4.1 / MGGS 2.10) */
+            /* 10. मंत्रालयिक एवं चतुर्थ श्रेणी कर्मचारी (बिन्दु 4.1 — कक्षा 1 से 12 नामांकन आधार / MGGS 2.10) */
             if (isMGGS) {
-                addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
-                addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
-                addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
-            } else {
+                addSlot('min', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
+                addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 2.10 (MGGS)');
+                addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'सहायक कर्मचारी', 3, 'बिन्दु 2.10 (MGGS)');
+            } else if (totalEnr > 0) {
                 if (totalEnr <= 100) {
-                    addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (≤100 छात्र)');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1');
+                    addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (1–12 नामांकन ≤100)');
+                    addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1 (≤100)');
+                    rules.push('✅ <strong>मंत्रालयिक व चतुर्थ श्रेणी (बिन्दु 4.1 — ' + totalEnr + ' छात्र, 100 तक):</strong> कनिष्ठ सहायक-1 एवं चतुर्थ श्रेणी कर्मचारी-2 देय।');
                 } else if (totalEnr <= 500) {
-                    addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (101–500 छात्र)');
-                    addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 3, 'बिन्दु 4.1');
+                    addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (101–500 तक)');
+                    addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.1 (101–500 तक)');
+                    addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 3, 'बिन्दु 4.1 (101–500 तक)');
+                    rules.push('✅ <strong>मंत्रालयिक व चतुर्थ श्रेणी (बिन्दु 4.1 — ' + totalEnr + ' छात्र, 101–500):</strong> कनिष्ठ सहायक-1, वरिष्ठ सहायक/सहा.प्रशा.अधि.-1 एवं चतुर्थ श्रेणी कर्मचारी-3 देय।');
                 } else if (totalEnr <= 1000) {
-                    addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (501–1000 छात्र)');
-                    addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 2, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 3, 'बिन्दु 4.1');
+                    addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.1 (501–1000 तक)');
+                    addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 2, 'बिन्दु 4.1 (501–1000 तक)');
+                    addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1 (501–1000 तक)');
+                    addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 3, 'बिन्दु 4.1 (501–1000 तक)');
+                    rules.push('✅ <strong>मंत्रालयिक व चतुर्थ श्रेणी (बिन्दु 4.1 — ' + totalEnr + ' छात्र, 501–1000):</strong> कनिष्ठ सहायक-1, वरिष्ठ सहायक/सहा.प्रशा.अधि.-2, चतुर्थ श्रेणी-2 एवं जमादार-3 देय।');
                 } else {
-                    addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 2, 'बिन्दु 4.1 (>1000 छात्र)');
-                    addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 2, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'aao', 'प्रशासनिक अधिकारी (AAO/Addl.AO)', 'अतिरिक्त प्रशासनिक अधिकारी', 1, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1');
-                    addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 4, 'बिन्दु 4.1');
+                    addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 2, 'बिन्दु 4.1 (>1000 छात्र)');
+                    addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 2, 'बिन्दु 4.1 (>1000 छात्र)');
+                    addSlot('min', 'aao', 'प्रशासनिक अधिकारी (अति./सहा.)', 'अतिरिक्त प्रशासनिक अधिकारी', 1, 'बिन्दु 4.1 (>1000 छात्र)');
+                    addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 2, 'बिन्दु 4.1 (>1000 छात्र)');
+                    addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'जमादार', 4, 'बिन्दु 4.1 (>1000 छात्र)');
+                    rules.push('✅ <strong>मंत्रालयिक व चतुर्थ श्रेणी (बिन्दु 4.1 — ' + totalEnr + ' छात्र, >1000):</strong> कनिष्ठ सहायक-2, वरिष्ठ सहायक/सहा.प्रशा.अधि.-2, अति.प्रशा.अधि.-1, चतुर्थ श्रेणी-2 एवं जमादार-4 देय।');
                 }
             }
 
-            /* 11. PEEO / UCEEO अतिरिक्त पद (4.2) */
+            /* 11. PEEO / UCEEO अतिरिक्त पद (बिन्दु 4.2) */
             if (app.isPeeo) {
-                addSlot('nonteach', 'aao', 'प्रशासनिक अधिकारी (AAO/Addl.AO)', 'सहायक प्रशासनिक अधिकारी (PEEO)', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
-                addSlot('nonteach', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
-                addSlot('nonteach', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 1, 'बिन्दु 4.2 (PEEO/UCEEO)');
+                addSlot('min', 'aao', 'प्रशासनिक अधिकारी (अति./सहा.)', 'सहायक प्रशासनिक अधिकारी (PEEO/UCEEO)', 1, 'बिन्दु 4.2 (PEEO/UCEEO अतिरिक्त)');
+                addSlot('min', 'jr_asst', 'कनिष्ठ सहायक', 'कनिष्ठ सहायक', 1, 'बिन्दु 4.2 (PEEO/UCEEO अतिरिक्त)');
+                addSlot('min', 'class4', 'चतुर्थ श्रेणी / जमादार / सहायक कर्मी', 'चतुर्थ श्रेणी कर्मचारी', 1, 'बिन्दु 4.2 (PEEO/UCEEO अतिरिक्त)');
                 if (Number(app.peeoSubSchools) >= 10) {
-                    addSlot('nonteach', 'sr_asst', 'वरिष्ठ सहायक', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.2 (≥10 अधीनस्थ विद्यालय)');
-                    rules.push('✅ <strong>PEEO/UCEEO अतिरिक्त वरिष्ठ सहायक (बिन्दु 4.2):</strong> अधीनस्थ विद्यालय ' + app.peeoSubSchools + ' (≥10) होने पर 1 अतिरिक्त वरिष्ठ सहायक भी शामिल।');
+                    addSlot('min', 'sr_asst', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 'वरिष्ठ सहायक / सहा.प्रशा.अधि.', 1, 'बिन्दु 4.2 (≥10 अधीनस्थ विद्यालय: +1 वरिष्ठ सहायक)');
+                    rules.push('✅ <strong>PEEO/UCEEO अतिरिक्त पद (बिन्दु 4.2):</strong> 1 सहायक प्रशासनिक अधिकारी, 1 कनिष्ठ सहायक, 1 चतुर्थ श्रेणी कर्मचारी तथा अधीनस्थ विद्यालय ' + app.peeoSubSchools + ' (≥10) होने पर 1 अतिरिक्त वरिष्ठ सहायक देय।');
                 } else {
-                    rules.push('✅ <strong>PEEO/UCEEO अतिरिक्त पद (बिन्दु 4.2):</strong> 1 AAO, 1 कनिष्ठ सहायक व 1 चतुर्थ श्रेणी कर्मचारी जोड़े गए।');
+                    rules.push('✅ <strong>PEEO/UCEEO अतिरिक्त पद (बिन्दु 4.2):</strong> 1 सहायक प्रशासनिक अधिकारी, 1 कनिष्ठ सहायक एवं 1 चतुर्थ श्रेणी कर्मचारी अतिरिक्त देय (≥10 अधीनस्थ विद्यालय होने पर +1 वरिष्ठ सहायक)।');
                 }
             }
         }
@@ -1791,7 +1800,9 @@ footer {
         });
 
         var teachSlots = slots.filter(function (s) { return s.group === 'teach'; });
-        var nonTeachSlots = slots.filter(function (s) { return s.group === 'nonteach'; });
+        var labSlots = slots.filter(function (s) { return s.group === 'lab'; });
+        var minSlots = slots.filter(function (s) { return s.group === 'min'; });
+        var nonTeachSlots = labSlots.concat(minSlots);
 
         function toRow(sl) {
             var b = slotMap[sl.key];
@@ -1808,7 +1819,9 @@ footer {
         }
 
         var teachRows = teachSlots.map(toRow);
-        var nonTeachRows = nonTeachSlots.map(toRow);
+        var labRows = labSlots.map(toRow);
+        var minRows = minSlots.map(toRow);
+        var nonTeachRows = labRows.concat(minRows);
 
         var extraZero = {};
         verdicts.forEach(function (v) {
@@ -1832,7 +1845,9 @@ footer {
         var extraRows = Object.keys(extraZero).map(function (k) { return extraZero[k]; });
 
         var teachTotal = teachSlots.reduce(function (a, s) { return a + s.count; }, 0);
-        var nonTeachTotal = nonTeachSlots.reduce(function (a, s) { return a + s.count; }, 0);
+        var labTotal = labSlots.reduce(function (a, s) { return a + s.count; }, 0);
+        var minTotal = minSlots.reduce(function (a, s) { return a + s.count; }, 0);
+        var nonTeachTotal = labTotal + minTotal;
         var grandTotal = teachTotal + nonTeachTotal;
         var safeCount = verdicts.filter(function (v) { return v.status === 'safe'; }).length;
         var surplusCount = verdicts.filter(function (v) { return v.status === 'surplus'; }).length;
@@ -1841,8 +1856,8 @@ footer {
         return {
             lvl: lvl, sCnt: sCnt, streams: streams, sections: sections,
             n15: n15, n68: n68, n910: n910, n1112: n1112, totalEnr: totalEnr,
-            teachRows: teachRows, nonTeachRows: nonTeachRows, extraRows: extraRows,
-            teachTotal: teachTotal, nonTeachTotal: nonTeachTotal, grandTotal: grandTotal,
+            teachRows: teachRows, labRows: labRows, minRows: minRows, nonTeachRows: nonTeachRows, extraRows: extraRows,
+            teachTotal: teachTotal, labTotal: labTotal, minTotal: minTotal, nonTeachTotal: nonTeachTotal, grandTotal: grandTotal,
             safeCount: safeCount, surplusCount: surplusCount, vacantCount: vacantCount,
             verdicts: verdicts, rules: rules, slots: slots
         };
@@ -1907,7 +1922,7 @@ footer {
         } else if (c === 'lab_att') {
             if (!opts.length) opts.push('प्रयोगशाला सेवक');
         } else if (c === 'aao') {
-            if (!opts.length) opts.push('सहायक प्रशासनिक अधिकारी (PEEO)', 'अतिरिक्त प्रशासनिक अधिकारी');
+            if (!opts.length) opts.push('सहायक प्रशासनिक अधिकारी (PEEO/UCEEO)', 'अतिरिक्त प्रशासनिक अधिकारी');
         } else if (c === 'sr_asst') {
             if (!opts.length) opts.push('वरिष्ठ सहायक / सहा.प्रशा.अधि.');
         } else if (c === 'jr_asst') {
@@ -2086,11 +2101,13 @@ footer {
 
         var tbHtml = '<tr class="sec-divider"><td colspan="7">📘 भाग-अ: शैक्षणिक पद — चयनित संकाय: ' + esc(streamHiNames) + ' (कुल देय: ' + res.teachTotal + ' पद)</td></tr>' +
             renderRowList(res.teachRows) +
-            '<tr class="sec-divider"><td colspan="7">🏢 भाग-ब: पुस्तकालय, कम्प्यूटर, प्रयोगशाला, मंत्रालयिक, PEEO व चतुर्थ श्रेणी पद (कुल देय: ' + res.nonTeachTotal + ' पद)</td></tr>' +
-            renderRowList(res.nonTeachRows);
+            '<tr class="sec-divider"><td colspan="7">🔬 भाग-ब: पुस्तकालय, कम्प्यूटर एवं प्रयोगशाला पद — बिन्दु 2.9, 3.10, 3.13 व 4.3 (कुल देय: ' + res.labTotal + ' पद)</td></tr>' +
+            renderRowList(res.labRows) +
+            '<tr class="sec-divider"><td colspan="7">🏢 भाग-स: मंत्रालयिक, सहायक, चतुर्थ श्रेणी एवं PEEO/UCEEO पद — बिन्दु 4.1 व 4.2 (कुल देय: ' + res.minTotal + ' पद)</td></tr>' +
+            renderRowList(res.minRows);
 
         if (res.extraRows.length) {
-            tbHtml += '<tr class="sec-divider"><td colspan="7">⚠️ भाग-स: विद्यालय में अस्वीकृत / अन्य संकाय के कार्यरत कार्मिक (अधिशेष)</td></tr>' + renderRowList(res.extraRows);
+            tbHtml += '<tr class="sec-divider"><td colspan="7">⚠️ भाग-द: विद्यालय में अस्वीकृत / अन्य संकाय के कार्यरत कार्मिक (अधिशेष)</td></tr>' + renderRowList(res.extraRows);
         }
         $('compare-tbody').innerHTML = tbHtml;
         $('compare-tfoot').innerHTML = '<tr>' +
@@ -2103,7 +2120,8 @@ footer {
         if (!res.rules.length) {
             res.rules.push('✅ आधार नामांकन सीमा एवं चयनित संकाय (' + streamHiNames + ') के अनुसार समस्त शैक्षणिक व गैर-शैक्षणिक पदों की गणना आदेश दिनांक 13.03.2025 के अनुसार की गई है।');
         }
-        res.rules.push('📌 <strong>समानीकरण प्रक्रिया (बिन्दु 5.3–5.4):</strong> प्रत्येक 2 वर्ष में 15 जून तक (गत 30 सितम्बर नामांकन आधार) CDEO अध्यक्षता वाली समिति द्वारा पद निर्धारण एवं ठहराव के आधार पर कनिष्ठतम कार्मिक का समायोजन किया जाएगा।');
+        res.rules.push('🏛️ <strong>पद निर्धारण समिति (बिन्दु 5.1):</strong> अध्यक्ष — संबंधित मुख्य जिला शिक्षा अधिकारी (CDEO); सदस्य — DEO (प्रारंभिक शिक्षा) एवं JD (मा.) द्वारा मनोनीत 2 प्रधानाचार्य (1 शहरी + 1 ग्रामीण); सदस्य सचिव — DEO (माध्यमिक शिक्षा)।');
+        res.rules.push('📌 <strong>स्वीकृति एवं समानीकरण प्रक्रिया (बिन्दु 5.2–5.4):</strong> समिति की अभिशंषा पर निदेशक (मा.शि.) द्वारा कुल स्वीकृत पदों की सीमा तक पद स्वीकृत होंगे। प्रत्येक 2 वर्ष में 15 जून तक (गत 30 सितम्बर नामांकन आधार) विद्यालय में ठहराव के आधार पर कनिष्ठतम कार्मिक को विषयवार/संवर्गवार Surplus कर रिक्त पद पर पदस्थापित किया जाएगा।');
         $('active-rules-box').innerHTML = res.rules.map(function (t) {
             return '<div class="rule-item">' + t + '</div>';
         }).join('');
