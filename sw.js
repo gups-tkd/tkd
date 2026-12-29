@@ -1,38 +1,275 @@
-const CACHE_NAME = 'mdm-app-v4';
-const ASSETS = [
-  './',
-  './mdm_app.html',
+const CACHE_NAME = 'mdm-calculator-v61';
+const REMINDER_CACHE_NAME = 'mdm-reminder-meta-v1';
+const REMINDER_STATE_URL = './__mdm_reminder_state__.json';
+
+const ASSETS_TO_CACHE = [
+  './mdm-calculator.html',
   './manifest.json',
   './icon.png'
 ];
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
-});
+function getISTInfo(nowDate) {
+  const d = nowDate || new Date();
+  const utcMs = d.getTime() + d.getTimezoneOffset() * 60000;
+  const ist = new Date(utcMs + 330 * 60000);
+  const y = ist.getFullYear();
+  const m = String(ist.getMonth() + 1).padStart(2, '0');
+  const day = String(ist.getDate()).padStart(2, '0');
+  return {
+    iso: `${y}-${m}-${day}`,
+    monthKey: `${y}-${m}`,
+    dow: ist.getDay(),
+    minutesOfDay: ist.getHours() * 60 + ist.getMinutes()
+  };
+}
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+async function readReminderState() {
+  try {
+    const cache = await caches.open(REMINDER_CACHE_NAME);
+    const resp = await cache.match(REMINDER_STATE_URL);
+    if (!resp) return null;
+    return await resp.json();
+  } catch (e) {
+    return null;
+  }
+}
 
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        }
-        return response;
+async function writeReminderState(obj) {
+  try {
+    const cache = await caches.open(REMINDER_CACHE_NAME);
+    await cache.put(
+      REMINDER_STATE_URL,
+      new Response(JSON.stringify(obj), {
+        headers: { 'Content-Type': 'application/json' }
       })
-      .catch(() => caches.match(event.request).then(res => res || caches.match('./mdm_app.html')))
+    );
+  } catch (e) {}
+}
+
+function isHolidayInConfig(iso, holidays) {
+  if (!Array.isArray(holidays)) return false;
+  for (const h of holidays) {
+    if (h && h.start && h.end && iso >= h.start && iso <= h.end) return true;
+  }
+  return false;
+}
+
+async function evaluateAndNotifyFromSW() {
+  try {
+    const cfg = await readReminderState();
+    if (!cfg || cfg.enabled === false) return;
+
+    const ist = getISTInfo(new Date());
+    if (ist.minutesOfDay < 12 * 60) return;
+
+    if (ist.dow === 0) return;
+    if (isHolidayInConfig(ist.iso, cfg.holidays)) return;
+    if (Array.isArray(cfg.entriesKeys) && cfg.entriesKeys.includes(ist.iso)) return;
+    if (Array.isArray(cfg.lockedMonths) && cfg.lockedMonths.includes(ist.monthKey)) return;
+    if (cfg.notifiedDate === ist.iso) return;
+
+    cfg.notifiedDate = ist.iso;
+    await writeReminderState(cfg);
+
+    const msg =
+      cfg.message ||
+      'आपने अभी तक मिड डे मील के डाटा मोबाइल एप्प (ऑफलाइन) पर दर्ज नही किया, दर्ज करें।';
+
+    await self.registration.showNotification('MDM Calculator — दैनिक रिमाइंडर', {
+      body: msg,
+      icon: './icon.png',
+      badge: './icon.png',
+      tag: 'mdm-12pm-reminder-' + ist.iso,
+      renotify: true,
+      requireInteraction: true,
+      vibrate: [200, 100, 200],
+      data: { url: './mdm-calculator.html?open=entry' }
+    });
+  } catch (e) {}
+}
+
+function cleanRedirectResponse(resp) {
+  if (!resp || !resp.redirected) return resp;
+  const body = resp.body ? resp.clone().body : null;
+  return new Response(body, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers: resp.headers
+  });
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS_TO_CACHE.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((resp) => {
+              if (resp && resp.ok) return cache.put(url, cleanRedirectResponse(resp));
+            })
+            .catch(() => cache.add(url).catch(() => {}))
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== CACHE_NAME && k !== REMINDER_CACHE_NAME)
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
+      .then(() => evaluateAndNotifyFromSW())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type === 'SYNC_REMINDER_CONFIG') {
+    event.waitUntil(
+      (async () => {
+        try {
+          const prev = (await readReminderState()) || {};
+          const mergedNotified =
+            data.notifiedDate && (!prev.notifiedDate || data.notifiedDate >= prev.notifiedDate)
+              ? data.notifiedDate
+              : prev.notifiedDate || '';
+
+          const nextState = {
+            enabled: data.enabled !== false,
+            message:
+              data.message ||
+              'आपने अभी तक मिड डे मील के डाटा मोबाइल एप्प (ऑफलाइन) पर दर्ज नही किया, दर्ज करें।',
+            holidays: Array.isArray(data.holidays) ? data.holidays : [],
+            entriesKeys: Array.isArray(data.entriesKeys) ? data.entriesKeys : [],
+            lockedMonths: Array.isArray(data.lockedMonths) ? data.lockedMonths : [],
+            notifiedDate: mergedNotified
+          };
+          await writeReminderState(nextState);
+
+          const ist = getISTInfo(new Date());
+          const todayDone =
+            !nextState.enabled ||
+            ist.dow === 0 ||
+            isHolidayInConfig(ist.iso, nextState.holidays) ||
+            nextState.entriesKeys.includes(ist.iso);
+
+          const existing = await self.registration.getNotifications({ includeTriggered: true });
+          for (const n of existing) {
+            if (n.tag && n.tag.startsWith('mdm-12pm-scheduled-')) {
+              n.close();
+            }
+            if (todayDone && n.tag === 'mdm-12pm-reminder-' + ist.iso) {
+              n.close();
+            }
+          }
+
+          if (
+            nextState.enabled &&
+            data.nextTimestamp &&
+            typeof self.TimestampTrigger === 'function'
+          ) {
+            await self.registration.showNotification('MDM Calculator — दैनिक रिमाइंडर', {
+              body: nextState.message,
+              icon: './icon.png',
+              badge: './icon.png',
+              tag: 'mdm-12pm-scheduled-' + (data.nextIso || 'next'),
+              showTrigger: new self.TimestampTrigger(data.nextTimestamp),
+              data: { url: './mdm-calculator.html?open=entry' }
+            });
+          }
+
+          await evaluateAndNotifyFromSW();
+        } catch (e) {}
+      })()
+    );
+  }
+});
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'mdm-daily-12pm-check') {
+    event.waitUntil(evaluateAndNotifyFromSW());
+  }
+});
+
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'mdm-reminder-sync') {
+    event.waitUntil(evaluateAndNotifyFromSW());
+  }
+});
+
+self.addEventListener('push', (event) => {
+  event.waitUntil(evaluateAndNotifyFromSW());
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const notifData = event.notification.data || {};
+  const targetUrl = notifData.url || './mdm-calculator.html?open=entry';
+  const shouldNavigate = notifData.navigate !== false;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          if (shouldNavigate) {
+            client.navigate(targetUrl).catch(() => {});
+          }
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  const url = event.request.url;
+  // Network-first (bypassing HTTP cache) for HTML pages so updates show immediately
+  if (event.request.mode === 'navigate' || url.includes('.html')) {
+    event.respondWith(
+      fetch(new Request(url, { cache: 'no-store' }))
+        .then((resp) => {
+          const safeResp = cleanRedirectResponse(resp);
+          if (safeResp && safeResp.status === 200 && url.includes('mdm-calculator.html')) {
+            const clone = safeResp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./mdm-calculator.html', clone));
+          }
+          return safeResp;
+        })
+        .catch(() => {
+          if (url.includes('mdm-calculator.html')) {
+            return caches.match('./mdm-calculator.html');
+          }
+          return caches.match(event.request).then((c) => c || caches.match('./mdm-calculator.html'));
+        })
+    );
+    return;
+  }
+
+  // Cache-first for MDM static assets only
+  if (url.endsWith('/manifest.json') || url.endsWith('/icon.png')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((resp) => {
+          if (resp && resp.status === 200) {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return resp;
+        });
+      })
+    );
+  }
 });

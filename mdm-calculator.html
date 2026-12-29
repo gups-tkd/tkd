@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MDM Calculator">
+<link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="icon" type="image/png" href="./icon.png">
 <style>
@@ -92,25 +93,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield;}
 .visitor-bar .v-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a34a;margin-right:3px;vertical-align:middle;}
 .visitor-bar b{color:var(--header-bg);font-weight:800;}
 .home-page .app-footer{padding:0;font-size:10px;flex-shrink:0;}
-@media(min-width:960px){
-  .app-shell,.bottom-nav{max-width:100% !important;width:100% !important;}
-  .app-shell.home-fit{height:auto;min-height:100vh;overflow:visible;padding-bottom:84px;}
-  .topbar{padding:14px 28px !important;}
-  .topbar-title{font-size:20px !important;}
-  .home-page,.page{max-width:1240px;width:100%;margin:0 auto;padding:18px 24px 20px;gap:14px;}
-  .home-page .hero-card{padding:16px 20px;border-radius:16px;}
-  .home-page .hero-amt{font-size:28px;}
-  .home-page .card{padding:14px 18px;border-radius:14px;}
-  .home-page .table th,.home-page .table td{padding:8px 10px;font-size:14px;}
-  .home-page .soft-card{padding:12px 18px;border-radius:14px;}
-  .home-page .shortcut-grid,.shortcut-grid{grid-template-columns:repeat(6,1fr);gap:12px;}
-  .home-page .shortcut,.shortcut{padding:14px 8px;gap:8px;font-size:13.5px;border-radius:14px;}
-  .home-page .shortcut-ico,.shortcut-ico{width:44px;height:44px;font-size:21px;border-radius:12px;}
-  .home-page .rajsims-btn{padding:12px 18px;font-size:15px;}
-  .bottom-nav{padding:8px 24px 10px;display:flex;justify-content:center;gap:16px;}
-  .bottom-nav .nav-item{min-width:130px;padding:7px 14px;font-size:13px;}
-  .modal-sheet{max-width:680px;margin:0 auto;}
-}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){.app-shell,.bottom-nav,.modal-sheet{max-width:540px;}}
 .my-picker{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;}.my-select{padding:7px 8px;border:1.5px solid var(--border);border-radius:10px;font-size:14.5px;font-weight:700;color:var(--blue-dark);background:#fff;font-family:inherit;outline:none;width:auto;}
 .topbar{position:sticky;top:0;z-index:40;background:var(--header-bg);color:#fff;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:3px solid var(--header-border);box-shadow:0 3px 12px rgba(15,23,42,0.18);}
 .topbar-left{display:flex;align-items:center;gap:9px;min-width:0;}
@@ -256,7 +239,7 @@ h2,h3,h4{margin:0 0 8px 0;color:var(--text);}
 const STORE_KEY = 'mdm_calculator_bluepink_v1';
 
 // ====== लाइव यूज़र गिनती (Online | Today | Visitors | Total Views) + GA4 ======
-const GA_MEASUREMENT_ID = '';
+const GA_MEASUREMENT_ID = ''; // वैकल्पिक: अपना Google Analytics 4 ID ('G-XXXXXXXXXX') डाल सकते हैं
 const COUNTER_NS = 'gups-tkd-mdm-v2';
 const ADMIN_PIN = '2026';
 
@@ -300,6 +283,7 @@ window._handleAdminTap = function(){
   }
 };
 
+// Support ?admin=1 URL shortcut for admin device
 try{
   const usp = new URLSearchParams(window.location.search);
   if(usp.get('admin') === '1'){
@@ -362,6 +346,7 @@ async function trackDownloadEvent(fileType, fileName){
     localStorage.setItem('mdm_download_log_v1', JSON.stringify(logArr.slice(0, 60)));
   }catch(e){}
 
+  // एडमिन डिवाइस से पब्लिक डाउनलोड गिनती नहीं बढ़ेगी
   if(isAdminMode()) return;
 
   liveStats.downloads = Math.max(0, liveStats.downloads) + 1;
@@ -432,9 +417,11 @@ async function hitCounterApi(key, increment){
 
 async function refreshLiveStats(isInitialBoot){
   const todayKey = getISTDateKey();
-  const bucket = Math.floor(Date.now() / 300000);
+  const bucket = Math.floor(Date.now() / 300000); // 5-minute active window
   const admin = isAdminMode();
 
+  // एडमिन डिवाइस से कभी भी कोई गिनती नहीं बढ़ेगी (केवल रीड-ओनली रहेगा)
+  // सामान्य यूज़र के फ़ोन से भी प्रतिदिन अधिकतम 1 बार ही View/Today गिनेगा — बार-बार रिफ़्रेश करने पर नहीं बढ़ेगा
   let needVisitorInc = false;
   if(!admin){
     try{
@@ -615,7 +602,7 @@ function defaultState(){
       district: '',
       state: 'राजस्थान',
       diseCode: '',
-      classes: 'both',
+      classes: 'both', // 'p' | 'u' | 'both'
       enrollP: 0,
       enrollU: 0,
       bankName: '',
@@ -629,7 +616,11 @@ function defaultState(){
     cooks: {
       defaultCount: 1,
       defaultRate: 2467,
-      list: []
+      ccDueMonths: [],   // ['YYYY-MM', ...]
+      ccDueUpto: true,
+      cchDueMonths: [],  // ['YYYY-MM', ...]
+      cchDueUpto: true,
+      list: [] // {id, name, gender, category, aadhaar, bpl, paymentMode, honorarium}
     },
     openingBalance: {
       fy: getFY(now),
@@ -643,11 +634,14 @@ function defaultState(){
       riceP: 0, riceU: 0,
       milkP: 0, milkU: 0
     },
-    stockTxns: [],
-    entries: {},
+    stockTxns: [], // {id, date, type, party, note, wheatP, wheatU, riceP, riceU, milkP, milkU}
+    entries: {}, // 'YYYY-MM-DD': {cooked, grain, mealP, mealU, milkP, milkU, tasterName, tasterRole, tasteQuality, ded:{...}}
     holidays: buildDefaultHolidays(),
-    monthlyMeta: {},
-    adcf: {}
+    autoSyncShivira: true,
+    lastShiviraLocalTs: 0,
+    lastShiviraSync: null,
+    monthlyMeta: {}, // 'YYYY-MM': {cookCount, cookRate, milkHon, fuelExp, locked, lockedRates, inspectionOff, inspectionRep, inspectionSmc, waterCleanDate, medCheckDate, challanNo, otherExp1Name, otherExp1Amt, ...}
+    adcf: {} // '2026-27': { ... }
   };
 }
 
@@ -678,6 +672,16 @@ function loadState(){
       monthlyMeta: parsed.monthlyMeta || {},
       adcf: parsed.adcf || {}
     };
+    if(!Array.isArray(merged.cooks.ccDueMonths)) merged.cooks.ccDueMonths = [];
+    if(!Array.isArray(merged.cooks.cchDueMonths)) merged.cooks.cchDueMonths = [];
+    if(typeof merged.cooks.ccDueUpto !== 'boolean') merged.cooks.ccDueUpto = true;
+    if(typeof merged.cooks.cchDueUpto !== 'boolean') merged.cooks.cchDueUpto = true;
+    if(Array.isArray(merged.cooks.list)){
+      merged.cooks.list = merged.cooks.list.map(c => ({
+        ...c,
+        aadhaar: String(c && c.aadhaar ? c.aadhaar : '').replace(/\D/g, '').slice(0, 12)
+      }));
+    }
     if(merged.rates.oilP === 4.5) merged.rates.oilP = 5;
     if(merged.rates.oilU === 6.75) merged.rates.oilU = 7.5;
     recalcAllStock(merged);
@@ -712,10 +716,19 @@ let route = state.onboarded ? 'home' : 'landing';
 let setupStep = 1;
 const todayObj = new Date();
 let activeYear = todayObj.getFullYear();
-let activeMonth = todayObj.getMonth();
+let activeMonth = todayObj.getMonth(); // 0..11
 let entryDateStr = toISODate(todayObj);
 try{
   const uspOpen = new URLSearchParams(window.location.search);
+  if(uspOpen.get('sync') === 'shivira'){
+    route = 'holidays';
+    window._pendingShiviraSyncParam = true;
+    if(window.history && window.history.replaceState){
+      uspOpen.delete('sync');
+      const cleanS = uspOpen.toString();
+      window.history.replaceState({}, '', window.location.pathname + (cleanS ? '?' + cleanS : ''));
+    }
+  }
   if(uspOpen.get('open') === 'entry'){
     route = 'entry';
     entryDateStr = toISODate(new Date());
@@ -726,7 +739,7 @@ try{
     }
   }
 }catch(e){}
-let stockTab = 'txn';
+let stockTab = 'txn'; // 'txn' | 'opening'
 let editStockTxnId = null;
 
 function saveState(){
@@ -757,6 +770,70 @@ function esc(s){
 function num(v){ const n = parseFloat(v); return isNaN(n) ? 0 : n; }
 function f3(v){ return (num(v)).toFixed(3); }
 function f2(v){ return (num(v)).toFixed(2); }
+function cleanAadhaar(v){
+  return String(v == null ? '' : v).replace(/\D/g, '').slice(0, 12);
+}
+function formatAadhaar(v){
+  const d = cleanAadhaar(v);
+  if(!d) return '';
+  return d.replace(/(\d{4})(?=\d)/g, '$1 ');
+}
+window._formatAadhaarInput = function(el){
+  if(!el) return;
+  const digits = cleanAadhaar(el.value);
+  el.value = formatAadhaar(digits);
+  const cntEl = document.getElementById(el.id + '_cnt');
+  if(cntEl){
+    cntEl.textContent = `${digits.length}/12 अंक`;
+    cntEl.style.color = digits.length === 12 ? 'var(--ok)' : (digits.length > 0 ? 'var(--warn)' : 'var(--muted)');
+  }
+};
+function cleanIndianMobile(v){
+  let d = String(v == null ? '' : v).replace(/\D/g, '');
+  if(d.length === 12 && d.startsWith('91') && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+  else if(d.length === 11 && d.startsWith('0') && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+  return d.slice(0, 10);
+}
+function isValidIndianMobile(v){
+  return /^[6-9]\d{9}$/.test(cleanIndianMobile(v));
+}
+window._formatMobileInput = function(el){
+  if(!el) return;
+  const rawDigits = String(el.value || '').replace(/\D/g, '');
+  let d = cleanIndianMobile(rawDigits);
+  let badStart = false;
+  if(d.length > 0 && !/^[6-9]/.test(d)){
+    badStart = true;
+    d = d.replace(/^[0-5]+/, '');
+  }
+  el.value = d;
+  if(d.length === 10 && /^[6-9]\d{9}$/.test(d)){
+    el.style.borderColor = 'var(--ok)';
+    el.setCustomValidity('');
+  } else if(d.length > 0 || badStart){
+    el.style.borderColor = 'var(--err)';
+    el.setCustomValidity('मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले कुल 10 अंकों का होना चाहिए');
+  } else {
+    el.style.borderColor = '';
+    el.setCustomValidity('');
+  }
+  const cntEl = document.getElementById(el.id + '_cnt');
+  if(cntEl){
+    if(badStart && d.length === 0){
+      cntEl.textContent = 'शुरुआती अंक 6, 7, 8 या 9 होना चाहिए';
+      cntEl.style.color = 'var(--err)';
+    } else if(d.length === 10){
+      cntEl.textContent = '✓ 10/10 मान्य';
+      cntEl.style.color = 'var(--ok)';
+    } else if(d.length > 0){
+      cntEl.textContent = `${d.length}/10 अंक (10 अंक पूरे करें)`;
+      cntEl.style.color = 'var(--warn)';
+    } else {
+      cntEl.textContent = '0/10 अंक (6-9 से शुरू)';
+      cntEl.style.color = 'var(--muted)';
+    }
+  }
+};
 function showToast(msg){
   const root = document.getElementById('toast-root');
   root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
@@ -764,6 +841,7 @@ function showToast(msg){
   window._toastT = setTimeout(()=>{ root.innerHTML=''; }, 2400);
 }
 
+// Hindi number to words (up to crores + paise)
 function numberToHindiWords(amount){
   const ones = ['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस','इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस','इकतालीस','बयालीस','तैंतालीस','चवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास','इक्यावन','बावन','तिरपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ','इकसठ','बासठ','तिरसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर','इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उनासी','अस्सी','इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अट्ठासी','नवासी','नब्बे','इक्यानवे','बानवे','तिरानवे','चौरानवे','पचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे'];
   const n = Math.max(0, num(amount));
@@ -785,20 +863,39 @@ function numberToHindiWords(amount){
 }
 
 function getHolidayForDate(iso){
+  let autoMatch = null;
+  let syncMatch = null;
   for(const h of state.holidays){
-    if(iso >= h.start && iso <= h.end) return h;
+    if(iso >= h.start && iso <= h.end){
+      if(!h.auto && !h.shiviraSync) return h;
+      if(h.shiviraSync && !syncMatch) syncMatch = h;
+      else if(h.auto && !autoMatch) autoMatch = h;
+    }
   }
-  return null;
+  return syncMatch || autoMatch;
 }
 
+// ====== 12:00 PM दैनिक रिमाइंडर नोटिफिकेशन (एप्प बंद होने पर भी सक्रिय + अवकाश के दिन पूर्णतः बंद) ======
 const REMINDER_MSG_12PM = 'आपने अभी तक मिड डे मील के डाटा मोबाइल एप्प (ऑफलाइन) पर दर्ज नही किया, दर्ज करें।';
 let _reminder12Timer = null;
 let _deferredInstallPrompt = null;
 
+let _wantsInstallBanner = false;
+try{
+  const _uspInst = new URLSearchParams(window.location.search);
+  if(_uspInst.get('install') === '1') _wantsInstallBanner = true;
+}catch(e){}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   _deferredInstallPrompt = e;
-  if(route === 'more') render();
+  if(route === 'more' || route === 'home' || route === 'landing') render();
+});
+window.addEventListener('appinstalled', () => {
+  _deferredInstallPrompt = null;
+  _wantsInstallBanner = false;
+  showToast('✅ MDM Calculator ऑफ़लाइन ऐप इंस्टॉल हो गया!');
+  render();
 });
 
 window._installPWAApp = async function(){
@@ -820,12 +917,12 @@ window._installPWAApp = async function(){
 
 function isWorkingDayWithoutEntry(dt){
   const d = dt || new Date();
-  if(d.getDay() === 0) return false;
+  if(d.getDay() === 0) return false; // रविवार अवकाश
   const iso = toISODate(d);
-  if(getHolidayForDate(iso)) return false;
-  if(state.entries && state.entries[iso]) return false;
+  if(getHolidayForDate(iso)) return false; // शिविरा पंचांग / राजपत्रित / लंबा / स्थानीय / भोजन बंद अवकाश
+  if(state.entries && state.entries[iso]) return false; // आज की एंट्री पहले ही दर्ज हो चुकी है
   const meta = state.monthlyMeta && state.monthlyMeta[monthKey(d.getFullYear(), d.getMonth())];
-  if(meta && meta.locked) return false;
+  if(meta && meta.locked) return false; // माह लॉक है
   return true;
 }
 
@@ -900,7 +997,7 @@ async function showSystemReminderNotification(tagSuffix, customBody){
     renotify: true,
     requireInteraction: true,
     vibrate: [200, 100, 200],
-    data: { url: './?open=entry' }
+    data: { url: './mdm-calculator.html?open=entry' }
   };
   try{
     if('serviceWorker' in navigator){
@@ -950,6 +1047,7 @@ async function check12PMReminder(){
   try{
     if(state.reminder12pm === false) return;
     const now = new Date();
+    // अवकाश या रविवार या पहले से दर्ज होने पर किसी भी तरह का कोई मैसेज नहीं देना
     if(!isWorkingDayWithoutEntry(now)) return;
 
     const todayISO = toISODate(now);
@@ -964,6 +1062,7 @@ async function check12PMReminder(){
       return;
     }
 
+    // 12:00 PM या उसके बाद: यदि आज रिमाइंडर नहीं गया है तो भेजें
     if(localStorage.getItem('mdm_12pm_notified_v1') === todayISO) return;
 
     let shownAny = false;
@@ -975,6 +1074,7 @@ async function check12PMReminder(){
       showInApp12PMReminderModal(todayISO);
       shownAny = true;
     }
+    // तभी मार्क करें जब वास्तव में नोटिफिकेशन या पॉपअप दिखाया गया हो
     if(shownAny){
       localStorage.setItem('mdm_12pm_notified_v1', todayISO);
       syncReminderToSW();
@@ -1066,6 +1166,7 @@ function showInAppPushNotification(title, details){
   }catch(e){}
 }
 
+// फ़ोन के मूल कैलेंडर/अलार्म में अगले 90 कार्य-दिवसों (अवकाश व रविवार छोड़कर) का 12:00 PM अलर्ट जोड़ने हेतु .ics फ़ाइल
 window._downloadCalendarReminderICS = function(){
   const now = new Date();
   const lines = [
@@ -1078,13 +1179,13 @@ window._downloadCalendarReminderICS = function(){
   let added = 0;
   for(let offset = 0; offset <= 120 && added < 90; offset++){
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12, 0, 0, 0);
-    if(d.getDay() === 0) continue;
+    if(d.getDay() === 0) continue; // रविवार छोड़ें
     const iso = toISODate(d);
-    if(getHolidayForDate(iso)) continue;
+    if(getHolidayForDate(iso)) continue; // सभी अवकाश छोड़ें
     const ymd = iso.replace(/-/g, '');
     lines.push(
       'BEGIN:VEVENT',
-      `UID:mdm-12pm-${ymd}@gups-tkd.github.io`,
+      `UID:mdm-12pm-${ymd}@gyanora.github.io`,
       `DTSTAMP:${ymd}T063000Z`,
       `DTSTART;TZID=Asia/Kolkata:${ymd}T120000`,
       `DTEND;TZID=Asia/Kolkata:${ymd}T120500`,
@@ -1271,6 +1372,7 @@ function calcMonthSummary(y, m){
   };
 }
 
+
 function getBankPrevBal(y, m, depth=0){
   const mk = monthKey(y, m);
   const meta = state.monthlyMeta[mk];
@@ -1311,6 +1413,7 @@ window._resetBankPrevAuto = function(mk){
   render();
 };
 
+// Navigation & SVG Icons (original minimal vector set)
 function svgLogo(size=36){
   const isGreen = (typeof state !== 'undefined' && state && state.theme === 'green_yellow');
   const bgCol = isGreen ? '#1A6B2E' : '#0F2B5B';
@@ -1376,6 +1479,8 @@ window._editStockTxn = function(id){
   render();
 };
 
+// ---------------- SCREENS ----------------
+
 function renderLanding(){
   return `
   <div class="page">
@@ -1384,10 +1489,14 @@ function renderLanding(){
       <h2 style="font-size:24px;margin-bottom:4px;">MDM Calculator</h2>
       <div style="font-size:14px;opacity:0.92;margin-bottom:16px;">एक ऐप में पूरा मिड-डे मील (PM POSHAN) हिसाब — रोज़ की एंट्री से सरकारी UC, CBEO दूध सूचना व वार्षिक ADCF तक।</div>
       <button class="btn" style="background:#fff;color:#1d4ed8;margin-bottom:10px;" onclick="window._startSetup()">🚀 शुरू करें</button>
-      <label class="btn" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.4);cursor:pointer;">
+      <label class="btn" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.4);cursor:pointer;margin-bottom:10px;">
         📥 पुराने बैकअप से डेटा वापस लाएँ
         <input type="file" accept=".json" style="display:none;" onchange="window._importBackup(event)">
       </label>
+      <div class="grid2" style="gap:8px;">
+        <a href="https://gups-tkd.github.io/tkd/" class="btn btn-sm" style="width:100%;background:rgba(255,255,255,0.16);color:#fff;border:1.5px solid rgba(255,255,255,0.5);text-decoration:none;">🏠 स्कूल होम</a>
+        <button type="button" class="btn btn-sm" style="width:100%;background:var(--btn-bg);color:var(--btn-text);border:1.5px solid rgba(255,255,255,0.55);" onclick="window._installPWAApp()">📲 ऐप इंस्टॉल करें</button>
+      </div>
     </div>
 
     <h3 style="margin:12px 2px 8px;color:var(--blue-dark);">प्रमुख विशेषताएँ</h3>
@@ -1451,8 +1560,20 @@ function renderSetup(){
       <div class="field"><label>बैंक का नाम / पता</label><input class="input" id="s_bank" value="${esc(s.bankName)}" placeholder="जैसे: SBI पीपाड़ शहर"></div>
       <div class="field"><label>खाता संख्या</label><input class="input" id="s_acc" value="${esc(s.accountNo)}" placeholder="बैंक खाता संख्या"></div>
       <div class="field"><label>IFSC कोड</label><input class="input" id="s_ifsc" value="${esc(s.ifsc)}" placeholder="जैसे: SBIN0031..."></div>
-      <div class="field"><label>मोबाइल नंबर</label><input type="tel" class="input" id="s_mob" value="${esc(s.mobile)}" placeholder="10 अंकों का नंबर"></div>
-      <div class="field"><label>WhatsApp नंबर</label><input type="tel" class="input" id="s_wa" value="${esc(s.whatsapp)}" placeholder="WhatsApp नंबर"></div>
+      <div class="field">
+        <div class="row-between" style="margin-bottom:4px;">
+          <label for="s_mob" style="margin:0;">मोबाइल नंबर</label>
+          <span id="s_mob_cnt" class="small bold" style="color:${isValidIndianMobile(s.mobile)?'var(--ok)':'var(--muted)'};">${isValidIndianMobile(s.mobile)?'✓ 10/10 मान्य':(cleanIndianMobile(s.mobile).length+'/10 अंक (6-9 से शुरू)')}</span>
+        </div>
+        <input type="tel" class="input" id="s_mob" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="${esc(cleanIndianMobile(s.mobile))}" placeholder="6, 7, 8 या 9 से शुरू (10 अंक)" oninput="window._formatMobileInput(this)">
+      </div>
+      <div class="field">
+        <div class="row-between" style="margin-bottom:4px;">
+          <label for="s_wa" style="margin:0;">WhatsApp नंबर</label>
+          <span id="s_wa_cnt" class="small bold" style="color:${isValidIndianMobile(s.whatsapp)?'var(--ok)':'var(--muted)'};">${isValidIndianMobile(s.whatsapp)?'✓ 10/10 मान्य':(cleanIndianMobile(s.whatsapp).length+'/10 अंक (6-9 से शुरू)')}</span>
+        </div>
+        <input type="tel" class="input" id="s_wa" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="${esc(cleanIndianMobile(s.whatsapp))}" placeholder="6, 7, 8 या 9 से शुरू (10 अंक)" oninput="window._formatMobileInput(this)">
+      </div>
       <div class="grid2" style="margin-top:10px;">
         <button class="btn btn-outline" onclick="window._go('setup',2)">← पीछे</button>
         <button class="btn btn-primary" onclick="window._saveSetupStep(3)">✓ सहेजें व पूर्ण करें</button>
@@ -1511,8 +1632,20 @@ window._saveSetupStep = function(step){
     state.school.bankName = (document.getElementById('s_bank').value||'').trim();
     state.school.accountNo = (document.getElementById('s_acc').value||'').trim();
     state.school.ifsc = (document.getElementById('s_ifsc').value||'').trim().toUpperCase();
-    state.school.mobile = (document.getElementById('s_mob').value||'').trim();
-    state.school.whatsapp = (document.getElementById('s_wa').value||'').trim();
+    const mobVal = cleanIndianMobile(document.getElementById('s_mob').value);
+    const waVal = cleanIndianMobile(document.getElementById('s_wa').value);
+    if(mobVal && !isValidIndianMobile(mobVal)){
+      showToast('मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले कुल 10 अंकों का होना चाहिए');
+      document.getElementById('s_mob').focus();
+      return;
+    }
+    if(waVal && !isValidIndianMobile(waVal)){
+      showToast('WhatsApp नंबर 6, 7, 8 या 9 से शुरू होने वाले कुल 10 अंकों का होना चाहिए');
+      document.getElementById('s_wa').focus();
+      return;
+    }
+    state.school.mobile = mobVal;
+    state.school.whatsapp = waVal;
     state.onboarded = true;
     saveState();
     showInAppPushNotification('विद्यालय विवरण एन्ट्री सफलतापूर्वक दर्ज कर ली', `${state.school.name || 'विद्यालय'}${state.school.bankName ? ' • बैंक: ' + state.school.bankName : ''}`);
@@ -1535,13 +1668,12 @@ function renderHome(){
         ${svgLogo(32)}
         <div style="min-width:0;">
           <div class="topbar-title">MDM Calculator</div>
-          <div style="font-size:11px;opacity:0.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(state.school.name || 'हमारा विद्यालय सेट करें')}</div>
         </div>
       </div>
-      <div class="row" style="gap:6px;flex-shrink:0;">
-        <a href="index.html" class="icon-btn" title="मुख्य पृष्ठ" style="text-decoration:none;">🏠</a>
+      <div class="row" style="gap:5px;flex-shrink:0;">
+        <a href="https://gups-tkd.github.io/tkd/" class="icon-btn" title="विद्यालय वेबसाइट होम पेज पर जाएँ" style="text-decoration:none;width:auto;padding:0 8px;gap:3px;font-size:12px;font-weight:800;">🏠 होम</a>
         <button class="icon-btn" title="थीम बदलें" onclick="window._toggleTheme()">🎨</button>
-        <button class="pill-btn" onclick="if('Notification' in window && Notification.permission==='default')window._requestReminderPermission(true);window._go('entry','${todayISO}')">＋ आज की एंट्री</button>
+        <button class="pill-btn" onclick="if('Notification' in window && Notification.permission==='default')window._requestReminderPermission(true);window._go('entry','${todayISO}')">＋ एंट्री</button>
       </div>
     </div>
     <div class="page home-page">
@@ -1605,6 +1737,11 @@ function renderHome(){
         <div class="shortcut" onclick="window._go('holidays')"><div class="shortcut-ico" style="background:#ecfdf5;color:#059669;">📅</div>अवकाश</div>
         <div class="shortcut" onclick="window._go('bill')"><div class="shortcut-ico" style="background:var(--pink-soft);color:var(--pink-dark);">🧾</div>बिल / UC PDF</div>
       </div>
+
+      ${(!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) && (_deferredInstallPrompt || _wantsInstallBanner)) ? `
+      <button type="button" class="btn rajsims-btn" style="background:#16a34a;color:#fff;border:1.5px solid #15803d;" onclick="window._installPWAApp()">
+        📲 MDM ऑफ़लाइन ऐप इंस्टॉल करें
+      </button>` : ''}
 
       <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer" class="btn btn-primary rajsims-btn" style="text-decoration:none;">
         🌐 Rajsims लॉगिन (SSO पोर्टल) ↗
@@ -1895,6 +2032,7 @@ window._saveEntry = function(iso){
   const tasterRole = document.getElementById('e_trole').value;
   const tasteQuality = document.getElementById('e_tqual').value;
 
+  // Reverse old stock deduction if editing
   if(state.entries[iso] && state.entries[iso].ded){
     applyStockDelta(state.entries[iso].ded, +1);
   }
@@ -1983,6 +2121,8 @@ window._closeModal = function(){
   document.getElementById('modal-root').innerHTML = '';
 };
 
+
+// ---------------- BULK ENTRY (AUTO-SKIP ALL HOLIDAYS) ----------------
 function renderBulkEntry(){
   const mStart = `${activeYear}-${String(activeMonth+1).padStart(2,'0')}-01`;
   const mEnd = `${activeYear}-${String(activeMonth+1).padStart(2,'0')}-${String(daysInMonth(activeYear, activeMonth)).padStart(2,'0')}`;
@@ -2003,6 +2143,10 @@ function renderBulkEntry(){
     <div class="page">
       <div class="soft-card small">
         <b>ऑटो अवकाश फ़िल्टर सक्रिय:</b> रविवार, राजपत्रित अवकाश, शीतकालीन अवकाश, ग्रीष्मकालीन अवकाश, मध्यावधि अवकाश व अन्य दर्ज छुट्टियाँ अपने-आप छूट जाएँगी।
+        ${(()=>{
+          const sc = state.holidays.filter(h => h.shiviraSync).length;
+          return sc > 0 ? `<div style="margin-top:4px;color:var(--ok);font-weight:700;">🔄 शिविरा पंचांग से ${sc} अवकाश सिंक्ड हैं • <a href="javascript:void(0)" onclick="window._go('holidays')" style="color:var(--blue);text-decoration:underline;">अपडेट करें</a></div>` : `<div style="margin-top:4px;"><a href="javascript:void(0)" onclick="window._go('holidays')" style="color:var(--blue);font-weight:700;text-decoration:underline;">🔄 शिविरा पंचांग (PDF/फोटो) से अवकाश सिंक करें</a></div>`;
+        })()}
       </div>
 
       <div class="card">
@@ -2310,6 +2454,7 @@ function renderMonthYearSelects(onChangeFn){
   </div>`;
 }
 
+// ---------------- STOCK & 1 APRIL OPENING BALANCE ----------------
 const TXN_TYPES = [
   {id:'supplier_in', label:'(+) सप्लायर (नियमित राशन प्राप्ति)', sign:1},
   {id:'jansahyog_in', label:'(+) जनसहयोग से प्राप्त', sign:1},
@@ -2509,6 +2654,7 @@ window._saveOpeningBalance = function(){
     milkU: num(document.getElementById('ob_mU').value),
     cashBalance: num(document.getElementById('ob_cash').value)
   };
+  // Apply only the difference to live stock so editing never double-counts
   state.stock.wheatP = +(num(state.stock.wheatP) + (nw.wheatP - num(old.wheatP))).toFixed(4);
   state.stock.wheatU = +(num(state.stock.wheatU) + (nw.wheatU - num(old.wheatU))).toFixed(4);
   state.stock.riceP  = +(num(state.stock.riceP)  + (nw.riceP  - num(old.riceP))).toFixed(4);
@@ -2631,11 +2777,331 @@ function renderUdhar(){
     </div>`;
 }
 
+// ---------------- HOLIDAYS ----------------
+function _getShiviraPortalUrl(){
+  try{
+    if(window.location.hostname.includes('gyanora.github.io') || window.location.pathname.includes('/tools/mdm')){
+      return '../shivira-panchang.html';
+    }
+  }catch(e){}
+  return 'https://gyanora.github.io/tools/shivira-panchang.html';
+}
+
+function _parseDateISOPlusOne(iso){
+  const dt = new Date(iso + 'T00:00:00');
+  dt.setDate(dt.getDate() + 1);
+  return toISODate(dt);
+}
+
+function _compressDatesToRanges(byDate){
+  const dates = Object.keys(byDate).sort();
+  const ranges = [];
+  for(const dk of dates){
+    const reason = String(byDate[dk] || 'शिविरा अवकाश').trim();
+    const prev = ranges[ranges.length - 1];
+    if(prev && prev.reason === reason && _parseDateISOPlusOne(prev.end) === dk){
+      prev.end = dk;
+      prev.type = 'long';
+      prev.id = 'shiv_' + prev.start + '_' + prev.end;
+      continue;
+    }
+    ranges.push({
+      id: 'shiv_' + dk + '_' + dk,
+      start: dk,
+      end: dk,
+      type: 'holiday',
+      reason: reason,
+      shiviraSync: true
+    });
+  }
+  return { ranges, totalDays: dates.length };
+}
+
+function _mergeShiviraPayloadIntoMDM(syncedEvents, customHols, pregroupedRanges, options){
+  const opts = options || {};
+  const replaceDefaultsInMonths = !!opts.replaceDefaultsInMonths;
+  const byDate = {};
+  const touchedMonths = new Set();
+
+  if(syncedEvents && typeof syncedEvents === 'object'){
+    Object.keys(syncedEvents).forEach(dk => {
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+      touchedMonths.add(dk.slice(0, 7));
+      const ev = syncedEvents[dk];
+      if(ev && ev.hol === true){
+        byDate[dk] = String(ev.text || 'शिविरा अवकाश').trim();
+      }
+    });
+  }
+  if(customHols && typeof customHols === 'object'){
+    Object.keys(customHols).forEach(dk => {
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+      touchedMonths.add(dk.slice(0, 7));
+      if(customHols[dk]){
+        byDate[dk] = String(customHols[dk]).trim();
+      }
+    });
+  }
+
+  let incomingRanges = [];
+  let totalDays = 0;
+  if(Object.keys(byDate).length > 0){
+    const comp = _compressDatesToRanges(byDate);
+    incomingRanges = comp.ranges;
+    totalDays = comp.totalDays;
+  } else if(Array.isArray(pregroupedRanges) && pregroupedRanges.length > 0){
+    incomingRanges = pregroupedRanges.filter(r => r && r.start && r.end && /^\d{4}-\d{2}-\d{2}$/.test(r.start) && /^\d{4}-\d{2}-\d{2}$/.test(r.end)).map(r => {
+      touchedMonths.add(r.start.slice(0, 7));
+      touchedMonths.add(r.end.slice(0, 7));
+      const d1 = new Date(r.start + 'T00:00:00');
+      const d2 = new Date(r.end + 'T00:00:00');
+      const span = Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+      totalDays += span;
+      for(let dt = new Date(d1); dt <= d2; dt.setDate(dt.getDate() + 1)){
+        byDate[toISODate(dt)] = String(r.reason || 'शिविरा अवकाश').trim();
+      }
+      return {
+        id: 'shiv_' + r.start + '_' + r.end,
+        start: r.start,
+        end: r.end,
+        type: r.start === r.end ? 'holiday' : (r.type === 'no_meal' ? 'no_meal' : 'long'),
+        reason: String(r.reason || 'शिविरा अवकाश').trim(),
+        shiviraSync: true
+      };
+    });
+  }
+
+  if(incomingRanges.length === 0 && touchedMonths.size === 0){
+    return { addedRanges: 0, totalDays: 0, empty: true };
+  }
+
+  const nextHolidays = state.holidays.filter(h => {
+    if(h.shiviraSync){
+      if(opts.fullReplaceSynced) return false;
+      const hM1 = h.start.slice(0, 7), hM2 = h.end.slice(0, 7);
+      if(touchedMonths.has(hM1) || touchedMonths.has(hM2)) return false;
+      return true;
+    }
+    if(h.auto){
+      if(replaceDefaultsInMonths){
+        for(const mk of touchedMonths){
+          const mStart = mk + '-01';
+          const mEnd = mk + '-31';
+          if(h.start <= mEnd && h.end >= mStart) return false;
+        }
+      } else {
+        if(h.start === h.end && byDate[h.start]) return false;
+        if(incomingRanges.some(r => r.start === h.start && r.end === h.end)) return false;
+      }
+    }
+    return true;
+  });
+
+  let addedRanges = 0;
+  for(const r of incomingRanges){
+    const dupManual = nextHolidays.some(h => !h.auto && !h.shiviraSync && h.start === r.start && h.end === r.end && h.reason === r.reason);
+    if(!dupManual){
+      nextHolidays.push(r);
+      addedRanges++;
+    }
+  }
+
+  nextHolidays.sort((a, b) => (a.start || '').localeCompare(b.start || '') || (a.end || '').localeCompare(b.end || ''));
+  state.holidays = nextHolidays;
+  if(opts.localTs) state.lastShiviraLocalTs = opts.localTs;
+  state.lastShiviraSync = {
+    at: new Date().toLocaleString('hi-IN', {timeZone: 'Asia/Kolkata'}),
+    count: addedRanges,
+    days: totalDays,
+    source: opts.source || 'शिविरा पंचांग'
+  };
+  saveState();
+  return { addedRanges, totalDays, empty: false };
+}
+
+function _readLocalShiviraStorage(){
+  let syncedEvents = {}, customHols = {}, maxTs = 0, found = false;
+  try{
+    const rawBridge = localStorage.getItem('gyanora_shivira_to_mdm_bridge_v1');
+    if(rawBridge){
+      const b = JSON.parse(rawBridge);
+      if(b && typeof b === 'object'){
+        found = true;
+        if(b.syncedEvents) Object.assign(syncedEvents, b.syncedEvents);
+        if(b.customHols) Object.assign(customHols, b.customHols);
+        maxTs = Math.max(maxTs, num(b.updatedAtTs) || num(b.ts));
+      }
+    }
+  }catch(e){}
+  try{
+    const rawSt = localStorage.getItem('gyanora_shivira_synced_v2');
+    if(rawSt){
+      const st = JSON.parse(rawSt);
+      if(st && st.syncedEvents){
+        found = true;
+        Object.assign(syncedEvents, st.syncedEvents);
+        maxTs = Math.max(maxTs, num(st.updatedAtTs));
+      }
+    }
+  }catch(e){}
+  try{
+    const rawCu = localStorage.getItem('gyanora_shivira_custom_hols_v1');
+    if(rawCu){
+      const cu = JSON.parse(rawCu);
+      if(cu && typeof cu === 'object' && Object.keys(cu).length){
+        found = true;
+        Object.assign(customHols, cu);
+      }
+    }
+  }catch(e){}
+  return { found, syncedEvents, customHols, maxTs };
+}
+
+async function _fetchCloudShiviraFirestore(){
+  if(!navigator.onLine) return null;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const tm = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+  try{
+    const resp = await fetch(
+      'https://firestore.googleapis.com/v1/projects/gyanora5/databases/(default)/documents/gyanora_data/shivira_panchang',
+      { cache: 'no-store', ...(ctrl ? { signal: ctrl.signal } : {}) }
+    );
+    if(tm) clearTimeout(tm);
+    if(!resp.ok) return null;
+    const json = await resp.json();
+    const strPayload = json && json.fields && json.fields.payload && json.fields.payload.stringValue;
+    if(!strPayload) return null;
+    const parsed = JSON.parse(strPayload);
+    return {
+      syncedEvents: (parsed && parsed.syncedEvents) || {},
+      customHols: (parsed && parsed.customHols) || {},
+      updatedAtTs: num(parsed && parsed.updatedAtTs)
+    };
+  }catch(e){
+    if(tm) clearTimeout(tm);
+    return null;
+  }
+}
+
+window._toggleAutoSyncShivira = function(checked){
+  state.autoSyncShivira = !!checked;
+  saveState();
+  showToast(checked ? 'शिविरा ऑटो-सिंक चालू ✓' : 'शिविरा ऑटो-सिंक बंद');
+};
+
+window._syncFromShivira = async function(silent){
+  const replaceEl = document.getElementById('shiv_replace_def');
+  const replaceDef = replaceEl ? !!replaceEl.checked : false;
+  if(!silent) showToast('🔄 शिविरा पंचांग से अवकाश खोजे जा रहे हैं...');
+
+  const local = _readLocalShiviraStorage();
+  if(silent){
+    if(!local.found || (!Object.keys(local.syncedEvents).length && !Object.keys(local.customHols).length)) return false;
+    if(local.maxTs > 0 && local.maxTs <= num(state.lastShiviraLocalTs) && !window._pendingShiviraSyncParam) return false;
+    const resS = _mergeShiviraPayloadIntoMDM(local.syncedEvents, local.customHols, null, {
+      source: 'स्थानीय शिविरा पंचांग (ऑटो)',
+      replaceDefaultsInMonths: false,
+      localTs: local.maxTs || Date.now()
+    });
+    if(!resS.empty && window._pendingShiviraSyncParam){
+      window._pendingShiviraSyncParam = false;
+      showInAppPushNotification('शिविरा पंचांग से अवकाश ऑटो-सिंक हो गए', `${resS.addedRanges} प्रविष्टियाँ (${resS.totalDays} दिन) जुड़ गईं ✓`);
+    }
+    return !resS.empty;
+  }
+
+  let mergedSynced = {};
+  let mergedCustom = {};
+  const sources = [];
+
+  const cloud = await _fetchCloudShiviraFirestore();
+  if(cloud && (Object.keys(cloud.syncedEvents).length || Object.keys(cloud.customHols).length)){
+    Object.assign(mergedSynced, cloud.syncedEvents);
+    Object.assign(mergedCustom, cloud.customHols);
+    sources.push('क्लाउड (Gyanora)');
+  }
+  if(local.found && (Object.keys(local.syncedEvents).length || Object.keys(local.customHols).length)){
+    Object.assign(mergedSynced, local.syncedEvents);
+    Object.assign(mergedCustom, local.customHols);
+    sources.push('स्थानीय ब्राउज़र');
+  }
+
+  if(!sources.length){
+    showToast('कोई नया शिविरा पंचांग डेटा नहीं मिला — पहले शिविरा पंचांग में PDF/फोटो अपलोड या JSON फ़ाइल लाएँ');
+    return false;
+  }
+
+  const res = _mergeShiviraPayloadIntoMDM(mergedSynced, mergedCustom, null, {
+    source: sources.join(' + '),
+    replaceDefaultsInMonths: replaceDef,
+    localTs: Math.max(local.maxTs, cloud ? cloud.updatedAtTs : 0, Date.now())
+  });
+  if(res.empty){
+    showToast('सिंक्ड डेटा में कोई अवकाश (Holiday) तिथि नहीं मिली');
+    return false;
+  }
+  showInAppPushNotification(
+    'शिविरा पंचांग से अवकाश सिंक हो गए',
+    `${res.addedRanges} अवकाश प्रविष्टियाँ (${res.totalDays} दिन) • स्रोत: ${sources.join(' + ')}`
+  );
+  render();
+  return true;
+};
+
+window._importShiviraHolidaysJSON = function(ev){
+  const f = ev && ev.target && ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const replaceEl = document.getElementById('shiv_replace_def');
+  const replaceDef = replaceEl ? !!replaceEl.checked : false;
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const data = JSON.parse(reader.result);
+      if(!data || typeof data !== 'object') throw new Error('invalid');
+      const evMap = data.syncedEvents || (data.shiviraStore && data.shiviraStore.syncedEvents) || {};
+      const cuMap = data.customHols || {};
+      const preRanges = Array.isArray(data.holidays) ? data.holidays : null;
+      const res = _mergeShiviraPayloadIntoMDM(evMap, cuMap, preRanges, {
+        source: 'JSON फ़ाइल (' + (f.name || 'shivira') + ')',
+        replaceDefaultsInMonths: replaceDef,
+        localTs: Date.now()
+      });
+      if(res.empty){
+        showToast('इस JSON फ़ाइल में कोई अवकाश तिथि नहीं मिली');
+        return;
+      }
+      showInAppPushNotification(
+        'JSON से शिविरा अवकाश सिंक हो गए',
+        `${res.addedRanges} अवकाश प्रविष्टियाँ (${res.totalDays} दिन) जुड़ गईं ✓`
+      );
+      render();
+    }catch(err){
+      showToast('अमान्य शिविरा अवकाश JSON फ़ाइल');
+    }
+  };
+  reader.readAsText(f);
+  ev.target.value = '';
+};
+
+window._clearShiviraSyncedHolidays = function(){
+  const cnt = state.holidays.filter(h => h.shiviraSync).length;
+  if(!cnt) return;
+  if(!confirm(`शिविरा पंचांग से सिंक किए गए सभी ${cnt} अवकाश हटाएँ? (आपके मैनुअल व डिफ़ॉल्ट अवकाश सुरक्षित रहेंगे)`)) return;
+  state.holidays = state.holidays.filter(h => !h.shiviraSync);
+  state.lastShiviraSync = null;
+  saveState();
+  showToast('सिंक्ड शिविरा अवकाश हटाए गए');
+  render();
+};
+
 function renderHolidays(){
   const mkPrefix = monthKey(activeYear, activeMonth);
   const mStart = `${mkPrefix}-01`;
   const mEnd = `${mkPrefix}-${String(daysInMonth(activeYear, activeMonth)).padStart(2,'0')}`;
   const inMonth = state.holidays.filter(h => h.start <= mEnd && h.end >= mStart);
+  const syncedTotal = state.holidays.filter(h => h.shiviraSync).length;
+  const lastSync = state.lastShiviraSync;
+  const shivUrl = _getShiviraPortalUrl();
 
   return `
     <div class="topbar">
@@ -2646,6 +3112,38 @@ function renderHolidays(){
       <button class="pill-btn" onclick="window._resetDefaultHolidays()">🔄 डिफ़ॉल्ट लोड</button>
     </div>
     <div class="page">
+      <div class="card" style="border-left:5px solid #16a34a;background:linear-gradient(135deg,#f0fdf4 0%,#eff6ff 100%);">
+        <div class="row-between" style="margin-bottom:6px;flex-wrap:wrap;">
+          <div class="bold" style="color:#166534;font-size:14.5px;">🔄 शिविरा पंचांग (PDF/फोटो) ऑटो-सिंक</div>
+          <span class="badge badge-ok">सिंक्ड: ${syncedTotal}</span>
+        </div>
+        <div class="small muted" style="margin-bottom:8px;line-height:1.45;">
+          Gyanora के <b>शिविरा पंचांग</b> में PDF/फोटो से सिंक किए गए अवकाश यहाँ सीधे ऑटो-सिंक हो जाते हैं (ऑनलाइन क्लाउड, स्थानीय ब्राउज़र या JSON फ़ाइल द्वारा)।
+        </div>
+        ${lastSync ? `<div class="small" style="background:#fff;border:1px solid #bbf7d0;border-radius:9px;padding:6px 9px;margin-bottom:8px;color:#14532d;"><b>अंतिम सिंक:</b> ${esc(lastSync.at)} • ${esc(lastSync.source)} (${lastSync.count} प्रविष्टियाँ / ${lastSync.days} दिन)</div>` : ''}
+        <div class="grid2" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sm" style="width:100%;background:#16a34a;color:#fff;border:1px solid #15803d;" onclick="window._syncFromShivira(false)">🔄 अभी सिंक करें (स्थानीय + क्लाउड)</button>
+          <label class="btn btn-soft btn-sm" style="width:100%;margin:0;cursor:pointer;border-color:#2563eb;">
+            📥 अवकाश JSON लाएँ
+            <input type="file" accept=".json" style="display:none;" onchange="window._importShiviraHolidaysJSON(event)">
+          </label>
+        </div>
+        <div class="row-between" style="gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;">
+            <input type="checkbox" id="shiv_replace_def" style="width:15px;height:15px;accent-color:#16a34a;"> सिंक माह के पुराने डिफ़ॉल्ट अवकाश हटाकर केवल शिविरा रखें
+          </label>
+        </div>
+        <div class="row-between" style="padding-top:6px;border-top:1px dashed #cbd5e1;gap:8px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--blue-dark);cursor:pointer;">
+            <input type="checkbox" ${state.autoSyncShivira!==false?'checked':''} onchange="window._toggleAutoSyncShivira(this.checked)" style="width:15px;height:15px;accent-color:#16a34a;"> ऐप खोलने पर ऑटो-सिंक चालू
+          </label>
+          <div class="row" style="gap:6px;">
+            <a href="${shivUrl}" class="btn btn-outline btn-sm" style="padding:5px 9px;font-size:11.5px;text-decoration:none;">📅 शिविरा पंचांग खोलें ↗</a>
+            ${syncedTotal ? `<button type="button" class="btn btn-danger btn-sm" style="padding:5px 9px;font-size:11.5px;" onclick="window._clearShiviraSyncedHolidays()">🗑️ सिंक्ड हटाएँ</button>` : ''}
+          </div>
+        </div>
+      </div>
+
       <div class="soft-card">
         <div class="bold" style="color:var(--blue-dark);margin-bottom:6px;">📅 दिनांक से दिनांक तक अवकाश (रेंज अवकाश)</div>
         <div class="grid2" style="margin-bottom:8px;">
@@ -2668,11 +3166,11 @@ function renderHolidays(){
         <div class="bold" style="margin-bottom:8px;">इस माह के अवकाश (${inMonth.length})</div>
         ${inMonth.length ? inMonth.map(h=>`
           <div class="list-item" style="cursor:default;">
-            <div>
-              <div class="bold">${esc(h.reason)}</div>
+            <div style="min-width:0;">
+              <div class="bold">${esc(h.reason)} ${h.shiviraSync ? `<span class="badge badge-ok" style="font-size:10.5px;padding:2px 7px;margin-left:3px;">🔄 शिविरा सिंक</span>` : ''}</div>
               <div class="small muted">${fmtDateIN(h.start)}${h.start!==h.end?' से '+fmtDateIN(h.end):''} • ${h.type==='no_meal'?'भोजन बंद':(h.type==='long'?'लंबा अवकाश':'छुट्टी')}</div>
             </div>
-            <div class="row">
+            <div class="row" style="flex-shrink:0;">
               <button class="btn btn-soft btn-sm" onclick="window._openHolidayModal('${h.id}')">✏️</button>
               <button class="btn btn-danger btn-sm" onclick="window._delHoliday('${h.id}')">🗑️</button>
             </div>
@@ -2697,7 +3195,7 @@ window._quickAddRange = function(){
 };
 
 window._resetDefaultHolidays = function(){
-  if(!confirm('क्या राजस्थान शिविरा पंचांग के डिफ़ॉल्ट अवकाश (2025–2028) पुनः जोड़ें?')) return;
+  if(!confirm('क्या राजस्थान शिविरा पंचांग के डिफ़ॉल्ट अवकाश (2025–2028) पुनः जोड़ें? (आपके मैनुअल व सिंक्ड अवकाश सुरक्षित रहेंगे)')) return;
   const custom = state.holidays.filter(h=>!h.auto);
   state.holidays = [...buildDefaultHolidays(), ...custom];
   saveState(); showToast('शिविरा पंचांग अवकाश लोड हो गए ✓'); render();
@@ -2767,6 +3265,7 @@ window._saveHolidayModal = function(editId){
   render();
 };
 
+// ---------------- BILL & REPORTS ----------------
 function renderBill(){
   const sum = calcMonthSummary(activeYear, activeMonth);
   const meta = sum.meta;
@@ -2867,6 +3366,17 @@ function renderBill(){
         <div class="field" style="margin-bottom:0;">
           <label>अंतिम शेष राशि (माह अंत में ₹)</label>
           <div style="background:#dcfce7;color:#166534;font-weight:800;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #bbf7d0;">${f2(bClose)}</div>
+          ${(()=>{
+            const ccD = getDueMonthsDisplay('cc');
+            const cchD = getDueMonthsDisplay('cch');
+            return `<div class="row-between" style="margin-top:7px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 10px;gap:8px;">
+              <div class="small" style="color:#991b1b;line-height:1.4;">
+                <b>UC पेज-2 बकाया माह:</b><br>
+                कुकिंग कन्वर्जन: <b>${ccD ? esc(ccD) : 'दर्ज नहीं'}</b> • कुक मानदेय: <b>${cchD ? esc(cchD) : 'दर्ज नहीं'}</b>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11.5px;white-space:nowrap;" onclick="window._go('cooks')">✏️ माह बदलें</button>
+            </div>`;
+          })()}
         </div>
       </div>`;
       })()}
@@ -2992,16 +3502,17 @@ window._toggleLockMonth = function(mk){
   saveState(); render();
 };
 
+// ---------------- MORE, RATES, COOKS, BACKUP, DISCLAIMER ----------------
 function renderMore(){
   const fy = getFY(new Date(activeYear, activeMonth, 1));
   const curTheme = state.theme === 'green_yellow' ? 'green_yellow' : 'navy_orange';
   return `
-    <div class="topbar"><div class="topbar-title">अधिक सेटिंग्स</div></div>
+    <div class="topbar"><div class="topbar-title">अधिक सेटिंग्स</div><a href="https://gups-tkd.github.io/tkd/" class="pill-btn" style="text-decoration:none;">🏠 स्कूल होम</a></div>
     <div class="page">
       ${isAdminMode() ? `
       <div class="card" style="border:2px solid var(--header-bg);">
         <div class="row-between" style="margin-bottom:8px;">
-          <div class="bold" style="color:var(--blue-dark);">🛡️ एडमिन लाइव आंकड़े <span class="badge badge-blue">v57</span></div>
+          <div class="bold" style="color:var(--blue-dark);">🛡️ एडमिन लाइव आंकड़े <span class="badge badge-blue">v61</span></div>
           <div class="row" style="gap:6px;">
             <button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px;font-size:11.5px;" onclick="refreshLiveStats(false);showToast('आंकड़े रिफ़्रेश हो गए ✓');">🔄</button>
             <button type="button" class="btn btn-danger btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="window._setAdminMode(false)">बंद करें</button>
@@ -3082,7 +3593,7 @@ function renderMore(){
       <div class="card">
         <div class="list-item" onclick="window._go('setup',1)"><div class="row"><span>🏫</span><div><div class="bold">हमारा विद्यालय</div><div class="small muted">नाम, MDM कोड, नामांकन व बैंक विवरण</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('rates')"><div class="row"><span>⚙️</span><div><div class="bold">दरें व साप्ताहिक अनाज</div><div class="small muted">पकाने की लागत, मात्राएँ व सोम–शनि अनाज</div></div></div><span>›</span></div>
-        <div class="list-item" onclick="window._go('cooks')"><div class="row"><span>👩‍🍳</span><div><div class="bold">कुक-कम-हेल्पर</div><div class="small muted">डिफ़ॉल्ट संख्या, मानदेय व नाम सूची</div></div></div><span>›</span></div>
+        <div class="list-item" onclick="window._go('cooks')"><div class="row"><span>👩‍🍳</span><div><div class="bold">कुक-कम-हेल्पर</div><div class="small muted">डिफ़ॉल्ट संख्या, मानदेय, बकाया माह व नाम सूची</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('holidays')"><div class="row"><span>📅</span><div><div class="bold">अवकाश (शिविरा पंचांग)</div><div class="small muted">ग्रीष्म, शीतकालीन, मध्यावधि व स्थानीय अवकाश</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('adcfEntry')"><div class="row"><span>📝</span><div><div class="bold">ADCF Entry (${esc(fy)})</div><div class="small muted">वार्षिक ADCF का आवश्यक डेटा भरें व ऑटो-सिंक PDF निकालें</div></div></div><span>›</span></div>
         <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer" class="list-item" style="text-decoration:none;"><div class="row"><span>🌐</span><div><div class="bold">Rajsims लॉगिन</div><div class="small muted">Rajasthan SSO पोर्टल (sso.rajasthan.gov.in/signin)</div></div></div><span>↗</span></a>
@@ -3094,8 +3605,12 @@ function renderMore(){
         <div class="list-item" onclick="window._go('disclaimer')"><div class="row"><span>ℹ️</span><div><div class="bold">अस्वीकरण</div><div class="small muted">महत्वपूर्ण सूचना</div></div></div><span>›</span></div>
       </div>
 
+      <div class="card">
+        <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._forceUpdateApp()">🔄 ऐप का नया वर्ज़न रिफ़्रेश करें (आपका डेटा सुरक्षित रहेगा)</button>
+      </div>
+
       <div class="soft-card" style="text-align:center;font-size:13px;color:var(--blue-dark);">
-        <b>MDM Calculator</b> • आपका सारा हिसाब आपके फ़ोन में ही सुरक्षित रहता है — कभी अपलोड नहीं होता।
+        <b>MDM Calculator (v61)</b> • आपका सारा हिसाब आपके फ़ोन में ही सुरक्षित रहता है — कभी अपलोड नहीं होता।
       </div>
     </div>
     ${bottomNavHtml()}`;
@@ -3175,9 +3690,89 @@ window._resetRates = function(){
   saveState(); showToast('डिफ़ॉल्ट दरें लागू हो गईं ✓'); render();
 };
 
+function formatYMHi(ym){
+  if(!ym || typeof ym !== 'string') return '';
+  const parts = ym.split('-');
+  if(parts.length !== 2) return ym;
+  const y = parseInt(parts[0], 10);
+  const mIdx = parseInt(parts[1], 10) - 1;
+  if(isNaN(y) || isNaN(mIdx) || mIdx < 0 || mIdx > 11) return ym;
+  return `${MONTHS_HI[mIdx]} ${y}`;
+}
+
+function getDueMonthsDisplay(kind){
+  const ck = state.cooks || {};
+  const arr = kind === 'cc'
+    ? (Array.isArray(ck.ccDueMonths) ? ck.ccDueMonths : [])
+    : (Array.isArray(ck.cchDueMonths) ? ck.cchDueMonths : []);
+  if(!arr.length) return '';
+  const upto = kind === 'cc' ? (ck.ccDueUpto !== false) : (ck.cchDueUpto !== false);
+  const labels = arr.map(formatYMHi).filter(Boolean);
+  if(!labels.length) return '';
+  return labels.join(', ') + (upto ? ' तक' : '');
+}
+
+window._addDueMonth = function(kind){
+  const mEl = document.getElementById(kind === 'cc' ? 'ck_cc_m' : 'ck_cch_m');
+  const yEl = document.getElementById(kind === 'cc' ? 'ck_cc_y' : 'ck_cch_y');
+  if(!mEl || !yEl) return;
+  const mIdx = parseInt(mEl.value, 10);
+  const yr = parseInt(yEl.value, 10);
+  if(isNaN(mIdx) || mIdx < 0 || mIdx > 11 || isNaN(yr)) return;
+  const ym = `${yr}-${String(mIdx + 1).padStart(2, '0')}`;
+  const key = kind === 'cc' ? 'ccDueMonths' : 'cchDueMonths';
+  if(!Array.isArray(state.cooks[key])) state.cooks[key] = [];
+  if(state.cooks[key].includes(ym)){
+    showToast(`${formatYMHi(ym)} पहले से जुड़ा हुआ है`);
+    return;
+  }
+  state.cooks[key].push(ym);
+  state.cooks[key].sort();
+  saveState();
+  const lbl = kind === 'cc' ? 'कुकिंग कन्वर्जन बकाया माह' : 'कुक-कम-हेल्पर मानदेय बकाया माह';
+  showInAppPushNotification(`${lbl} जोड़ा गया`, `${formatYMHi(ym)} • UC पेज-2 में ऑटो-सिंक ✓`);
+  render();
+};
+
+window._removeDueMonth = function(kind, ym){
+  const key = kind === 'cc' ? 'ccDueMonths' : 'cchDueMonths';
+  if(!Array.isArray(state.cooks[key])) return;
+  state.cooks[key] = state.cooks[key].filter(x => x !== ym);
+  saveState();
+  showToast(`${formatYMHi(ym)} हटा दिया गया`);
+  render();
+};
+
+window._clearDueMonths = function(kind){
+  const key = kind === 'cc' ? 'ccDueMonths' : 'cchDueMonths';
+  state.cooks[key] = [];
+  saveState();
+  showToast('बकाया माह सूची साफ़ हो गई ✓');
+  render();
+};
+
+window._toggleDueUpto = function(kind, checked){
+  const key = kind === 'cc' ? 'ccDueUpto' : 'cchDueUpto';
+  state.cooks[key] = !!checked;
+  saveState();
+  render();
+};
+
 function renderCooks(){
   const totEn = getTotalSchoolEnrollment();
   const autoCCH = totEn > 0 ? calcAutoCCHCount(totEn) : state.cooks.defaultCount;
+  const sum = calcMonthSummary(activeYear, activeMonth);
+  const bankPrev = getBankPrevBal(activeYear, activeMonth);
+  const bankRec = num(sum.meta.bankRecAmt);
+  const col10 = sum.costP + sum.costU + sum.cookHonTotal;
+  const bankClose = bankPrev + bankRec - col10;
+  const ccList = Array.isArray(state.cooks.ccDueMonths) ? state.cooks.ccDueMonths : [];
+  const cchList = Array.isArray(state.cooks.cchDueMonths) ? state.cooks.cchDueMonths : [];
+  const ccDueDisp = getDueMonthsDisplay('cc');
+  const cchDueDisp = getDueMonthsDisplay('cch');
+  const dueYears = [2024, 2025, 2026, 2027, 2028, 2029];
+  if(!dueYears.includes(activeYear)) dueYears.push(activeYear);
+  dueYears.sort();
   return `
     <div class="topbar">
       <div class="topbar-left">
@@ -3201,18 +3796,110 @@ function renderCooks(){
         </div>
         <button class="btn btn-primary" onclick="window._saveCookDefaults()">✓ सहेजें</button>
       </div>
+
+      <div class="card" style="border-top:4px solid var(--pink);">
+        <div class="bold" style="color:var(--blue-dark);margin-bottom:4px;font-size:15px;">💰 कुकिंग कन्वर्जन / कुक कम हेल्पर बकाया भुगतान (अंतिम शेष)</div>
+        <div class="small muted" style="margin-bottom:10px;">यहाँ जोड़े गए बकाया माह मासिक उपयोगिता प्रमाण पत्र (UC पेज-2) में अंतिम शेष राशि के साथ स्वतः दिखेंगे।</div>
+
+        <div class="row-between" style="background:var(--blue-soft);border:1px solid #bfdbfe;border-radius:11px;padding:9px 11px;margin-bottom:12px;">
+          <div>
+            <div class="small muted">अंतिम शेष राशि (${MONTHS_HI[activeMonth]} ${activeYear})</div>
+            <div class="bold" style="font-size:17px;color:${bankClose<0?'var(--err)':'var(--ok)'};">₹${f2(bankClose)}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px;font-size:12px;" onclick="window._go('bill')">बिल में देखें →</button>
+        </div>
+
+        <div style="border-bottom:1px dashed var(--border);padding-bottom:12px;margin-bottom:12px;">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div class="bold small" style="color:var(--blue-dark);">1. कुकिंग कन्वर्जन किस माह तक बकाया है (माह जोड़ें)</div>
+            ${ccList.length ? `<a href="javascript:void(0)" onclick="window._clearDueMonths('cc')" style="font-size:11.5px;color:var(--err);font-weight:700;">सभी हटाएँ</a>` : ''}
+          </div>
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <select id="ck_cc_m" class="input" style="padding:8px;flex:1.2;">
+              ${MONTHS_HI.map((mn, i) => `<option value="${i}" ${i===activeMonth?'selected':''}>${mn}</option>`).join('')}
+            </select>
+            <select id="ck_cc_y" class="input" style="padding:8px;flex:0.85;">
+              ${dueYears.map(yr => `<option value="${yr}" ${yr===activeYear?'selected':''}>${yr}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;padding:9px 12px;" onclick="window._addDueMonth('cc')">＋ जोड़ें</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+            ${ccList.length ? ccList.map(ym => `
+              <span class="badge badge-pink" style="font-size:12.5px;padding:5px 10px;gap:6px;">
+                📅 ${esc(formatYMHi(ym))}
+                <span onclick="window._removeDueMonth('cc','${esc(ym)}')" style="cursor:pointer;font-weight:800;color:var(--err);padding:0 2px;">✕</span>
+              </span>`).join('') : `<span class="small muted">अभी कोई कुकिंग कन्वर्जन बकाया माह नहीं जोड़ा गया।</span>`}
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;">
+            <input type="checkbox" ${state.cooks.ccDueUpto!==false?'checked':''} onchange="window._toggleDueUpto('cc',this.checked)" style="width:15px;height:15px;accent-color:var(--btn-bg);"> माह के साथ "तक" जोड़कर दिखाएँ (जैसे: ${MONTHS_HI[activeMonth]} ${activeYear} तक)
+          </label>
+        </div>
+
+        <div style="border-bottom:1px dashed var(--border);padding-bottom:12px;margin-bottom:12px;">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div class="bold small" style="color:var(--pink-dark);">2. कुक-कम-हेल्पर मानदेय किस माह तक बकाया है (माह जोड़ें)</div>
+            ${cchList.length ? `<a href="javascript:void(0)" onclick="window._clearDueMonths('cch')" style="font-size:11.5px;color:var(--err);font-weight:700;">सभी हटाएँ</a>` : ''}
+          </div>
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <select id="ck_cch_m" class="input" style="padding:8px;flex:1.2;">
+              ${MONTHS_HI.map((mn, i) => `<option value="${i}" ${i===activeMonth?'selected':''}>${mn}</option>`).join('')}
+            </select>
+            <select id="ck_cch_y" class="input" style="padding:8px;flex:0.85;">
+              ${dueYears.map(yr => `<option value="${yr}" ${yr===activeYear?'selected':''}>${yr}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;padding:9px 12px;" onclick="window._addDueMonth('cch')">＋ जोड़ें</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+            ${cchList.length ? cchList.map(ym => `
+              <span class="badge badge-blue" style="font-size:12.5px;padding:5px 10px;gap:6px;">
+                📅 ${esc(formatYMHi(ym))}
+                <span onclick="window._removeDueMonth('cch','${esc(ym)}')" style="cursor:pointer;font-weight:800;color:var(--err);padding:0 2px;">✕</span>
+              </span>`).join('') : `<span class="small muted">अभी कोई कुक-कम-हेल्पर मानदेय बकाया माह नहीं जोड़ा गया।</span>`}
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;">
+            <input type="checkbox" ${state.cooks.cchDueUpto!==false?'checked':''} onchange="window._toggleDueUpto('cch',this.checked)" style="width:15px;height:15px;accent-color:var(--btn-bg);"> माह के साथ "तक" जोड़कर दिखाएँ (जैसे: ${MONTHS_HI[activeMonth]} ${activeYear} तक)
+          </label>
+        </div>
+
+        <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:11px;padding:9px 11px;margin-bottom:10px;">
+          <div class="bold small" style="color:#991b1b;margin-bottom:4px;">📄 मासिक UC (पेज-2 — वित्तीय सूचना) में इस प्रकार दिखेगा:</div>
+          <div class="bold" style="font-size:15px;color:${bankClose<0?'#dc2626':'#059669'};">₹${f2(bankClose)}</div>
+          <div class="small" style="color:#b91c1c;margin-top:2px;"><b>कुकिंग कन्वर्जन बकाया:</b> ${ccDueDisp ? esc(ccDueDisp) : '<span style="color:#64748b;font-weight:400;">दर्ज नहीं</span>'}</div>
+          <div class="small" style="color:#b91c1c;margin-top:1px;"><b>कुक मानदेय बकाया:</b> ${cchDueDisp ? esc(cchDueDisp) : '<span style="color:#64748b;font-weight:400;">दर्ज नहीं</span>'}</div>
+        </div>
+
+        <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._openPrint('uc')">📄 मासिक UC (पेज-2) प्रीव्यू देखें</button>
+      </div>
+
       <div class="card">
         <div class="bold" style="margin-bottom:8px;">कुक-कम-हेल्पर सूची (UC व ADCF के लिए)</div>
         <div class="grid2" style="margin-bottom:8px;">
           <input id="ck_name" class="input" placeholder="नाम (जैसे: गीता)">
           <select id="ck_cat" class="input"><option>OBC</option><option>SC</option><option>ST</option><option>GEN</option></select>
         </div>
+        <div class="field" style="margin-bottom:10px;">
+          <div class="row-between" style="margin-bottom:4px;">
+            <label for="ck_aadhaar" style="margin:0;">आधार कार्ड संख्या (12 अंक — UC पेज-2 में ऑटो-सिंक)</label>
+            <span id="ck_aadhaar_cnt" class="small bold muted">0/12 अंक</span>
+          </div>
+          <input type="tel" id="ck_aadhaar" class="input" inputmode="numeric" maxlength="14" placeholder="12 अंकों का आधार नंबर दर्ज करें" oninput="window._formatAadhaarInput(this)">
+        </div>
         <button class="btn btn-soft" style="margin-bottom:10px;" onclick="window._addCook()">＋ हेल्पर जोड़ें</button>
-        ${state.cooks.list.map(c=>`
+        ${state.cooks.list.map(c=>{
+          const aaFmt = formatAadhaar(c.aadhaar);
+          return `
           <div class="list-item" style="cursor:default;">
-            <div><div class="bold">${esc(c.name)}</div><div class="small muted">श्रेणी: ${esc(c.category)} • ₹${state.cooks.defaultRate}/माह</div></div>
-            <button class="btn btn-danger btn-sm" onclick="window._delCook('${c.id}')">✕</button>
-          </div>`).join('') || '<div class="muted small">कोई नाम दर्ज नहीं है।</div>'}
+            <div style="min-width:0;">
+              <div class="bold">${esc(c.name)}</div>
+              <div class="small muted">श्रेणी: ${esc(c.category)} • ₹${state.cooks.defaultRate}/माह</div>
+              <div class="small" style="margin-top:2px;">🪪 आधार नं.: ${aaFmt ? `<b style="color:var(--blue-dark);letter-spacing:0.4px;">${esc(aaFmt)}</b>` : `<span style="color:var(--warn);font-weight:700;">दर्ज नहीं (✏️ से जोड़ें)</span>`}</div>
+            </div>
+            <div class="row" style="gap:6px;flex-shrink:0;">
+              <button class="btn btn-soft btn-sm" title="संपादित करें / आधार जोड़ें" onclick="window._editCook('${c.id}')">✏️</button>
+              <button class="btn btn-danger btn-sm" title="हटाएँ" onclick="window._delCook('${c.id}')">✕</button>
+            </div>
+          </div>`;
+        }).join('') || '<div class="muted small">कोई नाम दर्ज नहीं है।</div>'}
       </div>
     </div>`;
 }
@@ -3225,11 +3912,80 @@ window._saveCookDefaults = function(){
 window._addCook = function(){
   const name = (document.getElementById('ck_name').value||'').trim();
   const category = document.getElementById('ck_cat').value;
+  const aadhaar = cleanAadhaar(document.getElementById('ck_aadhaar') ? document.getElementById('ck_aadhaar').value : '');
   if(!name){ showToast('नाम लिखें'); return; }
-  state.cooks.list.push({id:'ck_'+Date.now(), name, category, gender:'F', bpl:'No', paymentMode:'Bank'});
+  if(aadhaar.length !== 12){
+    showToast('कृपया सही 12 अंकों का आधार नंबर दर्ज करें');
+    const aEl = document.getElementById('ck_aadhaar');
+    if(aEl) aEl.focus();
+    return;
+  }
+  state.cooks.list.push({id:'ck_'+Date.now(), name, category, aadhaar, gender:'F', bpl:'No', paymentMode:'Bank'});
   saveState();
-  showInAppPushNotification('कुक-कम-हेल्पर एन्ट्री सफलतापूर्वक दर्ज कर ली', `नाम: ${name} (${category}) • ₹${state.cooks.defaultRate}/माह`);
+  showInAppPushNotification('कुक-कम-हेल्पर एन्ट्री सफलतापूर्वक दर्ज कर ली', `नाम: ${name} (${category}) • आधार UC पेज-2 से सिंक ✓`);
   render();
+};
+window._editCook = function(id){
+  const c = state.cooks.list.find(x => x.id === id);
+  if(!c) return;
+  const curDigits = cleanAadhaar(c.aadhaar);
+  const curFmt = formatAadhaar(curDigits);
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-backdrop modal-center" onclick="if(event.target===this)window._closeModal()">
+      <div class="modal-sheet">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div class="bold" style="font-size:17px;color:var(--blue-dark);">✏️ कुक-कम-हेल्पर विवरण बदलें</div>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;" onclick="window._closeModal()">✕</button>
+        </div>
+        <div class="field"><label>नाम *</label><input id="eck_name" class="input" value="${esc(c.name)}" placeholder="नाम"></div>
+        <div class="field"><label>श्रेणी</label>
+          <select id="eck_cat" class="input">
+            ${['OBC','SC','ST','GEN'].map(cat=>`<option ${c.category===cat?'selected':''}>${cat}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <div class="row-between" style="margin-bottom:4px;">
+            <label for="eck_aadhaar" style="margin:0;">आधार कार्ड संख्या (12 अंक — UC पेज-2 में ऑटो-सिंक)</label>
+            <span id="eck_aadhaar_cnt" class="small bold" style="color:${curDigits.length===12?'var(--ok)':'var(--muted)'};">${curDigits.length}/12 अंक</span>
+          </div>
+          <input type="tel" id="eck_aadhaar" class="input" inputmode="numeric" maxlength="14" value="${esc(curFmt)}" placeholder="12 अंकों का आधार नंबर दर्ज करें" oninput="window._formatAadhaarInput(this)">
+        </div>
+        <div class="grid2" style="margin-top:12px;">
+          <button type="button" class="btn btn-outline" onclick="window._closeModal()">रद्द करें</button>
+          <button type="button" class="btn btn-primary" onclick="window._saveEditCook('${c.id}')">✓ अपडेट करें</button>
+        </div>
+      </div>
+    </div>`;
+};
+window._saveEditCook = function(id){
+  const c = state.cooks.list.find(x => x.id === id);
+  if(!c) return;
+  const name = (document.getElementById('eck_name').value||'').trim();
+  const category = document.getElementById('eck_cat').value;
+  const aadhaar = cleanAadhaar(document.getElementById('eck_aadhaar').value);
+  if(!name){ showToast('नाम लिखें'); return; }
+  if(aadhaar.length !== 12){
+    showToast('कृपया सही 12 अंकों का आधार नंबर दर्ज करें');
+    const aEl = document.getElementById('eck_aadhaar');
+    if(aEl) aEl.focus();
+    return;
+  }
+  c.name = name;
+  c.category = category;
+  c.aadhaar = aadhaar;
+  saveState();
+  window._closeModal();
+  showInAppPushNotification('कुक-कम-हेल्पर आधार नं. अपडेट हो गया', `${name} (${category}) • UC पेज-2 में ऑटो-सिंक ✓`);
+  render();
+};
+window._syncCookAadhaarFromUC = function(id, rawText){
+  const c = state.cooks.list.find(x => x.id === id);
+  if(!c) return;
+  const digits = cleanAadhaar(rawText);
+  if(digits.length === 12 || digits.length === 0){
+    c.aadhaar = digits;
+    saveState();
+  }
 };
 window._delCook = function(id){
   state.cooks.list = state.cooks.list.filter(c=>c.id!==id);
@@ -3283,7 +4039,18 @@ window._importBackup = function(ev){
     try{
       const data = JSON.parse(reader.result);
       if(!data || typeof data !== 'object' || !data.school) throw new Error('invalid');
-      state = {...defaultState(), ...data, onboarded:true};
+      const defSt = defaultState();
+      state = {
+        ...defSt,
+        ...data,
+        cooks: {
+          ...defSt.cooks,
+          ...(data.cooks || {}),
+          ccDueMonths: Array.isArray(data.cooks && data.cooks.ccDueMonths) ? data.cooks.ccDueMonths : [],
+          cchDueMonths: Array.isArray(data.cooks && data.cooks.cchDueMonths) ? data.cooks.cchDueMonths : []
+        },
+        onboarded: true
+      };
       applyTheme(state.theme);
       saveState();
       showToast('डेटा सफलतापूर्वक वापस आ गया ✓');
@@ -3293,6 +4060,22 @@ window._importBackup = function(ev){
     }
   };
   reader.readAsText(f);
+};
+
+window._forceUpdateApp = async function(){
+  showToast('🔄 नया अपडेट जाँचा जा रहा है...');
+  try{
+    if('caches' in window){
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k !== 'mdm-reminder-meta-v1').map(k => caches.delete(k)));
+    }
+    if('serviceWorker' in navigator){
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+  }catch(e){}
+  const baseUrl = window.location.origin + window.location.pathname;
+  window.location.replace(baseUrl + '?v=' + Date.now());
 };
 
 function renderDisclaimer(){
@@ -3540,7 +4323,7 @@ function buildUCPrintHTML(){
       <table class="a4-table compact">
         <thead><tr><th style="width:10%;">क्रम संख्या</th><th>कुक कम हेल्पर का नाम</th><th style="width:24%;">श्रेणी SC/ST/OBC/OTHER</th><th style="width:28%;">आधार कार्ड संख्या</th></tr></thead>
         <tbody>
-          ${state.cooks.list.length ? state.cooks.list.map((c,i)=>`<tr><td>${i+1}</td><td class="a4-left">${esc(c.name)}</td><td>${esc(c.category)}</td><td contenteditable="true" class="editable-cell"></td></tr>`).join('') : `<tr><td>1</td><td contenteditable="true" class="editable-cell"></td><td contenteditable="true" class="editable-cell"></td><td contenteditable="true" class="editable-cell"></td></tr>`}
+          ${state.cooks.list.length ? state.cooks.list.map((c,i)=>`<tr><td>${i+1}</td><td class="a4-left">${esc(c.name)}</td><td>${esc(c.category)}</td><td contenteditable="true" class="editable-cell" onblur="window._syncCookAadhaarFromUC('${c.id}',this.textContent)">${esc(formatAadhaar(c.aadhaar))}</td></tr>`).join('') : `<tr><td>1</td><td contenteditable="true" class="editable-cell"></td><td contenteditable="true" class="editable-cell"></td><td contenteditable="true" class="editable-cell"></td></tr>`}
         </tbody>
       </table>
     </div>
@@ -3566,7 +4349,18 @@ function buildUCPrintHTML(){
               <td class="bold">₹${f2(bankPrev)}</td>
               <td class="bold">₹${f2(bankRec)}</td>
               <td class="bold">₹${f2(bankTotAdv)}</td>
-              <td class="bold" style="color:${bankClose<0?'#dc2626':'#059669'};">₹${f2(bankClose)}<br><span style="font-size:8.5px;color:#dc2626;font-weight:400;">नोट: (लाल स्याही से अंकित करें)</span></td>
+              <td class="bold" style="color:${bankClose<0?'#dc2626':'#059669'};line-height:1.3;">
+                <div>₹${f2(bankClose)}</div>
+                ${(()=>{
+                  const ccD = getDueMonthsDisplay('cc');
+                  const cchD = getDueMonthsDisplay('cch');
+                  let html = '';
+                  if(ccD) html += `<div style="font-size:8.1px;color:#dc2626;font-weight:700;margin-top:2px;">कुकिंग कन्वर्जन बकाया: ${esc(ccD)}</div>`;
+                  if(cchD) html += `<div style="font-size:8.1px;color:#dc2626;font-weight:700;margin-top:1px;">कुक मानदेय बकाया: ${esc(cchD)}</div>`;
+                  return html;
+                })()}
+                <div style="font-size:7.8px;color:#dc2626;font-weight:400;margin-top:1px;">नोट: (लाल स्याही से अंकित करें)</div>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -3702,6 +4496,7 @@ function buildCBEOPrintHTML(){
   </div>`;
 }
 
+
 function getADCFData(fy){
   if(!state.adcf) state.adcf = {};
   if(!state.adcf[fy]){
@@ -3836,15 +4631,15 @@ function renderADCFEntry(){
         <div class="bold" style="color:var(--blue-dark);margin-bottom:8px;">8. Teacher Details (MDMS)</div>
         <div class="field"><label>Principal / Headmaster (Name, Mobile, Email)</label>
           <input id="ad_t1n" class="input" style="margin-bottom:6px;" value="${esc(d.t1Name)}" placeholder="नाम">
-          <div class="grid2"><input id="ad_t1m" class="input" value="${esc(d.t1Mob)}" placeholder="मोबाइल"><input id="ad_t1e" class="input" value="${esc(d.t1Email)}" placeholder="Email"></div>
+          <div class="grid2"><input type="tel" id="ad_t1m" class="input" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="${esc(cleanIndianMobile(d.t1Mob))}" placeholder="मोबाइल (6-9 से 10 अंक)" oninput="window._formatMobileInput(this)"><input id="ad_t1e" class="input" value="${esc(d.t1Email)}" placeholder="Email"></div>
         </div>
         <div class="field"><label>MDM Incharge (Name, Mobile, Email)</label>
           <input id="ad_t2n" class="input" style="margin-bottom:6px;" value="${esc(d.t2Name)}" placeholder="नाम">
-          <div class="grid2"><input id="ad_t2m" class="input" value="${esc(d.t2Mob)}" placeholder="मोबाइल"><input id="ad_t2e" class="input" value="${esc(d.t2Email)}" placeholder="Email"></div>
+          <div class="grid2"><input type="tel" id="ad_t2m" class="input" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="${esc(cleanIndianMobile(d.t2Mob))}" placeholder="मोबाइल (6-9 से 10 अंक)" oninput="window._formatMobileInput(this)"><input id="ad_t2e" class="input" value="${esc(d.t2Email)}" placeholder="Email"></div>
         </div>
         <div class="field" style="margin-bottom:0;"><label>Teacher (Name, Mobile, Email)</label>
           <input id="ad_t3n" class="input" style="margin-bottom:6px;" value="${esc(d.t3Name)}" placeholder="नाम">
-          <div class="grid2"><input id="ad_t3m" class="input" value="${esc(d.t3Mob)}" placeholder="मोबाइल"><input id="ad_t3e" class="input" value="${esc(d.t3Email)}" placeholder="Email"></div>
+          <div class="grid2"><input type="tel" id="ad_t3m" class="input" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" value="${esc(cleanIndianMobile(d.t3Mob))}" placeholder="मोबाइल (6-9 से 10 अंक)" oninput="window._formatMobileInput(this)"><input id="ad_t3e" class="input" value="${esc(d.t3Email)}" placeholder="Email"></div>
         </div>
       </div>
 
@@ -3902,9 +4697,20 @@ window._saveADCFEntry = function(fy, openPdf){
   d.heightTool = g('ad_h'); d.heightYr = g('ad_hyr');
   d.water = g('ad_wat'); d.toilet = g('ad_toi');
   d.electricity = g('ad_ele'); d.sng = g('ad_sng'); d.swh = g('ad_swh');
-  d.t1Name = g('ad_t1n'); d.t1Mob = g('ad_t1m'); d.t1Email = g('ad_t1e');
-  d.t2Name = g('ad_t2n'); d.t2Mob = g('ad_t2m'); d.t2Email = g('ad_t2e');
-  d.t3Name = g('ad_t3n'); d.t3Mob = g('ad_t3m'); d.t3Email = g('ad_t3e');
+  const t1m = cleanIndianMobile(g('ad_t1m'));
+  const t2m = cleanIndianMobile(g('ad_t2m'));
+  const t3m = cleanIndianMobile(g('ad_t3m'));
+  for(const [id, val, lbl] of [['ad_t1m',t1m,'Principal/HM'],['ad_t2m',t2m,'MDM Incharge'],['ad_t3m',t3m,'Teacher']]){
+    if(val && !isValidIndianMobile(val)){
+      showToast(`${lbl} मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले कुल 10 अंकों का होना चाहिए`);
+      const el = document.getElementById(id);
+      if(el) el.focus();
+      return;
+    }
+  }
+  d.t1Name = g('ad_t1n'); d.t1Mob = t1m; d.t1Email = g('ad_t1e');
+  d.t2Name = g('ad_t2n'); d.t2Mob = t2m; d.t2Email = g('ad_t2e');
+  d.t3Name = g('ad_t3n'); d.t3Mob = t3m; d.t3Email = g('ad_t3e');
   d.utensilCook = g('ad_uc'); d.utensilCookYr = g('ad_ucyr');
   d.utensilEat = g('ad_ue'); d.utensilEatSrc = g('ad_uesrc');
   d.kcsStatus = g('ad_kcs'); d.kcsYr = g('ad_kcsyr'); d.kcsUse = g('ad_kcsuse');
@@ -3923,6 +4729,7 @@ function buildADCFPrintHTML(){
   const en = d.en;
   const cb = (checked=false) => `<span class="cb-box" onclick="this.textContent=this.textContent==='✓'?'':'✓'">${checked?'✓':''}</span>`;
 
+  // Enrollment totals
   const cats = [['sc','1) SC'],['st','2) ST'],['obc','3) OBC'],['gen','4) GENERAL']];
   let tot = {bvB:0,bvG:0,bvT:0, pB:0,pG:0,pT:0, uB:0,uG:0,uT:0};
   const enRows = cats.map(([k,lbl])=>{
@@ -3937,6 +4744,7 @@ function buildADCFPrintHTML(){
   const aaTot = d.aadhaar.bv + d.aadhaar.p + d.aadhaar.u;
   const auTot = d.aadhaarAuth.bv + d.aadhaarAuth.p + d.aadhaarAuth.u;
 
+  // Auto-Sync April to March Monthly MDM Summary
   const fyMonths = [
     [startYr, 3, 'Apr'], [startYr, 4, 'May'], [startYr, 5, 'Jun'],
     [startYr, 6, 'Jul'], [startYr, 7, 'Aug'], [startYr, 8, 'Sep'],
@@ -4114,6 +4922,7 @@ function getKitchenEntryData(y, m, sum){
   const kf = meta.kitchenForm;
   if(!kf.sugar) kf.sugar = {qty: f3(sum.sugTot_kg), rate:`${f3(sum.rates.milkSugarRateP)}/${f3(sum.rates.milkSugarRateU)}`, amt: autoSugarAmt, autoQty:true, autoAmt:true};
   if(!kf.milkHon) kf.milkHon = {amt: sum.milkHonAmt, autoAmt:true};
+  // Keep auto-synced values updated from attendance
   if(kf.oil && kf.oil.autoQty !== false) kf.oil.qty = f3(sum.oil_kg);
   if(kf.dal && kf.dal.autoQty !== false) kf.dal.qty = f3(sum.dal_kg);
   if(kf.sugar.autoQty !== false) kf.sugar.qty = f3(sum.sugTot_kg);
@@ -4324,6 +5133,7 @@ function buildKitchenMonthlyPrintHTML(){
   const s = state.school;
   const mName = `${MONTHS_HI[activeMonth]} ${activeYear}`;
   const endDate = `${String(sum.dim).padStart(2,'0')}/${String(activeMonth+1).padStart(2,'0')}/${activeYear}`;
+  const ccTot = sum.costP + sum.costU;
   const kf = getKitchenEntryData(activeYear, activeMonth, sum);
   const avgVeg = sum.mealDays > 0 ? (sum.veg_kg / sum.mealDays).toFixed(3) : '0.000';
   const totLk = sum.sumLkP + sum.sumLkU;
@@ -4561,6 +5371,7 @@ window._openPrint = function(kind){
     </div>`;
 };
 
+// ====== ऑफ़लाइन A4 Excel (.xlsx फार्मूला सहित) एवं CSV जनरेटर (सभी डाक हेतु) ======
 const _XLSX_CRC_TABLE = (() => {
   const t = new Uint32Array(256);
   for(let i = 0; i < 256; i++){
@@ -4831,6 +5642,18 @@ function _triggerBlobDownload(blob, filename){
   trackDownloadEvent(ext, filename);
 }
 
+// 1. संपूर्ण 9-Sheet आपस में लिंक्ड A4 Excel Workbook जनरेटर (Entry_Form सहित)
+// Sheets:
+//  1) Entry_Form          (मास्टर दैनिक एन्ट्री फॉर्म व दरें/शेष - A4 Landscape) -> मुख्य स्रोत शीट
+//  2) UC_Page1_Daily      (दैनिक उपभोग एवं UC पेज-1 - A4 Portrait) -> Entry_Form से लिंक्ड
+//  3) UC_Page2_Bill_Stock (मासिक UC पेज-2 बिल व स्टॉक - A4 Landscape) -> Entry_Form, UC_Page1_Daily, Stock_Register, CBEO_Milk_Report से लिंक्ड
+//  4) Stock_Register      (1 अप्रैल शेष व स्टॉक लेनदेन - A4 Portrait) -> Entry_Form, UC_Page1_Daily, UC_Page2_Bill_Stock, CBEO_Milk_Report से लिंक्ड
+//  5) CBEO_Milk_Report    (CBEO कार्यालय दूध सूचना - A4 Portrait) -> Entry_Form, UC_Page1_Daily, UC_Page2_Bill_Stock से लिंक्ड
+//  6) ADCF_Page1          (वार्षिक ADCF पेज-1 विद्यालय व नामांकन - A4 Portrait) -> Entry_Form, UC_Page2_Bill_Stock से लिंक्ड
+//  7) ADCF_Page2_Annual   (वार्षिक ADCF पेज-2 अप्रैल से मार्च सारांश - A4 Landscape) -> Entry_Form, UC_Page1_Daily, UC_Page2_Bill_Stock, CBEO_Milk_Report से लिंक्ड
+//  8) Kitchen_Bill        (मासिक रसोई खर्च बिल - A4 Portrait) -> Entry_Form, UC_Page1_Daily, UC_Page2_Bill_Stock, CBEO_Milk_Report से लिंक्ड
+//  9) Tasting_Register    (दैनिक भोजन चखना सत्यापन रजिस्टर - A4 Portrait) -> Entry_Form, UC_Page1_Daily से लिंक्ड
+
 function buildAllLinkedSheets(){
   const sum = calcMonthSummary(activeYear, activeMonth);
   const s = state.school;
@@ -4879,12 +5702,16 @@ function buildAllLinkedSheets(){
   const mPStats = itemStats('milkP', sum.mpP_kg);
   const mUStats = itemStats('milkU', sum.mpU_kg);
 
+  // =========================================================================
+  // SHEET 1: Entry_Form (16 cols A..P, A4 Landscape — MASTER INPUT SHEET)
+  // =========================================================================
   const efRows = [];
   const efMerges = ['A1:P1', 'A2:P2', 'A3:P3', 'B4:E4', 'I4:J4', 'N4:P4', 'B5:C5', 'E5:F5', 'A9:P9'];
   efRows.push({ height: 22, cells: [{v:'मिड डे मील (PM POSHAN) — मास्टर दैनिक एन्ट्री फॉर्म (Master Entry Form)', s:1}, ...Array(15).fill(null)] });
   efRows.push({ height: 17, cells: [{v:'इस शीट में विद्यालय विवरण, दरें, 1 अप्रैल शेष या दैनिक छात्र संख्या बदलते ही बाकी सभी 8 शीट्स अपने-आप अपडेट हो जाएँगी', s:2}, ...Array(15).fill(null)] });
   efRows.push({ height: 18, cells: [{v:'1. विद्यालय विवरण, सरकारी दरें एवं 1 अप्रैल प्रारंभिक शेष (मास्टर इनपुट)', s:13}, ...Array(15).fill(null)] });
 
+  // Row 4: B4=SchoolName, G4=MDMCode, I4=Panchayat, L4=Block, N4=MonthYear
   efRows.push({ height: 19, cells: [
     {v:'विद्यालय का नाम', s:13}, {v:s.name||'', s:4}, null, null, null,
     {v:'MDM कोड', s:13}, {v:s.mdmCode||'', s:5},
@@ -4893,6 +5720,7 @@ function buildAllLinkedSheets(){
     {v:'माह / वर्ष', s:13}, {v:mName, s:5}, null, null
   ]});
 
+  // Row 5: B5=BankName, E5=AccountNo, H5=IFSC, J5=EnrollP, L5=EnrollU, N5=CookCount, P5=CookRate
   efRows.push({ height: 19, cells: [
     {v:'बैंक नाम', s:13}, {v:s.bankName||'', s:4}, null,
     {v:'खाता संख्या', s:13}, {v:s.accountNo||'', s:4}, null,
@@ -4903,6 +5731,7 @@ function buildAllLinkedSheets(){
     {v:'CCH दर (₹)', s:13}, {v:num(sum.meta.cookRate), s:8}
   ]});
 
+  // Row 6: B6=cookCostP, D6=cookCostU, F6=grainP, H6=grainU, J6=milkPowP, L6=milkPowU, N6=milkSugarRateP, P6=milkSugarRateU
   efRows.push({ height: 19, cells: [
     {v:'CC दर 1-5 (₹)', s:13}, {v:num(sum.rates.cookCostP), s:8},
     {v:'CC दर 6-8 (₹)', s:13}, {v:num(sum.rates.cookCostU), s:8},
@@ -4914,6 +5743,7 @@ function buildAllLinkedSheets(){
     {v:'चीनी दर 6-8 (₹)', s:13}, {v:num(sum.rates.milkSugarRateU), s:7}
   ]});
 
+  // Row 7: B7=ob.wheatP, D7=ob.wheatU, F7=ob.riceP, H7=ob.riceU, J7=ob.milkP, L7=ob.milkU, N7=ob.cashBalance, P7=meta.milkHon
   efRows.push({ height: 19, cells: [
     {v:'1 अप्रैल गेहूं 1-5', s:13}, {v:+num(ob.wheatP).toFixed(3), s:7},
     {v:'1 अप्रैल गेहूं 6-8', s:13}, {v:+num(ob.wheatU).toFixed(3), s:7},
@@ -4925,8 +5755,10 @@ function buildAllLinkedSheets(){
     {v:'दूध मानदेय (₹)', s:13}, {v:num(sum.meta.milkHon), s:8}
   ]});
 
+  // Row 8: Spacer
   efRows.push({ height: 6, cells: [] });
 
+  // Row 9 & 10: Daily Entry Table Header
   efRows.push({ height: 18, cells: [{v:'2. दैनिक उपभोग एन्ट्री तालिका (दिनांक 01 से 31 — छात्र संख्या, अनाज या चखने वाले का नाम बदलें)', s:13}, ...Array(15).fill(null)] });
   efRows.push({ height: 26, cells: [
     {v:'दिनांक', s:3}, {v:'वार', s:3}, {v:'स्थिति / अवकाश', s:3},
@@ -4938,7 +5770,7 @@ function buildAllLinkedSheets(){
     {v:'चखने वाले का नाम', s:3}, {v:'पद / भूमिका', s:3}, {v:'गुणवत्ता', s:3}
   ]});
 
-  const efDayStartR = efRows.length + 1;
+  const efDayStartR = efRows.length + 1; // Row 11 (Day d is at row 10 + d)
   for(let d = 1; d <= 31; d++){
     const r = efRows.length + 1;
     const dStr = String(d).padStart(2, '0');
@@ -4992,8 +5824,8 @@ function buildAllLinkedSheets(){
       ]});
     }
   }
-  const efDayEndR = efRows.length;
-  const efTotR = efRows.length + 1;
+  const efDayEndR = efRows.length; // Row 41
+  const efTotR = efRows.length + 1; // Row 42
   efMerges.push(`A${efTotR}:E${efTotR}`);
   efRows.push({ height: 19, cells: [
     {v:'मासिक सर्वयोग (Total)', s:9}, null, null, null, null,
@@ -5019,6 +5851,9 @@ function buildAllLinkedSheets(){
     rows: efRows
   };
 
+  // =========================================================================
+  // SHEET 2: UC_Page1_Daily (9 cols A..I, A4 Portrait — Linked to Entry_Form)
+  // =========================================================================
   const p1Rows = [];
   const p1Merges = ['A1:I1', 'A2:I2', 'B3:D3', 'B4:D4', 'C5:D5'];
   p1Rows.push({ height: 22, cells: [{v:'मिड डे मील योजना का मासिक उपयोगिता प्रमाण पत्र', s:1}, null,null,null,null,null,null,null,null] });
@@ -5039,10 +5874,10 @@ function buildAllLinkedSheets(){
     {v:'लाभान्वित छात्र', s:3}, {v:'गेहूं खपत (kg)', s:3}, {v:'चावल खपत (kg)', s:3}, {v:'दूध छात्र', s:3}
   ]});
 
-  const dayStartR = p1Rows.length + 1;
+  const dayStartR = p1Rows.length + 1; // Row 9 (Day d is at row 8 + d)
   for(let d = 1; d <= 31; d++){
     const rNum = p1Rows.length + 1;
-    const efR = (efDayStartR - 1) + d;
+    const efR = (efDayStartR - 1) + d; // Row 10 + d in Entry_Form
     const dStr = String(d).padStart(2, '0');
     if(d > sum.dim){
       p1Rows.push({ height: 15, cells: [{v:dStr, s:5}, {v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5}] });
@@ -5076,8 +5911,8 @@ function buildAllLinkedSheets(){
       p1Rows.push({ height: 15.5, cells: [{v:dStr, s:5}, {f:`Entry_Form!C${efR}`, v:lbl, s:5}, {v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5},{v:'', s:5}] });
     }
   }
-  const dayEndR = p1Rows.length;
-  const totR1 = p1Rows.length + 1;
+  const dayEndR = p1Rows.length; // Row 39
+  const totR1 = p1Rows.length + 1; // Row 40
   p1Rows.push({ height: 19, cells: [
     {v:'सर्वयोग', s:9},
     {f:`SUM(B${dayStartR}:B${dayEndR})`, v:sum.sumMP, s:10},
@@ -5089,14 +5924,14 @@ function buildAllLinkedSheets(){
     {f:`SUM(H${dayStartR}:H${dayEndR})`, v:+sum.riceU.toFixed(3), s:11},
     {f:`SUM(I${dayStartR}:I${dayEndR})`, v:sum.sumLkU, s:10}
   ]});
-  const daysR1 = p1Rows.length + 1;
+  const daysR1 = p1Rows.length + 1; // Row 41
   p1Merges.push(`B${daysR1}:E${daysR1}`, `F${daysR1}:I${daysR1}`);
   p1Rows.push({ height: 18, cells: [
     {v:'दिनों की संख्या', s:9},
     {f:`Entry_Form!O${efTotR}`, v:sum.mealDays, s:10}, {v:'', s:9},{v:'', s:9},{v:'', s:9},
     {f:`Entry_Form!O${efTotR}`, v:sum.mealDays, s:10}, {v:'', s:9},{v:'', s:9},{v:'', s:9}
   ]});
-  const signR1 = p1Rows.length + 1;
+  const signR1 = p1Rows.length + 1; // Row 42
   p1Merges.push(`A${signR1}:E${signR1}`, `F${signR1}:I${signR1}`);
   p1Rows.push({ height: 24, cells: [
     {v:`मोबाइल: ${s.mobile||''} | WhatsApp: ${s.whatsapp||''}`, s:14}, null,null,null,null,
@@ -5112,11 +5947,16 @@ function buildAllLinkedSheets(){
     rows: p1Rows
   };
 
+  // =========================================================================
+  // SHEET 3: UC_Page2_Bill_Stock (13 cols A..M, A4 Landscape)
+  // Linked to Entry_Form, UC_Page1_Daily, Stock_Register, and CBEO_Milk_Report
+  // =========================================================================
   const p2Rows = [];
   const p2Merges = ['A1:M1', 'A2:M2'];
   p2Rows.push({ height: 20, cells: [{v:`मासिक उपयोगिता प्रमाण पत्र (पृष्ठ-2) — माह : ${mName}`, s:1}, ...Array(12).fill(null)] });
   p2Rows.push({ height: 16, cells: [{v:`विद्यालय: ${s.name||''} | MDM कोड: ${s.mdmCode||''} | ब्लॉक: ${s.block||''}`, s:2}, ...Array(12).fill(null)] });
 
+  // Sec 1A (Row 3 title, Row 4 headers, Row 5 values)
   p2Merges.push('A3:M3');
   p2Rows.push({ height: 17, cells: [{v:'1. माह भुगतान योग्य राशि हेतु विवरण (कॉलम 1 से 10 — Entry_Form से लिंक्ड)', s:13}, ...Array(12).fill(null)] });
   p2Rows.push({ height: 24, cells: [
@@ -5140,6 +5980,7 @@ function buildAllLinkedSheets(){
     null, null, null
   ]});
 
+  // Sec 1B (Row 6 title, Row 7 headers, Row 8 values)
   p2Merges.push('A6:M6');
   p2Rows.push({ height: 17, cells: [{v:'दूध एवं चीनी भुगतान योग्य राशि विवरण (कॉलम 11 से 20 — Entry_Form से लिंक्ड)', s:13}, ...Array(12).fill(null)] });
   p2Rows.push({ height: 24, cells: [
@@ -5163,6 +6004,7 @@ function buildAllLinkedSheets(){
     {v:'', s:5}, null, null, null
   ]});
 
+  // Sec 2: खाद्यान्न (Row 9 title, Row 10 headers, Rows 11..14 data, Row 15 total)
   p2Merges.push('A9:M9');
   p2Rows.push({ height: 17, cells: [{v:'2. खाद्यान्न (मात्रा किलोग्राम में — Stock_Register व UC_Page1_Daily से लिंक्ड)', s:13}, ...Array(12).fill(null)] });
   p2Rows.push({ height: 28, cells: [
@@ -5179,7 +6021,7 @@ function buildAllLinkedSheets(){
     ['6 से 8', 'गेहूं', gWU, 'Stock_Register!C5', `UC_Page1_Daily!G${totR1}`],
     ['6 से 8', 'चावल', gRU, 'Stock_Register!C6', `UC_Page1_Daily!H${totR1}`]
   ];
-  const gStartR = p2Rows.length + 1;
+  const gStartR = p2Rows.length + 1; // 11
   for(const [cls, gr, d, openRef, expRef] of grainRowsSpec){
     const r = p2Rows.length + 1;
     p2Rows.push({ height: 17, cells: [
@@ -5197,7 +6039,7 @@ function buildAllLinkedSheets(){
       {f:`I${r}-L${r}`, v:+d.closing.toFixed(3), s:11}
     ]});
   }
-  const gEndR = p2Rows.length;
+  const gEndR = p2Rows.length; // 14
   p2Rows.push({ height: 18, cells: [
     {v:'योग', s:9}, {v:'', s:9},
     ...['C','D','E','F','G','H','I','J','K','L','M'].map(col => ({
@@ -5205,8 +6047,9 @@ function buildAllLinkedSheets(){
       v: 0,
       s: 11
     }))
-  ]});
+  ]}); // Row 15
 
+  // Sec 2(अ): दूध पाउडर (Row 16 title, Row 17 headers, Rows 18..19 data, Row 20 total)
   p2Merges.push('A16:M16');
   p2Rows.push({ height: 17, cells: [{v:'2 (अ). दूध पाउडर (मात्रा किलोग्राम में — Stock_Register व CBEO शीट से लिंक्ड)', s:13}, ...Array(12).fill(null)] });
   p2Rows.push({ height: 26, cells: [
@@ -5216,7 +6059,7 @@ function buildAllLinkedSheets(){
     {v:'01.04 से गत व्यय (9)', s:3}, {v:'माह व्यय (10)', s:3}, {v:'कुल व्यय 9+10 (11)', s:3},
     {v:'अंत शेष 8-11 (12)', s:3}
   ]});
-  const mStartR = p2Rows.length + 1;
+  const mStartR = p2Rows.length + 1; // 18
   for(const [cls, d, openRef, cbeoExpRef] of [
     ['1 से 5', mPStats, 'Stock_Register!B7', 'CBEO_Milk_Report!A21'],
     ['6 से 8', mUStats, 'Stock_Register!C7', 'CBEO_Milk_Report!B21']
@@ -5237,7 +6080,7 @@ function buildAllLinkedSheets(){
       {f:`I${r}-L${r}`, v:+d.closing.toFixed(3), s:11}
     ]});
   }
-  const mEndR = p2Rows.length;
+  const mEndR = p2Rows.length; // 19
   p2Rows.push({ height: 18, cells: [
     {v:'योग', s:9}, {v:'', s:9},
     ...['C','D','E','F','G','H','I','J','K','L','M'].map(col => ({
@@ -5245,8 +6088,9 @@ function buildAllLinkedSheets(){
       v: 0,
       s: 11
     }))
-  ]});
+  ]}); // Row 20
 
+  // Sec 3 & 6 Summary Row (Row 21 title, Row 22 headers, Row 23 values)
   const othP = Math.max(0, sum.sumMP - num(sum.meta.scP) - num(sum.meta.stP));
   const othU = Math.max(0, sum.sumMU - num(sum.meta.scU) - num(sum.meta.stU));
   const bankPrev = getBankPrevBal(activeYear, activeMonth);
@@ -5254,7 +6098,7 @@ function buildAllLinkedSheets(){
   const bankTotAdv = bankPrev + bankRec;
   const bankClose = bankTotAdv - col10;
 
-  const s3TitleR = p2Rows.length + 1;
+  const s3TitleR = p2Rows.length + 1; // 21
   p2Merges.push(`A${s3TitleR}:H${s3TitleR}`, `I${s3TitleR}:M${s3TitleR}`);
   p2Rows.push({ height: 17, cells: [
     {v:'3. श्रेणीवार लाभान्वित छात्र', s:13}, null,null,null,null,null,null,null,
@@ -5264,8 +6108,8 @@ function buildAllLinkedSheets(){
     {v:'1-5 SC', s:3}, {v:'1-5 ST', s:3}, {v:'1-5 OTH', s:3}, {v:'1-5 TOT', s:3},
     {v:'6-8 SC', s:3}, {v:'6-8 ST', s:3}, {v:'6-8 OTH', s:3}, {v:'6-8 TOT', s:3},
     {v:'पूर्व बकाया अग्रिम', s:3}, {v:'माह स्वीकृत राशि', s:3}, {v:'कुल अग्रिम राशि', s:3}, {v:'व्यय (कॉलम 10)', s:3}, {v:'अंतिम शेष राशि', s:3}
-  ]});
-  const s3ValR = p2Rows.length + 1;
+  ]}); // Row 22
+  const s3ValR = p2Rows.length + 1; // Row 23
   const isInitialBankFromOB = !(sum.meta && sum.meta.bankPrevManual) && activeMonth === 3;
   p2Rows.push({ height: 18, cells: [
     {v:num(sum.meta.scP), s:6}, {v:num(sum.meta.stP), s:6}, {v:othP, s:6}, {f:`SUM(A${s3ValR}:C${s3ValR})`, v:sum.sumMP, s:10},
@@ -5276,6 +6120,42 @@ function buildAllLinkedSheets(){
     {f:'J5', v:col10, s:8},
     {f:`K${s3ValR}-L${s3ValR}`, v:+bankClose.toFixed(2), s:12}
   ]});
+
+  // Sec 6 बकाया भुगतान माह (कुक-कम-हेल्पर मेनू से ऑटो-सिंक)
+  const s6DueR = p2Rows.length + 1;
+  const xlCcDue = getDueMonthsDisplay('cc');
+  const xlCchDue = getDueMonthsDisplay('cch');
+  p2Merges.push(`A${s6DueR}:C${s6DueR}`, `D${s6DueR}:F${s6DueR}`, `G${s6DueR}:I${s6DueR}`, `J${s6DueR}:M${s6DueR}`);
+  p2Rows.push({ height: 18, cells: [
+    {v:'कुकिंग कन्वर्जन बकाया माह', s:13}, null, null,
+    {v:xlCcDue || 'कोई नहीं', s:4}, null, null,
+    {v:'कुक-कम-हेल्पर मानदेय बकाया माह', s:13}, null, null,
+    {v:xlCchDue || 'कोई नहीं', s:4}, null, null, null
+  ]});
+
+  // Sec 4: कुक कम हेल्पर की सूचना (आधार कार्ड संख्या सहित ऑटो-सिंक)
+  const s4TitleR = p2Rows.length + 1;
+  p2Merges.push(`A${s4TitleR}:M${s4TitleR}`);
+  p2Rows.push({ height: 17, cells: [{v:'4. कुक कम हेल्पर की सूचना (12 अंकों की आधार संख्या ऑटो-सिंक)', s:13}, ...Array(12).fill(null)] });
+  const s4HeadR = p2Rows.length + 1;
+  p2Merges.push(`B${s4HeadR}:F${s4HeadR}`, `G${s4HeadR}:I${s4HeadR}`, `J${s4HeadR}:M${s4HeadR}`);
+  p2Rows.push({ height: 20, cells: [
+    {v:'क्र.सं.', s:3},
+    {v:'कुक कम हेल्पर का नाम', s:3}, null, null, null, null,
+    {v:'श्रेणी SC/ST/OBC/OTHER', s:3}, null, null,
+    {v:'आधार कार्ड संख्या (12 अंक)', s:3}, null, null, null
+  ]});
+  const uc2CookList = state.cooks.list.length ? state.cooks.list : [{name:'', category:'', aadhaar:''}];
+  uc2CookList.forEach((ck, cIdx) => {
+    const cr = p2Rows.length + 1;
+    p2Merges.push(`B${cr}:F${cr}`, `G${cr}:I${cr}`, `J${cr}:M${cr}`);
+    p2Rows.push({ height: 18, cells: [
+      {v: cIdx + 1, s: 5},
+      {v: ck.name || '', s: 4}, null, null, null, null,
+      {v: ck.category || '', s: 5}, null, null,
+      {v: formatAadhaar(ck.aadhaar), s: 5}, null, null, null
+    ]});
+  });
 
   const signR2 = p2Rows.length + 1;
   p2Merges.push(`A${signR2}:G${signR2}`, `H${signR2}:M${signR2}`);
@@ -5293,6 +6173,10 @@ function buildAllLinkedSheets(){
     rows: p2Rows
   };
 
+  // =========================================================================
+  // SHEET 4: Stock_Register (9 cols A..I, A4 Portrait)
+  // Linked directly to Entry_Form (Row 7 Opening Balances), UC_Page1_Daily, UC_Page2_Bill_Stock & CBEO_Milk_Report
+  // =========================================================================
   const stRows = [];
   const stMerges = ['A1:I1', 'A2:I2', 'A3:I3', 'A8:B8', 'C8:E8', 'F8:G8', 'H8:I8', 'A10:I10'];
   stRows.push({ height: 22, cells: [{v:'स्टॉक रजिस्टर एवं 1 अप्रैल प्रारंभिक शेष विवरण', s:1}, ...Array(8).fill(null)] });
@@ -5303,6 +6187,7 @@ function buildAllLinkedSheets(){
     {v:'माह व्यय 1-5', s:3}, {v:'माह व्यय 6-8', s:3}, {v:'कुल माह व्यय', s:3},
     {v:'वर्तमान अंत शेष', s:3}, {v:'इकाई', s:3}
   ]});
+  // Row 5: Wheat (linked to Entry_Form!B7 & D7)
   stRows.push({ height: 18, cells: [
     {v:'गेहूं (Wheat)', s:4},
     {f:'Entry_Form!B7', v:+num(ob.wheatP).toFixed(3), s:7},
@@ -5314,6 +6199,7 @@ function buildAllLinkedSheets(){
     {f:'UC_Page2_Bill_Stock!M11+UC_Page2_Bill_Stock!M13', v:+(gWP.closing+gWU.closing).toFixed(3), s:11},
     {v:'kg', s:5}
   ]});
+  // Row 6: Rice (linked to Entry_Form!F7 & H7)
   stRows.push({ height: 18, cells: [
     {v:'चावल (Rice)', s:4},
     {f:'Entry_Form!F7', v:+num(ob.riceP).toFixed(3), s:7},
@@ -5325,6 +6211,7 @@ function buildAllLinkedSheets(){
     {f:'UC_Page2_Bill_Stock!M12+UC_Page2_Bill_Stock!M14', v:+(gRP.closing+gRU.closing).toFixed(3), s:11},
     {v:'kg', s:5}
   ]});
+  // Row 7: Milk Powder (linked to Entry_Form!J7 & L7)
   stRows.push({ height: 18, cells: [
     {v:'दूध पाउडर (Milk)', s:4},
     {f:'Entry_Form!J7', v:+num(ob.milkP).toFixed(3), s:7},
@@ -5336,6 +6223,7 @@ function buildAllLinkedSheets(){
     {f:'CBEO_Milk_Report!D22', v:+(mPStats.closing+mUStats.closing).toFixed(3), s:11},
     {v:'kg', s:5}
   ]});
+  // Row 8: Opening Bank Balance (C8 linked to Entry_Form!N7)
   stRows.push({ height: 19, cells: [
     {v:'1 अप्रैल बैंक शेष (₹)', s:13}, null,
     {f:'Entry_Form!N7', v:+num(ob.cashBalance).toFixed(2), s:8}, null, null,
@@ -5351,7 +6239,7 @@ function buildAllLinkedSheets(){
   ]});
 
   const sortedTxns = [...(state.stockTxns || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-  const txStartR = stRows.length + 1;
+  const txStartR = stRows.length + 1; // 12
   if(sortedTxns.length){
     for(const t of sortedTxns){
       const nt = getNormalizedTxn(t);
@@ -5390,6 +6278,10 @@ function buildAllLinkedSheets(){
     rows: stRows
   };
 
+  // =========================================================================
+  // SHEET 5: CBEO_Milk_Report (4 cols A..D, A4 Portrait)
+  // Linked to Entry_Form, UC_Page1_Daily & UC_Page2_Bill_Stock
+  // =========================================================================
   let supIn = 0, othIn = 0, othOut = 0;
   for(const t of state.stockTxns){
     if(t.date < curMonthStart || t.date > curMonthEnd) continue;
@@ -5485,6 +6377,10 @@ function buildAllLinkedSheets(){
     rows: cbeoRows
   };
 
+  // =========================================================================
+  // SHEET 6 & 7: ADCF_Page1 & ADCF_Page2_Annual
+  // Linked to Entry_Form, UC_Page1_Daily, UC_Page2_Bill_Stock, and CBEO_Milk_Report
+  // =========================================================================
   const d = getADCFData(fy);
   const en = d.en;
   const r1 = [];
@@ -5511,7 +6407,7 @@ function buildAllLinkedSheets(){
     {v:'Boys', s:3}, {v:'Girls', s:3}, {v:'Total', s:3}
   ]});
   const cats = [['sc','1) SC'],['st','2) ST'],['obc','3) OBC'],['gen','4) GENERAL']];
-  const enStartR = r1.length + 1;
+  const enStartR = r1.length + 1; // 11
   for(const [k, lbl] of cats){
     const rr = r1.length + 1;
     const x = en[k];
@@ -5522,7 +6418,7 @@ function buildAllLinkedSheets(){
       {v:x.uB, s:6},  {v:x.uG, s:6},  {f:`H${rr}+I${rr}`, v:x.uB+x.uG, s:10}
     ]});
   }
-  const enEndR = r1.length;
+  const enEndR = r1.length; // 14
   r1.push({ height: 19, cells: [
     {v:'TOTAL', s:9},
     ...['B','C','D','E','F','G','H','I','J'].map(col => ({ f:`SUM(${col}${enStartR}:${col}${enEndR})`, v:0, s:10 }))
@@ -5583,6 +6479,7 @@ function buildAllLinkedSheets(){
     rows: r1
   };
 
+  // Sheet 7: ADCF_Page2_Annual (13 cols A..M, Landscape)
   const r2 = [];
   const m2 = ['A1:M1', 'A2:M2', 'A3:F3', 'G3:M3', 'A4:F4', 'G4:M4', 'A6:M6'];
   r2.push({ height: 20, cells: [{v:`PM POSHAN — ADCF (Page 2) Annual Summary — Session ${fy}`, s:1}, ...Array(12).fill(null)] });
@@ -5609,7 +6506,7 @@ function buildAllLinkedSheets(){
     [startYr, 9, 'Oct'], [startYr, 10, 'Nov'], [startYr, 11, 'Dec'],
     [startYr+1, 0, 'Jan'], [startYr+1, 1, 'Feb'], [startYr+1, 2, 'Mar']
   ];
-  const mStartR2 = r2.length + 1;
+  const mStartR2 = r2.length + 1; // 8
   for(const [y, m, lbl] of fyMonths){
     const rr = r2.length + 1;
     const ms = calcMonthSummary(y, m);
@@ -5649,7 +6546,7 @@ function buildAllLinkedSheets(){
       ]});
     }
   }
-  const mEndR2 = r2.length;
+  const mEndR2 = r2.length; // 19
   r2.push({ height: 19, cells: [
     {v:'TOTAL', s:9},
     {f:`SUM(B${mStartR2}:B${mEndR2})`, v:0, s:10},
@@ -5690,6 +6587,10 @@ function buildAllLinkedSheets(){
     rows: r2
   };
 
+  // =========================================================================
+  // SHEET 8: Kitchen_Bill (5 cols A..E, A4 Portrait)
+  // Linked to Entry_Form, UC_Page1_Daily, UC_Page2_Bill_Stock, and CBEO_Milk_Report
+  // =========================================================================
   const kf = getKitchenEntryData(activeYear, activeMonth, sum);
   const avgVeg = sum.mealDays > 0 ? (sum.veg_kg / sum.mealDays).toFixed(3) : '0.000';
   const totLk = sum.sumLkP + sum.sumLkU;
@@ -5726,7 +6627,7 @@ function buildAllLinkedSheets(){
   kRows.push({ height: 18, cells: [{v:`माह ${mName} का मदवार रसोई खर्च विवरण (Entry_Form, UC व CBEO शीट से लिंक्ड)`, s:13}, null,null,null,null] });
   kRows.push({ height: 22, cells: [{v:'क्र.सं.', s:3}, {v:'मद का नाम', s:3}, {v:'मात्रा (kg) / विवरण', s:3}, {v:'दर (₹)', s:3}, {v:'राशि (₹)', s:3}] });
 
-  const kStartR = kRows.length + 1;
+  const kStartR = kRows.length + 1; // 9 (Rows 9..15 are items 1..7: C9*D9=E9 .. C15*D15=E15)
   for(const [no, nm, q, rt, am, useFormula, qFormula, amtFormula] of kItems){
     const r = kRows.length + 1;
     const qCell = qFormula
@@ -5741,8 +6642,8 @@ function buildAllLinkedSheets(){
           : {v:+am.toFixed(2), s:8});
     kRows.push({ height: 19, cells: [{v:no, s:5}, {v:nm, s:4}, qCell, rCell, aCell] });
   }
-  const kEndR = kRows.length;
-  const kTotR = kRows.length + 1;
+  const kEndR = kRows.length; // 20
+  const kTotR = kRows.length + 1; // 21
   kMerges.push(`A${kTotR}:D${kTotR}`);
   const grandTotK = kItems.reduce((a, x) => a + x[4], 0);
   kRows.push({ height: 20, cells: [
@@ -5765,6 +6666,10 @@ function buildAllLinkedSheets(){
     rows: kRows
   };
 
+  // =========================================================================
+  // SHEET 9: Tasting_Register (9 cols A..I, A4 Portrait)
+  // Every daily row linked directly to Entry_Form!
+  // =========================================================================
   const tRows = [];
   const tMerges = ['A1:I1', 'A2:I2'];
   tRows.push({ height: 22, cells: [{v:'दैनिक भोजन चखना एवं गुणवत्ता सत्यापन रजिस्टर', s:1}, ...Array(8).fill(null)] });
@@ -5775,14 +6680,14 @@ function buildAllLinkedSheets(){
     {v:'चखने वाले का नाम', s:3}, {v:'पद / भूमिका', s:3}, {v:'गुणवत्ता व हस्ताक्षर', s:3}
   ]});
 
-  const tStartR = tRows.length + 1;
+  const tStartR = tRows.length + 1; // 4
   let idxT = 1;
   for(let d = 1; d <= sum.dim; d++){
     const iso = `${activeYear}-${String(activeMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const e = state.entries[iso];
     if(e && e.cooked){
       const r = tRows.length + 1;
-      const efRow = (efDayStartR - 1) + d;
+      const efRow = (efDayStartR - 1) + d; // Exact row in Entry_Form!
       const mP = num(e.mealP), mU = num(e.mealU);
       tRows.push({ height: 18, cells: [
         {v:idxT++, s:5},
@@ -5841,6 +6746,7 @@ function buildAllLinkedSheets(){
 }
 
 function getSheetsForKind(kind){
+  // Always return the complete 9-sheet cross-linked A4 workbook (Entry_Form + all 8 official sheets)
   return buildAllLinkedSheets();
 }
 
@@ -5987,12 +6893,23 @@ function render(){
   }
 }
 
+// Prevent accidental mouse-wheel changes on number inputs
 document.addEventListener('wheel', function(e){
   if(document.activeElement && document.activeElement.type === 'number'){
     document.activeElement.blur();
   }
 }, {passive:true});
 
+if(state.autoSyncShivira !== false || window._pendingShiviraSyncParam){
+  try{
+    if(window._pendingShiviraSyncParam){
+      window._syncFromShivira(false);
+      window._pendingShiviraSyncParam = false;
+    } else {
+      window._syncFromShivira(true);
+    }
+  }catch(e){}
+}
 render();
 initGoogleAnalytics();
 refreshLiveStats(true);
@@ -6008,6 +6925,22 @@ document.addEventListener('visibilitychange', ()=>{
 window.addEventListener('focus', ()=>{ check12PMReminder(); });
 window.addEventListener('pageshow', ()=>{ check12PMReminder(); });
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!swRefreshing) {
+          swRefreshing = true;
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>
