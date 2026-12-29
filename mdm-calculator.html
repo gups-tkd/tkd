@@ -592,6 +592,7 @@ function defaultState(){
   const now = new Date();
   return {
     onboarded: false,
+    updatedAtTs: 0,
     theme: 'navy_orange',
     reminder12pm: true,
     school: {
@@ -742,10 +743,576 @@ try{
 let stockTab = 'txn'; // 'txn' | 'opening'
 let editStockTxnId = null;
 
-function saveState(){
+function saveState(skipCloud){
+  if(!skipCloud){
+    state.updatedAtTs = Date.now();
+  }
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
   try{ if(typeof syncReminderToSW === 'function') syncReminderToSW(); }catch(e){}
+  if(!skipCloud){
+    try{ if(typeof scheduleCloudSync === 'function') scheduleCloudSync(); }catch(e){}
+  }
 }
+
+// ====== FIREBASE शिक्षक लॉगिन एवं क्लाउड ऑटो-सिंक (मोबाइल + PC लाइव सिंक) ======
+const DEFAULT_MDM_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE",
+  authDomain: "gyanora5.firebaseapp.com",
+  projectId: "gyanora5",
+  storageBucket: "gyanora5.firebasestorage.app",
+  messagingSenderId: "123685090522",
+  appId: "1:123685090522:web:9145678ae42a5c6e84a1e3",
+  measurementId: "G-PW0Z2TG8D0"
+};
+const FB_CUSTOM_CFG_KEY = 'mdm_custom_fb_cfg_v1';
+const FB_SYNC_MODE_KEY = 'mdm_fb_sync_mode_v1';
+const FB_PENDING_KEY = 'mdm_cloud_pending_v1';
+const FB_LAST_SYNC_KEY = 'mdm_cloud_last_sync_v1';
+const FB_CLIENT_ID = (() => {
+  try{
+    let cid = localStorage.getItem('mdm_client_id_v1');
+    if(!cid){
+      cid = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+      localStorage.setItem('mdm_client_id_v1', cid);
+    }
+    return cid;
+  }catch(e){ return 'dev_' + Date.now(); }
+})();
+
+let _fbApp = null;
+let _fbAuth = null;
+let _fbDb = null;
+let _fbInitPromise = null;
+let _fbUnsubSnap = null;
+let _fbPushTimer = null;
+let _cloudUser = null;
+let _cloudStatus = 'idle'; // 'idle' | 'connecting' | 'syncing' | 'synced' | 'offline' | 'error'
+let _cloudStatusMsg = '';
+let _cloudLastSyncAt = (() => { try{ return localStorage.getItem(FB_LAST_SYNC_KEY) || ''; }catch(e){ return ''; } })();
+
+function getActiveFirebaseConfig(){
+  try{
+    const raw = localStorage.getItem(FB_CUSTOM_CFG_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.apiKey && parsed.projectId) return parsed;
+    }
+  }catch(e){}
+  return DEFAULT_MDM_FIREBASE_CONFIG;
+}
+
+function getCloudSyncMode(){
+  try{
+    const m = localStorage.getItem(FB_SYNC_MODE_KEY);
+    if(m === 'personal' || m === 'schoolCode' || m === 'shared') return m;
+  }catch(e){}
+  return 'shared';
+}
+
+function getCloudDocId(user){
+  const mode = getCloudSyncMode();
+  if(mode === 'personal' && user && user.uid){
+    return 'mdm_user_' + user.uid;
+  }
+  if(mode === 'schoolCode'){
+    const code = String((state.school && state.school.mdmCode) || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    if(code) return 'mdm_school_' + code;
+  }
+  return 'mdm_gups_tkd';
+}
+
+function hasMeaningfulLocalData(st){
+  if(!st || typeof st !== 'object') return false;
+  if(st.school && String(st.school.name || '').trim()) return true;
+  if(st.entries && Object.keys(st.entries).length > 0) return true;
+  if(Array.isArray(st.stockTxns) && st.stockTxns.length > 0) return true;
+  if(st.cooks && Array.isArray(st.cooks.list) && st.cooks.list.length > 0) return true;
+  return false;
+}
+
+function _loadExternalScriptOnce(src){
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if(existing){
+      if(existing.dataset.loaded === '1'){ resolve(); return; }
+      existing.addEventListener('load', () => resolve(), {once: true});
+      existing.addEventListener('error', () => reject(new Error('script_load_err')), {once: true});
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+    s.onerror = () => reject(new Error('script_load_err'));
+    document.head.appendChild(s);
+  });
+}
+
+function updateCloudBadgeDOM(){
+  const bar = document.getElementById('home_cloud_strip');
+  if(bar){
+    bar.innerHTML = getCloudMiniBarInner();
+  }
+  const topBtn = document.getElementById('top_cloud_btn');
+  if(topBtn){
+    topBtn.textContent = _cloudUser ? (_cloudStatus === 'syncing' ? '⏳' : '☁️') : '🔐';
+    topBtn.title = _cloudUser ? ('शिक्षक लॉगिन: ' + (_cloudUser.email || '') + ' (क्लाउड सिंक)') : 'शिक्षक लॉगिन (क्लाउड सिंक)';
+    topBtn.style.background = _cloudUser ? 'rgba(22,163,74,0.38)' : 'rgba(255,255,255,0.18)';
+    topBtn.style.borderColor = _cloudUser ? '#86efac' : 'rgba(255,255,255,0.28)';
+  }
+}
+
+function getCloudMiniBarInner(){
+  if(!_cloudUser) return '';
+  const email = esc(_cloudUser.email || 'शिक्षक');
+  let stHtml = '<span style="color:var(--ok);">☁️ क्लाउड सिंक्ड</span>';
+  if(!navigator.onLine || _cloudStatus === 'offline') stHtml = '<span style="color:var(--warn);">📴 ऑफ़लाइन (ऑनलाइन पर सिंक होगा)</span>';
+  else if(_cloudStatus === 'syncing' || _cloudStatus === 'connecting') stHtml = '<span style="color:var(--blue);">⏳ सिंक हो रहा है...</span>';
+  else if(_cloudStatus === 'error') stHtml = `<span style="color:var(--err);">⚠️ ${esc(_cloudStatusMsg || 'सिंक त्रुटि')}</span>`;
+  return `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👤 <b>${email}</b></span><span style="flex-shrink:0;font-weight:800;">${stHtml}</span>`;
+}
+
+async function initMDMFirebase(){
+  if(_fbAuth && _fbDb) return true;
+  if(!navigator.onLine){
+    _cloudStatus = 'offline';
+    updateCloudBadgeDOM();
+    return false;
+  }
+  if(_fbInitPromise) return _fbInitPromise;
+  _fbInitPromise = (async () => {
+    try{
+      _cloudStatus = 'connecting';
+      updateCloudBadgeDOM();
+      await _loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await _loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+      await _loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+      if(!window.firebase) return false;
+      const cfg = getActiveFirebaseConfig();
+      const appName = 'mdm_cloud_sync_app';
+      _fbApp = window.firebase.apps.find(a => a.name === appName) || window.firebase.initializeApp(cfg, appName);
+      _fbAuth = _fbApp.auth();
+      _fbDb = _fbApp.firestore();
+      try{ await _fbAuth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
+      _fbAuth.onAuthStateChanged((user) => {
+        _cloudUser = user || null;
+        if(_fbUnsubSnap){ try{ _fbUnsubSnap(); }catch(e){} _fbUnsubSnap = null; }
+        if(_cloudUser){
+          startCloudSyncForUser(_cloudUser);
+        } else {
+          _cloudStatus = 'idle';
+          _cloudStatusMsg = '';
+        }
+        updateCloudBadgeDOM();
+        if(route === 'home' || route === 'more' || route === 'landing') render();
+      });
+      return true;
+    }catch(e){
+      _fbInitPromise = null;
+      _cloudStatus = 'error';
+      _cloudStatusMsg = 'Firebase लोड नहीं हुआ';
+      updateCloudBadgeDOM();
+      return false;
+    }
+  })();
+  return _fbInitPromise;
+}
+
+function applyIncomingCloudData(data, silent){
+  if(!data || typeof data !== 'object' || !data.school) return false;
+  const defSt = defaultState();
+  const merged = {
+    ...defSt,
+    ...data,
+    school: {...defSt.school, ...(data.school || {})},
+    rates: {...defSt.rates, ...(data.rates || {})},
+    weeklyGrain: {...defSt.weeklyGrain, ...(data.weeklyGrain || {})},
+    cooks: {
+      ...defSt.cooks,
+      ...(data.cooks || {}),
+      ccDueMonths: Array.isArray(data.cooks && data.cooks.ccDueMonths) ? data.cooks.ccDueMonths : [],
+      cchDueMonths: Array.isArray(data.cooks && data.cooks.cchDueMonths) ? data.cooks.cchDueMonths : []
+    },
+    openingBalance: {...defSt.openingBalance, ...(data.openingBalance || {})},
+    stock: {...defSt.stock, ...(data.stock || {})},
+    entries: data.entries || {},
+    stockTxns: Array.isArray(data.stockTxns) ? data.stockTxns : [],
+    holidays: Array.isArray(data.holidays) && data.holidays.length ? data.holidays : defSt.holidays,
+    monthlyMeta: data.monthlyMeta || {},
+    adcf: data.adcf || {},
+    onboarded: true,
+    updatedAtTs: num(data.updatedAtTs) || Date.now()
+  };
+  if(Array.isArray(merged.cooks.list)){
+    merged.cooks.list = merged.cooks.list.map(c => ({
+      ...c,
+      aadhaar: String(c && c.aadhaar ? c.aadhaar : '').replace(/\D/g, '').slice(0, 12)
+    }));
+  }
+  recalcAllStock(merged);
+  state = merged;
+  applyTheme(state.theme);
+  saveState(true); // skipCloud=true to prevent loop
+  try{ localStorage.removeItem(FB_PENDING_KEY); }catch(e){}
+  _cloudLastSyncAt = new Date().toLocaleString('hi-IN', {timeZone: 'Asia/Kolkata'});
+  try{ localStorage.setItem(FB_LAST_SYNC_KEY, _cloudLastSyncAt); }catch(e){}
+  _cloudStatus = 'synced';
+  _cloudStatusMsg = '';
+  if(route === 'landing') route = 'home';
+  render();
+  if(!silent){
+    showInAppPushNotification('क्लाउड से ताज़ा MDM डेटा सिंक हो गया', `समय: ${_cloudLastSyncAt} • सभी मोबाइल व PC पर अपडेटेड ✓`);
+  }
+  return true;
+}
+
+async function cloudPushState(showNotif){
+  if(!_cloudUser || !_fbDb){
+    try{ localStorage.setItem(FB_PENDING_KEY, '1'); }catch(e){}
+    return false;
+  }
+  if(!navigator.onLine){
+    try{ localStorage.setItem(FB_PENDING_KEY, '1'); }catch(e){}
+    _cloudStatus = 'offline';
+    updateCloudBadgeDOM();
+    return false;
+  }
+  const docId = getCloudDocId(_cloudUser);
+  _cloudStatus = 'syncing';
+  updateCloudBadgeDOM();
+  try{
+    const ts = num(state.updatedAtTs) || Date.now();
+    state.updatedAtTs = ts;
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    await _fbDb.collection('gyanora_data').doc(docId).set({
+      payload: JSON.stringify(state),
+      updatedAtTs: ts,
+      updatedBy: _cloudUser.email || _cloudUser.uid,
+      clientId: FB_CLIENT_ID,
+      schoolName: (state.school && state.school.name) || '',
+      mdmCode: (state.school && state.school.mdmCode) || '',
+      updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    try{ localStorage.removeItem(FB_PENDING_KEY); }catch(e){}
+    _cloudLastSyncAt = new Date().toLocaleString('hi-IN', {timeZone: 'Asia/Kolkata'});
+    try{ localStorage.setItem(FB_LAST_SYNC_KEY, _cloudLastSyncAt); }catch(e){}
+    _cloudStatus = 'synced';
+    _cloudStatusMsg = '';
+    updateCloudBadgeDOM();
+    if(showNotif){
+      showInAppPushNotification('डेटा क्लाउड पर सुरक्षित सेव हो गया', `स्लॉट: ${docId} • अब दूसरे मोबाइल/PC पर लॉगिन करते ही दिखेगा ✓`);
+    }
+    return true;
+  }catch(e){
+    _cloudStatus = 'error';
+    _cloudStatusMsg = (e && e.code === 'permission-denied') ? 'Firestore अनुमति नहीं' : 'अपलोड विफल';
+    try{ localStorage.setItem(FB_PENDING_KEY, '1'); }catch(err){}
+    updateCloudBadgeDOM();
+    if(showNotif) showToast('क्लाउड सेव विफल: ' + (_cloudStatusMsg || 'नेटवर्क जाँचें'));
+    return false;
+  }
+}
+
+async function cloudPullState(forceOverwrite, showNotif){
+  if(!_cloudUser || !_fbDb){
+    if(showNotif) showToast('पहले शिक्षक लॉगिन करें');
+    return false;
+  }
+  if(!navigator.onLine){
+    _cloudStatus = 'offline';
+    updateCloudBadgeDOM();
+    if(showNotif) showToast('इंटरनेट बंद है');
+    return false;
+  }
+  const docId = getCloudDocId(_cloudUser);
+  _cloudStatus = 'syncing';
+  updateCloudBadgeDOM();
+  try{
+    const snap = await _fbDb.collection('gyanora_data').doc(docId).get();
+    if(!snap.exists){
+      if(hasMeaningfulLocalData(state)){
+        await cloudPushState(false);
+        if(showNotif) showToast('क्लाउड खाली था — आपका वर्तमान डेटा क्लाउड पर भेज दिया गया ✓');
+      } else {
+        _cloudStatus = 'synced';
+        updateCloudBadgeDOM();
+        if(showNotif) showToast('क्लाउड पर अभी कोई MDM डेटा सेव नहीं है');
+      }
+      return true;
+    }
+    const d = snap.data() || {};
+    const parsed = (typeof d.payload === 'string') ? JSON.parse(d.payload) : d.payload;
+    const cloudTs = num(d.updatedAtTs) || num(parsed && parsed.updatedAtTs);
+    const localTs = num(state.updatedAtTs);
+    const localHas = hasMeaningfulLocalData(state);
+
+    if(parsed && (forceOverwrite || !localHas || cloudTs > localTs)){
+      parsed.updatedAtTs = cloudTs || Date.now();
+      applyIncomingCloudData(parsed, !showNotif && localHas);
+      return true;
+    } else if(localHas && localTs > cloudTs){
+      await cloudPushState(false);
+      if(showNotif) showToast('इस डिवाइस का डेटा ज़्यादा नया था — क्लाउड पर अपडेट कर दिया गया ✓');
+      return true;
+    } else {
+      _cloudStatus = 'synced';
+      _cloudStatusMsg = '';
+      updateCloudBadgeDOM();
+      if(showNotif) showToast('आपका डेटा पहले से ही क्लाउड के बराबर (अप-टू-डेट) है ✓');
+      return true;
+    }
+  }catch(e){
+    _cloudStatus = 'error';
+    _cloudStatusMsg = (e && e.code === 'permission-denied') ? 'Firestore अनुमति नहीं' : 'डाउनलोड विफल';
+    updateCloudBadgeDOM();
+    if(showNotif) showToast('क्लाउड डेटा लोड विफल: ' + _cloudStatusMsg);
+    return false;
+  }
+}
+
+async function startCloudSyncForUser(user){
+  if(!user || !_fbDb) return;
+  const docId = getCloudDocId(user);
+  await cloudPullState(false, false);
+
+  // Real-time listener so changes from mobile/PC appear automatically without reload
+  try{
+    if(_fbUnsubSnap){ _fbUnsubSnap(); _fbUnsubSnap = null; }
+    _fbUnsubSnap = _fbDb.collection('gyanora_data').doc(docId).onSnapshot((snap) => {
+      if(!snap.exists) return;
+      const d = snap.data() || {};
+      if(d.clientId && d.clientId === FB_CLIENT_ID) return;
+      const parsed = (typeof d.payload === 'string') ? JSON.parse(d.payload) : null;
+      if(!parsed) return;
+      const cloudTs = num(d.updatedAtTs) || num(parsed.updatedAtTs);
+      const localTs = num(state.updatedAtTs);
+      if(cloudTs > localTs){
+        parsed.updatedAtTs = cloudTs;
+        applyIncomingCloudData(parsed, false);
+      }
+    }, () => {});
+  }catch(e){}
+}
+
+function scheduleCloudSync(){
+  try{ localStorage.setItem(FB_PENDING_KEY, '1'); }catch(e){}
+  if(!_cloudUser) return;
+  clearTimeout(_fbPushTimer);
+  _fbPushTimer = setTimeout(() => {
+    cloudPushState(false);
+  }, 900);
+}
+
+window._openTeacherLoginModal = function(initialTab){
+  const mode = initialTab === 'signup' ? 'signup' : 'login';
+  if(_cloudUser){
+    const docId = getCloudDocId(_cloudUser);
+    const syncMode = getCloudSyncMode();
+    document.getElementById('modal-root').innerHTML = `
+      <div class="modal-backdrop modal-center" onclick="if(event.target===this)window._closeModal()">
+        <div class="modal-sheet" style="border-top:5px solid #16a34a;">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="bold" style="font-size:17px;color:#166534;">☁️ शिक्षक क्लाउड सिंक सक्रिय</div>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;" onclick="window._closeModal()">✕</button>
+          </div>
+          <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:11px;margin-bottom:12px;">
+            <div class="small muted">लॉगिन शिक्षक ईमेल</div>
+            <div class="bold" style="font-size:15px;color:#14532d;word-break:break-all;">👤 ${esc(_cloudUser.email || '')}</div>
+            <div class="small muted" style="margin-top:5px;">क्लाउड स्लॉट: <b>${esc(docId)}</b></div>
+            <div class="small muted">अंतिम सिंक: <b>${esc(_cloudLastSyncAt || 'अभी-अभी')}</b></div>
+          </div>
+          <div class="field">
+            <label>सिंक स्लॉट चुनें (मोबाइल व PC पर एक ही विकल्प रखें)</label>
+            <select id="fb_sync_mode_sel" class="input" onchange="window._changeCloudSyncMode(this.value)">
+              <option value="shared" ${syncMode==='shared'?'selected':''}>🏫 विद्यालय साझा क्लाउड (mdm_gups_tkd — अनुशंसित)</option>
+              <option value="schoolCode" ${syncMode==='schoolCode'?'selected':''}>🔢 MDM कोड अनुसार (mdm_school_${esc((state.school&&state.school.mdmCode)||'code')})</option>
+              <option value="personal" ${syncMode==='personal'?'selected':''}>👤 केवल इस शिक्षक ईमेल के लिए अलग डेटा</option>
+            </select>
+          </div>
+          <div class="grid2" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="window._manualCloudPush()">⬆️ क्लाउड पर भेजें</button>
+            <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._manualCloudPull()">⬇️ क्लाउड से लाएँ</button>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="window._teacherLogout()">🚪 लॉगआउट करें</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-backdrop modal-center" onclick="if(event.target===this)window._closeModal()">
+      <div class="modal-sheet" style="border-top:5px solid var(--header-bg);">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div class="bold" style="font-size:17px;color:var(--blue-dark);">🔐 शिक्षक लॉगिन (Firebase क्लाउड सिंक)</div>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;" onclick="window._closeModal()">✕</button>
+        </div>
+        <div class="small muted" style="background:var(--blue-soft);padding:8px 10px;border-radius:10px;margin-bottom:12px;line-height:1.45;">
+          एक बार शिक्षक ईमेल व पासवर्ड से लॉगिन करने पर आपका पूरा MDM डेटा ऑनलाइन सुरक्षित रहेगा और दूसरे मोबाइल या PC पर लॉगिन करते ही स्वतः दिखने लगेगा।
+        </div>
+        <div class="grid2" style="margin-bottom:12px;">
+          <button type="button" id="fb_tab_login" class="chip ${mode==='login'?'active':''}" onclick="window._switchAuthTab('login')">🔐 लॉगिन करें</button>
+          <button type="button" id="fb_tab_signup" class="chip ${mode==='signup'?'active':''}" onclick="window._switchAuthTab('signup')">✨ नया खाता बनाएँ</button>
+        </div>
+        <input type="hidden" id="fb_auth_mode" value="${mode}">
+        <div class="field">
+          <label>शिक्षक ईमेल (Email ID)</label>
+          <input type="email" id="fb_email" class="input" autocomplete="email" placeholder="उदाहरण: teacher@gmail.com">
+        </div>
+        <div class="field">
+          <label>पासवर्ड (कम से कम 6 अक्षर)</label>
+          <input type="password" id="fb_pass" class="input" autocomplete="current-password" placeholder="अपना पासवर्ड दर्ज करें">
+        </div>
+        <div id="fb_auth_err" class="small bold" style="color:var(--err);margin-bottom:10px;display:none;"></div>
+        <button type="button" id="fb_submit_btn" class="btn btn-primary" onclick="window._submitTeacherAuth()">${mode==='signup'?'✨ नया शिक्षक खाता बनाएँ':'🔐 लॉगिन करें व डेटा सिंक करें'}</button>
+        <div style="text-align:center;margin-top:10px;">
+          <a href="javascript:void(0)" onclick="window._sendTeacherPassReset()" style="font-size:12.5px;color:var(--blue);font-weight:700;text-decoration:underline;">पासवर्ड भूल गए? ईमेल पर रीसेट लिंक भेजें</a>
+        </div>
+      </div>
+    </div>`;
+  initMDMFirebase();
+};
+
+window._switchAuthTab = function(m){
+  const mEl = document.getElementById('fb_auth_mode');
+  const b1 = document.getElementById('fb_tab_login');
+  const b2 = document.getElementById('fb_tab_signup');
+  const sb = document.getElementById('fb_submit_btn');
+  const errEl = document.getElementById('fb_auth_err');
+  if(mEl) mEl.value = m;
+  if(b1) b1.classList.toggle('active', m === 'login');
+  if(b2) b2.classList.toggle('active', m === 'signup');
+  if(sb) sb.textContent = m === 'signup' ? '✨ नया शिक्षक खाता बनाएँ' : '🔐 लॉगिन करें व डेटा सिंक करें';
+  if(errEl) errEl.style.display = 'none';
+};
+
+window._submitTeacherAuth = async function(){
+  const email = (document.getElementById('fb_email')?.value || '').trim();
+  const pass = (document.getElementById('fb_pass')?.value || '');
+  const mode = (document.getElementById('fb_auth_mode')?.value || 'login');
+  const errEl = document.getElementById('fb_auth_err');
+  const btn = document.getElementById('fb_submit_btn');
+  if(errEl){ errEl.style.display = 'none'; errEl.textContent = ''; }
+  if(!email || !email.includes('@')){
+    if(errEl){ errEl.textContent = 'कृपया सही ईमेल पता दर्ज करें।'; errEl.style.display = 'block'; }
+    return;
+  }
+  if(!pass || pass.length < 6){
+    if(errEl){ errEl.textContent = 'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।'; errEl.style.display = 'block'; }
+    return;
+  }
+  if(!navigator.onLine){
+    if(errEl){ errEl.textContent = 'लॉगिन के लिए इंटरनेट चालू होना आवश्यक है।'; errEl.style.display = 'block'; }
+    return;
+  }
+  if(btn){ btn.disabled = true; btn.textContent = '⏳ कृपया प्रतीक्षा करें...'; }
+  try{
+    const ok = await initMDMFirebase();
+    if(!ok || !_fbAuth) throw new Error('Firebase लोड नहीं हो सका। इंटरनेट जाँचें।');
+    if(mode === 'signup'){
+      await _fbAuth.createUserWithEmailAndPassword(email, pass);
+      window._closeModal();
+      showInAppPushNotification('नया शिक्षक खाता बन गया व लॉगिन सफल ✓', `${email} • क्लाउड सिंक शुरू हो गया है`);
+    } else {
+      await _fbAuth.signInWithEmailAndPassword(email, pass);
+      window._closeModal();
+      showInAppPushNotification('शिक्षक लॉगिन सफल ✓', `${email} • क्लाउड से ताज़ा डेटा सिंक हो रहा है`);
+    }
+  }catch(e){
+    const code = (e && e.code) || '';
+    let msg = 'लॉगिन विफल रहा। ईमेल व पासवर्ड जाँचें।';
+    if(code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'){
+      msg = 'ईमेल या पासवर्ड गलत है। (यदि नया खाता है तो "नया खाता बनाएँ" चुनें)';
+    } else if(code === 'auth/email-already-in-use'){
+      msg = 'यह ईमेल पहले से पंजीकृत है — कृपया "लॉगिन करें" टैब से लॉगिन करें।';
+    } else if(code === 'auth/weak-password'){
+      msg = 'पासवर्ड बहुत कमजोर है (कम से कम 6 अक्षर रखें)।';
+    } else if(code === 'auth/operation-not-allowed'){
+      msg = 'Firebase Console में Email/Password साइन-इन चालू नहीं है।';
+    } else if(code === 'auth/network-request-failed'){
+      msg = 'नेटवर्क त्रुटि — इंटरनेट कनेक्शन जाँचें।';
+    } else if(e && e.message){
+      msg = e.message;
+    }
+    if(errEl){ errEl.textContent = msg; errEl.style.display = 'block'; }
+  }finally{
+    if(btn){
+      btn.disabled = false;
+      btn.textContent = mode === 'signup' ? '✨ नया शिक्षक खाता बनाएँ' : '🔐 लॉगिन करें व डेटा सिंक करें';
+    }
+  }
+};
+
+window._sendTeacherPassReset = async function(){
+  const email = (document.getElementById('fb_email')?.value || '').trim();
+  const errEl = document.getElementById('fb_auth_err');
+  if(!email || !email.includes('@')){
+    if(errEl){ errEl.textContent = 'पासवर्ड रीसेट के लिए पहले ऊपर अपना ईमेल दर्ज करें।'; errEl.style.display = 'block'; }
+    return;
+  }
+  try{
+    const ok = await initMDMFirebase();
+    if(!ok || !_fbAuth) throw new Error('Firebase उपलब्ध नहीं');
+    await _fbAuth.sendPasswordResetEmail(email);
+    showToast('पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है ✓');
+  }catch(e){
+    if(errEl){ errEl.textContent = 'रीसेट ईमेल नहीं भेजा जा सका। सही पंजीकृत ईमेल जाँचें।'; errEl.style.display = 'block'; }
+  }
+};
+
+window._teacherLogout = async function(){
+  if(!confirm('क्या आप शिक्षक क्लाउड लॉगिन से लॉगआउट करना चाहते हैं? (फ़ोन का लोकल डेटा सुरक्षित रहेगा)')) return;
+  if(_fbUnsubSnap){ try{ _fbUnsubSnap(); }catch(e){} _fbUnsubSnap = null; }
+  if(_fbAuth){ try{ await _fbAuth.signOut(); }catch(e){} }
+  _cloudUser = null;
+  _cloudStatus = 'idle';
+  window._closeModal();
+  showToast('🚪 शिक्षक लॉगआउट हो गया');
+  render();
+};
+
+window._manualCloudPush = async function(){
+  await cloudPushState(true);
+  render();
+};
+
+window._manualCloudPull = async function(){
+  if(!confirm('क्या क्लाउड पर सेव ताज़ा डेटा को इस डिवाइस पर लोड करें?')) return;
+  await cloudPullState(true, true);
+  window._closeModal();
+};
+
+window._changeCloudSyncMode = async function(newMode){
+  try{ localStorage.setItem(FB_SYNC_MODE_KEY, newMode); }catch(e){}
+  showToast('क्लाउड स्लॉट बदला गया — सिंक हो रहा है...');
+  if(_cloudUser) await startCloudSyncForUser(_cloudUser);
+  window._closeModal();
+  render();
+};
+
+window._saveCustomFirebaseConfig = function(){
+  const apiKey = (document.getElementById('cfb_apiKey')?.value || '').trim();
+  const authDomain = (document.getElementById('cfb_authDomain')?.value || '').trim();
+  const projectId = (document.getElementById('cfb_projectId')?.value || '').trim();
+  if(!apiKey || !projectId){
+    showToast('कृपया कम से कम apiKey और projectId भरें');
+    return;
+  }
+  const cfg = {
+    apiKey,
+    authDomain: authDomain || (projectId + '.firebaseapp.com'),
+    projectId
+  };
+  try{ localStorage.setItem(FB_CUSTOM_CFG_KEY, JSON.stringify(cfg)); }catch(e){}
+  showToast('कस्टम Firebase सेटिंग सेव हो गई — ऐप रीलोड हो रहा है ✓');
+  setTimeout(() => window.location.reload(), 900);
+};
+
+window._resetDefaultFirebaseConfig = function(){
+  try{ localStorage.removeItem(FB_CUSTOM_CFG_KEY); }catch(e){}
+  showToast('डिफ़ॉल्ट Firebase (gyanora5) लागू — रीलोड हो रहा है ✓');
+  setTimeout(() => window.location.reload(), 900);
+};
+
 
 function toISODate(d){
   const y = d.getFullYear();
@@ -1489,6 +2056,7 @@ function renderLanding(){
       <h2 style="font-size:24px;margin-bottom:4px;">MDM Calculator</h2>
       <div style="font-size:14px;opacity:0.92;margin-bottom:16px;">एक ऐप में पूरा मिड-डे मील (PM POSHAN) हिसाब — रोज़ की एंट्री से सरकारी UC, CBEO दूध सूचना व वार्षिक ADCF तक।</div>
       <button class="btn" style="background:#fff;color:#1d4ed8;margin-bottom:10px;" onclick="window._startSetup()">🚀 शुरू करें</button>
+      <button type="button" class="btn" style="background:#16a34a;color:#fff;border:1.5px solid #86efac;margin-bottom:10px;" onclick="window._openTeacherLoginModal('login')">🔐 शिक्षक लॉगिन (क्लाउड से डेटा लाएँ)</button>
       <label class="btn" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.4);cursor:pointer;margin-bottom:10px;">
         📥 पुराने बैकअप से डेटा वापस लाएँ
         <input type="file" accept=".json" style="display:none;" onchange="window._importBackup(event)">
@@ -1672,11 +2240,13 @@ function renderHome(){
       </div>
       <div class="row" style="gap:5px;flex-shrink:0;">
         <a href="https://gups-tkd.github.io/tkd/" class="icon-btn" title="विद्यालय वेबसाइट होम पेज पर जाएँ" style="text-decoration:none;width:auto;padding:0 8px;gap:3px;font-size:12px;font-weight:800;">🏠 होम</a>
+        <button id="top_cloud_btn" class="icon-btn" title="${_cloudUser ? 'शिक्षक क्लाउड सिंक: ' + esc(_cloudUser.email||'') : 'शिक्षक लॉगिन (क्लाउड सिंक)'}" style="${_cloudUser ? 'background:rgba(22,163,74,0.38);border-color:#86efac;' : ''}" onclick="window._openTeacherLoginModal('login')">${_cloudUser ? (_cloudStatus==='syncing'?'⏳':'☁️') : '🔐'}</button>
         <button class="icon-btn" title="थीम बदलें" onclick="window._toggleTheme()">🎨</button>
         <button class="pill-btn" onclick="if('Notification' in window && Notification.permission==='default')window._requestReminderPermission(true);window._go('entry','${todayISO}')">＋ एंट्री</button>
       </div>
     </div>
     <div class="page home-page">
+      ${_cloudUser ? `<div id="home_cloud_strip" class="row-between" onclick="window._openTeacherLoginModal('login')" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:4px 9px;font-size:11.5px;color:#14532d;cursor:pointer;flex-shrink:0;">${getCloudMiniBarInner()}</div>` : ''}
       <div class="hero-card" onclick="window._go('bill')" style="cursor:pointer;">
         <div class="row-between">
           <div>
@@ -3512,7 +4082,7 @@ function renderMore(){
       ${isAdminMode() ? `
       <div class="card" style="border:2px solid var(--header-bg);">
         <div class="row-between" style="margin-bottom:8px;">
-          <div class="bold" style="color:var(--blue-dark);">🛡️ एडमिन लाइव आंकड़े <span class="badge badge-blue">v61</span></div>
+          <div class="bold" style="color:var(--blue-dark);">🛡️ एडमिन लाइव आंकड़े <span class="badge badge-blue">v62</span></div>
           <div class="row" style="gap:6px;">
             <button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px;font-size:11.5px;" onclick="refreshLiveStats(false);showToast('आंकड़े रिफ़्रेश हो गए ✓');">🔄</button>
             <button type="button" class="btn btn-danger btn-sm" style="padding:4px 10px;font-size:11.5px;" onclick="window._setAdminMode(false)">बंद करें</button>
@@ -3533,6 +4103,49 @@ function renderMore(){
           📥 Online / Visitors / Views / Downloads रिपोर्ट डाउनलोड (.csv)
         </button>
       </div>` : ''}
+      <div class="card" style="border-top:4px solid ${_cloudUser ? '#16a34a' : 'var(--header-bg)'};">
+        <div class="row-between" style="margin-bottom:6px;">
+          <div>
+            <div class="bold" style="color:var(--blue-dark);">☁️ शिक्षक लॉगिन व Firebase क्लाउड सिंक</div>
+            <div class="small muted">${_cloudUser ? 'लॉगिन: ' + esc(_cloudUser.email || '') : 'लॉगिन करें ताकि मोबाइल व PC पर एक जैसा लाइव डेटा दिखे'}</div>
+          </div>
+          <span class="badge ${_cloudUser ? 'badge-ok' : 'badge-warn'}">${_cloudUser ? 'ऑनलाइन सिंक ✓' : 'लॉगआउट'}</span>
+        </div>
+        ${_cloudUser ? `
+          <div class="small muted" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:7px 9px;margin-bottom:8px;line-height:1.45;">
+            <b>प्रोजेक्ट:</b> ${esc(getActiveFirebaseConfig().projectId)} • <b>स्लॉट:</b> ${esc(getCloudDocId(_cloudUser))}<br>
+            <b>अंतिम सिंक:</b> ${esc(_cloudLastSyncAt || 'सक्रिय (रियल-टाइम ऑटो-सिंक)')}
+          </div>
+          <div class="grid2" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="window._manualCloudPush()">⬆️ क्लाउड पर भेजें</button>
+            <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._manualCloudPull()">⬇️ क्लाउड से लाएँ</button>
+          </div>
+          <div class="grid2">
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="window._openTeacherLoginModal('login')">⚙️ स्लॉट सेटिंग</button>
+            <button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="window._teacherLogout()">🚪 लॉगआउट</button>
+          </div>
+        ` : `
+          <div class="grid2">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="window._openTeacherLoginModal('login')">🔐 शिक्षक लॉगिन</button>
+            <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._openTeacherLoginModal('signup')">✨ नया खाता बनाएँ</button>
+          </div>
+        `}
+        <details style="margin-top:9px;border-top:1px dashed var(--border);padding-top:7px;">
+          <summary class="small bold" style="color:var(--muted);cursor:pointer;">⚙️ कस्टम Firebase प्रोजेक्ट बदलें (वर्तमान: ${esc(getActiveFirebaseConfig().projectId)})</summary>
+          <div style="margin-top:8px;">
+            <div class="field" style="margin-bottom:7px;"><label>Firebase apiKey</label><input id="cfb_apiKey" class="input" style="padding:8px;font-size:13px;" value="${esc(getActiveFirebaseConfig().apiKey)}"></div>
+            <div class="grid2" style="margin-bottom:8px;">
+              <div class="field" style="margin-bottom:0;"><label>projectId</label><input id="cfb_projectId" class="input" style="padding:8px;font-size:13px;" value="${esc(getActiveFirebaseConfig().projectId)}"></div>
+              <div class="field" style="margin-bottom:0;"><label>authDomain</label><input id="cfb_authDomain" class="input" style="padding:8px;font-size:13px;" value="${esc(getActiveFirebaseConfig().authDomain)}"></div>
+            </div>
+            <div class="grid2">
+              <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._saveCustomFirebaseConfig()">✓ सेव करें</button>
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="window._resetDefaultFirebaseConfig()">🔄 डिफ़ॉल्ट (gyanora5)</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
       <div class="card">
         <div class="row-between" style="margin-bottom:8px;">
           <div class="bold" style="color:var(--blue-dark);">🎨 ऐप थीम बदलें (धूप में स्पष्ट)</div>
@@ -3610,7 +4223,7 @@ function renderMore(){
       </div>
 
       <div class="soft-card" style="text-align:center;font-size:13px;color:var(--blue-dark);">
-        <b>MDM Calculator (v61)</b> • आपका सारा हिसाब आपके फ़ोन में ही सुरक्षित रहता है — कभी अपलोड नहीं होता।
+        <b>MDM Calculator (v62)</b> • आपका सारा हिसाब आपके फ़ोन में ही सुरक्षित रहता है — कभी अपलोड नहीं होता।
       </div>
     </div>
     ${bottomNavHtml()}`;
@@ -6912,6 +7525,23 @@ if(state.autoSyncShivira !== false || window._pendingShiviraSyncParam){
 }
 render();
 initGoogleAnalytics();
+initMDMFirebase();
+window.addEventListener('online', async () => {
+  const ok = await initMDMFirebase();
+  if(ok && _cloudUser){
+    try{
+      if(localStorage.getItem(FB_PENDING_KEY) === '1'){
+        await cloudPushState(false);
+      } else {
+        await cloudPullState(false, false);
+      }
+    }catch(e){}
+  }
+});
+window.addEventListener('offline', () => {
+  _cloudStatus = 'offline';
+  updateCloudBadgeDOM();
+});
 refreshLiveStats(true);
 check12PMReminder();
 syncReminderToSW();

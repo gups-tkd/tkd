@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mdm-calculator-v61';
+const CACHE_NAME = 'mdm-calculator-v62';
 const REMINDER_CACHE_NAME = 'mdm-reminder-meta-v1';
 const REMINDER_STATE_URL = './__mdm_reminder_state__.json';
 
@@ -233,6 +233,7 @@ self.addEventListener('notificationclick', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
 
   const url = event.request.url;
   // Network-first (bypassing HTTP cache) for HTML pages so updates show immediately
